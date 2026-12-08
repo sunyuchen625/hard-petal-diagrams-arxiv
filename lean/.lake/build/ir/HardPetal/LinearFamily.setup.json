@@ -1,0 +1,13 @@
+{"plugins": [],
+ "package": "HardPetal",
+ "options": {},
+ "name": "HardPetal.LinearFamily",
+ "isModule": false,
+ "importArts":
+ {"HardPetal.Obstruction":
+  [["/Users/sunyuchen/Documents/杂项/hard-petal-diagrams-arxiv/lean/.lake/build/lib/lean/HardPetal/Obstruction.olean"]],
+  "HardPetal.Moves":
+  [["/Users/sunyuchen/Documents/杂项/hard-petal-diagrams-arxiv/lean/.lake/build/lib/lean/HardPetal/Moves.olean"]],
+  "HardPetal.Basic":
+  [["/Users/sunyuchen/Documents/杂项/hard-petal-diagrams-arxiv/lean/.lake/build/lib/lean/HardPetal/Basic.olean"]]},
+ "dynlibs": []}

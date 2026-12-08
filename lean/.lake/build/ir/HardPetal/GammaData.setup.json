@@ -1,0 +1,11 @@
+{"plugins": [],
+ "package": "HardPetal",
+ "options": {},
+ "name": "HardPetal.GammaData",
+ "isModule": false,
+ "importArts":
+ {"HardPetal.Moves":
+  [["/Users/sunyuchen/Documents/杂项/hard-petal-diagrams-arxiv/lean/.lake/build/lib/lean/HardPetal/Moves.olean"]],
+  "HardPetal.Basic":
+  [["/Users/sunyuchen/Documents/杂项/hard-petal-diagrams-arxiv/lean/.lake/build/lib/lean/HardPetal/Basic.olean"]]},
+ "dynlibs": []}

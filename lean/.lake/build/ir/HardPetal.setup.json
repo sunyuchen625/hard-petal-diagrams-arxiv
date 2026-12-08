@@ -1,0 +1,23 @@
+{"plugins": [],
+ "package": "HardPetal",
+ "options": {},
+ "name": "HardPetal",
+ "isModule": false,
+ "importArts":
+ {"HardPetal.UnknotSpectrum":
+  [["/Users/sunyuchen/Documents/杂项/hard-petal-diagrams-arxiv/lean/.lake/build/lib/lean/HardPetal/UnknotSpectrum.olean"]],
+  "HardPetal.Obstruction":
+  [["/Users/sunyuchen/Documents/杂项/hard-petal-diagrams-arxiv/lean/.lake/build/lib/lean/HardPetal/Obstruction.olean"]],
+  "HardPetal.Moves":
+  [["/Users/sunyuchen/Documents/杂项/hard-petal-diagrams-arxiv/lean/.lake/build/lib/lean/HardPetal/Moves.olean"]],
+  "HardPetal.Main":
+  [["/Users/sunyuchen/Documents/杂项/hard-petal-diagrams-arxiv/lean/.lake/build/lib/lean/HardPetal/Main.olean"]],
+  "HardPetal.LinearFamily":
+  [["/Users/sunyuchen/Documents/杂项/hard-petal-diagrams-arxiv/lean/.lake/build/lib/lean/HardPetal/LinearFamily.olean"]],
+  "HardPetal.GammaSuperRigid":
+  [["/Users/sunyuchen/Documents/杂项/hard-petal-diagrams-arxiv/lean/.lake/build/lib/lean/HardPetal/GammaSuperRigid.olean"]],
+  "HardPetal.GammaData":
+  [["/Users/sunyuchen/Documents/杂项/hard-petal-diagrams-arxiv/lean/.lake/build/lib/lean/HardPetal/GammaData.olean"]],
+  "HardPetal.Basic":
+  [["/Users/sunyuchen/Documents/杂项/hard-petal-diagrams-arxiv/lean/.lake/build/lib/lean/HardPetal/Basic.olean"]]},
+ "dynlibs": []}
