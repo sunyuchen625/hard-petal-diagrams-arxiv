@@ -1,9 +1,0 @@
-{"plugins": [],
- "package": "HardPetal",
- "options": {},
- "name": "HardPetal.Moves",
- "isModule": false,
- "importArts":
- {"HardPetal.Basic":
-  [["/Users/sunyuchen/Documents/杂项/hard-petal-diagrams-arxiv/lean/.lake/build/lib/lean/HardPetal/Basic.olean"]]},
- "dynlibs": []}

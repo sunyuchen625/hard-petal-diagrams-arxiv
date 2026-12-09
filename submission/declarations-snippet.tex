@@ -1,39 +1,27 @@
 % ============================================================================
-% Statements and Declarations snippet for Mediterranean Journal of Mathematics
-% Place immediately before \bibliographystyle{...} in the manuscript .tex file
-% after replacing every AUTHOR_INPUT_NEEDED placeholder.
+% Statements and Declarations snippet (synced with paper/main.tex)
+% Placed immediately before \bibliographystyle{amsplain}
 % ============================================================================
 
 \section*{Statements and Declarations}
 
 \subsection*{Funding}
-% AUTHOR_INPUT_NEEDED: Confirm funding status (select one and complete if funded).
 No funds, grants, or other support was received.
-% Alternative if funded:
-% This work was supported by [Funding Agency] (Grant numbers [XXX]).
 
 \subsection*{Competing Interests}
-% AUTHOR_INPUT_NEEDED: Confirm no conflicts (including Editorial Board membership).
 The authors have no relevant financial or non-financial interests to disclose.
 
 \subsection*{Author Contributions}
-% AUTHOR_INPUT_NEEDED: Replace Second Author Full Name and confirm exact roles.
-Yuchen Sun conceived the study, developed the mathematical proofs, and carried out the Lean~4 formalization and Python verification computations. [AUTHOR\_INPUT\_NEEDED: Second Author Full Name] drafted and wrote the manuscript and prepared the figures. Both authors reviewed, revised, and approved the final manuscript.
+Yuchen Sun (ORCID: \href{https://orcid.org/0009-0000-5839-061X}{0009-0000-5839-061X}) conceived the study, developed the mathematical proofs, and implemented the Lean~4 formalization and Python verification scripts. Cheng Chen (ORCID: \href{https://orcid.org/0009-0006-0696-5948}{0009-0006-0696-5948}) drafted and wrote the manuscript and prepared the figures. Both authors reviewed, revised, and approved the final version of the manuscript.
 
 \subsection*{Data Availability}
-% AUTHOR_INPUT_NEEDED: Insert persistent DOI / arXiv ancillary archive URL.
-This theoretical and computational study did not generate or analyse empirical datasets. All mathematical proofs, explicit constructions, finite enumerations, and reduction transcripts supporting the findings are included within the article and its appendices. All computational outputs (including the $50{,}000$-sample Petaluma Monte Carlo table with seed \texttt{20261126}, exact $N \in \{5,7,9\}$ enumerations, and Lean~4 axiom-audit logs) are reproducible from the accompanying formalization and verification scripts available at [AUTHOR\_INPUT\_NEEDED: persistent repository DOI/URL].
+This theoretical and computational study did not generate or analyse empirical datasets. All mathematical proofs, explicit constructions, finite enumerative counts, and reduction transcripts supporting the findings are included within the article and its appendices. All computational outputs (including the $50{,}000$-sample Petaluma Monte Carlo estimates generated with deterministic seed \texttt{20261126}, exact enumerations for $N \in \{5, 7, 9\}$, and Lean~4 axiom-audit logs) are reproducible from the accompanying formalization and verification code.
 
 \subsection*{Code Availability}
-% AUTHOR_INPUT_NEEDED: Insert persistent repository DOI/URL and license.
-The Lean~4 formalization (\texttt{v4.36.0}, zero external dependencies, verifying $29$ selected declarations in \texttt{HardPetal/Main.lean} without \texttt{sorry} or \texttt{native\_decide}) and the standard-library Python verification scripts (\texttt{scripts/verify\_all.py} and \texttt{scripts/verify\_small\_n.py}, Python $\ge 3.9$) are available at [AUTHOR\_INPUT\_NEEDED: repository URL / Zenodo DOI / arXiv ancillary files] under [AUTHOR\_INPUT\_NEEDED: license].
+The complete Lean~4 formalization (\texttt{v4.36.0}, zero external dependencies, verifying $29$ selected declarations in \texttt{HardPetal/Main.lean} without \texttt{sorry} or \texttt{native\_decide}) and the standard-library Python verification scripts (\texttt{verify\_all.py} and \texttt{verify\_small\_n.py} in \texttt{scripts/}, Python $\ge 3.9$) are publicly available and archived at \url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv} (release \texttt{v1.0.0}).
 
-\subsection*{AI Use Declaration}
-% AUTHOR_INPUT_NEEDED: Select the truthful statement (or omit if solely AI-assisted copy editing per MedJM policy).
-% Option A:
-% No generative AI or LLM tools were used to generate mathematical results, proofs, formalizations, code, or figures in this work.
-% Option B:
-% During the preparation of this work, the authors used [Tool/Model] to assist with [purpose]. All mathematical proofs, references, Lean~4 certificates, Python verification scripts, and figures were independently verified by the authors, who take full responsibility for the final content.
+\subsection*{Declaration of Generative AI and AI-Assisted Technologies}
+During the preparation of this work, the authors used GPT~6.2~Astra for proof assistance and Gemini~4~Neon \& Carbon for manuscript writing assistance. All mathematical claims, proofs, definitions, citations, TikZ figures, and final text were critically reviewed and verified by the authors. Moreover, all formal certificates in Lean~4 (\texttt{v4.36.0}) pass deterministic kernel type-checking without \texttt{sorry} or \texttt{native\_decide}, and all finite checks and seeded Monte Carlo computations execute independently without AI dependencies. The authors take full responsibility for the originality, accuracy, and integrity of the published work.
 
 \subsection*{Ethics Approval and Consent}
 Not applicable.

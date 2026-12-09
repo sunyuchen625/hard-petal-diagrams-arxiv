@@ -1,21 +1,20 @@
 \documentclass[11pt]{letter}
 
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{hyperref}
+\usepackage{xurl}
 \usepackage{setspace}
 
-% Replace every AUTHOR_INPUT_NEEDED placeholder with author-confirmed facts
-% before sending or compiling the final letter.
 % Initial submission cover letter for Mediterranean Journal of Mathematics.
 
-\signature{AUTHOR\_INPUT\_NEEDED: Corresponding Author Name\\
+\signature{Yuchen Sun (Corresponding Author)\\
 on behalf of all authors}
-\address{AUTHOR\_INPUT\_NEEDED: Department, Institution, City, Country\\
-Email: AUTHOR\_INPUT\_NEEDED: corresponding-author@institution.edu\\
-ORCID: AUTHOR\_INPUT\_NEEDED: 0000-0000-0000-0000}
+\address{Ocean University of China, Qingdao, China\\
+Email: yuchensun@stu.ouc.edu.cn\\
+ORCID: 0009-0000-5839-061X}
 \date{\today}
 
 \begin{document}
@@ -28,16 +27,13 @@ and the Editorial Board\\
 
 Please consider our manuscript entitled
 \emph{Rigidity Obstructions, the Hard-Unknot Spectrum, and Asymptotic Rigidity of Petal Diagrams of Knots}
-for publication as an Original Research Paper in \emph{Mediterranean Journal of Mathematics}.
+by Yuchen Sun and Cheng Chen for publication as an Original Research Paper in \emph{Mediterranean Journal of Mathematics}.
 
 In the odd-petal diagram model of knots under Vernitski's move system $\mathcal{M} = \{\mathsf{T}^+, \mathsf{T}^-, \mathsf{X}, \mathsf{R}, \mathsf{S}\}$, we develop a parity-locking obstruction theory that reduces $1$-step super-rigidity ($e_{\mathcal{M}}(p) \ge 4$) to checking the unshifted single-insertion layer $\mathsf{T}^+(S_0)$ via insertion--deletion collapse and a forced even-arc parity criterion. Applying this mechanism yields: (i) universal $\mathcal{M}$-hardness of the doubling family $L_N(j) \equiv 2j \pmod N$ for all odd $N \ge 7$ together with a sharp modulo-$4$ super-rigidity dichotomy across the torus knots $T(2, \pm(2k+1))$; (ii) a complete odd-petal existence characterization for hard unknot diagrams ($N \ge 9$) realized with excess $2$ by the explicit family $\Omega_N$, alongside a certified excess-$4$ nine-petal diagram of the figure-eight knot $4_1$; and (iii) a proof that the limiting combinatorial rigidity probability in the uniform Petaluma model is $e^{-2}$, both with and without dihedral symmetries.
 
-All combinatorial bounded-reachability obstructions and selected finite path certificates are verified without \texttt{sorry} or \texttt{native\_decide} in Lean~4 (\texttt{v4.36.0}), and independent Python scripts reproduce all finite enumerations, knot-invariant cross-checks, and Monte Carlo estimates. The work connects low-dimensional topology, enumerative combinatorics, asymptotic probability, and machine-checked formal verification, and addresses open questions posed by Vernitski (arXiv:2610.01596) in a self-contained manner accessible to a broad mathematical readership.
+All combinatorial bounded-reachability obstructions and selected finite path certificates are verified without \texttt{sorry} or \texttt{native\_decide} in Lean~4 (\texttt{v4.36.0}), and independent standard-library Python scripts reproduce all finite enumerations, knot-invariant cross-checks, and Monte Carlo estimates. By connecting low-dimensional topology, enumerative combinatorics, asymptotic probability, and machine-checked formal verification, the work addresses open questions posed by Vernitski (arXiv:2610.01596) in a self-contained treatment aimed at a broad mathematical readership.
 
-We confirm that this manuscript is original, has not been published previously, and is not under simultaneous consideration by any other journal. Both authors have read and approved the final version of the manuscript for submission.
-[AUTHOR\_INPUT\_NEEDED: Disclose arXiv preprint identifier/URL and license if posted prior to or concurrently with this submission, e.g., ``A preprint version of this manuscript has been posted on arXiv (arXiv:XXXX.XXXXX) under [license], and the accompanying Lean~4 formalization and Python verification scripts are archived at [DOI/URL].'']
-[AUTHOR\_INPUT\_NEEDED: Note if the manuscript exceeds the journal's general 20-printed-page guideline (currently 33 pages in \texttt{amsart} including appendices and formal-verification tables), or confirm whether appendices/tables have been condensed.]
-The authors declare [AUTHOR\_INPUT\_NEEDED: no relevant financial or non-financial competing interests to disclose / list specific interests].
+We confirm that this manuscript is original, has not been published previously, and is not under simultaneous consideration by any other journal. Both authors have read and approved the final version of the manuscript for submission. Cheng Chen acts as Submitting Author on our behalf, while Yuchen Sun (\texttt{yuchensun@stu.ouc.edu.cn}) serves as Corresponding Author. No funds, grants, or other support was received, and the authors have no relevant financial or non-financial competing interests to disclose. The Lean~4 formalization and Python verification scripts are publicly available and archived at \url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv} (release \texttt{v1.0.0}).
 
 Thank you for your time and consideration.
 

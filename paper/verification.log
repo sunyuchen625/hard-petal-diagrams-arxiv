@@ -2,16 +2,9 @@ Lean version
 
 Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 
-Previous clean Lake build on 12 byte-identical Lean inputs
+Lean build and axiom audit (HardPetal/Main.lean)
 
-✔ [2/20] Built HardPetal.Basic (887ms)
-✔ [4/20] Built HardPetal.Moves (1.9s)
-✔ [6/20] Built HardPetal.Obstruction (9.1s)
-✔ [8/20] Built HardPetal.LinearFamily (55s)
-✔ [10/20] Built HardPetal.GammaData (198s)
-✔ [12/20] Built HardPetal.GammaSuperRigid (3.6s)
-✔ [14/20] Built HardPetal.UnknotSpectrum (34s)
-ℹ [16/20] Built HardPetal.Main (1.4s)
+ℹ [16/20] Replayed HardPetal.Main
 info: HardPetal/Main.lean:8:0: 'HardPetal.closed_set_unreachable' depends on axioms: [propext]
 info: HardPetal/Main.lean:9:0: 'HardPetal.rigid_orbit_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: HardPetal/Main.lean:10:0: 'HardPetal.super_rigid_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -41,11 +34,7 @@ info: HardPetal/Main.lean:33:0: 'HardPetal.alpha8_excess_two' depends on axioms:
 info: HardPetal/Main.lean:34:0: 'HardPetal.alpha10_reduces_to_9petal' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: HardPetal/Main.lean:35:0: 'HardPetal.alpha10_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: HardPetal/Main.lean:36:0: 'HardPetal.gamma_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [18/20] Built HardPetal (281ms)
 Build completed successfully (20 jobs).
-
-Lean axiom audit
-
 'HardPetal.closed_set_unreachable' depends on axioms: [propext]
 'HardPetal.rigid_orbit_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HardPetal.super_rigid_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -78,7 +67,7 @@ Lean axiom audit
 
 Python version
 
-3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]
+Python 3.14.6
 
 verify_all.py
 
@@ -186,16 +175,16 @@ verify_small_n.py
     "target_writhe": 0,
     "excess_M": 4
   },
-  "seconds": 30.69378487499489,
+  "seconds": 16.923158624995267,
   "python": "3.14.6",
   "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
 }
 ALL SMALL-N CHECKS PASSED
 
-LaTeX/BibTeX (latexmk, clean source build)
+LaTeX/BibTeX (pdflatex/bibtex, clean source build)
 
 Title:           Rigidity Obstructions, the Hard-Unknot Spectrum, and Asymptotic Rigidity of Petal Diagrams of Knots
-Author:          Yuchen Sun
+Authors:         Yuchen Sun, Cheng Chen
 Pages:           33
 
-Errors: 0. Undefined citations/references: 0. Overfull boxes: 0. Underfull boxes: 1.
+Errors: 0. Overfull boxes: 0. Underfull boxes: 1.

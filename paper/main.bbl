@@ -8,87 +8,138 @@
 \begin{thebibliography}{10}
 
 \bibitem{Adams2015Bounds}
-Colin Adams, Orsola Capovilla-Searle, Jesse Freeman, Daniel Irvine, Samantha Petti, Daniel Vitek, Ashley Weber, and Sicong Zhang, \emph{Bounds on ubercrossing and petal numbers for knots}, Journal of Knot Theory and Its Ramifications \textbf{24} (2015), no.~2, 1550012.
+Colin Adams, Orsola Capovilla-Searle, Jesse Freeman, Daniel Irvine, Samantha
+  Petti, Daniel Vitek, Ashley Weber, and Sicong Zhang, \emph{Bounds on
+  ubercrossing and petal numbers for knots}, Journal of Knot Theory and Its
+  Ramifications \textbf{24} (2015), no.~2, 1550012.
 
 \bibitem{Adams2015Petal}
-Colin Adams, Thomas Crawford, Benjamin DeMeo, Michael Landry, Alex~Tong Lin, MurphyKate Montee, Seojung Park, Saraswathi Venkatesh, and Farrah Yhee, \emph{Knot projections with a single multi-crossing}, Journal of Knot Theory and Its Ramifications \textbf{24} (2015), no.~3, 1550011, arXiv:1208.5742.
+Colin Adams, Thomas Crawford, Benjamin DeMeo, Michael Landry, Alex~Tong Lin,
+  MurphyKate Montee, Seojung Park, Saraswathi Venkatesh, and Farrah Yhee,
+  \emph{Knot projections with a single multi-crossing}, Journal of Knot Theory
+  and Its Ramifications \textbf{24} (2015), no.~3, 1550011, arXiv:1208.5742.
 
 \bibitem{Applebaum2025RL}
-Taylor Applebaum, Sam Blackwell, Alex Davies, Thomas Edlich, Andr{\'a}s Juh{\'a}sz, Marc Lackenby, Nenad Toma{\v{s}}ev, and Daniel Zheng, \emph{The unknotting number, hard unknot diagrams, and reinforcement learning}, Experimental Mathematics (2025), 1--19, arXiv:2409.09032.
+Taylor Applebaum, Sam Blackwell, Alex Davies, Thomas Edlich, Andr{\'a}s
+  Juh{\'a}sz, Marc Lackenby, Nenad Toma{\v{s}}ev, and Daniel Zheng, \emph{The
+  unknotting number, hard unknot diagrams, and reinforcement learning},
+  Experimental Mathematics (2025), 1--19, arXiv:2409.09032.
 
 \bibitem{BaePark2000}
-Yongju Bae and Chan-Young Park, \emph{An upper bound of arc index of links}, Mathematical Proceedings of the Cambridge Philosophical Society \textbf{129} (2000), no.~3, 491--500.
+Yongju Bae and Chan-Young Park, \emph{An upper bound of arc index of links},
+  Mathematical Proceedings of the Cambridge Philosophical Society \textbf{129}
+  (2000), no.~3, 491--500.
 
 \bibitem{Bagno2020King}
-Eli Bagno, Estrella Eisenberg, Shulamit Reches, and Moriah Sigron, \emph{Counting king permutations on the cylinder}, arXiv preprint arXiv:2001.02948, 2020.
+Eli Bagno, Estrella Eisenberg, Shulamit Reches, and Moriah Sigron,
+  \emph{Counting king permutations on the cylinder}, arXiv preprint
+  arXiv:2001.02948, 2020.
 
 \bibitem{BirmanMenasco1992Unlink}
-Joan~S. Birman and William~W. Menasco, \emph{Studying links via closed braids. {V}: The unlink}, Transactions of the American Mathematical Society \textbf{329} (1992), no.~2, 585--606.
+Joan~S. Birman and William~W. Menasco, \emph{Studying links via closed braids.
+  {V}: The unlink}, Transactions of the American Mathematical Society
+  \textbf{329} (1992), no.~2, 585--606.
 
 \bibitem{Burton2024Hard}
-Benjamin~A. Burton, Hsien-Chih Chang, Maarten L{\"o}ffler, Cl{\'e}ment Maria, Arnaud de~Mesmay, Saul Schleimer, Eric Sedgwick, and Jonathan Spreer, \emph{Hard diagrams of the unknot}, Experimental Mathematics \textbf{33} (2024), no.~3, 482--500.
+Benjamin~A. Burton, Hsien-Chih Chang, Maarten L{\"o}ffler, Cl{\'e}ment Maria,
+  Arnaud de~Mesmay, Saul Schleimer, Eric Sedgwick, and Jonathan Spreer,
+  \emph{Hard diagrams of the unknot}, Experimental Mathematics \textbf{33}
+  (2024), no.~3, 482--500.
 
 \bibitem{ChristianReaStark2026}
-Austin Christian, James Rea, and Matthew Stark, \emph{Size-preserving {C}romwell equivalence for unknotted grid diagrams}, arXiv preprint arXiv:2611.33834, 2026.
+Austin Christian, James Rea, and Matthew Stark, \emph{Size-preserving
+  {C}romwell equivalence for unknotted grid diagrams}, arXiv preprint
+  arXiv:2611.33834, 2026.
 
 \bibitem{Colton2019Reidemeister}
-Leslie Colton, Cory Glover, Mark Hughes, and Samantha Sandberg, \emph{A {R}eidemeister type theorem for petal diagrams of knots}, Topology and its Applications \textbf{267} (2019), 106896, arXiv:1812.08930.
+Leslie Colton, Cory Glover, Mark Hughes, and Samantha Sandberg, \emph{A
+  {R}eidemeister type theorem for petal diagrams of knots}, Topology and its
+  Applications \textbf{267} (2019), 106896, arXiv:1812.08930.
 
 \bibitem{Cromwell1995Arc}
-Peter~R. Cromwell, \emph{Embedding knots and links in an open book. {I}: Basic properties}, Topology and its Applications \textbf{64} (1995), no.~1, 37--58.
+Peter~R. Cromwell, \emph{Embedding knots and links in an open book. {I}: Basic
+  properties}, Topology and its Applications \textbf{64} (1995), no.~1, 37--58.
 
 \bibitem{deMesmay2021Hard}
-Arnaud de~Mesmay, Yo'av Rieck, Eric Sedgwick, and Martin Tancer, \emph{The unbearable hardness of unknotting}, Advances in Mathematics \textbf{381} (2021), 107648.
+Arnaud de~Mesmay, Yo'av Rieck, Eric Sedgwick, and Martin Tancer, \emph{The
+  unbearable hardness of unknotting}, Advances in Mathematics \textbf{381}
+  (2021), 107648.
 
 \bibitem{deMouraUllrich2021Lean4}
-Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and programming language}, Automated Deduction -- CADE 28, Lecture Notes in Computer Science, vol. 12699, Springer, 2021, pp.~625--635.
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
+  programming language}, Automated Deduction -- CADE 28, Lecture Notes in
+  Computer Science, vol. 12699, Springer, 2021, pp.~625--635.
 
 \bibitem{Dynnikov2006Arc}
-Ivan~A. Dynnikov, \emph{Arc-presentations of links: monotonic simplification}, Fundamenta Mathematicae \textbf{190} (2006), 29--76.
+Ivan~A. Dynnikov, \emph{Arc-presentations of links: monotonic simplification},
+  Fundamenta Mathematicae \textbf{190} (2006), 29--76.
 
 \bibitem{EvenZohar2017Models}
-Chaim Even-Zohar, \emph{Models of random knots}, Journal of Applied and Computational Topology \textbf{1} (2017), no.~2, 263--296.
+Chaim Even-Zohar, \emph{Models of random knots}, Journal of Applied and
+  Computational Topology \textbf{1} (2017), no.~2, 263--296.
 
 \bibitem{EvenZohar2016Invariants}
-Chaim Even-Zohar, Joel Hass, Nati Linial, and Tahl Nowik, \emph{Invariants of random knots and links}, Discrete \& Computational Geometry \textbf{56} (2016), no.~2, 274--314, arXiv:1411.3308.
+Chaim Even-Zohar, Joel Hass, Nati Linial, and Tahl Nowik, \emph{Invariants of
+  random knots and links}, Discrete \& Computational Geometry \textbf{56}
+  (2016), no.~2, 274--314, arXiv:1411.3308.
 
 \bibitem{EvenZohar2018Distribution}
-\bysame, \emph{The distribution of knots in the {P}etaluma model}, Algebraic \& Geometric Topology \textbf{18} (2018), no.~6, 3647--3667.
+\bysame, \emph{The distribution of knots in the {P}etaluma model}, Algebraic \&
+  Geometric Topology \textbf{18} (2018), no.~6, 3647--3667.
 
 \bibitem{HassLagarias2001}
-Joel Hass and Jeffrey~C. Lagarias, \emph{The number of {R}eidemeister moves needed for unknotting}, Journal of the American Mathematical Society \textbf{14} (2001), no.~2, 399--428.
+Joel Hass and Jeffrey~C. Lagarias, \emph{The number of {R}eidemeister moves
+  needed for unknotting}, Journal of the American Mathematical Society
+  \textbf{14} (2001), no.~2, 399--428.
 
 \bibitem{HassNowik2010}
-Joel Hass and Tahl Nowik, \emph{Unknot diagrams requiring a quadratic number of {R}eidemeister moves to untangle}, Discrete \& Computational Geometry \textbf{44} (2010), no.~1, 91--95.
+Joel Hass and Tahl Nowik, \emph{Unknot diagrams requiring a quadratic number of
+  {R}eidemeister moves to untangle}, Discrete \& Computational Geometry
+  \textbf{44} (2010), no.~1, 91--95.
 
 \bibitem{Kaplansky1945}
-Irving Kaplansky, \emph{The asymptotic distribution of runs of consecutive elements}, The Annals of Mathematical Statistics \textbf{16} (1945), no.~2, 200--203.
+Irving Kaplansky, \emph{The asymptotic distribution of runs of consecutive
+  elements}, The Annals of Mathematical Statistics \textbf{16} (1945), no.~2,
+  200--203.
 
 \bibitem{KimNoYoo2022Petal}
-Hyoungjun Kim, Sungjong No, and Hyungkee Yoo, \emph{Petal number of torus knots using super bridge indices}, Journal of Knot Theory and Its Ramifications \textbf{31} (2022), no.~13, 2250096.
+Hyoungjun Kim, Sungjong No, and Hyungkee Yoo, \emph{Petal number of torus knots
+  using super bridge indices}, Journal of Knot Theory and Its Ramifications
+  \textbf{31} (2022), no.~13, 2250096.
 
 \bibitem{Lackenby2015}
-Marc Lackenby, \emph{A polynomial upper bound on {R}eidemeister moves}, Annals of Mathematics \textbf{182} (2015), no.~2, 491--564.
+Marc Lackenby, \emph{A polynomial upper bound on {R}eidemeister moves}, Annals
+  of Mathematics \textbf{182} (2015), no.~2, 491--564.
 
 \bibitem{LeeLee2024PetalGrid}
-Eon-Kyung Lee and Sang-Jin Lee, \emph{Petal grid diagrams of torus knots}, Journal of Knot Theory and Its Ramifications \textbf{33} (2024), no.~1, 2350099, arXiv:2310.19486.
+Eon-Kyung Lee and Sang-Jin Lee, \emph{Petal grid diagrams of torus knots},
+  Journal of Knot Theory and Its Ramifications \textbf{33} (2024), no.~1,
+  2350099, arXiv:2310.19486.
 
 \bibitem{Morton1983Irreducible}
-H.~R. Morton, \emph{An irreducible 4-string braid with unknotted closure}, Mathematical Proceedings of the Cambridge Philosophical Society \textbf{93} (1983), no.~2, 259--261.
+H.~R. Morton, \emph{An irreducible 4-string braid with unknotted closure},
+  Mathematical Proceedings of the Cambridge Philosophical Society \textbf{93}
+  (1983), no.~2, 259--261.
 
 \bibitem{MortonBeltrami1998}
-Hugh~R. Morton and Elisabetta Beltrami, \emph{Arc index and the {K}auffman polynomial}, Mathematical Proceedings of the Cambridge Philosophical Society \textbf{123} (1998), no.~1, 41--48.
+Hugh~R. Morton and Elisabetta Beltrami, \emph{Arc index and the {K}auffman
+  polynomial}, Mathematical Proceedings of the Cambridge Philosophical Society
+  \textbf{123} (1998), no.~1, 41--48.
 
 \bibitem{Polyak2010}
-Michael Polyak, \emph{Minimal generating sets of {R}eidemeister moves}, Quantum Topology \textbf{1} (2010), no.~4, 399--411.
+Michael Polyak, \emph{Minimal generating sets of {R}eidemeister moves}, Quantum
+  Topology \textbf{1} (2010), no.~4, 399--411.
 
 \bibitem{Tauraso2006Dinner}
-Roberto Tauraso, \emph{The dinner table problem: the rectangular case}, Integers \textbf{6} (2006), A11, arXiv:math/0507293.
+Roberto Tauraso, \emph{The dinner table problem: the rectangular case},
+  Integers \textbf{6} (2006), A11, arXiv:math/0507293.
 
 \bibitem{Thistlethwaite1988}
-Morwen~B. Thistlethwaite, \emph{On the {K}auffman polynomial of an adequate link}, Inventiones Mathematicae \textbf{93} (1988), no.~2, 285--296.
+Morwen~B. Thistlethwaite, \emph{On the {K}auffman polynomial of an adequate
+  link}, Inventiones Mathematicae \textbf{93} (1988), no.~2, 285--296.
 
 \bibitem{Vernitski2026Hard}
-Alexei Vernitski, \emph{Some petal diagrams of the unknot are hard}, arXiv preprint arXiv:2610.01596, 2026.
+Alexei Vernitski, \emph{Some petal diagrams of the unknot are hard}, arXiv
+  preprint arXiv:2610.01596, 2026.
 
 \end{thebibliography}

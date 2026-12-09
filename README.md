@@ -20,7 +20,8 @@ This repository accompanies the manuscript **"Rigidity Obstructions, the Hard-Un
 
 ## Repository Layout
 
-- `paper/` — LaTeX manuscript (`main.tex`), bibliography (`references.bib`), compiled `main.bbl` / `main.pdf`, and arXiv submission tarball (`arxiv_bundle.tar.gz`).
+- `paper/` — LaTeX manuscript (`main.tex`), bibliography (`references.bib`), compiled `main.bbl` / `main.pdf`, and verification output (`verification.log`).
+- `submission/` — Journal submission materials (`SUBMISSION_PACKAGE.md`, cover letter, title page, and declarations).
 - `lean/` — Zero-`sorry`, zero-`native_decide`, zero-external-dependency Lean 4 (`v4.36.0`) formalization. `HardPetal/Main.lean` audits a **selected set of 29 declarations** (not every theorem in the source tree) solely against `[propext, Classical.choice, Quot.sound]`; Lemma 3.1(3), the forced even-arc criterion, is not formalized:
   - `HardPetal/Basic.lean` & `HardPetal/Moves.lean`: Petal words, dihedral symmetries, formal $\mathcal{M}$-moves, bounded reachability, and sound transcript checker.
   - `HardPetal/Obstruction.lean`: General obstruction theory (`closed_set_unreachable`, `rigid_orbit_locks`, `rigid_orbit_locks_canon`, `super_rigid_locks`, `super_rigid_locks_auto`).
@@ -47,20 +48,7 @@ python3 -I scripts/verify_all.py && python3 -I scripts/verify_small_n.py
   && bibtex main \
   && pdflatex -interaction=nonstopmode main.tex \
   && pdflatex -interaction=nonstopmode main.tex)
-
 ```
 
-### From the root of the extracted arXiv archive
-
-```bash
-shasum -a 256 -c anc/SHA256SUMS
-(cd anc/lean && lake build && lake env lean HardPetal/Main.lean)
-python3 -I anc/scripts/verify_all.py && python3 -I anc/scripts/verify_small_n.py
-pdflatex -interaction=nonstopmode main.tex \
-  && bibtex main \
-  && pdflatex -interaction=nonstopmode main.tex \
-  && pdflatex -interaction=nonstopmode main.tex
-```
-
-The archive includes the release build and verification output in
-`anc/verification.log`, with the exact Lean and Python versions used.
+The repository includes the build and verification output in
+`paper/verification.log`, with the exact Lean and Python versions used.

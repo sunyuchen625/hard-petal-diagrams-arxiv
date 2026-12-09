@@ -6,19 +6,18 @@
 \usepackage{lmodern}
 \usepackage{authblk}
 \usepackage{hyperref}
+\usepackage{xurl}
 \usepackage{enumitem}
 
-% Identified Title Page and Statements and Declarations draft for
+% Identified Title Page and Statements and Declarations for
 % Mediterranean Journal of Mathematics (single-anonymous peer review).
-% Replace every AUTHOR_INPUT_NEEDED placeholder with author-confirmed facts.
 
 \title{Rigidity Obstructions, the Hard-Unknot Spectrum,\\
 and Asymptotic Rigidity of Petal Diagrams of Knots}
 
-\author[1]{Yuchen Sun}
-\author[2]{AUTHOR\_INPUT\_NEEDED: Second Author Full Name}
-\affil[1]{AUTHOR\_INPUT\_NEEDED: Department/School, Ocean University of China, Qingdao, Shandong, China}
-\affil[2]{AUTHOR\_INPUT\_NEEDED: Department/School, Institution, City, State/Province, Country}
+\author[1]{Yuchen Sun\thanks{Corresponding author: \texttt{yuchensun@stu.ouc.edu.cn}.}}
+\author[1]{Cheng Chen}
+\affil[1]{Ocean University of China, Qingdao, China}
 
 \date{}
 
@@ -30,17 +29,25 @@ Hard and Rigid Petal Diagrams of Knots
 
 \medskip
 \noindent\textbf{Corresponding author:}
-AUTHOR\_INPUT\_NEEDED: Full Name (designate Yuchen Sun or Second Author), full institutional postal address, active email address, and 16-digit ORCID (e.g., 0000-0000-0000-0000).
+Yuchen Sun, Ocean University of China, Qingdao, China;\\
+Email: \nolinkurl{yuchensun@stu.ouc.edu.cn} (alt.\ \nolinkurl{sunyuchen625@gmail.com});\\
+ORCID: \href{https://orcid.org/0009-0000-5839-061X}{0009-0000-5839-061X}.
 
 \medskip
-\noindent\textbf{Submitting / Contact author (if delegated):}
-AUTHOR\_INPUT\_NEEDED: Second Author Full Name, email address, and 16-digit ORCID (if submitting on behalf of all authors via Springer Nature submission portal).
+\noindent\textbf{Submitting / Contact author:}
+Cheng Chen, Ocean University of China, Qingdao, China;\\
+Email: \nolinkurl{chencheng5999@stu.ouc.edu.cn};\\
+ORCID: \href{https://orcid.org/0009-0006-0696-5948}{0009-0006-0696-5948}.
 
 \medskip
-\noindent\textbf{Author ORCIDs:}
+\noindent\textbf{Author details:}
 \begin{itemize}[leftmargin=*,nosep]
-  \item Yuchen Sun: AUTHOR\_INPUT\_NEEDED: 0000-0000-0000-0000 (email: AUTHOR\_INPUT\_NEEDED: email)
-  \item AUTHOR\_INPUT\_NEEDED: Second Author Full Name: AUTHOR\_INPUT\_NEEDED: 0000-0000-0000-0000 (email: AUTHOR\_INPUT\_NEEDED: email)
+  \item Yuchen Sun --- Ocean University of China, Qingdao, China;\\
+  Email: \nolinkurl{yuchensun@stu.ouc.edu.cn} (alt.\ \nolinkurl{sunyuchen625@gmail.com});\\
+  ORCID: \href{https://orcid.org/0009-0000-5839-061X}{0009-0000-5839-061X}.
+  \item Cheng Chen --- Ocean University of China, Qingdao, China;\\
+  Email: \nolinkurl{chencheng5999@stu.ouc.edu.cn};\\
+  ORCID: \href{https://orcid.org/0009-0006-0696-5948}{0009-0006-0696-5948}.
 \end{itemize}
 
 \medskip
@@ -48,62 +55,49 @@ AUTHOR\_INPUT\_NEEDED: Second Author Full Name, email address, and 16-digit ORCI
 Original Research Paper
 
 \medskip
-\noindent\textbf{MSC Classification:}
+\noindent\textbf{MSC Classification (2020):}
 Primary 57K10; Secondary 68R05, 68V20, 57K14
-(Note: confirm 2020 vs 2010/2000 MSC header; \texttt{birkjour.cls} defaults to \texttt{\textbackslash subjclass\{...\}} without an optional year argument.)
 
 \medskip
-\noindent\textbf{Keywords (trimmed to 6 to satisfy 4--6 limit):}
+\noindent\textbf{Keywords:}
 Petal diagrams, hard unknot diagrams, Reidemeister moves, Petaluma model, monotonic simplification, Lean~4 formal verification.
-(Note: \texttt{paper/main.tex} currently lists 7 keywords by splitting ``formal verification'' and ``Lean 4''.)
 
 \medskip
-\noindent\textbf{Manuscript counts (from current \texttt{paper/main.tex} / \texttt{paper/main.pdf}):}
-33 pages (in 11pt \texttt{amsart}); 3 inline TikZ figures; 10 tables; abstract currently 268 LaTeX tokens / 299 rendered whitespace tokens (exceeds the 150--250 word guideline; see trimmed candidate in \texttt{SUBMISSION\_PACKAGE.md}).
+\noindent\textbf{Manuscript counts (verified on \texttt{paper/main.pdf}):}
+33 pages (11pt \texttt{amsart}); abstract 226 rendered words (within 150--250 limit); 6 keywords (within 4--6 limit); 3 inline TikZ figures (grayscale-safe line styles/markers applied to Figures~2 and~3); 10 tables.
 
 \section*{Statements and Declarations}
 
 \subsection*{Funding}
-AUTHOR\_INPUT\_NEEDED: Choose and complete the accurate option:
-\begin{itemize}[leftmargin=*,nosep]
-  \item \emph{If no external funding:} No funds, grants, or other support was received.
-  \item \emph{If funded:} This work was supported by [Funding agency] (Grant numbers [XXX] and [YYY]).
-\end{itemize}
+No funds, grants, or other support was received.
 
 \subsection*{Competing Interests}
-AUTHOR\_INPUT\_NEEDED: Confirm whether any financial or non-financial interests exist (including whether any author serves on the Editorial Board of \emph{Mediterranean Journal of Mathematics}):
 The authors have no relevant financial or non-financial interests to disclose.
 
 \subsection*{Author Contributions}
-AUTHOR\_INPUT\_NEEDED: Confirm exact role assignments and replace Second Author placeholder.
-
-\noindent\emph{CRediT taxonomy format:}
+\noindent\emph{CRediT taxonomy format (for submission portal):}
 \textbf{Conceptualization:} Yuchen Sun;
 \textbf{Methodology:} Yuchen Sun;
-\textbf{Formal analysis:} Yuchen Sun [AUTHOR\_INPUT\_NEEDED: add Second Author if applicable];
+\textbf{Formal analysis:} Yuchen Sun;
 \textbf{Software and Formal Verification:} Yuchen Sun;
-\textbf{Writing -- original draft:} [AUTHOR\_INPUT\_NEEDED: Second Author Full Name] [AUTHOR\_INPUT\_NEEDED: confirm whether Yuchen Sun co-drafted technical sections];
-\textbf{Visualization:} [AUTHOR\_INPUT\_NEEDED: Second Author Full Name];
-\textbf{Writing -- review and editing:} Yuchen Sun, [AUTHOR\_INPUT\_NEEDED: Second Author Full Name].
+\textbf{Writing -- original draft:} Cheng Chen;
+\textbf{Visualization:} Cheng Chen;
+\textbf{Writing -- review and editing:} Yuchen Sun, Cheng Chen.
 
 \medskip
-\noindent\emph{Free-text format:}
-Yuchen Sun conceived the study, developed the mathematical proofs, and carried out the Lean~4 formalization and Python verification computations. [AUTHOR\_INPUT\_NEEDED: Second Author Full Name] drafted and wrote the manuscript and prepared the figures. Both authors critically reviewed the manuscript and read and approved the final version.
+\noindent\emph{Free-text format (included in \texttt{paper/main.tex}):}
+Yuchen Sun conceived the study, developed the mathematical proofs, and implemented the Lean~4 formalization and Python verification scripts. Cheng Chen drafted and wrote the manuscript and prepared the figures. Both authors reviewed, revised, and approved the final version of the manuscript.
 
 \subsection*{Data Availability}
-This theoretical and computational study did not generate or analyse empirical datasets. All mathematical proofs, explicit constructions, finite enumerative counts, and reduction transcripts supporting the findings are included within the article and its appendices. All computational verification outputs (including the $50{,}000$-sample Petaluma Monte Carlo table with deterministic seed \texttt{20261126}, exact $N \in \{5,7,9\}$ counts, and Lean~4 axiom-audit logs) are fully reproducible from the accompanying formalization and verification code deposited at [AUTHOR\_INPUT\_NEEDED: persistent repository DOI/URL, e.g., Zenodo DOI or arXiv ancillary archive] (or provided as Electronic Supplementary Material with this submission).
+This theoretical and computational study did not generate or analyse empirical datasets. All mathematical proofs, explicit constructions, finite enumerative counts, and reduction transcripts supporting the findings are included within the article and its appendices. All computational outputs (including the $50{,}000$-sample Petaluma Monte Carlo estimates generated with deterministic seed \texttt{20261126}, exact enumerations for $N \in \{5, 7, 9\}$, and Lean~4 axiom-audit logs) are reproducible from the accompanying formalization and verification code.
 
 \subsection*{Code Availability}
-The Lean~4 formalization (\texttt{v4.36.0}, zero external dependencies; modules under \texttt{lean/HardPetal/}, auditing 29 selected declarations in \texttt{HardPetal/Main.lean} without \texttt{sorry} or \texttt{native\_decide}) and the standard-library Python verification suite (\texttt{scripts/verify\_all.py} and \texttt{scripts/verify\_small\_n.py}, Python $\ge 3.9$) are publicly available at [AUTHOR\_INPUT\_NEEDED: repository URL and persistent Zenodo DOI / arXiv ancillary archive] under [AUTHOR\_INPUT\_NEEDED: software license, e.g., MIT License] (or provided as supplementary code files for peer review).
+The complete Lean~4 formalization (\texttt{v4.36.0}, zero external dependencies, verifying $29$ selected declarations in \texttt{HardPetal/Main.lean} without \texttt{sorry} or \texttt{native\_decide}) and the standard-library Python verification scripts (\texttt{verify\_all.py} and \texttt{verify\_small\_n.py} in \texttt{scripts/}, Python $\ge 3.9$) are publicly available and archived at \url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv} (release \texttt{v1.0.0}).
 
 \subsection*{Declaration of Generative AI and AI-Assisted Technologies}
-AUTHOR\_INPUT\_NEEDED: Select and complete the truthful disclosure option matching actual preparation of the paper (note that under \emph{MedJM} guidelines, AI-assisted copy editing for grammar and readability alone does not require declaration, whereas generative support in drafting, structuring, or code scaffolding should be transparently declared):
-\begin{itemize}[leftmargin=*,nosep]
-  \item \emph{Option A (No AI used in research/content, or copy-editing only):} No generative artificial intelligence (AI) or large language model (LLM) tools were used to generate mathematical arguments, proofs, formalizations, code, or figures in this work. [Optional: An AI tool was used solely for AI-assisted copy editing of English grammar and style; all text was reviewed and verified by the authors, who take full responsibility for the final content.]
-  \item \emph{Option B (AI used for drafting/language/code assistance with human verification):} During the preparation of this manuscript, the authors used [AUTHOR\_INPUT\_NEEDED: tool/model name and version] to assist with [AUTHOR\_INPUT\_NEEDED: e.g., language refinement, manuscript drafting/structuring, and/or Lean~4 or Python code scaffolding]. All mathematical claims, proofs, citations, formal Lean~4 certificates, numerical scripts, and TikZ figures were independently verified by the authors, and the Lean~4 kernel check and Python scripts run deterministically without AI dependencies. The authors assume full accountability for the originality, accuracy, and integrity of the work.
-\end{itemize}
+During the preparation of this work, the authors used GPT~6.2~Astra for proof assistance and Gemini~4~Neon \& Carbon for manuscript writing assistance. All mathematical claims, proofs, definitions, citations, TikZ figures, and final text were critically reviewed and verified by the authors. Moreover, all formal certificates in Lean~4 (\texttt{v4.36.0}) pass deterministic kernel type-checking without \texttt{sorry} or \texttt{native\_decide}, and all finite checks and seeded Monte Carlo computations execute independently without AI dependencies. The authors take full responsibility for the originality, accuracy, and integrity of the published work.
 
 \subsection*{Ethics Approval and Consent}
-Not applicable (purely mathematical and computational study involving no human participants, animals, or biological material).
+Not applicable.
 
 \end{document}
