@@ -19,7 +19,7 @@ theorem paperColumns {n j : ℤ} (hn : 1≤n) (hj : 0≤j) (hj' : j≤2*n) :
       have q : j=2*(j/2)+1 := by omega
       linear_combination (n+1)*q
     rw [e,hmod _ (by omega) (by omega)]
-theorem paperRows {n j : ℤ} (hn : 1≤n) (hj : 0≤j) (hj' : j≤2*n) :
+theorem paperRows {n j : ℤ} (_hn : 1≤n) (hj : 0≤j) (hj' : j≤2*n) :
     row n j = 4*((2*j)%(2*n+1)) := by
   unfold row; split
   next h => rw [Int.emod_eq_of_lt (by omega) (by omega)]; omega

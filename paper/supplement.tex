@@ -89,7 +89,12 @@ test, for each basepoint form its pairs. For each pair \(\{u,v\}\),
 \(u<v\), with \(v-u\ge3\), look for \(\{u+1,v-1\}\). If it occurs,
 test all other pairs against \([u+2,v-2]\). The ordinary insertion
 sets contain 2,916 and 1,458 words, respectively. No word in either set
-admits an exchange. For \(\Omega_9,\Omega_{11},
+admits an exchange. Their dihedral closures contain 3,168 and 1,584
+words. The extra 252 and 126 words, respectively, have
+\(\{10,0\}\) as their only modular unit pair. Indeed, any ordinary
+deletion returns to the starting orbit by Lemma~2.2 of the article,
+so its inverse is an ordinary insertion.
+For \(\Omega_9,\Omega_{11},
 \Omega_{13},\Omega_{15}\), \(a\) and \(\alpha_4\), the orbit test alone
 gives the lower bound of two.
 
@@ -106,12 +111,12 @@ Starting on \(V_0\), label each crossing on its first visit. With
 \end{gathered}
 \]
 Five crossings are positive and four are negative, giving writhe \(+1\).
-The auxiliary word \(W_4=(0,5,3,1,4,6,2)\) has four crossings and writhe zero.
+The auxiliary word \(q'=(0,5,3,1,4,6,2)\) has four crossings and writhe zero.
 Its code in the same convention is
 \[
  U_1^-\ O_2^-\ U_3^+\ O_4^+\ U_2^-\ O_1^-\ U_4^+\ O_3^+ .
 \]
-Taking the height complement of \(W_4\) and applying \(R^6\) gives
+Taking the height complement of \(q'\) and applying \(R^6\) gives
 \((5,0,2,4,1,6,3)\), which reads as \(q\) from height zero.
 Complementation takes a diagram to its mirror, and the figure-eight
 knot is amphichiral. The word \(q\), with heights numbered from one,
@@ -282,7 +287,8 @@ For \(k\ge2\) put \(N=4k+1\) and let
 \]
 This word is rigid. For \(k\ge3\) it represents \(T(2,2k-3)\)
 and reduces to \(L_{4k-7}\) within \(4k+3\) petals.
-The word \(\alpha_4\) is Vernitski's nine-petal unknot \(\alpha\).
+At \(k=2\) the run from \(3\) to \(4k-5\) consists of \(3\) alone,
+giving Vernitski's nine-petal unknot \(\alpha_4=\alpha\).
 
 \begin{proof}
 The base case is covered in Section~\ref{sec:finite}. For \(k\ge3\)
@@ -346,6 +352,8 @@ two possible partners are \(\{u+1,v-1\}\) and \(\{u-1,v+1\}\),
 with heights taken modulo \(N\).
 \begin{table}[htbp]
 \centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Cyclic edges of $\Omega_{4k+1}$.}
+\label{tab:omega-plus-edges}
 \begin{tabular}{@{}clll@{}}
 \toprule
 Edge index & Ordered heights & Sum mod $N$ & Range\\
@@ -372,12 +380,12 @@ $4k-1$ & $(2k+6,9)$ & $(2k+15)\bmod N$ & \\
 $4k$ & $(9,0)$ & $9$ & \\
 \bottomrule
 \end{tabular}
-\caption{Cyclic edges of $\Omega_{4k+1}$.}
-\label{tab:omega-plus-edges}
 \end{table}
 
 \begin{table}[htbp]
 \centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Cyclic edges of $\Omega_{4k-1}$.}
+\label{tab:omega-minus-edges}
 \begin{tabular}{@{}clll@{}}
 \toprule
 Edge index & Ordered heights & Sum mod $N$ & Range\\
@@ -400,8 +408,6 @@ $2k+6+2i$ & $(2k+1-2i,(2k+7+2i)\bmod N)$ & $9$ & $0\le i\le k-4$\\
 $2k+7+2i$ & $(2k+7+2i,2k-1-2i)$ & $7$ & $0\le i\le k-5$\\
 \bottomrule
 \end{tabular}
-\caption{Cyclic edges of $\Omega_{4k-1}$.}
-\label{tab:omega-minus-edges}
 \end{table}
 
 \subsection*{Candidates with the same height sum}
@@ -441,15 +447,15 @@ edge. The edge \((0,11)\) requires \(\{1,10\}\) or \(\{4k,12\}\),
 both absent. The remaining two, \((7,4),(3,8)\), match. At sum
 \(2k+6\) the only two edges, \((2k+5,1),(2k+4,2)\), match.
 
-At sum \(9\) write \(U_i=(11+2i,4k-1-2i)\) and
-\(V_i=(4k-2i,10+2i)\), both for \(0\le i\le k-4\).
-Shifting \(U_i\) gives \(V_i\) and \(V_{i+1}\) as unordered sets,
-the latter occurring only for \(i<k-4\). The smaller entry of \(V_j\)
+At sum \(9\) write \(\widehat{U}_i=(11+2i,4k-1-2i)\) and
+\(\widehat{V}_i=(4k-2i,10+2i)\), both for \(0\le i\le k-4\).
+Shifting \(\widehat{U}_i\) gives \(\widehat{V}_i\) and \(\widehat{V}_{i+1}\) as unordered sets,
+the latter occurring only for \(i<k-4\). The smaller entry of \(\widehat{V}_j\)
 is \(10+2j\), which fixes \(j\). A shift between two even-even
 edges is impossible, since at least one height becomes odd.
 The remaining edge \((9,0)\) has shifts \(\{8,1\}\) and
-\(\{10,4k\}\). Only the latter occurs, as \(V_0\) for \(k\ge4\).
-At \(k=3\) both lists are empty. At \(k=4\) only \(U_0,V_0\)
+\(\{10,4k\}\). Only the latter occurs, as \(\widehat{V}_0\) for \(k\ge4\).
+At \(k=3\) both lists are empty. At \(k=4\) only \(\widehat{U}_0,\widehat{V}_0\)
 occur, so the \(i+1\) row is still empty.
 
 \emph{The branch \(4k-1\).}
@@ -515,7 +521,7 @@ Here \(A\) means that the word has no modular unit gap, \(R\) denotes
 orbit rigidity, and \(R_0\) denotes absence of a direct deletion or
 exchange. The last column is the fraction of all draws that belong to \(A\) and admit
 an exchange somewhere in the orbit. This estimates
-\(\Pr(A_N\cap B_N)\) of Theorem~5.1.
+\(\Prob(A_N\cap B_N)\) of Theorem~5.1.
 \begin{table}[htbp]
 \centering\small
 \caption{Sample fractions and exact counts at seven and nine petals.}
@@ -544,7 +550,12 @@ respectively. If the Jones polynomial of a word is absent from the
 list for all shorter odd lengths, its diagram is minimal.
 
 For the exact minimality comparison, we used the grid in Section~3 of
-the article. For each state with \(a\) smoothings of type \(A\), \(b\) of
+the article. At a positive crossing the \(A\)-smoothing joins each
+incoming half-edge to the outgoing half-edge of the other strand.
+The \(B\)-smoothing joins the two incoming and the two outgoing
+half-edges. At a negative crossing interchange \(A\) and \(B\).
+A single circle has bracket one.
+For each state with \(a\) smoothings of type \(A\), \(b\) of
 type \(B\) and \(c\) circles, its bracket weight is
 \(A^{a-b}(-A^2-A^{-2})^{c-1}\). We sum the weights, multiply by
 \((-A^3)^{-w}\) for writhe \(w\), and set \(t=A^{-4}\)~\cite{Kauffman1987}.

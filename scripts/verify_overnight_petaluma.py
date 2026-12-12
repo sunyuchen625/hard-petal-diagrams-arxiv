@@ -130,7 +130,7 @@ def bounds():
         if m == 6:
             assert tail == Fraction(8, (n-6)*(n-3))
         weighted = sum(f[a//2]*(a if a % 2 else n-4-a) for a in range(4, m+1))
-        raw = n*(1 + weighted)/((n-2)*(n-4))
+        raw = Fraction(n, (n-2)*(n-4))*(1 + weighted)
         bound = Fraction(n*(n+2), (n-2)*(n-4)*(n-6))
         assert raw <= bound < Fraction(3*n, (n-2)*(n-6))
     print('[OK] Exact rational bounds for odd N=9..1005. Tail constant 8 attained at m=6.')

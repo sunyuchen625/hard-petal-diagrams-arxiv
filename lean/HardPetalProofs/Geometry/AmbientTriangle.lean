@@ -82,12 +82,12 @@ def ambient (a K : ℝ) (ha : 0<a) : W ≃ₜ W where
 
 theorem starts (a K : ℝ) (p : V) : F a K (0,p)=(0,p) := by
   rcases p with ⟨x,y,z⟩
-  simp [F,height,tent,push, max_eq_left, min_eq_left]
+  simp [F,height,tent,push]
 theorem atZero (a K t x z : ℝ) : (F a K (t,x,0,z)).2.2.1 = height t (tent K x z) := by
   have hg : 0≤tent K x z := le_max_left ..
   have h₀ : 0≤height t (tent K x z) := le_min (le_max_left ..) hg
   have h₁ : height t (tent K x z) ≤ tent K x z := min_le_right ..
-  simpa [F,push,min_eq_left h₁,max_eq_right h₀]
+  simp [F,push,min_eq_left h₁,max_eq_right h₀]
 theorem sends (a K x : ℝ) (hx : |x|≤1) :
     F a K (1,x,0,0)=(1,x,1-|x|,0) := by
   have hg : 0≤1-|x| := by linarith

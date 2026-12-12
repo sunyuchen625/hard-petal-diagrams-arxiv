@@ -35,19 +35,23 @@ theorem back1PL : PL (fun w=>back1 w.2.1 w.2.2.1) :=
 theorem back0Piece (u v : ℝ) (h : 0 ≤ (1/2)*(u - (1/2)) + (-1/2)*(v - (1/2)) ∧ 0 ≤ (-1/2)*(u - (1/2)) + (-1/2)*(v - (1/2))) :
     (back0 u v,back1 u v) = ((0) + ((u - (1/2)) + (v - (1/2))), (1/2) + ((v - (1/2)))) := by
   obtain ⟨hL,hR⟩ := h
-  apply Prod.ext <;> dsimp [back0,back1] <;> grind
+  apply Prod.ext <;> dsimp [back0,back1]
+  grind
 theorem back1Piece (u v : ℝ) (h : 0 ≤ (1/2)*(u - (1/2)) + (1/2)*(v - (1/2)) ∧ 0 ≤ (1/2)*(u - (1/2)) + (-1/2)*(v - (1/2))) :
     (back0 u v,back1 u v) = ((0) + ((u - (1/2)) + (v - (1/2))), (1/2) + ((-1)*(u - (1/2)))) := by
   obtain ⟨hL,hR⟩ := h
-  apply Prod.ext <;> dsimp [back0,back1] <;> grind
+  apply Prod.ext <;> dsimp [back0,back1]
+  grind
 theorem back2Piece (u v : ℝ) (h : 0 ≤ (-1/2)*(u - (1/2)) + (1/2)*(v - (1/2)) ∧ 0 ≤ (1/2)*(u - (1/2)) + (1/2)*(v - (1/2))) :
     (back0 u v,back1 u v) = ((0) + ((u - (1/2)) + (v - (1/2))), (1/2) + ((-1)*(u - (1/2)))) := by
   obtain ⟨hL,hR⟩ := h
-  apply Prod.ext <;> dsimp [back0,back1] <;> grind
+  apply Prod.ext <;> dsimp [back0,back1]
+  grind
 theorem back3Piece (u v : ℝ) (h : 0 ≤ (-1/2)*(u - (1/2)) + (-1/2)*(v - (1/2)) ∧ 0 ≤ (-1/2)*(u - (1/2)) + (1/2)*(v - (1/2))) :
     (back0 u v,back1 u v) = ((0) + ((u - (1/2)) + (v - (1/2))), (1/2) + ((v - (1/2)))) := by
   obtain ⟨hL,hR⟩ := h
-  apply Prod.ext <;> dsimp [back0,back1] <;> grind
+  apply Prod.ext <;> dsimp [back0,back1]
+  grind
 theorem coverback (u v : ℝ) : (0 ≤ (1/2)*(u - (1/2)) + (-1/2)*(v - (1/2)) ∧ 0 ≤ (-1/2)*(u - (1/2)) + (-1/2)*(v - (1/2))) ∨ (0 ≤ (1/2)*(u - (1/2)) + (1/2)*(v - (1/2)) ∧ 0 ≤ (1/2)*(u - (1/2)) + (-1/2)*(v - (1/2))) ∨ (0 ≤ (-1/2)*(u - (1/2)) + (1/2)*(v - (1/2)) ∧ 0 ≤ (1/2)*(u - (1/2)) + (1/2)*(v - (1/2))) ∨ (0 ≤ (-1/2)*(u - (1/2)) + (-1/2)*(v - (1/2)) ∧ 0 ≤ (-1/2)*(u - (1/2)) + (1/2)*(v - (1/2))) := by
   grind
 theorem goInv (u v : ℝ) : (back0 (go0 u v) (go1 u v),back1 (go0 u v) (go1 u v))=(u,v) := by

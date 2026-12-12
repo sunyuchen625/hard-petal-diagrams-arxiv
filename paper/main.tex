@@ -311,8 +311,10 @@ Both reduce to \(q=(0,2,4,1,6,3,5)\), the minimal seven-petal
 figure-eight diagram in \cite[Table~1]{Adams2015Petal} after numbering
 heights from zero. Their least peaks differ by four.
 
-The orbit of \(f\) consists of nine rigid words. Its 1,458 distinct
-one-insertion words admit no exchange (Supplement, Section~S1).
+The orbit \(S\) of \(f\) consists of nine rigid words. The 1,458
+words in \(\Tp(S)\) admit no exchange. Their dihedral closure
+consists of the 1,584 eleven-petal words in \(S_1\)
+(Supplement, Section~S1).
 Theorem~\ref{thm:obstruction} therefore gives a lower bound of thirteen
 petals. The path to \(q\) attains this bound.
 For \(v\), take height \(8\) as basepoint. The pairs are
@@ -322,8 +324,8 @@ Thus \(e_{\Msys}(f)=4\) and \(e_{\Msys}(v)=0\).
 
 Vernitski's nine-petal unknot word
 \(\gamma=(0,2,4,7,3,8,6,1,5)\) satisfies the same four-petal
-obstruction as \(f\). Its orbit has 18 words and its 2,916 distinct
-one-insertion words admit no exchange. Vernitski's reduction attains
+obstruction as \(f\). Its orbit has 18 words, and the 2,916 words
+obtained by one ordinary insertion admit no exchange. Vernitski's reduction attains
 the peak of thirteen~\cite[Result~C]{Vernitski2026Hard}.
 Although the peaks agree, \(f\) requires at least three insertions
 to reach seven petals, while \(\gamma\) needs just two to reach \((0)\).
@@ -359,7 +361,8 @@ and \((4k+4,1)\). All others lie in \([3,4k+2]\). Exchange at
  W_k=(0,3,5,\ldots,4k-1,1,4,6,\ldots,4k,2).
 \]
 
-Rigidity forces the initial increase. The peak of this four-move path is therefore optimal for a first decrease.
+Here \(W_1=(0,3,1,4,2)\). Rigidity forces the initial increase,
+so the peak is optimal for a first decrease.
 
 Now let \(N=4k+1\ge9\). To apply Theorem~\ref{thm:obstruction} we
 must exclude an exchange after every insertion. Put \(M=N+2\) and
@@ -481,9 +484,10 @@ parts added by the first return lie in \(x\ge\max(o_1,o_2)>o_i\).
 connectors meet this plane only at the ends of the raised edge.
 The unused grid lies below the plane, as does the entire first return
 when the second is being moved (\(2<3\)).
-\item Set \(K_1=[3/4,1]\), \(K_2=[N-2,N-7/4]\). In
-\(J_i\times K_i\times\{h_i\}\) replace the arm on the row
-\(I_i\cap K_i\) by the other three sides. The displaced vertical at
+\item Set \(K_1=[3/4,1]\), \(K_2=[N-2,N-7/4]\). Then
+\(I_i\cap K_i=\{u_i\}\), where \(u_1=1\) and \(u_2=N-2\).
+In \(J_i\times K_i\times\{h_i\}\) replace the arm on row \(u_i\)
+by the other three sides. The displaced vertical at
 \(X_i\) enters \(I_i\) from their common endpoint, the other arm is on
 the opposite row of \(I_i\), and the connector at \(o_i\) approaches
 from below. Thus only the chosen arm lies in this disk. At \(X_i\)
@@ -616,13 +620,16 @@ horizontal rows and the interior rows of its verticals have opposite parity.
 The top arm of \(D_2\) crosses the last vertical of \(A\) precisely
 for \(N=4k+1\), when that vertical is at \(3k>c_{2n}=2k\).
 For \(N=4k+3\) it is at \(k<c_{2n}=2k+1\). The same arm crosses
-the displaced \(D_1\) at \(X_1\) in both cases. There are no further
-crossings, since only the last vertical of \(A\) reaches the strip
-above row \(N-2\) and the only upward vertical below row one is at \(x=0\). On each of \(A\) followed by \(D_1\), and \(B\) followed
-by \(D_2\), the interior crossings occur in row order and the return
-crossings follow in the order just described. For \(N=4k+1\) the new
-overpasses belong to \(B,A\), respectively. For \(N=4k+3\) the new
-overpass belongs to \(B\).
+the displaced \(D_1\) at \(X_1\) in both cases. Among the verticals
+of \(A,B\), only the last of \(A\) rises above row \(N-2\), and
+only the first of \(A\), at \(x=0\), extends below row one. The
+bottom arm of \(D_1\) stops at \(o_1>0\). The short joins at the
+original columns span \([3/4,1]\) and \([N-2,N-7/4]\) and meet
+only their incident edges. This accounts for all crossings.
+Along both \(AD_1\) and \(BD_2\) the interior crossings occur in
+row order, followed by the return crossings in the order just given.
+At the latter the overpasses lie on \(BD_2,AD_1\), respectively,
+for \(4k+1\), and on \(BD_2\) for \(4k+3\).
 
 Orient the projection by \((x,y)\) and traverse the arcs as above.
 Write \(e_x,e_y\) for its positive coordinate vectors. Interior
@@ -651,29 +658,56 @@ overpass or underpass thus gives the same cyclic list of visits,
 roles and signs. At \(k=1\) the first passages are \(O_1U_2O_3\)
 for \(L_5\) and \(U_1O_2U_3\) for \(L_7\).
 
-To recover the diagram on the oriented sphere from these data,
-use one vertex per label and one directed edge between successive
-visits, including the last and first. This graph is connected. At a
-positive vertex the counterclockwise order of its four half-edges is
-over-out, under-out, over-in, under-in. The order reverses at a
-negative vertex. Thus a label-preserving map of the two graphs sends
-the four attaching intervals around each oriented vertex disk to the
-corresponding intervals in cyclic order. Parametrize each edge band by
-a coordinate along the directed edge and a transverse coordinate increasing
-to its left. Choose the vertex-disk maps to identify the transverse
-coordinates on the attaching intervals. They then extend along the bands
-by the product map, including bands with both ends at one vertex.
-Each resulting regular neighborhood is a compact connected subsurface of \(S^2\). Each boundary
-circle bounds a complementary disk on the side away from the
-subsurface, by the Jordan--Schoenflies theorem and connectedness. Extending
-the boundary maps across these disks gives an orientation-preserving
-homeomorphism \(h\) of \(S^2\), isotopic to the identity. Lift both
-diagrams to the thickened sphere by raising the overpass and lowering
-the underpass in each crossing disk, with height zero outside the disks.
-Use the same height profiles in corresponding disks. The product of
-a sphere isotopy from the identity to \(h\) with the identity in height
-carries one lift to the other. Coning the sphere maps across the two
-complementary balls extends this ambient isotopy to \(S^3\).
+Take the chord representative in Section~S5 of the supplement and
+a polygonal braid closure.
+Each label gives a vertex, and successive visits, including the last
+and first, give directed edges. Match edges by the visits at their
+ends. At a positive crossing the counterclockwise order is over-out,
+under-out, over-in, under-in, and at a negative crossing it is reversed.
+Thus the correspondence preserves the cyclic orders of the half-edges.
+In small polygonal vertex disks match the four attaching intervals
+with transverse coordinate increasing to the left of each directed
+edge. Complete this correspondence around each boundary, cone from
+the center to match the radial strands, and use the product map
+along each edge band. This also treats loops and parallel edges.
+
+The resulting regular neighborhoods in \(S^2\) have connected
+interiors, since the graph is connected. By PL Jordan--Schoenflies
+each boundary circle bounds a disk on the side away from the
+interior. The open disk misses the neighborhood, which is the
+closure of its interior. Every complementary component abuts a
+boundary circle and hence is one of these disks.
+Coning the boundary maps in disk coordinates gives an
+orientation-preserving PL homeomorphism \(h\) of \(S^2\).
+
+Choose PL disks \(D,E\) with \(D\cup h(D)\)
+in the interior of \(E\), taking \(D\) sufficiently small.
+Extend \(h|_D\) to a PL homeomorphism \(g\) fixed off \(E\)
+by matching the two intervening annuli relative to
+\(\partial E\). Cut each along a PL arc joining corresponding
+boundary points and extend the resulting boundary map across the disk.
+The maps \(g\) and \(g^{-1}h\) are supported in \(E\) and
+\(S^2\setminus\operatorname{int}D\), respectively. Each is PL
+isotopic to the identity by the Alexander trick. In convex disk
+coordinates cone the map on the top of the disk cylinder and the
+identity on its sides and bottom from an interior point. Time is
+affine on each cone segment and unchanged at its ends, hence is
+preserved. Let \(H_t\) be the resulting isotopy from the identity
+to \(h\). On a thickened sphere containing both lifts in its
+interior, apply \(H_t\) at each height. In an outward collar on
+either side use
+\((p,s)\mapsto(H_{\min(t,1-s)}(p),s)\), \(0\le s\le1\), and use
+the identity beyond. This is a PL ambient isotopy of \(S^3\).
+
+The image of the first lift and the second lift now have the same
+projection and crossing data. Subdivide at every bend of either
+lift and at both visits to each crossing. To change a vertex
+height, insert the new vertex and remove the old one by the two
+triangles spanned by the vertical displacement and the incident
+edges. Their projections contain no interior crossings. At a
+crossing first raise the upper vertex above both lifts, then adjust
+the lower vertex and finally the upper one. The vertical displacement
+thus misses the other strand. These elementary moves identify the lifts.
 \end{proof}
 
 Thus \(L_5\) is the trefoil with the chirality of
@@ -780,6 +814,13 @@ For the other lengths put \(M=N-10\), \(d=(M-5)/2\), and write
          &\qquad d+3,d+1,\,U_{k-5},\ldots,U_0).
 \end{array}
 \]
+For \(4k+1\) the last pair and singleton of \(P-10\) give
+\(d,d+4,d+2\), leaving no \(U_t\) when \(k=4\). For \(4k-1\)
+the second entry of pair \(i\) in \(P-10\) and the following entry
+form \(V_{k-4-i}\) for \(1\le i\le k-4\), ending with the final
+zero. In \(R\), pair \(i\) gives \(U_{k-5-i}\) after subtraction
+for \(0\le i\le k-5\). The \(V_t\) and \(U_t\) correspond to
+\(s=2t\) and \(s=2t+1\), respectively.
 Thus for \(0\le s<d\), the heights \(\{s,M-1-s\}\) form disjoint
 adjacent pairs. Remove them in order of increasing \(s\). After the
 first \(s\) removals all surviving labels have decreased by \(s\),
@@ -817,10 +858,10 @@ Opposite unit shifts preserve the sum of the two heights modulo \(N\).
 Thus it suffices to compare edges with the same sum. For example, in
 the \(4k+1\) branch the sum-nine edges include
 \[
- U_i=(11+2i,4k-1-2i),\qquad V_i=(4k-2i,10+2i)
+ \widehat{U}_i=(11+2i,4k-1-2i),\qquad \widehat{V}_i=(4k-2i,10+2i)
  \quad(0\le i\le k-4).
 \]
-One shift of \(U_i\) gives \(V_i\). The other gives \(V_{i+1}\)
+One shift of \(\widehat{U}_i\) gives \(\widehat{V}_i\). The other gives \(\widehat{V}_{i+1}\)
 when \(i<k-4\), and is absent from the edge list when \(i=k-4\). These are the two
 indexed rows in the first block of Table~\ref{tab:blockers}.
 The complete comparison by residue, including the closing edge and the
@@ -862,8 +903,8 @@ For example, in the first indexed row \(s=2k+2i+2\), so
 range gives an even \(\delta\) with \(0\le\delta\le\ell-2\).
 Both endpoints of \(E_t\) therefore lie on the arc, and
 Lemma~\ref{lem:arc} forces \(E_t\) into the pairing. For \(4k+1\) these edges,
-in table order, are \((6,v)\), \((8,2k+6)\), and \((2k+4,2)\) in
-the last three rows, where \(v=10\) for \(k=3\) and \(v=4k\)
+in table order, are \((6,z)\), \((8,2k+6)\), and \((2k+4,2)\) in
+the last three rows, where \(z=10\) for \(k=3\) and \(z=4k\)
 otherwise. For \(4k-1\) they are \((6,2k+5)\) and \((2k+5,2)\)
 in the last two rows. If \(a,b\) are the block starts in the last
 column, the open interval from \(a+1\) to \(b\) contains precisely
@@ -1065,9 +1106,10 @@ reproduce the finite enumerations. The project repository is
 
 \paragraph{Use of artificial intelligence.} The authors used GPT~6.2 Astra
 for assistance with proofs and Gemini~4 Neon and Carbon for assistance
-with drafting. Codex assisted with checking the computations and revising
-the manuscript. The authors take responsibility for the final text and
-its mathematical content.
+with drafting. In the review designated GPT~6.3 Astra, Codex assisted
+with proofs, computations, Lean formalization, figures and revision.
+The authors take responsibility for the final text and its mathematical
+content.
 
 \bibliographystyle{amsplain}
 \bibliography{references}

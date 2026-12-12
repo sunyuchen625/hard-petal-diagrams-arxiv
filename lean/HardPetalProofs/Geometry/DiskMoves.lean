@@ -61,7 +61,7 @@ theorem scenePair (s : Move) (l : Layout) :
   have strandPoly (o : Bool) : strand s l o=poly (pathEdges s l o) := rfl
   obtain ⟨old,new,fixed⟩ := exactEdit s l
   constructor
-  · rw [stageParts,restSet,old]; simp only [strandPoly,pathEdges,↓reduceIte,Bool.false_eq_true,polyAppend]; ac_rfl
+  · rw [stageParts,restSet,old]; simp only [strandPoly,pathEdges,↓reduceIte,polyAppend]; ac_rfl
   · rw [stageParts,restSet,new,←fixed]; simp only [strandPoly,pathEdges,↓reduceIte,Bool.false_eq_true,polyAppend]; ac_rfl
 theorem stageMove {k : ℤ} (hk : 1≤k) (s : Move) :
     let l := layout k s.branch

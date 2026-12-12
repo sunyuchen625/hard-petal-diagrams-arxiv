@@ -105,15 +105,15 @@ theorem templateRoof (sh : Shape) (p : Space) :
   rcases p with ⟨u,v,z⟩; cases sh
   · change (|Side.back0 u v|≤1 ∧ Side.back1 u v=1-|Side.back0 u v| ∧ z=0) ↔ _
     have H := Side.roofSpec u v
-    simp only [face,square,Shape.forwardOld,Bool.not_true,Bool.not_false]
+    simp only [face,square,Shape.forwardOld,Bool.not_true]
     grind
   · change (|Floor.back0 u v|≤1 ∧ Floor.back1 u v=1-|Floor.back0 u v| ∧ z=0) ↔ _
     have H := Floor.roofSpec u v
-    simp only [face,square,Shape.forwardOld,Bool.not_true,Bool.not_false]
+    simp only [face,square,Shape.forwardOld,Bool.not_true]
     grind
   · change (|Cap.back0 u v|≤1 ∧ Cap.back1 u v=1-|Cap.back0 u v| ∧ z=0) ↔ _
     have H := Cap.roofSpec u v
-    simp only [face,square,Shape.forwardOld,Bool.not_true,Bool.not_false]
+    simp only [face,square,Shape.forwardOld,Bool.not_false]
     grind
 end
 end ReturnGrid

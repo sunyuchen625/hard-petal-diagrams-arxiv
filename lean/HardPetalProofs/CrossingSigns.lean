@@ -26,7 +26,7 @@ set_option linter.unusedSimpArgs false
 local macro "labelArith" : tactic => `(tactic|
   (simp (disch := omega) [ite_eq_left,ite_eq_right, *,labelPoint,labelPair,crossesAt,firstOver,firstArc,edge,layout,Layout.u,Layout.top,Layout.X,Layout.Y,col] at *
    all_goals (repeat' first | (solve | omega) | split at *) <;> omega))
-theorem crossingRole {k r : Int} (hk : 1≤k) (hr : 0≤r) (hr' : r≤2*k) (b : Branch) :
+theorem crossingRole {k r : Int} (_hk : 1≤k) (_hr : 0≤r) (_hr' : r≤2*k) (b : Branch) :
     let p := labelPair b k r
     (firstOver p.1 p.2 b (layout k b)=true ↔ r%2=(if b=.plus then 0 else 1)) := by
   cases b <;> by_cases a : r=2*k <;> by_cases c : r=2*k-1 <;> by_cases d : r%2=0 <;> labelArith

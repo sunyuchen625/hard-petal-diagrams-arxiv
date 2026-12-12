@@ -1,0 +1,7 @@
+Baseline type file (normalized binders):
+3711c0650fa1e5bdf8b9cf25d9c3593f7b60901777d0d9a4ff6a2a3a4b001950  /var/folders/r5/x77vvh9d02j88_946w3sqxr40000gn/T//hard-petal-verify.pFme89Tb/canonical-types
+After recompilation:
+Modules 83
+Noninternal theorems 1213
+Types SHA-256 3711c0650fa1e5bdf8b9cf25d9c3593f7b60901777d0d9a4ff6a2a3a4b001950
+All 1213 entries agree, including universe parameters and hypotheses.

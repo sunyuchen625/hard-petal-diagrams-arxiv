@@ -18,7 +18,7 @@ theorem atZero {k : ℤ} (hk : 1≤k) (b : Branch) :
     · rw [terminalPatch hk b i hi] at hs; exact hs.1
   · intro h; by_cases H : outside b (layout k b) (proj q)
     · exact Or.inl ⟨h,H⟩
-    · unfold outside at H; push_neg at H
+    · unfold outside at H; push Not at H
       obtain ⟨i,hi,hs⟩:=H
       exact Or.inr ⟨i,hi,by rw [terminalPatch hk b i hi]; exact ⟨h,hs⟩⟩
 theorem patchContained (b : Branch) (l : Layout) (i : Tag) {t s : ℝ}

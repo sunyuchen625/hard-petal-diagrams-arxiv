@@ -270,7 +270,7 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 Proofs.lean:170:6: warning: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-Proofs.lean:224:2: warning: Try this: 
+Proofs.lean:224:2: warning: Try this:
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -278,7 +278,7 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-Proofs.lean:225:2: warning: Try this: 
+Proofs.lean:225:2: warning: Try this:
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -299,7 +299,7 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-Proofs.lean:466:2: warning: Try this: 
+Proofs.lean:466:2: warning: Try this:
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -366,7 +366,7 @@ Hint: Use `simp` instead of `simpa`:
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
 'ReturnGrid.polygonCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
-CircleDomain.lean:132:2: warning: Try this: 
+CircleDomain.lean:132:2: warning: Try this:
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.

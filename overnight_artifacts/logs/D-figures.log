@@ -1,0 +1,11 @@
+paper
+Two circles: P_9, bases and blocks, forced (5,4), both deletions OK
+L_9: [(5, Fraction(3, 1)), (3, Fraction(4, 1)), (6, Fraction(7, 1)), (6, Fraction(29, 4)), (10, Fraction(29, 4))], OUOUO/UOUOU, 4 orientation arrows, all bridges and labels OK
+L_7: [(2, Fraction(2, 1)), (4, Fraction(3, 1)), (8, Fraction(21, 4))], UOU/OUO, 4 orientation arrows, all bridges and labels OK
+Top fold: both endpoints and fixed tail OK
+paper/zh
+Two circles: P_9, bases and blocks, forced (5,4), both deletions OK
+L_9: [(5, Fraction(3, 1)), (3, Fraction(4, 1)), (6, Fraction(7, 1)), (6, Fraction(29, 4)), (10, Fraction(29, 4))], OUOUO/UOUOU, 4 orientation arrows, all bridges and labels OK
+L_7: [(2, Fraction(2, 1)), (4, Fraction(3, 1)), (8, Fraction(21, 4))], UOU/OUO, 4 orientation arrows, all bridges and labels OK
+Top fold: both endpoints and fixed tail OK
+Both editions use identical coordinates and agree with S5.

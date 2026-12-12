@@ -28,7 +28,9 @@ theorem edgeBound (A B : V) (clear : ∀p∈segment ℝ A B, p∈triangle → |p
   have charts (s : ℝ) : w s = ((⟨0,0⟩:Aff).val s,(aff A.1 B.1).val s,
       (aff A.2.1 B.2.1).val s,(aff A.2.2 B.2.2).val s) := by
     rcases A with ⟨a,b,c⟩; rcases B with ⟨d,e,f⟩
-    simp [w,between,aff,Aff.val,Prod.ext_iff,Prod.smul_mk,Prod.mk_add_mk] <;> ring_nf <;> simp
+    simp [w,between,aff,Aff.val,Prod.ext_iff,Prod.smul_mk,Prod.mk_add_mk]
+    ring_nf
+    simp
   have cw : Continuous w := by
     simp_rw [funext charts]
     exact (Aff.cont _).prodMk ((Aff.cont _).prodMk ((Aff.cont _).prodMk (Aff.cont _)))

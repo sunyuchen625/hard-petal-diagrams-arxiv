@@ -12,8 +12,8 @@ theorem piecesAligned {k : ℤ} (hk : 1≤k) (b : Branch) (i : Tag) (hi : valid 
   have lift (p : Pt) (a c : ℤ) : axisAligned (liftEdge p a c) := Or.inl ⟨rfl,rfl⟩
   cases i <;> simp only [pieces,List.mem_cons,List.not_mem_nil,or_false] at he <;>
     (try split at he) <;> (try simp only [List.mem_cons,List.not_mem_nil,or_false] at he) <;>
-    repeat' first | (rcases he with rfl|he) | (subst e; first | exact vis | apply lift)
-  all_goals first | exact vis | apply lift | contradiction
+    repeat' rcases he with rfl|he
+  all_goals first | exact vis | apply lift
 theorem terminalCarrier {k : ℤ} (hk : 1≤k) (b : Branch) (p : Space) :
     let l := layout k b
     p∈diagram b l (finalStage b) ↔

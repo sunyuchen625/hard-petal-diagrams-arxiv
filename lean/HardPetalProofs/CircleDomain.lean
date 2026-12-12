@@ -28,8 +28,7 @@ private theorem matchesNext {n : ℕ} (i : EdgeIndex n) :
     following n (idx i).1 (idx i).2=idx (advance i) := by
   rcases i with ⟨⟨j,hj⟩,s⟩
   by_cases h:j=2*n
-  · have he : (j:ℤ)=2*n:=by exact_mod_cast h
-    cases s <;> simp [advance,idx,following,next,h,he]
+  · cases s <;> simp [advance,idx,following,next,h]
   · have he : (j:ℤ)≠2*n:=by exact_mod_cast h
     cases s <;> simp [advance,idx,following,next,h,he]
 private theorem rankAdvance {n : ℕ} (i : EdgeIndex n) :
@@ -49,7 +48,7 @@ private theorem joinsTime {n : ℕ} (u v : Param n) (h : joinRel n u v) : timeCl
   split
   · rename_i g
     have eq : (rank u.1:ℝ)+1=period n  := by unfold period; exact_mod_cast g
-    rw [eq]; simpa using AddCircle.coe_period (period n)
+    rw [eq]; simp
   · push_cast; rfl
 private def parameterTime (n : ℕ) : Polygon n → AddCircle (period n) := Quot.lift timeClass joinsTime
 private theorem normalized {n : ℕ} (u : Param n) :
@@ -129,7 +128,7 @@ theorem manuscriptCircleIsotopy {k : ℤ} (hk : 1≤k) (b : Branch) :
   let T:=slice g.H g.level 1
   have finish : T '' range (embed n)=K := g.finish
   let E := (polygonCircle n).symm
-  letI : CompactSpace (AddCircle (1:ℝ)) := (polygonCircle n).compactSpace
+  let : CompactSpace (AddCircle (1:ℝ)) := (polygonCircle n).compactSpace
   let f (z : AddCircle (1:ℝ)) : K := ⟨T (embed n (E z)),finish.subset ⟨_,⟨_,rfl⟩,rfl⟩⟩
   have fc : Continuous f := (T.continuous.comp (he.continuous.comp E.continuous)).subtype_mk _
   have inj : Function.Injective f := by

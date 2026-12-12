@@ -165,9 +165,11 @@ private theorem validFinite (b : Branch) (l : Layout) : {i : Tag|valid b l i}.Fi
   change valid b l i at h
   change i∈tagList l
   cases i <;> simp [tagList]
-  all_goals first
-    | (rename_i j; simp [valid] at h; refine ⟨j.toNat,by omega,?_⟩; simp [Int.toNat_of_nonneg h.1])
-    | trivial
+  all_goals
+    rename_i j
+    simp [valid] at h
+    refine ⟨j.toNat,by omega,?_⟩
+    simp [Int.toNat_of_nonneg h.1]
 private theorem compactK {k : ℤ} (hk : 1≤k) (b : Branch) :
     IsCompact (diagram b (layout k b) (finalStage b)) := by
   obtain ⟨he,⟨g⟩⟩ := lemma31 hk b
@@ -221,8 +223,8 @@ theorem jointIsotopy {k : ℤ} (hk : 1≤k) (b : Branch) :
       (∀q : K,H (0,q)=q) ∧ (∀s q,track b l s.val q.val (H (s,q))) := by
   dsimp only
   let l:=layout k b; let K:=diagram b l (finalStage b); let G := graphSet b l
-  letI : CompactSpace G := isCompact_iff_compactSpace.mp (graphCompact hk b)
-  letI : CompactSpace K := isCompact_iff_compactSpace.mp (compactK hk b)
+  let : CompactSpace G := isCompact_iff_compactSpace.mp (graphCompact hk b)
+  let : CompactSpace K := isCompact_iff_compactSpace.mp (compactK hk b)
   let F (u : G) : J × K := (⟨u.val.1.1,u.property.1⟩,⟨u.val.1.2,trackSource hk b u.property.2⟩)
   have bij : Function.Bijective F := by
     constructor
@@ -268,7 +270,7 @@ end PetalProjection
 namespace PetalProjection
 open ReturnGrid Set
 noncomputable section
-theorem trackRange {k : ℤ} (hk : 1≤k) (b : Branch) {t : ℝ} (ht : t∈Icc (0:ℝ) 1) (r : Space) :
+theorem trackRange {k : ℤ} (hk : 1≤k) (b : Branch) {t : ℝ} (_ht : t∈Icc (0:ℝ) 1) (r : Space) :
     (∃q,track b (layout k b) t q r) ↔ r∈regularized b (layout k b) t := by
   let l:=layout k b
   constructor
@@ -276,7 +278,7 @@ theorem trackRange {k : ℤ} (hk : 1≤k) (b : Branch) {t : ℝ} (ht : t∈Icc (
     · subst r
       by_cases H : outside b l (proj q)
       · exact Or.inl ⟨g.1,H⟩
-      · unfold outside at H; push_neg at H; obtain ⟨i,hi,ii⟩:=H
+      · unfold outside at H; push Not at H; obtain ⟨i,hi,ii⟩:=H
         have G := terminalPatch hk b i hi
         have member : q∈patch b l i 0 '' Icc 0 1 := by rw [G]; exact ⟨g.1,ii⟩
         obtain ⟨s,hs,rfl⟩:=member
@@ -463,10 +465,10 @@ theorem manuscriptSigned (k : ℕ) (hk : 1≤k) (b : Branch) :
     (∑ x:P, signAtPoint k hk b x)=(2*(k:ℤ)+1)*signFor b := by
   dsimp only
   let E := (pointEquiv k hk b).trans (paperEquiv _)
-  letI := Fintype.ofEquiv _ E
+  let := Fintype.ofEquiv _ E
   have hc := Fintype.card_congr E.symm
   simp only [Fintype.card_fin] at hc
-  simp [signAtPoint_eq, hc, nsmul_eq_mul]
+  simp [signAtPoint_eq, hc]
 end
 end PetalProjection
 #print axioms PetalProjection.terminalPatch

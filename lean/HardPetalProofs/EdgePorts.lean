@@ -12,7 +12,7 @@ theorem lengthData {e : Edge} (ha : (e.a.x=e.b.x ∧ e.a.y≠e.b.y) ∨ (e.a.y=e
   unfold lengthXY direction
   rcases ha with ⟨h,n⟩|⟨h,n⟩ <;> rcases lt_or_gt_of_ne n with hn|hn <;>
     simp (disch := omega) [h,hn,abs_of_nonneg,abs_of_nonpos,not_lt_of_ge (le_of_lt hn),vx,vy] <;>
-    push_cast <;> first | omega | constructor <;> first | omega | linarith
+    omega
 def inner (p : XY) : Set Plane := {q | |q.1-(p.1:ℝ)|≤delta ∧ |q.2-(p.2:ℝ)|≤delta}
 theorem inner_sub (p : XY) : inner p ⊆ square p := by
   rintro q ⟨x,y⟩

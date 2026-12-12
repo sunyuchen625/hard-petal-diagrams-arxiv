@@ -24,6 +24,8 @@
 | S543–560 | 指明行列式符号下 A 与 B 的实际接法，以及无交叉单圆值 1，便于独立重算。470 是多项式匹配数，不能当作非极小数。 |
 | `scripts/verify_all.py` 459–498、809–868，`scripts/verify_small_n.py` 45–75、335–405 | 旧程序的两路计算共用部分移动实现。S4 随机结果只打印，断言不读表。α₄ 的路径检查不等于其刚性检查。两份程序也不读取排版后的表格及全部路径。以独立脚本补齐。 |
 | Z、ZS 的 `\maketitle` 和页眉，基线日志 Z:835、ZS:514 | XeLaTeX 为 Fandol 宋体请求不存在的小型大写字形。英文及投稿件未发现文字框溢出。 |
+| S375、403，ZS243、275，Z127、141、148、263、349、441，ZS204 | S2、S3 的表题紧贴下横线，其他表题在表上。中文若干证明末尾的空行使证毕符号可能自占一行，在修订试排中有两处移至下页首。 |
+| M480–537，`submission/SUBMISSION_PACKAGE.md` 21 | 原图以 TikZ 随文提供。期刊的分图提交格式包括无压缩 TIFF，宜从相同的排版源直接导出。 |
 | P/Regularized:21、Proofs:170,279、EdgePorts:15、TerminalCarrier:15–16 等 | 编译有已弃用战术和未执行的尾战术。详细行号见 [原始日志](logs/base-mathlib.log)。均不影响证明结论。 |
 | M934–950、Z537–540，`submission/declarations-snippet.tex` 11–27、`submission/SUBMISSION_PACKAGE.md` 45–53 | 既有工具披露和验证范围按原稿相符。本次修订须同步范围，作者核实任务名称和实际工具，勿把程序验算等同于形式化整篇。 |
 
@@ -77,7 +79,7 @@ S353–372 共 20 行，S385–400 共 16 行。边号、方向、模和和有�
 ### 4. S2、有限概率和概率界
 
 - S275–332。k=2 用独立路径；k=3 长度 5,6 之和恰 N−2，但高度和模 13 为 10,1,6 与 9。k≥4 无此分支。长度 3 的唯一边只与 (1,4k−3) 同和；两条开放高度区间中一条恰两个元素。基点在奇弧端部使一个孤立，在内部使首对分居两区。两交换、五删除加一次插入落在 L₄ₖ₋₇。k=3 的 L₅ 已极小。原稿对 α 的超额量等号只用 k=2…5。
-- M825–907。每个循环词有 N 个线性代表。两个开区间长度和 N−4 为奇数。短区间若是普通外部，取 x=w₀ 并互换两对。a=0 内边为单位对，故只对 A 上排除。固定 b 和有序两槽有 4N 种赋值，乘 Nn(n−1) 后得 N/(N−2)。去基点后 J 的 2t 个元素占 2m 个位置的等概子集。原估计把不足上限的最后一个奇偶组也算进去，方向正确。m=2,3 时 t≥2 为空，m≥4 用相邻项比值递减。原界正确但对 a=2,3 明显宽松。直接无移动与轨道刚性之差在跨缝事件或 A∩B 内。
+- M825–907。每个循环词有 N 个线性代表。两个开区间长度和 N−4 为奇数。短区间若是普通外部，取 x=w₀ 并互换两对。a=0 内边为单位对，故只对 A 上排除。固定 b 和有序两槽有 4N 种赋值，乘 Nn(n−1) 后得 N/(N−2)。去基点后 J 的 2t 个元素占 2m 个位置的等概子集。原估计把不足上限的最后一个奇偶组也算进去，方向正确。m=2,3 时 t≥2 为空，m≥4 用相邻项比值证明 f 在该区间不增。原界正确但对 a=2,3 明显宽松。直接无移动与轨道刚性之差在跨缝事件或 A∩B 内。
 - M909–914，S508–560。7 瓣 720 中无普通删除 66，当中可直接交换 8，故 R₀=58；A=R=46。9 瓣 40,320 中 A=3,106，R=2,530，R₀=3,208，差 576/40,320=1/70。五、七瓣的短词 Jones 库大小分别 3、10，9 瓣按 186 轨道的真实大小加权，470 匹配，2,060 被排除于短词库。对五、七瓣的 744 词还核对 Alexander 在 −1 的绝对值和 Fox 行列式。七瓣仅余互为镜像的两个刚性非极小词。S4 种子 20261126 连续洗牌，8×50,000 抽样输出与原表四列逐值相同。
 
 ## 三、Lean 与 Python 的证据边界
@@ -92,7 +94,7 @@ S353–372 共 20 行，S385–400 共 16 行。边号、方向、模和和有�
 | S1–S2 | H/GammaData:18–142、GammaSuperRigid:769,888、UnknotSpectrum:202–410 给 γ、例外词、a 和 α₄ 至 α₁₀ 的证书。InsertionPeak:63–106 固定终长，Nonincreasing:48–96 按插入分段。FigureEight:19,160,173,181,232,254–301 和 FigureEightCounts:175–335 证明表 S1、层与最小插入数。无一般 α 族形式化主张。 | verify_small_n:335–367 逐行穷举表 S1，370–405 和 534–587 核 S₀…S₄、q、r、两个 Gauss 码及 v,w。verify_all:459–498 验 α 的有限段。 |
 | 定理 5.1、S4 | P/PairProbability:13,29,50,59 与 Proofs:337 为整对计数、比值和等势纤维。ProbabilityBound:5–52 为求和及化简。Proofs:347–363 的 words 参数是 N−1，counts7and9 在 7 时只列总数和刚性数，在 9 时列三元组。RigidCounts:37–63 直接联系 Rigid 与子类型基数。联合事件并集界、Tauraso、Jones 极小性排除由论文和计算承担。 | verify_all:809–868，verify_small_n:483–532。S₀…S₄ 依长度 7,9,11,13 为 (0,9,0,0)、(0,9,1584,0)、(0,9,1628,240786)、(7,171,2002,252902)、(14,1503,45375,388492)，两实现与两种语言的矩阵一致。 |
 
-**实际信任边界。** Lean 4.36.0，mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。[Lake](logs/base-lake.log)、[54 个独立编译模块](logs/base-mathlib.log)、[公理全量结果](logs/base-axioms.log)、[原脚本一](logs/base-all.log)、[原脚本二](logs/base-small.log) 均成功。用 [axioms.sh](checks/axioms.sh) 导入 83 个模块，对可直接命名的声明执行 1,213 次 `#print axioms`，并对含自动生成辅助项的 10,726 个 theorem 信息调用 `collectAxioms`。504 项空集，808 项仅 propext，6,090 项再含 Quot.sound，3,299 项含全部三个标准公理（另一个是 Classical.choice），余 25 项直接或间接依赖原生编译求值。
+**实际信任边界。** Lean 4.36.0，mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。[Lake](logs/base-lake.log)、[54 个独立编译模块](logs/base-mathlib.log)、[公理全量结果](logs/base-axioms.log)、[原脚本一](logs/base-all.log)、[原脚本二](logs/base-small.log) 均成功。用 [axioms.sh](checks/axioms.sh) 导入 83 个模块，对可直接命名的声明执行 1,213 次 `#print axioms`（1,203 个不同名称），并对含自动生成辅助项的 10,726 条模块内 theorem 信息（10,716 个不同名称）调用 `collectAxioms`。504 项空集，808 项仅 propext，6,090 项再含 Quot.sound，3,299 项含全部三个标准公理（另一个是 Classical.choice），余 25 项直接或间接依赖原生编译求值。
 
 传统上称作 **Lean.ofReduceBool** 的信任边界在本机 4.36.0 的实际输出为按声明生成的 `._native.native_decide.ax_1_1`。查本机 Lean/Meta/Native.lean:37–90 和 Lean/Elab/Tactic/Decide.lean:69 起。原有六处是 H/FigureEightLayers:115,159,176 的 verified、third_checked、fourth_checked，P/Proofs:362–363 的 counts5、counts7and9 和 P/RigidCounts:63 的 rigidSmall。它们信任编译器及原生求值。未发现其他依赖，Lean 源码全树扫描无占位证明或自定义公理。
 

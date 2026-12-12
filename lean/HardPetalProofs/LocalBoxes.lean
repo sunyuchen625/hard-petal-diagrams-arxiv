@@ -52,7 +52,7 @@ theorem onlyIncident {k : ℤ} (hk : 1≤k) (b : Branch) {i j : Tag}
     have hid := (pairFacts hk b i (next b l j) hi hj'.2.1).1 (h.trans hj'')
     exact Or.inr (by rw [hid]; exact hj'.2.2.2.1.symm)
 theorem crossingOutside {k : ℤ} (hk : 1≤k) (b : Branch) {i v h : Tag}
-    (hi : valid b (layout k b) i) (hv : valid b (layout k b) v) (hh : valid b (layout k b) h)
+    (hi : valid b (layout k b) i) (hv : valid b (layout k b) v) (_hh : valid b (layout k b) h)
     (hc : crosses (edge b (layout k b) v) (edge b (layout k b) h)) :
     let p := crossesAt (edge b (layout k b) v) (edge b (layout k b) h)
     ((p.1:ℝ),(p.2:ℝ))∉square (xy (edge b (layout k b) i).a) := by

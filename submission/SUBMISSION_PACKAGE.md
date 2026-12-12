@@ -18,7 +18,7 @@ We give a criterion for an N-petal diagram to require at least N + 4 petals on e
 
 ## 上传文件
 
-- 主稿使用 [main.pdf](../paper/main.pdf)，可编辑源文件为 [main.tex](../paper/main.tex)、[references.bib](../paper/references.bib) 和 [main.bbl](../paper/main.bbl)。图 1 的双圆与图 2 的返回弧均由主文件中的 TikZ 绘制。
+- 主稿使用 [main.pdf](../paper/main.pdf)，可编辑源文件为 [main.tex](../paper/main.tex)、[references.bib](../paper/references.bib) 和 [main.bbl](../paper/main.bbl)。主文件保留 TikZ 源码。单独上传图件时用 600 dpi 无压缩灰度 TIFF，图 1 为[双圆](Fig1.tif)，图 2 为[返回弧](Fig2.tif)。
 - 补充材料选为 **Online Resource 1**，上传 [supplement.pdf](../paper/supplement.pdf)。相应源文件为 [supplement.tex](../paper/supplement.tex)、[supplement.bbl](../paper/supplement.bbl)，与主稿共用参考文献库。
 - 投稿信使用 [initial-cover-letter.pdf](initial-cover-letter.pdf)。系统单列标题页时使用 [title-page-and-declarations.pdf](title-page-and-declarations.pdf)。
 
@@ -46,7 +46,7 @@ The supplement gives explicit reductions, the exchange-pair lists and the finite
 
 **Use of artificial intelligence**
 
-The authors used GPT 6.2 Astra for assistance with proofs and Gemini 4 Neon and Carbon for assistance with drafting. Codex assisted with checking the computations and revising the manuscript. The authors take responsibility for the final text and its mathematical content.
+The authors used GPT 6.2 Astra for assistance with proofs and Gemini 4 Neon and Carbon for assistance with drafting. In the review designated GPT 6.3 Astra, Codex assisted with proofs, computations, Lean formalization, figures and revision. The authors take responsibility for the final text and its mathematical content.
 
 系统若单列 Ethics approval 或 Consent，均填 *Not applicable*。
 

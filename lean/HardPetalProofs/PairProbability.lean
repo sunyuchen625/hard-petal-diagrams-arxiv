@@ -81,7 +81,8 @@ theorem ratio {m t : ℕ} (h : t<m) :
   have DD : D≠0 := by linarith
   have FF : F≠0 := by linarith [show 0≤(t:ℝ) by positivity]
   have GG : G≠0 := by linarith [show 0≤(t:ℝ) by positivity]
-  field_simp [DD,FF,GG,hc.ne',hd.ne'] <;> ring_nf
+  field_simp [DD,FF,GG,hc.ne',hd.ne']
+  ring_nf
   rw [show -1+D*2=E by linarith]
   field_simp
 end PetalProbability

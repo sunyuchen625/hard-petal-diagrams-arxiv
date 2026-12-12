@@ -17,15 +17,15 @@ theorem axisBox {e : Edge} (ha : axisAligned e) (p : Space) : p∈line e ↔ p�
   rcases ha with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
   · obtain rfl := same hx; obtain rfl := same hy; obtain ⟨t,ht,H⟩ := scalarParam hz
     rw [line,segment_eq_image]; refine ⟨t,ht,?_⟩
-    apply Prod.ext <;> first | apply Prod.ext | skip
+    refine Prod.ext ?_ (Prod.ext ?_ ?_)
     all_goals dsimp [point,Prod.smul_mk,Prod.mk_add_mk] at *; first | exact H | ring
   · obtain rfl := same hx; obtain rfl := same hz; obtain ⟨t,ht,H⟩ := scalarParam hy
     rw [line,segment_eq_image]; refine ⟨t,ht,?_⟩
-    apply Prod.ext <;> first | apply Prod.ext | skip
+    refine Prod.ext ?_ (Prod.ext ?_ ?_)
     all_goals dsimp [point,Prod.smul_mk,Prod.mk_add_mk] at *; first | exact H | ring
   · obtain rfl := same hy; obtain rfl := same hz; obtain ⟨t,ht,H⟩ := scalarParam hx
     rw [line,segment_eq_image]; refine ⟨t,ht,?_⟩
-    apply Prod.ext <;> first | apply Prod.ext | skip
+    refine Prod.ext ?_ (Prod.ext ?_ ?_)
     all_goals dsimp [point,Prod.smul_mk,Prod.mk_add_mk] at *; first | exact H | ring
 def strand (s : Move) (l : Layout) (o : Bool) : Set Space := {p | ∃e∈pathEdges s l o,p∈line e}
 theorem strandWall {k : Int} (hk : 1≤k) (s : Move) (o : Bool) (p : Space) :

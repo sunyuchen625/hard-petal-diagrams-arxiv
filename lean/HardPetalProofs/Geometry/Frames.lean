@@ -34,9 +34,9 @@ theorem orderEncode (a : Axes) (p : Space) : a.order (encode p) = encode (a.shuf
 def unitCoord (a b x : ℝ) := (b-a)⁻¹*(x-a)
 def fromUnit (a b x : ℝ) := a+(b-a)*x
 theorem coordInv {a b : ℝ} (h:a≠b) (x : ℝ) : fromUnit a b (unitCoord a b x)=x := by
-  simp [fromUnit,unitCoord,←mul_assoc,sub_ne_zero.mpr h.symm]
+  simp [fromUnit,unitCoord,sub_ne_zero.mpr h.symm]
 theorem invCoord {a b : ℝ} (h:a≠b) (x : ℝ) : unitCoord a b (fromUnit a b x)=x := by
-  simp [fromUnit,unitCoord,←mul_assoc,sub_ne_zero.mpr h.symm]
+  simp [fromUnit,unitCoord,sub_ne_zero.mpr h.symm]
 def norm3 (a : Pt) (bx cy : ℤ) (p : Space) : Space :=
   (unitCoord a.x bx p.1, unitCoord a.y cy p.2.1,p.2.2-a.z)
 def denorm3 (a : Pt) (bx cy : ℤ) (p : Space) : Space :=

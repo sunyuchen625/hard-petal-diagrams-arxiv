@@ -36,7 +36,8 @@ private theorem scalarVelocity (P d f s : ℝ) :
   have hL := (((hasDerivAt_const s (1:ℝ)).sub (hasDerivAt_id s)).pow 2).const_mul (-delta)
   have hR := ((hasDerivAt_id s).pow 2).const_mul delta
   convert ((hasDerivAt_const s P).add (hL.mul_const d)).add (hR.mul_const f) using 1 <;>
-    (try funext t) <;> dsimp [leftC,rightC] <;> ring
+    (try funext t) <;> dsimp [leftC,rightC]
+  ring
 theorem round_velocity (p : XY) (a b : Dir) (s : ℝ) :
     HasDerivAt (rounding p a b) (velocity a b s) s :=
   (scalarVelocity p.1 (vx a) (vx b) s).prodMk (scalarVelocity p.2 (vy a) (vy b) s)

@@ -46,6 +46,6 @@ theorem rowEndpoints {k : ℤ} (b : Branch) :
     manuscriptChart.map (point (outerSpine l false).a) = ((l.Y:ℝ),(N:ℝ)-7/4,(l.g:ℝ)) ∧
     manuscriptChart.map (point (outerSpine l false).b) = ((l.Y:ℝ),(0:ℝ),(l.g:ℝ)) := by
   simp [point,outerSpine,manuscriptChart_apply,Layout.X,Layout.Y,Layout.u,Layout.top]
-  <;> (repeat' constructor) <;> push_cast <;> ring
+  (repeat' constructor) <;> ring
 end
 end ReturnGrid

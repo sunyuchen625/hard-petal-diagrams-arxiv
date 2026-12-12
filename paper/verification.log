@@ -1,13 +1,33 @@
-(cd lean && lake build HardPetal.FigureEightLayers)
-
-✔ [14/15] Built HardPetal.FigureEightLayers (801s)
-Build completed successfully (15 jobs).
-
-(cd lean && lean --version && lake build && lake env lean HardPetal/Main.lean)
-
+(lean --version && lake --no-cache build && lake env lean HardPetal/Main.lean)
 Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [54/60] Built HardPetal.FigureEightCounts (905ms)
-ℹ [56/60] Built HardPetal.Main (327ms)
+✔ [2/60] Built HardPetal.OmegaTable (358ms)
+✔ [4/60] Built HardPetal.Basic (523ms)
+✔ [6/60] Built HardPetal.Moves (1.2s)
+✔ [8/60] Built HardPetal.Obstruction (5.4s)
+✔ [9/60] Built HardPetal.OmegaWords (8.7s)
+✔ [10/60] Built HardPetal.OmegaMatching (268ms)
+✔ [12/60] Built HardPetal.Nonincreasing (267ms)
+✔ [16/60] Built HardPetal.LinearFamily (30s)
+✔ [17/60] Built HardPetal.InsertionPeak (3.8s)
+✔ [18/60] Built HardPetal.OmegaPairing (2.4s)
+✔ [19/60] Built HardPetal.OmegaBlockers (5.2s)
+✔ [20/60] Built HardPetal.OmegaCandidates (42s)
+✔ [23/60] Built HardPetal.PathComposition (2.7s)
+✔ [28/60] Built HardPetal.GammaData (169s)
+✔ [30/60] Built HardPetal.GammaSuperRigid (2.9s)
+✔ [32/60] Built HardPetal.FigureEight (84s)
+✔ [33/60] Built HardPetal.OmegaOrbit (971ms)
+✔ [34/60] Built HardPetal.OmegaReductionMoves (391ms)
+✔ [38/60] Built HardPetal.UnknotSpectrum (23s)
+✔ [39/60] Built HardPetal.OmegaRigidity (435ms)
+✔ [40/60] Built HardPetal.OmegaPeel (507ms)
+✔ [42/60] Built HardPetal.OmegaLowDeletions (268ms)
+✔ [46/60] Built HardPetal.OmegaReductionShape (4.1s)
+✔ [47/60] Built HardPetal.OmegaReductionPrefix (571ms)
+✔ [50/60] Built HardPetal.OmegaSpectrum (406ms)
+✔ [52/60] Built HardPetal.FigureEightLayers (799s)
+✔ [54/60] Built HardPetal.FigureEightCounts (1.7s)
+ℹ [56/60] Built HardPetal.Main (269ms)
 info: HardPetal/Main.lean:10:0: 'HardPetal.closed_set_unreachable' depends on axioms: [propext]
 info: HardPetal/Main.lean:11:0: 'HardPetal.rigid_orbit_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: HardPetal/Main.lean:12:0: 'HardPetal.super_rigid_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -153,7 +173,7 @@ info: HardPetal/Main.lean:98:0: 'HardPetal.FigureEight.min_insertions_chain' dep
  Classical.choice,
  Quot.sound,
  HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
-✔ [58/60] Built HardPetal (230ms)
+✔ [58/60] Built HardPetal (170ms)
 Build completed successfully (60 jobs).
 'HardPetal.closed_set_unreachable' depends on axioms: [propext]
 'HardPetal.rigid_orbit_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -300,9 +320,9 @@ Build completed successfully (60 jobs).
  Classical.choice,
  Quot.sound,
  HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+Fresh Lake build and independent check of HardPetal/Main.lean succeeded.
 
-python3 -IB scripts/verify_all.py
-
+python3 -I scripts/verify_all.py
 [OK] Fast X-move finder matches exact definition on 400 random words.
 [OK] Theorem 1.1: gamma has |S0|=18, |T+(S0)|=2916, |S1_tilde|=3168, 0 X-moves, T- -> S0 (exact shift formula checked on 1980 cases), and 10-move transcript -> e_M(gamma)=4.
 [OK] Doubling and related words: L_N has dihedral orbit size 1 and is M-rigid for all odd N in 5..31.
@@ -328,8 +348,7 @@ N | P(no T^-_mod) | P(M-rigid) | P(M0-rigid) | P(A_N cap B_N)
 
 ALL CHECKS PASSED
 
-python3 -IB scripts/verify_small_n.py
-
+python3 -I scripts/verify_small_n.py
 {
   "canonical_words": {
     "5": 24,
@@ -599,8 +618,97 @@ python3 -IB scripts/verify_small_n.py
     },
     "excess_M": 4
   },
-  "seconds": 32.365655416972004,
+  "seconds": 30.803292499971576,
   "python": "3.14.6",
   "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
 }
 ALL SMALL-N CHECKS PASSED
+
+python3 -I scripts/verify_overnight_doubling.py
+[OK] L_(4k+3), L_(4k+1), k=1..40: every prefix move, cap 4k+5, 160 Fox minors.
+[OK] Both endpoints have 2k+3 petals for k=1..3. For k=4..40 these are prefixes only.
+
+python3 -I scripts/verify_overnight_figures.py
+paper
+Two circles: P_9, bases and blocks, forced (5,4), both deletions OK
+L_9: [(5, Fraction(3, 1)), (3, Fraction(4, 1)), (6, Fraction(7, 1)), (6, Fraction(29, 4)), (10, Fraction(29, 4))], OUOUO/UOUOU, 4 orientation arrows, all bridges and labels OK
+L_7: [(2, Fraction(2, 1)), (4, Fraction(3, 1)), (8, Fraction(21, 4))], UOU/OUO, 4 orientation arrows, all bridges and labels OK
+Top fold: both endpoints and fixed tail OK
+paper/zh
+Two circles: P_9, bases and blocks, forced (5,4), both deletions OK
+L_9: [(5, Fraction(3, 1)), (3, Fraction(4, 1)), (6, Fraction(7, 1)), (6, Fraction(29, 4)), (10, Fraction(29, 4))], OUOUO/UOUOU, 4 orientation arrows, all bridges and labels OK
+L_7: [(2, Fraction(2, 1)), (4, Fraction(3, 1)), (8, Fraction(21, 4))], UOU/OUO, 4 orientation arrows, all bridges and labels OK
+Top fold: both endpoints and fixed tail OK
+Both editions use identical coordinates and agree with S5.
+
+python3 -I scripts/verify_overnight_manuscript.py
+(0, 4, 8, 1, 5, 7, 2, 6, 3) orbit 9 ordinary 1458 extra 126 closed 1584
+(0, 2, 4, 7, 3, 8, 6, 1, 5) orbit 18 ordinary 2916 extra 252 closed 3168
+Rigid orbits of the three exceptions, a and alpha_4 OK
+N=5: 2 rigid orbits, 2 words, 0 matches, 2 exclusions against 1 polynomials
+N=7: 10 rigid orbits, 46 words, 2 matches, 44 exclusions against 3 polynomials
+N=9: 186 rigid orbits, 2530 words, 470 matches, 2060 exclusions against 10 polynomials
+S2 unique candidate, odd arc, intermediate word and descent for k=3..50 OK
+S_0 at 7,9,11,13: [0, 9, 0, 0]
+S_1 at 7,9,11,13: [0, 9, 1584, 0]
+S_2 at 7,9,11,13: [0, 9, 1628, 240786]
+S_3 at 7,9,11,13: [7, 171, 2002, 252902]
+S_4 at 7,9,11,13: [14, 1503, 45375, 388492]
+paper
+\gamma 10 moves, peak 13 endpoint (0,)
+f 13 moves, peak 13 endpoint (0, 2, 4, 1, 6, 3, 5)
+L_{7} 4 moves, peak 9 endpoint (0, 3, 1, 4, 2)
+L_{9} 7 moves, peak 13 endpoint (0, 2, 5, 1, 4, 6, 3)
+L_{11} 10 moves, peak 13 endpoint (0, 3, 1, 5, 2, 6, 4)
+L_{13} 19 moves, peak 17 endpoint (0, 2, 7, 3, 5, 1, 6, 8, 4)
+L_{15} 14 moves, peak 17 endpoint (0, 4, 8, 6, 1, 5, 3, 7, 2)
+\Omega_{9} 8 moves, peak 11 endpoint (0,)
+\Omega_{11} 9 moves, peak 13 endpoint (0,)
+\Omega_{13} 10 moves, peak 15 endpoint (0,)
+\Omega_{15} 11 moves, peak 17 endpoint (0,)
+a 12 moves, peak 13 endpoint (0,)
+\alpha_4 8 moves, peak 11 endpoint (0,)
+S1 oriented Gauss codes, writhes and both figure-eight polynomials OK
+S1 exact destinations, orbit sizes, printed S0..S4 matrix OK
+Omega 13 edges 13 candidate indices [(1, 6), (3, 9)]
+Omega 17 edges 17 candidate indices [(1, 8), (3, 10), (5, 13), (8, 16)]
+Omega 19 edges 19 candidate indices [(2, 16), (4, 16), (4, 18), (7, 13)]
+Omega 21 edges 21 candidate indices [(1, 10), (1, 12), (3, 12), (5, 14), (7, 17), (10, 20)]
+Omega 23 edges 23 candidate indices [(2, 18), (4, 18), (4, 20), (6, 20), (6, 22), (9, 15)]
+Tables 1, S2, S3, exceptional pairs and all reductions through N=201 OK
+paper/zh
+\gamma 10 moves, peak 13 endpoint (0,)
+f 13 moves, peak 13 endpoint (0, 2, 4, 1, 6, 3, 5)
+L_{7} 4 moves, peak 9 endpoint (0, 3, 1, 4, 2)
+L_{9} 7 moves, peak 13 endpoint (0, 2, 5, 1, 4, 6, 3)
+L_{11} 10 moves, peak 13 endpoint (0, 3, 1, 5, 2, 6, 4)
+L_{13} 19 moves, peak 17 endpoint (0, 2, 7, 3, 5, 1, 6, 8, 4)
+L_{15} 14 moves, peak 17 endpoint (0, 4, 8, 6, 1, 5, 3, 7, 2)
+\Omega_{9} 8 moves, peak 11 endpoint (0,)
+\Omega_{11} 9 moves, peak 13 endpoint (0,)
+\Omega_{13} 10 moves, peak 15 endpoint (0,)
+\Omega_{15} 11 moves, peak 17 endpoint (0,)
+a 12 moves, peak 13 endpoint (0,)
+\alpha_4 8 moves, peak 11 endpoint (0,)
+S1 oriented Gauss codes, writhes and both figure-eight polynomials OK
+S1 exact destinations, orbit sizes, printed S0..S4 matrix OK
+Omega 13 edges 13 candidate indices [(1, 6), (3, 9)]
+Omega 17 edges 17 candidate indices [(1, 8), (3, 10), (5, 13), (8, 16)]
+Omega 19 edges 19 candidate indices [(2, 16), (4, 16), (4, 18), (7, 13)]
+Omega 21 edges 21 candidate indices [(1, 10), (1, 12), (3, 12), (5, 14), (7, 17), (10, 20)]
+Omega 23 edges 23 candidate indices [(2, 18), (4, 18), (4, 20), (6, 20), (6, 22), (9, 15)]
+Tables 1, S2, S3, exceptional pairs and all reductions through N=201 OK
+
+python3 -I scripts/verify_overnight_petaluma.py
+[OK] Exact rational bounds for odd N=9..1005. Tail constant 8 attained at m=6.
+  7 /     720  A,R,R0,loss = 46 46 58 0  short=0 long=0 N*loss/P(A)=0.000000
+  9 /   40320  A,R,R0,loss = 3106 2530 3208 576  short=576 long=0 N*loss/P(A)=1.669028
+  7 /   50000  A,R,R0,loss = 3179 3179 4007 0  short=0 long=0 N*loss/P(A)=0.000000
+  9 /   50000  A,R,R0,loss = 3837 3095 3979 742  short=742 long=0 N*loss/P(A)=1.740422
+ 11 /   50000  A,R,R0,loss = 4198 3613 4397 585  short=585 long=0 N*loss/P(A)=1.532873
+ 15 /   50000  A,R,R0,loss = 4988 4453 5145 535  short=497 long=64 N*loss/P(A)=1.608861
+ 21 /   50000  A,R,R0,loss = 5498 5117 5651 381  short=353 long=29 N*loss/P(A)=1.455256
+ 31 /   50000  A,R,R0,loss = 5886 5659 6034 227  short=222 long=7 N*loss/P(A)=1.195549
+ 51 /   50000  A,R,R0,loss = 6365 6212 6453 153  short=152 long=1 N*loss/P(A)=1.225923
+101 /   50000  A,R,R0,loss = 6518 6452 6595 66  short=66 long=0 N*loss/P(A)=1.022706
+[OK] Both tables, 2 exact and 8 sampled rows, seed 20261126. exp(-2)=0.1353353.

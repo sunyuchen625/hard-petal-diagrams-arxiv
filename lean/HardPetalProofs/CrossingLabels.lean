@@ -39,7 +39,9 @@ theorem rankSpec {k : Int} (hk : 1≤k) (b : Branch) (p : Tag×Tag) (hp : actual
   rcases p with ⟨v,h⟩
   have ⟨hv,hh,hc⟩ := (actual_iff hk b v h).mp hp
   clear hp
-  cases v <;> cases h <;> cases b <;> (try simp_all [valid,layout,listed]; try subst_vars; try labels)
+  cases v <;> cases h <;> cases b <;> simp_all [valid,layout,listed]
+  all_goals subst_vars
+  all_goals labels
 
 def Crossing (b : Branch) (k : Nat) := {p : Tag×Tag // actual (k:Int) b p}
 def indexEquiv (k : Nat) (hk : 1≤k) (b : Branch) : Fin (2*k+1) ≃ Crossing b k where
