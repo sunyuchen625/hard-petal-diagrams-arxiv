@@ -1,0 +1,1050 @@
+==========================================
+  OVER-NIGHT HARD VERIFICATION GATE
+==========================================
+[Gate 1] Checking Lean sources for sorry/admit...
+[PASS] Zero sorry/admit in Lean sources.
+[Gate 2] Building lean/HardPetal...
+ℹ [56/60] Replayed HardPetal.Main
+info: HardPetal/Main.lean:10:0: 'HardPetal.closed_set_unreachable' depends on axioms: [propext]
+info: HardPetal/Main.lean:11:0: 'HardPetal.rigid_orbit_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:12:0: 'HardPetal.super_rigid_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:13:0: 'HardPetal.super_rigid_locks_auto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:14:0: 'HardPetal.rigid_orbit_locks_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:15:0: 'HardPetal.StepM.preserves_isPetalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:16:0: 'HardPetal.linearWord_isPetalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:17:0: 'HardPetal.linearWord_hard_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:18:0: 'HardPetal.trefoil_L7_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:19:0: 'HardPetal.L11_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:20:0: 'HardPetal.L15_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:21:0: 'HardPetal.L9_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:22:0: 'HardPetal.L9_super_rigid_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:23:0: 'HardPetal.L9_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:24:0: 'HardPetal.L13_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:25:0: 'HardPetal.L13_super_rigid_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:26:0: 'HardPetal.L13_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:27:0: 'HardPetal.omega9_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:28:0: 'HardPetal.omega9_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:29:0: 'HardPetal.omega11_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:30:0: 'HardPetal.omega11_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:31:0: 'HardPetal.adams11_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:32:0: 'HardPetal.omega13_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:33:0: 'HardPetal.omega15_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:34:0: 'HardPetal.omega15_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:35:0: 'HardPetal.Omega.plusWord_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:36:0: 'HardPetal.Omega.minusWord_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:37:0: 'HardPetal.Omega.plus_table_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:38:0: 'HardPetal.Omega.minus_table_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:39:0: 'HardPetal.Omega.plus_blocker' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:40:0: 'HardPetal.Omega.minus_blocker' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:41:0: 'HardPetal.Omega.plus_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:42:0: 'HardPetal.Omega.minus_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:43:0: 'HardPetal.Omega.Rigid.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:44:0: 'HardPetal.Omega.plus_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:45:0: 'HardPetal.Omega.minus_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:46:0: 'HardPetal.Omega.peak_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:47:0: 'HardPetal.Omega.excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:48:0: 'HardPetal.Omega.plus_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:49:0: 'HardPetal.Omega.minus_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:50:0: 'HardPetal.Omega.requires_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:51:0: 'HardPetal.Omega.min_insertions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:52:0: 'HardPetal.alpha4_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:53:0: 'HardPetal.alpha6_hard_trefoil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:54:0: 'HardPetal.alpha8_reduces_to_7petal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:55:0: 'HardPetal.alpha8_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:56:0: 'HardPetal.alpha10_reduces_to_9petal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:57:0: 'HardPetal.alpha10_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:58:0: 'HardPetal.gamma_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:59:0: 'HardPetal.gamma13_nonincreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:60:0: 'HardPetal.gamma13_zero_insertions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:61:0: 'HardPetal.gamma_insertion_excess_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:62:0: 'HardPetal.gamma_min_insertions_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:63:0: 'HardPetal.gamma_insertion_peaks_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:65:0: 'HardPetal.FigureEight.bounded_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:66:0: 'HardPetal.FigureEight.tableS1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:67:0: 'HardPetal.FigureEight.tableS1_sizes' does not depend on any axioms
+info: HardPetal/Main.lean:68:0: 'HardPetal.FigureEight.row_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:69:0: 'HardPetal.FigureEight.nonincreasing_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:70:0: 'HardPetal.FigureEight.no_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:71:0: 'HardPetal.ReachableBounded.exists_insertion_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:72:0: 'HardPetal.FigureEight.seven_requires_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:73:0: 'HardPetal.FigureEight.one_insertion_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:74:0: 'HardPetal.FigureEight.f_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:75:0: 'HardPetal.FigureEight.f_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:76:0: 'HardPetal.FigureEight.f_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:77:0: 'HardPetal.Insertions.leastPeak' depends on axioms: [propext, Quot.sound]
+info: HardPetal/Main.lean:78:0: 'HardPetal.Insertions.excess' depends on axioms: [propext, Quot.sound]
+info: HardPetal/Main.lean:79:0: 'HardPetal.FigureEight.insertion_excess_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:80:0: 'HardPetal.FigureEight.layer_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:81:0: 'HardPetal.FigureEight.representative_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:82:0: 'HardPetal.FigureEight.Layers.census_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:83:0: 'HardPetal.FigureEight.census_other_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:84:0: 'HardPetal.FigureEight.Layers.third_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1]
+info: HardPetal/Main.lean:85:0: 'HardPetal.FigureEight.Layers.endpoint_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:86:0: 'HardPetal.FigureEight.third_other_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1]
+info: HardPetal/Main.lean:87:0: 'HardPetal.FigureEight.third_layer_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:88:0: 'HardPetal.FigureEight.third_seven_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:89:0: 'HardPetal.FigureEight.third_seven_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:90:0: 'HardPetal.FigureEight.Layers.fourth_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1]
+info: HardPetal/Main.lean:91:0: 'HardPetal.FigureEight.Layers.fourth_orbit_sizes' does not depend on any axioms
+info: HardPetal/Main.lean:92:0: 'HardPetal.FigureEight.fourth_other_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1]
+info: HardPetal/Main.lean:93:0: 'HardPetal.FigureEight.fourth_layer_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:94:0: 'HardPetal.FigureEight.fourth_seven_orbits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:95:0: 'HardPetal.FigureEight.fourth_reaches_new_rep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:96:0: 'HardPetal.FigureEight.target_to_new_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:97:0: 'HardPetal.FigureEight.f_requires_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:98:0: 'HardPetal.FigureEight.min_insertions_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+Build completed successfully (60 jobs).
+'HardPetal.closed_set_unreachable' depends on axioms: [propext]
+'HardPetal.rigid_orbit_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.super_rigid_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.super_rigid_locks_auto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.rigid_orbit_locks_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.StepM.preserves_isPetalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.linearWord_isPetalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.linearWord_hard_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.trefoil_L7_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L11_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L15_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L9_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L9_super_rigid_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L9_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L13_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L13_super_rigid_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L13_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.omega9_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.omega9_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.omega11_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.omega11_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.adams11_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.omega13_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.omega15_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.omega15_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.plusWord_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.minusWord_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.plus_table_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.minus_table_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.plus_blocker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.minus_blocker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.plus_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.minus_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.Rigid.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.plus_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.minus_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.peak_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.plus_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.minus_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.requires_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.min_insertions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.alpha4_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.alpha6_hard_trefoil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.alpha8_reduces_to_7petal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.alpha8_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.alpha10_reduces_to_9petal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.alpha10_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.gamma_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.gamma13_nonincreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.gamma13_zero_insertions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.gamma_insertion_excess_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.gamma_min_insertions_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.gamma_insertion_peaks_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.bounded_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.tableS1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.tableS1_sizes' does not depend on any axioms
+'HardPetal.FigureEight.row_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.nonincreasing_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.no_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.ReachableBounded.exists_insertion_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.seven_requires_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.one_insertion_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.f_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.f_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.f_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Insertions.leastPeak' depends on axioms: [propext, Quot.sound]
+'HardPetal.Insertions.excess' depends on axioms: [propext, Quot.sound]
+'HardPetal.FigureEight.insertion_excess_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.layer_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.representative_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.Layers.census_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.census_other_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.Layers.third_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1]
+'HardPetal.FigureEight.Layers.endpoint_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.third_other_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1]
+'HardPetal.FigureEight.third_layer_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.third_seven_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.third_seven_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.Layers.fourth_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1]
+'HardPetal.FigureEight.Layers.fourth_orbit_sizes' does not depend on any axioms
+'HardPetal.FigureEight.fourth_other_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1]
+'HardPetal.FigureEight.fourth_layer_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.fourth_seven_orbits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.fourth_reaches_new_rep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.target_to_new_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.f_requires_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.min_insertions_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+[PASS] lean/HardPetal verified.
+[Gate 3] Verifying lean/HardPetalProofs...
+Build completed successfully (35 jobs).
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Geometry/ReturnGrid
+Geometry/OriginalGrid
+Geometry/Scene
+Geometry/Endpoints
+Geometry/ReturnReal
+Geometry/AmbientTriangle
+AmbientTriangle.lean:85:28: warning: This simp argument is unused:
+  max_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F, height, tent, push, min_eq_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AmbientTriangle.lean:85:41: warning: This simp argument is unused:
+  min_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F, height, tent, push, max_eq_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AmbientTriangle.lean:90:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [F, push, min_eq_left h₁, max_eq_right h₀]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Geometry/LinearSeparation
+Geometry/RelativeTriangle
+RelativeTriangle.lean:31:74: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RelativeTriangle.lean:31:86: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RelativeTriangle.lean:31:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RelativeTriangle.lean:31:86: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Geometry/GridEmbedding
+Geometry/RealScene
+Geometry/Boundary
+Geometry/ChartMove
+Geometry/SideChart
+Geometry/FloorChart
+FloorChart.lean:38:41: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FloorChart.lean:38:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FloorChart.lean:42:41: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FloorChart.lean:42:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FloorChart.lean:46:41: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FloorChart.lean:46:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FloorChart.lean:50:41: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FloorChart.lean:50:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Geometry/CapChart
+Geometry/Frames
+Frames.lean:37:27: warning: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fromUnit, unitCoord, sub_ne_zero.mpr h.symm]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Frames.lean:39:27: warning: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fromUnit, unitCoord, sub_ne_zero.mpr h.symm]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Geometry/Rectangles
+Rectangles.lean:20:48: warning: Unused tactic linter: `skip` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Rectangles.lean:24:48: warning: Unused tactic linter: `skip` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Rectangles.lean:28:48: warning: Unused tactic linter: `skip` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Geometry/NormalizedDisk
+NormalizedDisk.lean:108:58: warning: This simp argument is unused:
+  Bool.not_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [face, square, Shape.forwardOld, Bool.not_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NormalizedDisk.lean:112:58: warning: This simp argument is unused:
+  Bool.not_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [face, square, Shape.forwardOld, Bool.not_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NormalizedDisk.lean:116:44: warning: This simp argument is unused:
+  Bool.not_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [face, square, Shape.forwardOld, Bool.not_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Geometry/Compose
+Geometry/DiskMoves
+DiskMoves.lean:64:76: warning: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [strandPoly, pathEdges, ↓reduceIte, polyAppend]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Geometry/PaperCoordinates
+PaperCoordinates.lean:22:29: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Geometry/ManuscriptRows
+ManuscriptRows.lean:49:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ManuscriptRows.lean:49:32: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ManuscriptRows.lean:49:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Geometry/Polyhedral
+Geometry/Checked
+'ReturnGrid.checkedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.checkedLemma31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.paperColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.paperRows' depends on axioms: [propext, Quot.sound]
+'ReturnGrid.finalEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.finalSpines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.manuscriptLemma31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.rowEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.manuscriptStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.firstDescentFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.firstDescentPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeGeometry.collarClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeGeometry.straightJoinClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeGeometry.upperArm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolygonEdges
+Adjacent
+PairFacts
+TerminalEdges
+CrossingLabels
+CrossingLabels.lean:42:39: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LocalBoxes
+LocalBoxes.lean:55:65: warning: Variable name `hh` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hh
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ParallelEdges
+Directions
+CrossingSigns
+CrossingSigns.lean:29:34: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CrossingSigns.lean:29:45: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CrossingSigns.lean:29:56: warning: Variable name `hr'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+TerminalCarrier
+TerminalCarrier.lean:15:46: warning: Unused tactic linter: `(subst e;
+  first
+  | exact vis
+  | apply lift)` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TerminalCarrier.lean:16:45: warning: Unused tactic linter: `contradiction` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TerminalCarrier.lean:15:56: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TerminalCarrier.lean:16:45: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+RoundedJoin
+RoundedJoin.lean:39:44: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RoundedJoin.lean:39:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JoinIsotopy
+EdgePorts
+EdgePorts.lean:15:4: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+EdgePorts.lean:15:34: warning: Unused tactic linter: `constructor <;>
+  first
+  | omega
+  | linarith` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+EdgePorts.lean:15:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JoinImage
+LocalSupport
+TerminalJoins
+Regularized
+Regularized.lean:21:27: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+RealCrossings
+VisitOrder
+GlobalTrack
+PairProbability
+PairProbability.lean:84:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PairProbability.lean:84:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ProbabilityBound
+SharpProbability
+'_private.SharpProbability.0.PetalProbability.fromThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.sharpTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.sharpFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangeCount
+'PetalProbability.occupied_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.baseChoices_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.baseCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.onePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.ExchangeCount.0.PetalProbability.fibreBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.assigned_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.layer_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.admissible_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.admissible_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Petaluma
+'PetalProbability.positions_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Petaluma.0.PetalProbability.succ_val' depends on axioms: [propext, Quot.sound]
+'PetalProbability.readAt_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.paired.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Petaluma.0.PetalProbability.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Petaluma.0.PetalProbability.rotate_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Petaluma.0.PetalProbability.offBlocks' depends on axioms: [propext, Quot.sound]
+'_private.Petaluma.0.PetalProbability.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.eliminateOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.loss_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Petaluma.0.PetalProbability.prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.exchangeLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourMoves
+DescentPath
+FourBounded
+Proofs
+Proofs.lean:170:6: warning: Unused tactic linter: `trivial` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Proofs.lean:170:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Proofs.lean:224:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Proofs.lean:225:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Proofs.lean:279:29: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Proofs.lean:271:60: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Proofs.lean:466:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Proofs.lean:469:28: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signAtPoint_eq, hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PetalProjection.terminalPatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.regularPorts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.noBoxDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.doubleIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.signedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.visitOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.pointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.geometricCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.twoHeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.manuscriptCrossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.manuscriptSigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.regularizesTerminalKnot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.sameReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalDescent.fourMoves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalDescent.firstDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.probability_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.sumBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.finalFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.equiprobablePositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.counts5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PetalSmall.counts5._native.native_decide.ax_1_1]
+'PetalSmall.counts7and9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PetalSmall.counts7and9._native.native_decide.ax_1_1]
+'PetalSmall.noExchange_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RigidCounts
+'PetalSmall.orbitBlocked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.rigidSmall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PetalSmall.rigidSmall._native.native_decide.ax_1_1]
+Ribbon
+'PetalProjection.mateTwice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.rotationAndFaceWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CircleDomain
+CircleDomain.lean:32:51: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [advance, idx, following, next, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CircleDomain.lean:52:13: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'ReturnGrid.polygonCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CircleDomain.lean:132:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'PetalProjection.manuscriptCircleIsotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.manuscriptJoinDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+/var/folders/r5/x77vvh9d02j88_946w3sqxr40000gn/T//hard-petal-verify.7BzA3Epq
+[PASS] lean/HardPetalProofs verified.
+[Gate 4] Running Python verification scripts...
+  -> python3 -I scripts/verify_all.py
+[OK] Fast X-move finder matches exact definition on 400 random words.
+[OK] Theorem 1.1: gamma has |S0|=18, |T+(S0)|=2916, |S1_tilde|=3168, 0 X-moves, T- -> S0 (exact shift formula checked on 1980 cases), and 10-move transcript -> e_M(gamma)=4.
+[OK] Doubling and related words: L_N has dihedral orbit size 1 and is M-rigid for all odd N in 5..31.
+[OK] Doubling and related words: Displaced-return projection (odd N=5..69): column order, closure, crossing heights, and signed Gauss code.
+[OK] Doubling and related words: Mod-4 super-rigidity dichotomy (k=1..6), L_{4k+3} peeling (k=1..15), and bounded paths to lengths 5, 7, 9 at N=7, 11, 15.
+[OK] Doubling and related words: L_9 11-petal BFS (177 canonical states, min length 9) and bounded paths to lengths 7, 9 at N=9, 13.
+[OK] Doubling and related words: alpha_{2k} (k=2..12) M-rigidity structure and 8-move reduction to L_{4k-7} (and alpha_4 -> (0)) verified.
+[OK] Fox-coloring determinants (det(L_{4k+1})=det(L_{4k+3})=2k+1, 5-petal dets={1,3} vs det(L_9)=5) & Jones polynomials verified.
+[OK] Omega_N rigidity and prescribed one-insertion reductions to (0): odd N=9..61 and (63, 65, 67, 69, 73, 81, 101, 127, 151, 201).
+[OK] Omega_N exact exchange-edge census and forced pairs: odd N=9..61 and (63, 65, 67, 69, 73, 81, 101, 127, 151, 201).
+[OK] Enumeration and probability bounds: N=7 exact (46/720, 0/720, 66/720, 8/720), a=0 example, Omega_{4k-1} band gaps, Bonferroni M<=N/2, inclusion-exclusion and pairing bounds verified.
+
+Petaluma Monte Carlo (samples=50000, limit e^-2 = 0.135335):
+N | P(no T^-_mod) | P(M-rigid) | P(M0-rigid) | P(A_N cap B_N)
+  7 | 0.06358 | 0.06358 | 0.08014 | 0.00000
+  9 | 0.07674 | 0.06190 | 0.07958 | 0.01484
+ 11 | 0.08396 | 0.07226 | 0.08794 | 0.01170
+ 15 | 0.09976 | 0.08906 | 0.10290 | 0.01070
+ 21 | 0.10996 | 0.10234 | 0.11302 | 0.00762
+ 31 | 0.11772 | 0.11318 | 0.12068 | 0.00454
+ 51 | 0.12730 | 0.12424 | 0.12906 | 0.00306
+101 | 0.13036 | 0.12904 | 0.13190 | 0.00132
+
+ALL CHECKS PASSED
+  -> python3 -I scripts/verify_small_n.py
+{
+  "canonical_words": {
+    "5": 24,
+    "7": 720
+  },
+  "canonical_words_9": 40320,
+  "rigid_counts": {
+    "5": 2,
+    "7": 46,
+    "9": 2530
+  },
+  "nine_petal_counts": {
+    "A": 3106,
+    "R": 2530,
+    "R0": 3208,
+    "A_intersect_B": 576
+  },
+  "rigid9_dihedral_orbits": 186,
+  "jones_set_sizes": {
+    "le5": 3,
+    "le7": 10
+  },
+  "minimal_by_jones_exclusion": {
+    "5": 2,
+    "7": 44,
+    "9_at_least": 2060
+  },
+  "rigid7_minimal_jones_multiplicities": {
+    "-1*t^-8 + 1*t^-5 + 1*t^-3": 1,
+    "-1*t^-7 + 1*t^-6 + -1*t^-5 + 1*t^-4 + 1*t^-2": 7,
+    "-1*t^-6 + 1*t^-5 + -1*t^-4 + 2*t^-3 + -1*t^-2 + 1*t^-1": 7,
+    "1*t^-2 + -1*t^-1 + 1*t^0 + -1*t^1 + 1*t^2": 14,
+    "1*t^1 + -1*t^2 + 2*t^3 + -1*t^4 + 1*t^5 + -1*t^6": 7,
+    "1*t^2 + 1*t^4 + -1*t^5 + 1*t^6 + -1*t^7": 7,
+    "1*t^3 + 1*t^5 + -1*t^8": 1
+  },
+  "rigid9_matching_le7": 470,
+  "rigid9_jones_multiplicities_matching_le7": {
+    "-1*t^-8 + 1*t^-5 + 1*t^-3": 27,
+    "-1*t^-7 + 1*t^-6 + -1*t^-5 + 1*t^-4 + 1*t^-2": 46,
+    "-1*t^-6 + 1*t^-5 + -1*t^-4 + 2*t^-3 + -1*t^-2 + 1*t^-1": 72,
+    "-1*t^-4 + 1*t^-3 + 1*t^-1": 27,
+    "1*t^-2 + -1*t^-1 + 1*t^0 + -1*t^1 + 1*t^2": 18,
+    "1*t^0": 108,
+    "1*t^1 + -1*t^2 + 2*t^3 + -1*t^4 + 1*t^5 + -1*t^6": 72,
+    "1*t^1 + 1*t^3 + -1*t^4": 27,
+    "1*t^2 + 1*t^4 + -1*t^5 + 1*t^6 + -1*t^7": 46,
+    "1*t^3 + 1*t^5 + -1*t^8": 27
+  },
+  "alexander_determinant_cross_checks": 744,
+  "thirteen_petal_figure_eight": {
+    "word": [
+      0,
+      4,
+      8,
+      1,
+      5,
+      7,
+      9,
+      12,
+      2,
+      6,
+      10,
+      11,
+      3
+    ],
+    "nonincreasing_counts_by_size": {
+      "13": 78,
+      "11": 66,
+      "9": 9
+    },
+    "excess_M": 0
+  },
+  "candidate": {
+    "word": [
+      0,
+      4,
+      8,
+      1,
+      5,
+      7,
+      2,
+      6,
+      3
+    ],
+    "counts_by_size_after_exactly_0_1_2_insertions": [
+      {
+        "9": 9
+      },
+      {
+        "11": 1584,
+        "9": 9
+      },
+      {
+        "13": 240786,
+        "11": 1628,
+        "9": 9
+      }
+    ],
+    "after_3_insertions_cap_13": {
+      "counts_by_size": {
+        "13": 252902,
+        "11": 2002,
+        "9": 171,
+        "7": 7
+      },
+      "seven_petal_endpoints_by_height_shift_of_target": [
+        [
+          0,
+          2,
+          4,
+          1,
+          6,
+          3,
+          5
+        ],
+        [
+          0,
+          4,
+          6,
+          1,
+          3,
+          5,
+          2
+        ],
+        [
+          0,
+          2,
+          4,
+          6,
+          3,
+          1,
+          5
+        ],
+        [
+          0,
+          4,
+          2,
+          6,
+          1,
+          3,
+          5
+        ],
+        [
+          0,
+          2,
+          4,
+          6,
+          1,
+          5,
+          3
+        ],
+        [
+          0,
+          2,
+          6,
+          4,
+          1,
+          3,
+          5
+        ],
+        [
+          0,
+          5,
+          2,
+          4,
+          6,
+          1,
+          3
+        ]
+      ]
+    },
+    "after_4_insertions_cap_13": {
+      "counts_by_size": {
+        "13": 388492,
+        "9": 1503,
+        "11": 45375,
+        "7": 14
+      },
+      "seven_petal_orbits": [
+        {
+          "representative": [
+            0,
+            2,
+            4,
+            1,
+            6,
+            3,
+            5
+          ],
+          "size": 7
+        },
+        {
+          "representative": [
+            0,
+            2,
+            5,
+            3,
+            1,
+            6,
+            4
+          ],
+          "size": 7
+        }
+      ]
+    },
+    "M_rigid": true,
+    "dihedral_orbit_size": 9,
+    "Tplus_orbit_size": 1458,
+    "Tplus_states_with_X": 0,
+    "BFS_le11_states": 1593,
+    "path_max_petals": 13,
+    "path_states_when_found": 293876,
+    "target_word": [
+      0,
+      2,
+      4,
+      1,
+      6,
+      3,
+      5
+    ],
+    "target_crossings": 9,
+    "target_Gauss_code": [
+      "U1(+1)",
+      "U2(+1)",
+      "O3(-1)",
+      "U4(-1)",
+      "U5(-1)",
+      "O1(+1)",
+      "U6(+1)",
+      "O7(-1)",
+      "O8(+1)",
+      "O5(-1)",
+      "U9(+1)",
+      "U3(-1)",
+      "U7(-1)",
+      "U8(+1)",
+      "O4(-1)",
+      "O9(+1)",
+      "O2(+1)",
+      "O6(+1)"
+    ],
+    "target_writhe": 1,
+    "auxiliary_W4": {
+      "word": [
+        0,
+        5,
+        3,
+        1,
+        4,
+        6,
+        2
+      ],
+      "crossings": 4,
+      "Gauss_code": [
+        "U1(-1)",
+        "O2(-1)",
+        "U3(+1)",
+        "O4(+1)",
+        "U2(-1)",
+        "O1(-1)",
+        "U4(+1)",
+        "O3(+1)"
+      ],
+      "writhe": 0
+    },
+    "excess_M": 4
+  },
+  "seconds": 29.674608375004027,
+  "python": "3.14.6",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+}
+ALL SMALL-N CHECKS PASSED
+  -> python3 -I scripts/verify_overnight_doubling.py
+[OK] L_(4k+3), L_(4k+1), k=1..40: every prefix move, cap 4k+5, 160 Fox minors.
+[OK] Both endpoints have 2k+3 petals for k=1..3. For k=4..40 these are prefixes only.
+  -> python3 -I scripts/verify_overnight_petaluma.py
+[OK] Exact rational bounds for odd N=9..1005. Tail constant 8 attained at m=6.
+  7 /     720  A,R,R0,loss = 46 46 58 0  short=0 long=0 N*loss/P(A)=0.000000
+  9 /   40320  A,R,R0,loss = 3106 2530 3208 576  short=576 long=0 N*loss/P(A)=1.669028
+  7 /   50000  A,R,R0,loss = 3179 3179 4007 0  short=0 long=0 N*loss/P(A)=0.000000
+  9 /   50000  A,R,R0,loss = 3837 3095 3979 742  short=742 long=0 N*loss/P(A)=1.740422
+ 11 /   50000  A,R,R0,loss = 4198 3613 4397 585  short=585 long=0 N*loss/P(A)=1.532873
+ 15 /   50000  A,R,R0,loss = 4988 4453 5145 535  short=497 long=64 N*loss/P(A)=1.608861
+ 21 /   50000  A,R,R0,loss = 5498 5117 5651 381  short=353 long=29 N*loss/P(A)=1.455256
+ 31 /   50000  A,R,R0,loss = 5886 5659 6034 227  short=222 long=7 N*loss/P(A)=1.195549
+ 51 /   50000  A,R,R0,loss = 6365 6212 6453 153  short=152 long=1 N*loss/P(A)=1.225923
+101 /   50000  A,R,R0,loss = 6518 6452 6595 66  short=66 long=0 N*loss/P(A)=1.022706
+[OK] Both tables, 2 exact and 8 sampled rows, seed 20261126. exp(-2)=0.1353353.
+[PASS] Python verification suite finished.
+[Gate 5] Compiling paper/main.tex & paper/supplement.tex...
+[PASS] English paper & supplement compiled cleanly.
+[Gate 6] Compiling Chinese edition & submission package...
+[PASS] paper/zh compiled cleanly.
+[PASS] submission package compiled cleanly.
+[Gate 7] Generating latexdiff PDFs against baseline-pre-astra-20261213-0129...
+WARNING: author is used twice in preamble of old file. Reverting to pure line diff mode for preamble.
+     This should not occur for standard styles, but can occur for some specific styles, document classes,
+     e.g. journal house styles.
+     Workaround: Use --replace-context2cmd option to specifically set those commands, which are not repeated.
+WARNING: author is used twice in preamble of old file. Reverting to pure line diff mode for preamble.
+     This should not occur for standard styles, but can occur for some specific styles, document classes,
+     e.g. journal house styles.
+     Workaround: Use --replace-context2cmd option to specifically set those commands, which are not repeated.
+Latexmk: Missing bbl file 'diff_main.bbl' in following:
+ No file diff_main.bbl.
+Latexmk: Missing bbl file 'diff_supplement.bbl' in following:
+ No file diff_supplement.bbl.
+[INFO] Diff PDFs generated in overnight_artifacts/diff/ (if latexdiff succeeded).
+[Gate 8] Checking required deliverables...
+==========================================
+  ALL VERIFICATION GATES PASSED!
+==========================================
+exit=0

@@ -1,6 +1,6 @@
 # Obstructions to simplifying petal diagrams of knots
 
-Yuchen Sun and Cheng Chen study how many extra petals a knot diagram can require on a path to minimum petal number. The [article](paper/main.pdf) proves an obstruction to simplification after one insertion, constructs hard diagrams of the unknot at every odd size from nine onwards, and identifies hard diagrams on two-strand torus knots. In the uniform Petaluma model the probability of rigidity is $e^{-2}+O(N^{-1})$. Hardness also depends on the minimum petal number of the represented knot.
+Yuchen Sun and Cheng Chen study how many extra petals a knot diagram can require on a path to minimum petal number. The [article](paper/main.pdf) proves an obstruction to simplification after one insertion, constructs hard diagrams of the unknot at every odd size from nine onwards, and identifies hard diagrams on two-strand torus knots. For a uniform cyclic word of odd length $N$ in the Petaluma model, the probability of rigidity is $e^{-2}(1-5/N)+O(N^{-2})$. The probability of an orbit exchange in the absence of a deletion is $e^{-2}/N+O(N^{-2})$, measured among all words. Hardness also depends on the minimum petal number of the represented knot.
 
 The doubling word $L_N(j)=2j\bmod N$ is hard for every odd $N\ge7$. A first decrease requires at least four extra petals when $N=4k+1$, $k\ge2$. It requires exactly two when $N=4k+3$, $k\ge1$. The excess to a **minimal** diagram is four at $N=9,13$ and two at $N=7,11,15$.
 
@@ -11,8 +11,8 @@ A thirteen-petal figure-eight diagram has excess zero, yet every path to a minim
 - [Article source](paper/main.tex) and [bibliography](paper/references.bib).
 - [Supplementary calculations](paper/supplement.pdf) and [source](paper/supplement.tex). These contain finite reductions, the perturbed doubling words, the edge lists for the unknot construction, finite-size probabilities and the local geometry of the doubling grid.
 - Chinese edition: [article](paper/zh/main.pdf) and [supplement](paper/zh/supplement.pdf).
-- [Lean formalization](lean/HardPetal). The base Lake project formalizes words, moves and bounded reachability. The [geometric proofs](lean/HardPetalProofs/README.md) cover the return-disk isotopy in Lemma 3.1, the regularized projection and its signed crossings. The article identifies the knot types and their minimal petal numbers.
-- [Family and probability computations](scripts/verify_all.py) and [small-word enumeration](scripts/verify_small_n.py). The latter includes the nine-petal figure-eight example.
+- [Lean formalization](lean/HardPetal). The base Lake project formalizes words, moves and bounded reachability. The [geometric proofs](lean/HardPetalProofs/README.md) cover the return-disk isotopy in Lemma 3.1, the regularized projection and its signed crossings. [Petaluma.lean](lean/HardPetalProofs/Petaluma.lean) proves the finite probability bound in Theorem 5.1. The article gives the asymptotics and identifies the knots and their minimal petal numbers.
+- [Family and probability computations](scripts/verify_all.py) and [small-word enumeration](scripts/verify_small_n.py). The latter includes the nine-petal figure-eight example. An [independent probability check](scripts/verify_overnight_petaluma.py) compares the two exchange tests and the printed entries of Table S4.
 - [Verification output](paper/verification.log) and [MedJM submission files](submission/SUBMISSION_PACKAGE.md).
 
 ## Reproduction
@@ -24,6 +24,7 @@ Run from the repository root with Lean 4.36.0 and Python 3.9 or later. The geome
 ./lean/HardPetalProofs/verify.sh /path/to/mathlib4
 python3 -I scripts/verify_all.py
 python3 -I scripts/verify_small_n.py
+python3 -I scripts/verify_overnight_petaluma.py
 (cd paper && latexmk -pdf main.tex supplement.tex)
 (cd paper/zh && latexmk -xelatex main.tex supplement.tex)
 (cd submission && latexmk -pdf initial-cover-letter.tex title-page-and-declarations.tex)

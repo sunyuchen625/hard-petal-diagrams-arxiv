@@ -260,6 +260,34 @@ PairProbability.lean:84:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` w
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 ProbabilityBound
+SharpProbability
+'_private.SharpProbability.0.PetalProbability.fromThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.sharpTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.sharpFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangeCount
+'PetalProbability.occupied_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.baseChoices_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.baseCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.onePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.ExchangeCount.0.PetalProbability.fibreBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.assigned_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.layer_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.admissible_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.admissible_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Petaluma
+'PetalProbability.positions_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Petaluma.0.PetalProbability.succ_val' depends on axioms: [propext, Quot.sound]
+'PetalProbability.readAt_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.paired.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Petaluma.0.PetalProbability.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Petaluma.0.PetalProbability.rotate_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Petaluma.0.PetalProbability.offBlocks' depends on axioms: [propext, Quot.sound]
+'_private.Petaluma.0.PetalProbability.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.eliminateOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.loss_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Petaluma.0.PetalProbability.prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.exchangeLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
 FourMoves
 DescentPath
 FourBounded

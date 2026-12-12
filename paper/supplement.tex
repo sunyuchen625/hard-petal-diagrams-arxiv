@@ -508,11 +508,14 @@ this proves rigidity in the exceptional cases.
 \section{Finite probabilities}
 For each \(N\), we fixed the first height at zero and shuffled
 \(1,\ldots,N-1\) uniformly. Table~\ref{tab:sample} gives sample
-fractions from 50,000 draws at each size, using the seed 20261126.
+fractions from 50,000 draws at each size. We used Python's
+\texttt{random.shuffle} with seed 20261126, continuing the same
+random stream in the order shown.
 Here \(A\) means that the word has no modular unit gap, \(R\) denotes
 orbit rigidity, and \(R_0\) denotes absence of a direct deletion or
 exchange. The last column is the fraction of all draws that belong to \(A\) and admit
-an exchange somewhere in the orbit.
+an exchange somewhere in the orbit. This estimates
+\(\Pr(A_N\cap B_N)\) of Theorem~5.1.
 \begin{table}[htbp]
 \centering\small
 \caption{Sample fractions and exact counts at seven and nine petals.}

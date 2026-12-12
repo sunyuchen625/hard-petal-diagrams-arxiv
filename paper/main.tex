@@ -44,7 +44,9 @@ single insertion. For the unknot, every odd \(N\ge9\) admits an
 and attains this bound with a single insertion. Finally, for a uniform
 cyclic word of odd length \(N\), the probability that its dihedral
 orbit admits neither a deletion nor a crossing exchange is
-\(e^{-2}+O(N^{-1})\).
+\(e^{-2}(1-5/N)+O(N^{-2})\). Among all words, those whose orbit
+admits an exchange but no deletion have probability
+\(e^{-2}/N+O(N^{-2})\).
 \end{abstract}
 \maketitle
 
@@ -832,21 +834,26 @@ Let \(A_N\) be the event that no two cyclic neighbors differ by
 dihedral orbit admits an exchange. By Lemma~\ref{lem:arc}, rigidity
 has probability \(\Prob(A_N)-\Prob(A_N\cap B_N)\).
 
-The two circular orders on the heights, one by traversal and one by
-increasing height, have no common edge precisely on \(A_N\). Tauraso's
-circular dinner-table estimate gives
-\(\Prob(A_N)=a_{N,0}/N!=e^{-2}+O(N^{-1})\)
-\cite[Section~1 and Proposition~1]{Tauraso2006Dinner}. We bound the
-probability lost to exchanges.
+The traversal order and the increasing order of the heights, both
+taken cyclically, have no common edge precisely on \(A_N\). By
+Tauraso's circular dinner-table estimate
+\cite[Section~1 and Proposition~1]{Tauraso2006Dinner},
+\[
+ \Prob(A_N)=a_{N,0}/N!=e^{-2}(1-4/N)+O(N^{-2}).
+\]
 
 \begin{theorem}\label{thm:petaluma}
 For odd \(N\ge9\),
 \[
- \Prob(A_N\cap B_N)\le\frac{3N}{(N-2)(N-6)}.
+ \Prob(A_N\cap B_N)\le\frac{N(N+2)}{(N-2)(N-4)(N-6)}.
 \]
-The probability of rigidity is \(e^{-2}+O(N^{-1})\). The same asymptotic estimate
-holds for the probability that the chosen word itself admits neither
-a deletion nor an exchange.
+As \(N\) tends to infinity through odd values,
+\[
+ \Prob(A_N\cap B_N)=e^{-2}/N+O(N^{-2}).
+\]
+The probability of rigidity is \(e^{-2}(1-5/N)+O(N^{-2})\).
+The chosen word itself admits neither deletion nor exchange with
+probability \(e^{-2}(1-3/N)+O(N^{-2})\).
 \end{theorem}
 
 \begin{proof}
@@ -854,7 +861,8 @@ Choose a uniform linear permutation. Each cyclic word has exactly \(N\)
 linear representatives, so the induced cyclic word is uniform.
 Fix a basepoint position \(b\) and an ordered choice of two distinct
 members of \(P_b\). If their heights match an exchange,
-the two open height intervals have total size \(N-4\). Name the shorter interval
+the two open height intervals have total size \(N-4\). Name the
+shorter interval
 \(J\) and put \(a=|J|\), so \(0\le a\le m=(N-5)/2\). With a suitable
 ordering of the two pairs their heights are
 \[
@@ -866,44 +874,99 @@ the ordinary interior interval is shorter. If the complementary interval
 is shorter, start at \(x=w_0\) and interchange the two distinguished
 pairs. The two lengths sum to the odd number \(N-4\), so there is no tie.
 Rotation just changes \(x\) modulo \(N\), and reflection was accounted
-for in Section~\ref{sec:moves}. When \(a=0\) the inner edge is a modular unit pair, impossible on \(A_N\).
-For each fixed \(a\ge1\) the probability of the displayed height match,
-for the given positions, is
-\(4/((N-1)(N-2)(N-3))\), since there are \(N\) choices of \(x\) and
-two orders within each pair. There are \(Nn(n-1)\) choices of positions, where \(n=(N-1)/2\).
-The resulting union bound thus has prefactor \(N/(N-2)\) for each
-\(a\), before imposing the interval condition.
+for in Section~\ref{sec:moves}.
 
-If \(a=1\), its unique height must be the basepoint height, an event
-of conditional probability \(1/(N-4)\). In general remove the basepoint
-height from \(J\) if present. The remaining heights of \(J\) must
-occupy whole pairs, hence their number is \(2t\). For \(a\ge2\) we
-have \(1\le t\le\lfloor m/2\rfloor\). Given the four distinguished
-heights, the permissible basepoint probabilities for \(a=2t\) and
-\(a=2t+1\) sum to at most
-\[
- \frac{N-4-2t}{N-4}+\frac{2t+1}{N-4}=\frac{N-3}{N-4}.
-\]
-After also fixing the basepoint height, the \(2t\) positions occupied
-by the remaining heights of \(J\) are a uniform subset of \(2m\)
-positions. The probability of filling \(t\) whole pairs is
-\(f(t)=\binom{m}{t}/\binom{2m}{2t}\).
+Apart from the basepoint, \(J\) must consist of whole pairs.
+On \(A_N\), \(a=0\) is impossible since the inner pair has unit gap.
+For \(a=1\) the basepoint has height \(x+2\). Write \(E_x\) for the
+event that \(P_b\) at this height contains \(\{x,x+4\}\) and
+\(\{x+1,x+3\}\). This suffices for an exchange after rotation.
+For \(a=2\) the pair \(\{x+2,x+3\}\) contradicts \(A_N\).
+For \(a=3\) only the middle height \(x+3\) can be the basepoint,
+since either end leaves a unit pair. Now \(\{x+1,x+5\}\) and
+\(\{x+2,x+4\}\) give \(E_{x+1}\).
 
-Now \(f(1)=1/(2m-1)\), and \(f(t+1)/f(t)=(2t+1)/(2m-2t-1)\).
-For \(2\le t\le\lfloor m/2\rfloor\), this gives
-\(f(t)\le 3/((2m-1)(2m-3))\). Since \(m\ge2\) and
-\(3(\lfloor m/2\rfloor-1)<2m-3\), the sum of the \(f(t)\)'s is
-at most \(2/(2m-1)\). Summing over \(a\) now gives
+For fixed \(a,x\), summing the probability of the four prescribed
+heights over the \(Nn(n-1)\) choices of basepoint and ordered pairs,
+where \(n=(N-1)/2\), gives
 \[
- \Prob(A_N\cap B_N)
- \le \frac{N}{N-2}
- \left(\frac1{N-4}+\frac{N-3}{N-4}\frac2{N-6}\right)
- =\frac{3N}{(N-2)(N-6)}.
+ \frac{4Nn(n-1)}{N(N-1)(N-2)(N-3)}=\frac1{N-2}.
 \]
-Subtracting this bound from \(\Prob(A_N)\) gives the estimate for
-rigidity. A word admitting neither move
-directly can fail orbit rigidity only on \(A_N\cap B_N\) or when
-\(0,N-1\) are neighbors. The latter event has probability \(2/(N-1)\).
+The factor four counts the orders within the pairs. For \(E_x\)
+the basepoint height is prescribed as well, and the two pairs are
+uniquely located once the basepoint is known. Hence
+\(\Prob(E_x)=1/((N-2)(N-4))\).
+
+For \(a\ge4\) let \(2t\) be the number of heights in \(J\) other
+than the basepoint height. For \(a=2t\) the basepoint lies outside
+\(J\), and for \(a=2t+1\) it lies inside. Given the four heights,
+the respective numbers of choices for its height are \(N-4-2t\)
+and \(2t+1\), totaling at most \(N-3\) when restricted to \(a\le m\).
+After fixing this height the \(2t\) positions form a uniform subset
+of the \(2m\) remaining positions. The chance of filling whole pairs
+is \(f(t)=\binom mt/\binom{2m}{2t}\). Thus
+\[
+ \Prob(A_N\cap B_N)\le
+ \frac{N}{(N-2)(N-4)}
+ \left(1+(N-3)\sum_{t=2}^{\lfloor m/2\rfloor} f(t)\right).
+\]
+The sum is empty for \(m=2,3\). For \(m\ge4\), the ratio
+\(f(t+1)/f(t)=(2t+1)/(2m-2t-1)\) gives
+\[
+ \begin{aligned}
+ \sum_{t=2}^{\lfloor m/2\rfloor} f(t)
+ &\le f(2)+\frac{m-4}{2}f(3)\\
+ &=\frac{3}{(2m-1)(2m-3)}
+   \left(1+\frac{5(m-4)}{2(2m-5)}\right)
+ \le\frac{8}{(2m-1)(2m+2)}.
+ \end{aligned}
+\]
+Indeed, the last inequality reduces to \(5(m-6)(m-7)\ge0\).
+This proves the bound and gives \(O(N^{-2})\) for the contribution
+from \(a\ge4\).
+
+Condition on \(E_x\) and the position of \(x+2\). The ordered choice
+of two pairs is uniform. Only \(O(n)\) of the \(n(n-1)\) choices
+place the pairs next to each other or a pair next to the basepoint.
+In all other cases there is no unit gap among adjacent fixed
+entries. Fix the five entries in such a case and
+delete them from both circles, closing the gaps. The remaining
+permutation is uniform. Each of at most six edges between fixed and
+free positions had probability \(O(N^{-1})\) of a unit gap.
+Closing the circles creates at most three position edges and just
+one height edge, since the five heights are consecutive. Each new
+edge has probability \(2/(N-6)\) of occurring in the other circle.
+Thus the two avoidance events differ with probability \(O(N^{-1})\).
+Tauraso's estimate at \(N-5\) gives
+\(\Prob(A_N\mid E_x)=e^{-2}+O(N^{-1})\), uniformly in \(x\).
+
+Two distinct starts require four distinct undirected edges, of
+circular lengths two and four. If they occur, they form disjoint
+paths. Contracting the paths gives probability at most
+\(16(N-5)!/(N-1)!\), allowing both directions on each path.
+The sum over pairs of starts is \(O(N^{-2})\). Hence
+\[
+ \Prob(A_N\cap B_N)=\sum_x\Prob(A_N\cap E_x)+O(N^{-2})
+ =e^{-2}/N+O(N^{-2}).
+\]
+Subtracting from \(\Prob(A_N)\) gives the rigidity estimate.
+
+Finally \(\Prob(B_N)=O(N^{-1})\). Indeed, without the restriction
+\(A_N\), restore the term \((N-3)f(1)=(N-3)/(N-6)\) in parentheses
+above. For \(a=0\) each \(x\) requires two disjoint adjacencies,
+of probability \(4/((N-1)(N-2))\).
+Of the \(N\) height cuts at most two destroy a given exchange,
+by splitting one of its two height blocks. Interchanging the blocks
+just interchanges the intervals. By rotation invariance, the probability of \(B_N\)
+with no direct exchange is at most \(2\Prob(B_N)/N=O(N^{-2})\).
+A deletion can be missed only if the sole modular unit pair is
+\(\{0,N-1\}\). Its joint probability with \(B_N\) is at most
+\(\Prob(B_N)/N\), since at most one cut works.
+The specified pair occurs with probability
+\(2/(N-1)\). Conditional on it, deleting the pair and closing both
+circles as above gives probability \(e^{-2}+O(N^{-1})\) of no
+further unit pair. This adds \(2e^{-2}/N+O(N^{-2})\) to the rigidity
+probability, as claimed.
 \end{proof}
 
 At nine petals, \(3{,}106\) of the \(8!\) cyclic words have no
@@ -937,7 +1000,7 @@ proofs. The repository contains the Lean proofs for word moves and bounded
 paths in \texttt{lean/HardPetal}. In \texttt{lean/HardPetalProofs} it
 gives the relative PL isotopy of Lemma~\ref{lem:return-disks}, the isotopy
 of embeddings at the rounded joins, the signed crossing data and their
-cyclic orders, and the whole-pair count and sum estimate in
+cyclic orders, and the finite probability bound in
 Theorem~\ref{thm:petaluma}. The extension over the faces and into
 \(S^3\) is proved in Lemma~\ref{lem:closed-braid}. The Python programs
 reproduce the finite enumerations. The project repository is

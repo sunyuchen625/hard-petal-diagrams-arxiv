@@ -20,6 +20,9 @@ VisitOrder
 GlobalTrack
 PairProbability
 ProbabilityBound
+SharpProbability
+ExchangeCount
+Petaluma
 FourMoves
 DescentPath
 FourBounded
