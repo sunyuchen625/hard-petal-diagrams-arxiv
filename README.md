@@ -10,6 +10,7 @@ A thirteen-petal figure-eight diagram has excess zero, yet every path to a minim
 
 - [Article source](paper/main.tex) and [bibliography](paper/references.bib).
 - [Supplementary calculations](paper/supplement.pdf) and [source](paper/supplement.tex). These contain finite reductions, the perturbed doubling words, the edge lists for the unknot construction, finite-size probabilities and the local geometry of the doubling grid.
+- Chinese edition: [article](paper/zh/main.pdf) and [supplement](paper/zh/supplement.pdf).
 - [Lean formalization](lean/HardPetal). The base Lake project formalizes words, moves and bounded reachability. The [geometric proofs](lean/HardPetalProofs/README.md) cover the return-disk isotopy in Lemma 3.1, the regularized projection and its signed crossings. The article identifies the knot types and their minimal petal numbers.
 - [Family and probability computations](scripts/verify_all.py) and [small-word enumeration](scripts/verify_small_n.py). The latter includes the nine-petal figure-eight example.
 - [Verification output](paper/verification.log) and [MedJM submission files](submission/SUBMISSION_PACKAGE.md).
@@ -24,5 +25,6 @@ Run from the repository root with Lean 4.36.0 and Python 3.9 or later. The geome
 python3 -I scripts/verify_all.py
 python3 -I scripts/verify_small_n.py
 (cd paper && latexmk -pdf main.tex supplement.tex)
+(cd paper/zh && latexmk -xelatex main.tex supplement.tex)
 (cd submission && latexmk -pdf initial-cover-letter.tex title-page-and-declarations.tex)
 ```

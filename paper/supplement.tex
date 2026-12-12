@@ -217,13 +217,12 @@ zero in every row.
  u\in S_4 & 14 & 1{,}503 & 45{,}375 & 388{,}492
 \end{array}
 \]
-The checks of closure, counts and seven-petal endpoints for
-\(S_0,\ldots,S_4\) use \texttt{native\_decide} three times in
-\texttt{FigureEightLayers.lean}. These checks use Lean's compiled evaluator. Two further files use it
-for the small-size counts in Section~S4. The file \texttt{Proofs.lean}
-checks \texttt{counts5} and \texttt{counts7and9}, and
-\texttt{RigidCounts.lean} checks \texttt{rigidSmall}. The Python program \texttt{verify\_small\_n.py} enumerates the same
-layers directly from the word moves.
+In \texttt{FigureEightLayers.lean}, three uses of \texttt{native\_decide}
+check closure, counts and seven-petal endpoints for \(S_0,\ldots,S_4\).
+The same compiled evaluator checks the small-size counts of Section~S4:
+\texttt{counts5} and \texttt{counts7and9} in \texttt{Proofs.lean}, and
+\texttt{rigidSmall} in \texttt{RigidCounts.lean}. The Python script
+\texttt{verify\_small\_n.py} enumerates the layers directly from the moves.
 
 Thus every path from \(f\) to a seven-petal word uses at least three
 insertions. Prepending \(f\to f_1\) to any such reduction from \(f_1\)
