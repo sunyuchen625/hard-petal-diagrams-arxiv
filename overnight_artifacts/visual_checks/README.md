@@ -22,3 +22,4 @@
 - [基线第 9 页](baseline-returns-p9.png)与初样[双圆](proof-orders.png)、[返回弧](proof-returns.png)。
 - 概率修订后的定理及证明，英文 [14](A-main-p14.png) / [15](A-main-p15.png) / [16](A-main-p16.png)，中文 [11](A-zh-p11.png) / [12](A-zh-p12.png)。
 - 加入两图后的首轮排版，英文 [5](C-main-p5.png) / [9](C-main-p9.png)，中文 [4](C-zh-p4.png) / [7](C-zh-p7.png)。
+- 分类行修订后的[中文首页](zh-main-p1.png)。版本、主分类和两项次分类同处一行，与下行关键词分隔清楚，三份首页的[文字比对和像素检查](../logs/D-msc.log)均通过。

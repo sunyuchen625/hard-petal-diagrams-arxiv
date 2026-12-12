@@ -16,4 +16,7 @@
 
 ## 当前进度
 
-- D 阶段完整门禁 logs/gate-D.log 退出 0。原 1,213 条定理经规范化的类型及公理集一致，见 D-types.log、D-axioms.log。新公理全检为 86 模块、1,241 次具名打印，含辅助项 10,860 条。两份发布日志已刷新。独立转移矩阵复核结果见 D-circles.log。空目录重编六份稿件见 D-source-only.log。下一步为最终门禁及终审，复核差异稿页码与图表，交付晨报。
+- D 已在 62b3d48 提交。完整门禁与独立复跑均返回 0，记录在 logs/gate-D.log、logs/gate-D-review.log。D-types.log 核对 1,213 条原声明的类型及假设。两份发布日志已刷新。独立容斥和转移矩阵见 02 和 D-circles.log。
+- 中文首页已补回 2000。D-msc.log 显示三份首页的版本及号码一致，仅中文首页分类行像素变化。六份稿件已从空目录编译，见 final-source-only.log。
+- 给定环境变量及标签下 logs/gate-final.log 八项完整通过，退出码 0。最后编译目录的公理结果 logs/final-axioms.log 与 D-axioms.log 逐字节相同，86 模块，1,241 次直接打印，含内部项 10,860 条。/usr/bin/python3 3.9.6 运行六份脚本通过。final-bilingual.log 给出双语对比。
+- 终审在最后门禁后运行 BASE_TAG=baseline-pre-astra-20261213-0129 bash overnight_artifacts/checks/diff.sh 及 python3 -I overnight_artifacts/checks/final_review.py。结合 pdftotext -tsv 及 Ghostscript bbox 检查边界。待阅读差异稿和正式稿关键页、复核链接、撰写晨报并移除自建临时目录 proof-work/。
