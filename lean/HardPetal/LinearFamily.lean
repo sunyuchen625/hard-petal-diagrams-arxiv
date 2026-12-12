@@ -4,7 +4,7 @@ import HardPetal.Obstruction
 
 namespace HardPetal
 
-/-- The universal dihedrally-invariant linear petal word L_N(j) = 2j mod (2n+1). -/
+/-- The dihedrally invariant linear petal word L_N(j) = 2j mod (2n+1). -/
 def linearWord (n : Nat) : Word :=
   (List.range (2 * n + 1)).map (fun j => (2 * j) % (2 * n + 1))
 
@@ -154,7 +154,7 @@ theorem linearWord_no_XMove (n : Nat) (hn : n ≥ 2) (k : Nat) {q : Word} :
   rcases hsp2 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
   omega
 
-/-- Theorem 2(1) (Universal Lean 4 Verification): For ALL n >= 2, no M-move sequence
+/-- Theorem 1.2(1): For all n >= 2, no M-move sequence
     from L_{2n+1} within <= 2n+1 petals can reach any diagram with fewer than 2n+1 petals. -/
 theorem linearWord_hard_all (n : Nat) (hn : n ≥ 2) (q : Word) (hq : q.length < 2 * n + 1) :
     ¬ ReachableBounded (2 * n + 1) (linearWord n) q := by

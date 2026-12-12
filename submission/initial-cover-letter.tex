@@ -1,43 +1,38 @@
 \documentclass[11pt]{letter}
-
-\usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage{hyperref}
-\usepackage{xurl}
-\usepackage{setspace}
-
-% Initial submission cover letter for Mediterranean Journal of Mathematics.
-
-\signature{Yuchen Sun (Corresponding Author)\\
-on behalf of all authors}
-\address{Ocean University of China, Qingdao, China\\
-Email: yuchensun@stu.ouc.edu.cn\\
-ORCID: 0009-0000-5839-061X}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\address{Ocean University of China\\Qingdao, China\\
+\href{mailto:yuchensun@stu.ouc.edu.cn}{yuchensun@stu.ouc.edu.cn}}
+\signature{Yuchen Sun\\on behalf of both authors}
 \date{\today}
-
+\hypersetup{pdftitle={Cover letter for Obstructions to simplifying petal diagrams of knots},pdfauthor={Yuchen Sun and Cheng Chen}}
 \begin{document}
+\begin{letter}{The Editors\\\textit{Mediterranean Journal of Mathematics}}
+\opening{Dear Editors,}
 
-\begin{letter}{Professor Francesco Altomare, Editor-in-Chief\\
-and the Editorial Board\\
-\emph{Mediterranean Journal of Mathematics}}
+Please consider our article \textit{Obstructions to simplifying petal diagrams of knots}
+for publication in the \textit{Mediterranean Journal of Mathematics}.
 
-\opening{Dear Professor Altomare and Editors,}
+An unknot drawn on a grid can always be simplified without increasing
+the grid size. A petal diagram has a more restricted set of moves.
+Vernitski found nine-petal examples of the unknot that require additional
+petals to untangle. We construct an unknot diagram requiring exactly two
+extra petals at every odd size from nine onwards.
 
-Please consider our manuscript entitled
-\emph{Rigidity Obstructions, the Hard-Unknot Spectrum, and Asymptotic Rigidity of Petal Diagrams of Knots}
-by Yuchen Sun and Cheng Chen for publication as an Original Research Paper in \emph{Mediterranean Journal of Mathematics}.
+Our main tool is a criterion for when even a first decrease in size
+requires four extra petals. For the doubling permutations, which represent
+two-strand torus knots, the answer depends on the number of petals modulo
+four. In the uniform random model we also obtain the limiting probability
+of rigidity, the absence of a deletion or a crossing exchange throughout
+the symmetry orbit.
 
-In the odd-petal diagram model of knots under Vernitski's move system $\mathcal{M} = \{\mathsf{T}^+, \mathsf{T}^-, \mathsf{X}, \mathsf{R}, \mathsf{S}\}$, we develop a parity-locking obstruction theory that reduces $1$-step super-rigidity ($e_{\mathcal{M}}(p) \ge 4$) to checking the unshifted single-insertion layer $\mathsf{T}^+(S_0)$ via insertion--deletion collapse and a forced even-arc parity criterion. Applying this mechanism yields: (i) universal $\mathcal{M}$-hardness of the doubling family $L_N(j) \equiv 2j \pmod N$ for all odd $N \ge 7$ together with a sharp modulo-$4$ super-rigidity dichotomy across the torus knots $T(2, \pm(2k+1))$; (ii) a complete odd-petal existence characterization for hard unknot diagrams ($N \ge 9$) realized with excess $2$ by the explicit family $\Omega_N$, alongside a certified excess-$4$ nine-petal diagram of the figure-eight knot $4_1$; and (iii) a proof that the limiting combinatorial rigidity probability in the uniform Petaluma model is $e^{-2}$, both with and without dihedral symmetries.
-
-All combinatorial bounded-reachability obstructions and selected finite path certificates are verified without \texttt{sorry} or \texttt{native\_decide} in Lean~4 (\texttt{v4.36.0}), and independent standard-library Python scripts reproduce all finite enumerations, knot-invariant cross-checks, and Monte Carlo estimates. By connecting low-dimensional topology, enumerative combinatorics, asymptotic probability, and machine-checked formal verification, the work addresses open questions posed by Vernitski (arXiv:2610.01596) in a self-contained treatment aimed at a broad mathematical readership.
-
-We confirm that this manuscript is original, has not been published previously, and is not under simultaneous consideration by any other journal. Both authors have read and approved the final version of the manuscript for submission. Cheng Chen acts as Submitting Author on our behalf, while Yuchen Sun (\texttt{yuchensun@stu.ouc.edu.cn}) serves as Corresponding Author. No funds, grants, or other support was received, and the authors have no relevant financial or non-financial competing interests to disclose. The Lean~4 formalization and Python verification scripts are publicly available and archived at \url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv} (release \texttt{v1.0.0}).
-
-Thank you for your time and consideration.
+The supplementary calculations give explicit reductions and the counts
+used in the article. The work is original and is not under consideration
+by another journal. Yuchen Sun is the corresponding author and Cheng Chen
+is the submitting author.
 
 \closing{Sincerely,}
-
 \end{letter}
 \end{document}

@@ -1,0 +1,25 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{Adams2015Petal}
+Colin Adams, Thomas Crawford, Benjamin DeMeo, Michael Landry, Alex~Tong Lin,
+  MurphyKate Montee, Seojung Park, Saraswathi Venkatesh, and Farrah Yhee,
+  \emph{Knot projections with a single multi-crossing}, Journal of Knot Theory
+  and Its Ramifications \textbf{24} (2015), no.~3, 1550011.
+
+\bibitem{Kauffman1987}
+Louis~H. Kauffman, \emph{State models and the {J}ones polynomial}, Topology
+  \textbf{26} (1987), no.~3, 395--407.
+
+\bibitem{LeeLee2024PetalGrid}
+Eon-Kyung Lee and Sang-Jin Lee, \emph{Petal grid diagrams of torus knots},
+  Journal of Knot Theory and Its Ramifications \textbf{33} (2024), no.~1,
+  2350099.
+
+\end{thebibliography}

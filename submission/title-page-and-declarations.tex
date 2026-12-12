@@ -1,103 +1,35 @@
 \documentclass[11pt]{article}
-
-\usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage{authblk}
-\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
 \usepackage{xurl}
-\usepackage{enumitem}
-
-% Identified Title Page and Statements and Declarations for
-% Mediterranean Journal of Mathematics (single-anonymous peer review).
-
-\title{Rigidity Obstructions, the Hard-Unknot Spectrum,\\
-and Asymptotic Rigidity of Petal Diagrams of Knots}
-
-\author[1]{Yuchen Sun\thanks{Corresponding author: \texttt{yuchensun@stu.ouc.edu.cn}.}}
-\author[1]{Cheng Chen}
-\affil[1]{Ocean University of China, Qingdao, China}
-
+\hypersetup{pdftitle={Title page for Obstructions to simplifying petal diagrams of knots},pdfauthor={Yuchen Sun and Cheng Chen}}
 \date{}
-
 \begin{document}
-\maketitle
+\begin{center}
+{\Large\bfseries Obstructions to simplifying petal diagrams of knots\par}
+\medskip
+Yuchen Sun and Cheng Chen\\
+Ocean University of China, Qingdao, China
+\end{center}
 
-\noindent\textbf{Running title:}
-Hard and Rigid Petal Diagrams of Knots
+\noindent\textbf{Yuchen Sun} (corresponding author)\\
+\nolinkurl{yuchensun@stu.ouc.edu.cn}\\
+ORCID \href{https://orcid.org/0009-0000-5839-061X}{0009-0000-5839-061X}
 
 \medskip
-\noindent\textbf{Corresponding author:}
-Yuchen Sun, Ocean University of China, Qingdao, China;\\
-Email: \nolinkurl{yuchensun@stu.ouc.edu.cn} (alt.\ \nolinkurl{sunyuchen625@gmail.com});\\
-ORCID: \href{https://orcid.org/0009-0000-5839-061X}{0009-0000-5839-061X}.
+\noindent\textbf{Cheng Chen} (submitting author)\\
+\nolinkurl{chencheng5999@stu.ouc.edu.cn}\\
+ORCID \href{https://orcid.org/0009-0006-0696-5948}{0009-0006-0696-5948}
 
 \medskip
-\noindent\textbf{Submitting / Contact author:}
-Cheng Chen, Ocean University of China, Qingdao, China;\\
-Email: \nolinkurl{chencheng5999@stu.ouc.edu.cn};\\
-ORCID: \href{https://orcid.org/0009-0006-0696-5948}{0009-0006-0696-5948}.
+\noindent\textbf{Mathematics Subject Classification (2000)}\quad
+Primary 57M25; Secondary 05A16, 68R05.
 
 \medskip
-\noindent\textbf{Author details:}
-\begin{itemize}[leftmargin=*,nosep]
-  \item Yuchen Sun --- Ocean University of China, Qingdao, China;\\
-  Email: \nolinkurl{yuchensun@stu.ouc.edu.cn} (alt.\ \nolinkurl{sunyuchen625@gmail.com});\\
-  ORCID: \href{https://orcid.org/0009-0000-5839-061X}{0009-0000-5839-061X}.
-  \item Cheng Chen --- Ocean University of China, Qingdao, China;\\
-  Email: \nolinkurl{chencheng5999@stu.ouc.edu.cn};\\
-  ORCID: \href{https://orcid.org/0009-0006-0696-5948}{0009-0006-0696-5948}.
-\end{itemize}
+\noindent\textbf{Keywords}\quad Petal diagrams, unknot diagrams,
+torus knots, Petaluma model, monotonic simplification.
 
-\medskip
-\noindent\textbf{Article type:}
-Original Research Paper
-
-\medskip
-\noindent\textbf{MSC Classification (2020):}
-Primary 57K10; Secondary 68R05, 68V20, 57K14
-
-\medskip
-\noindent\textbf{Keywords:}
-Petal diagrams, hard unknot diagrams, Reidemeister moves, Petaluma model, monotonic simplification, Lean~4 formal verification.
-
-\medskip
-\noindent\textbf{Manuscript counts (verified on \texttt{paper/main.pdf}):}
-33 pages (11pt \texttt{amsart}); abstract 226 rendered words (within 150--250 limit); 6 keywords (within 4--6 limit); 3 inline TikZ figures (grayscale-safe line styles/markers applied to Figures~2 and~3); 10 tables.
-
-\section*{Statements and Declarations}
-
-\subsection*{Funding}
-No funds, grants, or other support was received.
-
-\subsection*{Competing Interests}
-The authors have no relevant financial or non-financial interests to disclose.
-
-\subsection*{Author Contributions}
-\noindent\emph{CRediT taxonomy format (for submission portal):}
-\textbf{Conceptualization:} Yuchen Sun;
-\textbf{Methodology:} Yuchen Sun;
-\textbf{Formal analysis:} Yuchen Sun;
-\textbf{Software and Formal Verification:} Yuchen Sun;
-\textbf{Writing -- original draft:} Cheng Chen;
-\textbf{Visualization:} Cheng Chen;
-\textbf{Writing -- review and editing:} Yuchen Sun, Cheng Chen.
-
-\medskip
-\noindent\emph{Free-text format (included in \texttt{paper/main.tex}):}
-Yuchen Sun conceived the study, developed the mathematical proofs, and implemented the Lean~4 formalization and Python verification scripts. Cheng Chen drafted and wrote the manuscript and prepared the figures. Both authors reviewed, revised, and approved the final version of the manuscript.
-
-\subsection*{Data Availability}
-This theoretical and computational study did not generate or analyse empirical datasets. All mathematical proofs, explicit constructions, finite enumerative counts, and reduction transcripts supporting the findings are included within the article and its appendices. All computational outputs (including the $50{,}000$-sample Petaluma Monte Carlo estimates generated with deterministic seed \texttt{20261126}, exact enumerations for $N \in \{5, 7, 9\}$, and Lean~4 axiom-audit logs) are reproducible from the accompanying formalization and verification code.
-
-\subsection*{Code Availability}
-The complete Lean~4 formalization (\texttt{v4.36.0}, zero external dependencies, verifying $29$ selected declarations in \texttt{HardPetal/Main.lean} without \texttt{sorry} or \texttt{native\_decide}) and the standard-library Python verification scripts (\texttt{verify\_all.py} and \texttt{verify\_small\_n.py} in \texttt{scripts/}, Python $\ge 3.9$) are publicly available and archived at \url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv} (release \texttt{v1.0.0}).
-
-\subsection*{Declaration of Generative AI and AI-Assisted Technologies}
-During the preparation of this work, the authors used GPT~6.2~Astra for proof assistance and Gemini~4~Neon \& Carbon for manuscript writing assistance. All mathematical claims, proofs, definitions, citations, TikZ figures, and final text were critically reviewed and verified by the authors. Moreover, all formal certificates in Lean~4 (\texttt{v4.36.0}) pass deterministic kernel type-checking without \texttt{sorry} or \texttt{native\_decide}, and all finite checks and seeded Monte Carlo computations execute independently without AI dependencies. The authors take full responsibility for the originality, accuracy, and integrity of the published work.
-
-\subsection*{Ethics Approval and Consent}
-Not applicable.
-
+\input{declarations-snippet}
 \end{document}

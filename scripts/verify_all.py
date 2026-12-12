@@ -1,24 +1,5 @@
 #!/usr/bin/env python3
-"""
-Exact verification and empirical computation script for:
-"Rigidity Obstructions, the Hard-Unknot Spectrum, and Asymptotic Rigidity
-of Petal Diagrams of Knots"
-
-Verifies:
-1. Theorem 1 (1-step super-rigidity of gamma: |S0|=18, |T+(S0)|=2916, |S1_tilde|=3168,
-   zero X-moves on S1_tilde, T-(S1_tilde) subseteq S0, 10-move transcript for e_M(gamma)=4).
-2. Theorem 2 (L_N dihedral invariance & M-rigidity for N=5..31, deformed 3D grid-to-closed-2-braid
-   projection & signed Gauss code for N=5..69, mod-4 1-step super-rigidity dichotomy for k=1..6,
-   universal L_{4k+3} 4-move peeling for k=1..15, Lean transcripts for L_7, L_11, L_15, L_9, L_13,
-   11-petal BFS on L_9 giving 177 states, Fox-coloring determinants & Kauffman-bracket Jones polynomials,
-   and alpha_{2k} -> L_{4k-7} for k=2..12).
-3. Theorem 3 (Omega_N permutations and rigidity for odd N=9..61 and selected larger N,
-   exchange-edge census for the two formula branches, opening moves of Lemma 5.3 with
-   explicit basepoints b_1, b_2 followed by bounded simplification, and transcripts for
-   Omega_9, Omega_11, Omega_13, Omega_15 and Adams et al.'s 11-petal unknot).
-4. Theorem 4 (exhaustive N=7 counts 46/720, 0/720, 66/720, 8/720, a=0 counterexample, uniform
-   Lemma 6.1 & 6.2 analytic bounds, and 50,000-sample Monte Carlo with seed=20261126).
-"""
+"""Check petal moves, finite reductions, family formulas and Petaluma samples."""
 
 from collections import deque
 import fractions
@@ -64,6 +45,7 @@ def T_plus_all_raw(p):
     out = set()
     for m in range(N + 1):
         gq = [x if x < m else x + 2 for x in p]
+        # The gap after the last entry is also the gap before the first.
         for j in range(N):
             out.add(canon(gq[:j + 1] + [m, m + 1] + gq[j + 1:]))
             out.add(canon(gq[:j + 1] + [m + 1, m] + gq[j + 1:]))
@@ -195,13 +177,16 @@ def is_M0_rigid(p):
         return False
     return len(X_moves_single_fast(p)) == 0
 
-def verify_lean_transcript(start, ops, target=None, max_bound=None):
-    """Replay moves on a displayed word, checking any supplied endpoint and bound."""
+def verify_lean_transcript(start, ops, target=None, max_bound=None, *, expected_insertions=None):
+    """Replay the moves and check the endpoint, cap and insertion count when supplied."""
     w = list(start)
     assert max_bound is None or len(w) <= max_bound
+    insertions = 0
     for op in ops:
+        previous_length = len(w)
         tag = op[0]
         if tag == 'cyc':
+            assert op[1] >= 0
             k = op[1] % len(w)
             w = w[k:] + w[:k]
         elif tag == 'rot':
@@ -212,7 +197,7 @@ def verify_lean_transcript(start, ops, target=None, max_bound=None):
             w = [N - 1 - x for x in reversed(w)]
         elif tag == 'tPlus':
             _, j, m, rev = op
-            assert j <= len(w) and m <= len(w)
+            assert 0 <= j <= len(w) and 0 <= m <= len(w)
             gw = [x if x < m else x + 2 for x in w]
             ins = [m + 1, m] if rev else [m, m + 1]
             w = gw[:j] + ins + gw[j:]
@@ -223,7 +208,7 @@ def verify_lean_transcript(start, ops, target=None, max_bound=None):
         elif tag == 'xMove':
             _, m, wval = op
             N = len(w)
-            assert N % 2 == 1 and m + 2 <= wval and wval + 1 < N
+            assert N % 2 == 1 and 0 <= m and m + 2 <= wval and wval + 1 < N
             pairs = [(w[1 + 2 * k], w[2 + 2 * k]) for k in range((N - 1) // 2)]
             sp = [{u, v} for u, v in pairs]
             assert {m, wval + 1} in sp and {m + 1, wval} in sp
@@ -235,8 +220,11 @@ def verify_lean_transcript(start, ops, target=None, max_bound=None):
             w = [mp.get(x, x) for x in w]
         else:
             raise ValueError(f"Unknown op {op}")
+        insertions += len(w) > previous_length
         if max_bound is not None:
             assert len(w) <= max_bound, f"Exceeded bound {max_bound}: {len(w)}"
+    if expected_insertions is not None:
+        assert insertions == expected_insertions, (insertions, expected_insertions)
     result = tuple(w)
     if target is not None:
         assert result == tuple(target), f"Transcript ended at {result}, expected {tuple(target)}"
@@ -252,7 +240,7 @@ for N in [7, 9, 11, 13]:
         assert X_moves_single(p) == X_moves_single_fast(p), f"Mismatch on {p}"
 print("[OK] Fast X-move finder matches exact definition on 400 random words.")
 
-# ---------- 2. Theorem 1: 1-step super-rigidity of gamma ----------
+# ---------- 2. Theorem 1.1: 1-step super-rigidity of gamma ----------
 gamma = (0, 2, 4, 7, 3, 8, 6, 1, 5)
 assert is_M_rigid(gamma)
 s0_gamma = dihedral_orbit(gamma)
@@ -266,7 +254,7 @@ x_count_on_tilde = sum(1 for w in s1_tilde_gamma if X_moves_single_fast(w))
 assert x_count_on_tp == 0 and x_count_on_tilde == 0
 for w in s1_tilde_gamma:
     assert T_minus_all_raw(w).issubset(s0_gamma), "T- left S0!"
-# Exhaustive check of Lemma 3.2(2) exact height-rotation return formula on all 1980 (j,m,rev,r) cases of gamma
+# Exhaustive check of the insertion-deletion lemma, exact height-rotation return formula on all 1980 (j,m,rev,r) cases of gamma
 s0_gamma_0 = gamma
 for j in range(9):
     for m in range(10):
@@ -286,16 +274,17 @@ for j in range(9):
                         elif m + r >= 11:
                             assert res == rot_height(gamma, r - 2)
                         else:
-                            assert res in (rot_height(gamma, (9 - m + 1) % 9), rot_height(gamma, (9 - m - 1) % 9))
+                            shift = 9 - m - 1 if md == 0 else 9 - m + 1
+                            assert md in (0, 9) and res == rot_height(gamma, shift)
 verify_lean_transcript(gamma, [
     ('tPlus', 3, 6, False), ('tPlus', 7, 7, False),
     ('cyc', 10), ('xMove', 8, 11), ('cyc', 12), ('tMinus',),
     ('cyc', 1), ('xMove', 3, 6), ('cyc', 2), ('tMinus',),
     ('tMinus',), ('cyc', 2), ('tMinus',), ('cyc', 4), ('tMinus',), ('tMinus',),
 ], (0,), max_bound=13)
-print("[OK] Theorem 1: gamma has |S0|=18, |T+(S0)|=2916, |S1_tilde|=3168, 0 X-moves, T- -> S0 (exact shift formula checked on 1980 cases), and 10-move transcript -> e_M(gamma)=4.")
+print("[OK] Theorem 1.1: gamma has |S0|=18, |T+(S0)|=2916, |S1_tilde|=3168, 0 X-moves, T- -> S0 (exact shift formula checked on 1980 cases), and 10-move transcript -> e_M(gamma)=4.")
 
-# ---------- 3. Theorem 2: Linear family L_N, 2-braid isotopy & Gauss code, L_7, L_9, alpha_{2k}, determinants & Jones ----------
+# ---------- 3. Theorem 1.2: Linear family L_N, displaced grid & Gauss code, L_7, L_9, alpha_{2k}, determinants & Jones ----------
 def linear_word(N):
     return tuple((2 * j) % N for j in range(N))
 
@@ -304,9 +293,9 @@ for N in range(5, 33, 2):
     assert rot_height(L) == L, f"R failed on L_{N}"
     assert sym_word(L) == L, f"S failed on L_{N}"
     assert is_M_rigid(L), f"M-rigidity failed on L_{N}"
-print("[OK] Theorem 2(1): L_N has dihedral orbit size 1 and is M-rigid for all odd N in 5..31.")
+print("[OK] Doubling and related words: L_N has dihedral orbit size 1 and is M-rigid for all odd N in 5..31.")
 
-# Final projection of Appendix A with the z-connectors suppressed.
+# Final projection of the displaced-return diagram with the z-connectors suppressed.
 def segs_intersect_2d(p1, p2, q1, q2):
     (x1, y1), (x2, y2) = p1, p2
     (u1, v1), (u2, v2) = q1, q2
@@ -400,9 +389,9 @@ for N in range(5, 70, 2):
     assert [x[0] for x in gauss[:num_x]] == list(range(num_x))
     assert [x[0] for x in gauss[num_x:]] == list(range(num_x))
     assert all(gauss[i][1] == -gauss[(i + 1) % (2 * num_x)][1] for i in range(2 * num_x))
-print("[OK] Theorem 2(2): Final Appendix A projection (odd N=5..69): column order, 2D closure, crossing heights, and signed Gauss code verified.")
+print("[OK] Doubling and related words: Displaced-return projection (odd N=5..69): column order, closure, crossing heights, and signed Gauss code.")
 
-# Universal pure-M0 4-move peeling on L_{4k+3} (k=1..15), including k=1 (trefoil_L7_reduces)
+# Pure-M0 4-move peeling on L_{4k+3} (k=1..15), including k=1 (trefoil_L7_reduces)
 for k_peel in range(1, 16):
     N_peel = 4 * k_peel + 3
     peel_target = (0,) + tuple(range(3, 4 * k_peel, 2)) + (1,) + tuple(range(4, 4 * k_peel + 1, 2)) + (2,)
@@ -430,7 +419,7 @@ for k_sr in range(1, 7):
     assert all(len(X_moves_single_fast(u)) == 0 for u in tp_4k1)
     tp_4k3 = T_plus_all_raw(linear_word(4 * k_sr + 3))
     assert any(len(X_moves_single_fast(u)) > 0 for u in tp_4k3)
-print("[OK] Theorem 2(3): Mod-4 super-rigidity dichotomy (k=1..6), universal L_{4k+3} peeling (k=1..15), and e_M(L_7)=e_M(L_11)=e_M(L_15)=2 verified.")
+print("[OK] Doubling and related words: Mod-4 super-rigidity dichotomy (k=1..6), L_{4k+3} peeling (k=1..15), and bounded paths to lengths 5, 7, 9 at N=7, 11, 15.")
 
 # L_9 -> (0,2,5,1,4,6,3) and L_13 -> (0,2,7,3,5,1,6,8,4) matching Lean L9_reduces & L13_reduces
 verify_lean_transcript(linear_word(9), [
@@ -446,6 +435,8 @@ verify_lean_transcript(linear_word(13), [
 ], (0, 2, 7, 3, 5, 1, 6, 8, 4), max_bound=17)
 
 def bfs_bounded_M(start, max_petals):
+    if len(start) > max_petals:
+        return set()
     seen = {canon(start)}
     queue = deque([canon(start)])
     while queue:
@@ -467,7 +458,7 @@ def bfs_bounded_M(start, max_petals):
 
 l9_reach_11 = bfs_bounded_M(linear_word(9), 11)
 assert len(l9_reach_11) == 177 and min(len(w) for w in l9_reach_11) == 9
-print("[OK] Theorem 2(4): L_9 11-petal BFS (177 canonical states, min length 9) and Lean transcripts for e_M(L_9) = e_M(L_13) = 4 verified.")
+print("[OK] Doubling and related words: L_9 11-petal BFS (177 canonical states, min length 9) and bounded paths to lengths 7, 9 at N=9, 13.")
 
 # alpha_{2k} -> L_{4k-7} (k=3..12) and alpha_4 -> (0)
 def alpha_even(k):
@@ -504,7 +495,7 @@ for k in range(3, 13):
         ('cyc', 4 * k - 6), ('tMinus',), ('cyc', 2 * k - 4),
     ]
     verify_lean_transcript(ak, ops, linear_word(4 * k - 7), max_bound=N + 2)
-print("[OK] Theorem 2(5): alpha_{2k} (k=2..12) M-rigidity structure and 8-move reduction to L_{4k-7} (and alpha_4 -> (0)) verified.")
+print("[OK] Doubling and related words: alpha_{2k} (k=2..12) M-rigidity structure and 8-move reduction to L_{4k-7} (and alpha_4 -> (0)) verified.")
 
 # Determinants & Jones polynomials of L_N and minimal 5-petal exhaustion
 def det_mat(M):
@@ -634,7 +625,8 @@ def jones_from_petal(p):
     jones_t = {}
     for e, coeff in poly.items():
         if coeff:
-            t_exp = -(e - 3 * writhe) // 4
+            t_exp, remainder = divmod(3 * writhe - e, 4)
+            assert remainder == 0, "The Jones exponents of a knot must be integral."
             jones_t[t_exp] = jones_t.get(t_exp, 0) + norm_sign * coeff
     return {k: v for k, v in sorted(jones_t.items()) if v}
 
@@ -653,7 +645,7 @@ assert jones_from_petal(linear_word(7)) == {-4: -1, -3: 1, -1: 1} == jones_from_
 assert jones_from_petal(linear_word(9)) == {2: 1, 4: 1, 5: -1, 6: 1, 7: -1} == jones_from_petal((0, 2, 5, 1, 4, 6, 3))
 print("[OK] Fox-coloring determinants (det(L_{4k+1})=det(L_{4k+3})=2k+1, 5-petal dets={1,3} vs det(L_9)=5) & Jones polynomials verified.")
 
-# ---------- 4. Theorem 3: Explicit closed-form Omega_N for N = 9..61 ----------
+# ---------- 4. Theorem 1.3: Explicit closed-form Omega_N for N = 9..61 ----------
 def explicit_omega(N):
     if N == 9:
         return (0, 2, 5, 3, 8, 1, 7, 4, 6)
@@ -670,10 +662,7 @@ def explicit_omega(N):
             lo += 2
             hi -= 2
         b1.append(lo)
-        if k == 3:
-            b2 = [10]
-        else:
-            b2 = [v for i in range(k - 3) for v in (4 * k - 2 * i, 10 + 2 * i)] + [10 + 2 * (k - 3)]
+        b2 = [v for i in range(k - 3) for v in (4 * k - 2 * i, 10 + 2 * i)] + [2 * k + 4]
         return (0,) + tuple(b1) + (1, 7, 4, 6) + tuple(b2) + (2, 5, 3, 8, 2 * k + 6, 9)
     else:
         k = (N + 1) // 4
@@ -684,23 +673,23 @@ def explicit_omega(N):
 verify_lean_transcript(explicit_omega(9), [
     ('tPlus', 2, 6, False), ('cyc', 2), ('xMove', 4, 7), ('cyc', 2), ('tMinus',),
     ('cyc', 4), ('xMove', 3, 6), ('cyc', 2), ('tMinus',), ('tMinus',), ('cyc', 2), ('tMinus',), ('tMinus',),
-], (0,), max_bound=11)
+], (0,), max_bound=11, expected_insertions=1)
 verify_lean_transcript(explicit_omega(11), [
     ('tPlus', 8, 6, False), ('cyc', 8), ('xMove', 4, 7), ('cyc', 2), ('tMinus',),
     ('cyc', 6), ('xMove', 3, 6), ('cyc', 2), ('tMinus',), ('tMinus',), ('cyc', 4),
     ('tMinus',), ('cyc', 3), ('tMinus',), ('cyc', 1), ('tMinus',),
-], (0,), max_bound=13)
+], (0,), max_bound=13, expected_insertions=1)
 verify_lean_transcript(explicit_omega(13), [
     ('tPlus', 8, 6, False), ('cyc', 8), ('xMove', 4, 7), ('cyc', 2), ('tMinus',),
     ('cyc', 8), ('xMove', 3, 6), ('cyc', 2), ('tMinus',), ('tMinus',), ('cyc', 6),
     ('tMinus',), ('cyc', 5), ('tMinus',), ('cyc', 2), ('tMinus',), ('tMinus',),
-], (0,), max_bound=15)
+], (0,), max_bound=15, expected_insertions=1)
 verify_lean_transcript(explicit_omega(15), [
     ('tPlus', 9, 6, False), ('cyc', 9), ('xMove', 4, 7), ('cyc', 2), ('tMinus',),
     ('cyc', 10), ('xMove', 3, 6), ('cyc', 2), ('tMinus',), ('tMinus',), ('cyc', 8),
     ('tMinus',), ('cyc', 7), ('tMinus',), ('cyc', 3), ('tMinus',), ('cyc', 4),
     ('tMinus',), ('tMinus',),
-], (0,), max_bound=17)
+], (0,), max_bound=17, expected_insertions=1)
 
 # Adams et al. (2015) 11-petal unknot [0,8,2,4,6,9,1,3,7,10,5]
 adams11 = (0, 8, 2, 4, 6, 9, 1, 3, 7, 10, 5)
@@ -714,8 +703,8 @@ verify_lean_transcript(adams11, [
     ('cyc', 4), ('tMinus',), ('tMinus',), ('tMinus',),
 ], (0,), max_bound=13)
 
-def audit_omega_edges(word):
-    """Compare the complete finite edge census with the appendix and check its witnesses."""
+def check_omega_edges(word):
+    """Compare the complete finite edge census with the height matches in the article and check their forced pairs."""
     N = len(word)
     edges = list(zip(word, word[1:] + word[:1]))
     actual = set()
@@ -727,32 +716,43 @@ def audit_omega_edges(word):
             if set(edges[j]) in shifted:
                 actual.add((i, j))
 
-    if N % 4 == 1:
+    if N == 9:
+        classified = {(0, 3): (5, 2, 8, (4, 0)), (3, 6): (8, 3, 7, (4, 0))}
+    elif N == 11:
+        classified = {(2, 10): (6, 0, 7, (6, 2)), (3, 9): (5, 3, 7, (4, 0))}
+    elif N == 15:
+        classified = {(4, 10): (6, 3, 7, (4, 0))}
+    elif N % 4 == 1:
         k = (N - 1) // 4
         classified = {
-            (2*k - 3, 4*k - 3): (2*k - 1, 3, 7),
-            (2*k - 5, 4*k - 6): (4*k - 2, 1, 2*k + 4),
+            (2*k - 3, 4*k - 3): (2*k - 1, 3, 7, (2*k - 2, 0)),
+            (2*k - 5, 4*k - 6): (4*k - 2, 1, 2*k + 4, (2*k, 2)),
         }
         if k >= 4:
-            classified[2*k, 4*k] = (4*k - 6, 9, 4*k)
+            classified[2*k, 4*k] = (4*k - 6, 9, 4*k, (2*k - 2, 2*k - 8))
         for i in range(k - 3):
-            classified[2*i + 1, 2*k + 2*i] = (4*k - 6, 10 + 2*i, 4*k - 1 - 2*i)
+            classified[2*i + 1, 2*k + 2*i] = (
+                4*k - 6, 10 + 2*i, 4*k - 1 - 2*i, (2*k, 2*(k - 4 - i)))
         for i in range(k - 4):
-            classified[2*i + 1, 2*k + 2*i + 2] = (4*k - 6, 11 + 2*i, 4*k - 2 - 2*i)
+            classified[2*i + 1, 2*k + 2*i + 2] = (
+                4*k - 6, 11 + 2*i, 4*k - 2 - 2*i, (2*k - 2, 2*(k - 5 - i)))
     else:
         k = (N + 1) // 4
-        classified = {(2*k - 3, 2*k + 3): (2*k - 1, 3, 7)}
+        classified = {(2*k - 3, 2*k + 3): (2*k - 1, 3, 7, (4, 0))}
         for i in range(k - 3):
-            classified[2*i + 2, 2*k + 6 + 2*i] = (2*k, 2*k + 1 - 2*i, 2*k + 6 + 2*i)
+            classified[2*i + 2, 2*k + 6 + 2*i] = (
+                2*k, 2*k + 1 - 2*i, 2*k + 6 + 2*i, (2*k + 2, 2*k - 4 - 2*i))
         for i in range(1, k - 3):
-            classified[2*i + 2, 2*k + 4 + 2*i] = (2*k, 2*k + 2 - 2*i, 2*k + 5 + 2*i)
+            classified[2*i + 2, 2*k + 4 + 2*i] = (
+                2*k, 2*k + 2 - 2*i, 2*k + 5 + 2*i, (2*k, 2*k - 4 - 2*i))
 
     assert actual == classified.keys(), (N, actual ^ classified.keys())
-    for (i, j), (t, low, high) in classified.items():
+    for (i, j), (t, low, high, expected_arc) in classified.items():
         assert set(edges[i] + edges[j]) == {low, (low + 1) % N, high, (high + 1) % N}
         inner_length = j - i - 2
         start, length = (i + 2, inner_length) if inner_length % 2 == 0 else (j + 2, N - 4 - inner_length)
         offset = (t - start) % N
+        assert (length, offset) == expected_arc, (N, i, j)
         assert offset % 2 == 0 and offset + 1 < length, (N, i, j, t)
         first_gap = {x % N for x in range(low + 2, high)}
         second_gap = {x % N for x in range(high + 2, low + N)}
@@ -760,17 +760,23 @@ def audit_omega_edges(word):
         assert (u in first_gap and v in second_gap) or (u in second_gap and v in first_gap), (N, i, j)
 
 
+def delete_height_pair(word, low):
+    """Delete the cyclic edge with the specified consecutive heights."""
+    j = word.index(low)
+    if word[(j + 1) % len(word)] != low + 1:
+        j = (j - 1) % len(word)
+        assert word[j] == low + 1
+    return canon(verify_lean_transcript(word, [('cyc', j), ('tMinus',)], expected_insertions=0))
+
+
 omega_extension = (63, 65, 67, 69, 73, 81, 101, 127, 151, 201)
 for N in itertools.chain(range(9, 63, 2), omega_extension):
     om = explicit_omega(N)
     assert len(om) == N and sorted(om) == list(range(N)), f"Invalid perm Omega_{N}"
     assert is_M_rigid(om), f"Omega_{N} not M-rigid!"
+    check_omega_edges(om)
     if N >= 13 and N != 15:
-        audit_omega_edges(om)
-    if N in omega_extension:
-        continue
-    if N >= 13 and N != 15:
-        # Replay the two exchanges in Lemma 5.3 using the stated basepoints.
+        # Replay the two exchanges in the unknot reduction using the stated basepoints.
         k_om = (N - 1) // 4 if N % 4 == 1 else (N + 1) // 4
         j2 = om.index(2)
         b1_expected = 4 * k_om - 4 if N % 4 == 1 else 2 * k_om + 2
@@ -783,22 +789,24 @@ for N in itertools.chain(range(9, 63, 2), omega_extension):
             ('cyc', 2),
             ('tMinus',),
         ]
-        w_tmp = canon(verify_lean_transcript(om, ops_om, max_bound=N + 2))
+        w_tmp = canon(verify_lean_transcript(om, ops_om, max_bound=N + 2, expected_insertions=1))
         assert w_tmp[b2_expected] == 5, f"Expected p[b2]=5 at {b2_expected}, got {w_tmp[b2_expected]}"
         cur = canon(verify_lean_transcript(
-            w_tmp, [('cyc', b2_expected), ('xMove', 3, 6)], max_bound=N + 2,
+            w_tmp, [('cyc', b2_expected), ('xMove', 3, 6)], max_bound=N + 2, expected_insertions=0,
         ))
-        # Find a descending path using the dihedral symmetries and deletions.
-        while len(cur) > 1:
-            tms = sorted(T_minus_all_M(cur))
-            assert tms, f"Omega_{N} descent stuck at {cur}"
-            cur = tms[0]
-        assert cur == (0,)
-print("[OK] Theorem 3: Omega_N (odd N=9..61) untangling and finite transcripts verified.")
-print(f"[OK] Omega_N rigidity: odd N=9..61 and {omega_extension}.")
-print(f"[OK] Omega_N exact exchange-edge census: N=13, odd N=17..61, and {omega_extension}.")
+        for low in (4, 2, 1, 1, 0):
+            cur = delete_height_pair(cur, low)
+        if N > 13:
+            while len(cur) > 5:
+                cur = delete_height_pair(rot_height(cur), 0)
+            expected = (0, 4, 2, 1, 3) if N % 4 == 1 else (0, 3, 1, 2, 4)
+            assert cur == expected
+            cur = delete_height_pair(cur, 1)
+        assert delete_height_pair(cur, 1) == (0,)
+print(f"[OK] Omega_N rigidity and prescribed one-insertion reductions to (0): odd N=9..61 and {omega_extension}.")
+print(f"[OK] Omega_N exact exchange-edge census and forced pairs: odd N=9..61 and {omega_extension}.")
 
-# ---------- 5. Theorem 4: Exact N=7 counts, analytic bounds, and Monte Carlo ----------
+# ---------- 5. Theorem 5.1: Exact N=7 counts, analytic bounds, and Monte Carlo ----------
 cnt_a7 = cnt_ab7 = cnt_m7 = cnt_a7_0 = cnt_ab7_0 = cnt_m7_0 = 0
 for perm in itertools.permutations(range(1, 7)):
     p = (0,) + perm
@@ -833,7 +841,7 @@ for N in range(9, 33, 2):
         sk = sum((N / c) * math.comb(k - 1, c - 1) * math.comb(N - k - 1, c - 1) * (2**c) * math.factorial(N - k - 1) / math.factorial(N - 1)
                  for c in range(1, k + 1))
         assert abs(sk - (2**k) / math.factorial(k)) <= 2.0 * k * k * (2**k) / (math.factorial(k) * N) + 1e-12
-print("[OK] Theorem 4 & Section 5 analytic checks: N=7 exact (46/720, 0/720, 66/720, 8/720), a=0 example, Omega_{4k-1} band gaps, Bonferroni M<=N/2, Lemma 6.1 & 6.2 bounds verified.")
+print("[OK] Enumeration and probability bounds: N=7 exact (46/720, 0/720, 66/720, 8/720), a=0 example, Omega_{4k-1} band gaps, Bonferroni M<=N/2, inclusion-exclusion and pairing bounds verified.")
 
 random.seed(20261126)
 samples = 50000

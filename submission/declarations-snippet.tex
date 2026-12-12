@@ -1,27 +1,27 @@
-% ============================================================================
-% Statements and Declarations snippet (synced with paper/main.tex)
-% Placed immediately before \bibliographystyle{amsplain}
-% ============================================================================
-
 \section*{Statements and Declarations}
 
-\subsection*{Funding}
-No funds, grants, or other support was received.
+\paragraph{Funding.} The authors received no funding for this work.
 
-\subsection*{Competing Interests}
-The authors have no relevant financial or non-financial interests to disclose.
+\paragraph{Competing interests.} The authors declare no competing interests.
 
-\subsection*{Author Contributions}
-Yuchen Sun (ORCID: \href{https://orcid.org/0009-0000-5839-061X}{0009-0000-5839-061X}) conceived the study, developed the mathematical proofs, and implemented the Lean~4 formalization and Python verification scripts. Cheng Chen (ORCID: \href{https://orcid.org/0009-0006-0696-5948}{0009-0006-0696-5948}) drafted and wrote the manuscript and prepared the figures. Both authors reviewed, revised, and approved the final version of the manuscript.
+\paragraph{Author contributions.} Yuchen Sun conceived the study, developed
+the proofs and wrote the Lean and Python code. Cheng Chen wrote the first
+draft and prepared the figures. Both authors revised the manuscript.
 
-\subsection*{Data Availability}
-This theoretical and computational study did not generate or analyse empirical datasets. All mathematical proofs, explicit constructions, finite enumerative counts, and reduction transcripts supporting the findings are included within the article and its appendices. All computational outputs (including the $50{,}000$-sample Petaluma Monte Carlo estimates generated with deterministic seed \texttt{20261126}, exact enumerations for $N \in \{5, 7, 9\}$, and Lean~4 axiom-audit logs) are reproducible from the accompanying formalization and verification code.
+\paragraph{Data and code availability.} The supplement gives explicit
+reductions, the exchange-pair lists and the finite counts used in the
+proofs. The repository contains the Lean proofs for word moves and bounded
+paths in \texttt{lean/HardPetal}. In \texttt{lean/HardPetalProofs} it
+gives the relative PL isotopy of Lemma~3.1, the isotopy
+of embeddings at the rounded joins, the signed crossing data and their
+cyclic orders, and the whole-pair count and sum estimate in
+Theorem~5.1. The extension over the faces and into
+\(S^3\) is proved in Lemma~3.2. The Python programs
+reproduce the finite enumerations. The project repository is
+\url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv}.
 
-\subsection*{Code Availability}
-The complete Lean~4 formalization (\texttt{v4.36.0}, zero external dependencies, verifying $29$ selected declarations in \texttt{HardPetal/Main.lean} without \texttt{sorry} or \texttt{native\_decide}) and the standard-library Python verification scripts (\texttt{verify\_all.py} and \texttt{verify\_small\_n.py} in \texttt{scripts/}, Python $\ge 3.9$) are publicly available and archived at \url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv} (release \texttt{v1.0.0}).
-
-\subsection*{Declaration of Generative AI and AI-Assisted Technologies}
-During the preparation of this work, the authors used GPT~6.2~Astra for proof assistance and Gemini~4~Neon \& Carbon for manuscript writing assistance. All mathematical claims, proofs, definitions, citations, TikZ figures, and final text were critically reviewed and verified by the authors. Moreover, all formal certificates in Lean~4 (\texttt{v4.36.0}) pass deterministic kernel type-checking without \texttt{sorry} or \texttt{native\_decide}, and all finite checks and seeded Monte Carlo computations execute independently without AI dependencies. The authors take full responsibility for the originality, accuracy, and integrity of the published work.
-
-\subsection*{Ethics Approval and Consent}
-Not applicable.
+\paragraph{Use of artificial intelligence.} The authors used GPT~6.2 Astra
+for assistance with proofs and Gemini~4 Neon and Carbon for assistance
+with drafting. Codex assisted with checking the computations and revising
+the manuscript. The authors take responsibility for the final text and
+its mathematical content.

@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-"""Exact reproduction of Remark 6.3 and the certified N=9 figure-eight example.
-
-This script is deliberately independent of the top-level checks and Monte Carlo
-in ``verify_all.py``.  It loads only the pure combinatorial functions from that
-file by AST extraction, then performs exact small-N enumeration, Jones exclusion,
-a winding-matrix Alexander check, and the explicit 13-petal transcript for
-``p_{4_1} = (0,4,8,1,5,7,2,6,3)``.
-
-Run from the repository root with:
-    python3 -I scripts/verify_small_n.py
-"""
+"""Enumerate rigid words, compare Jones polynomials and check the figure-eight reduction."""
 from __future__ import annotations
 
 import ast
@@ -34,6 +24,11 @@ EXPECTED_W4_GAUSS = [
     "U1(-1)", "O2(-1)", "U3(+1)", "O4(+1)",
     "U2(-1)", "O1(-1)", "U4(+1)", "O3(+1)",
 ]
+EXPECTED_TARGET_GAUSS = [
+    "U1(+1)", "U2(+1)", "O3(-1)", "U4(-1)", "U5(-1)", "O1(+1)",
+    "U6(+1)", "O7(-1)", "O8(+1)", "O5(-1)", "U9(+1)", "U3(-1)",
+    "U7(-1)", "U8(+1)", "O4(-1)", "O9(+1)", "O2(+1)", "O6(+1)",
+]
 
 # Exact transcript verified by verify_all.verify_lean_transcript(..., max_bound=13).
 PATH_OPS = [
@@ -51,8 +46,8 @@ def load_core():
     """Load pure functions without executing verify_all.py's top-level checks."""
     names = {
         "canon", "dihedral_orbit", "has_T_minus_mod", "has_X_in_rot_orbit",
-        "T_plus_all_raw", "T_minus_all_raw", "X_moves_single_fast",
-        "is_M_rigid", "jones_from_petal", "knot_det_from_petal", "det_mat",
+        "T_plus_all_raw", "T_minus_all_raw", "X_moves_single", "X_moves_single_fast",
+        "is_M_rigid", "is_M0_rigid", "jones_from_petal", "knot_det_from_petal", "det_mat",
         "verify_lean_transcript",
     }
     tree = ast.parse(VERIFY.read_text(encoding="utf-8"), filename=str(VERIFY))
@@ -337,7 +332,82 @@ def orbit_representatives(words):
 
 # ---------- Bounded reachability ----------
 
+def verify_nonincreasing_closure(start):
+    """Check every orbit and every successor in the supplement's closure table."""
+    # Representative, orbit size, exchange destinations, deletion destinations.
+    rows = {
+        "A": ((0, 1, 5, 9, 12, 2, 4, 6, 10, 3, 7, 11, 8), 26, "CD", "B"),
+        "C": ((0, 1, 4, 6, 10, 3, 7, 11, 8, 12, 2, 5, 9), 26, "A", "F"),
+        "D": ((0, 1, 5, 7, 10, 2, 4, 6, 11, 8, 12, 3, 9), 26, "A", "G"),
+        "B": ((0, 1, 3, 5, 9, 2, 6, 10, 7, 4, 8), 22, "", "E"),
+        "F": ((0, 1, 4, 8, 3, 5, 9, 2, 6, 10, 7), 22, "", "E"),
+        "G": ((0, 2, 4, 7, 10, 1, 8, 3, 5, 9, 6), 22, "", ""),
+        "E": ((0, 2, 6, 1, 7, 4, 8, 3, 5), 9, "", ""),
+    }
+    orbits = {label: dihedral_orbit(row[0]) for label, row in rows.items()}
+    label_of = {word: label for label, orbit in orbits.items() for word in orbit}
+    assert label_of[start] == "A" and label_of[CANDIDATE] == "E"
+    reached = set()
+    pending = ["A"]
+    while pending:
+        label = pending.pop()
+        if label in reached:
+            continue
+        reached.add(label)
+        rep, size, expected_x, expected_d = rows[label]
+        orbit = orbits[label]
+        assert min(orbit) == rep and len(orbit) == size
+        exchanges = {label_of[v] for u in orbit for v in C["X_moves_single"](u)}
+        deletions = {label_of[v] for u in orbit for v in T_minus_all_raw(u)}
+        assert exchanges == set(expected_x) and deletions == set(expected_d), label
+        pending.extend((exchanges | deletions) - reached)
+    assert reached == rows.keys()
+    counts = Counter(map(len, label_of))
+    assert counts == {13: 78, 11: 66, 9: 9}
+    return dict(counts)
+
+
+def figure_eight_insertion_layers():
+    """Enumerate exact insertion counts through four, with a thirteen-petal cap."""
+    seeds = {CANDIDATE}
+    counts = []
+    rotations = [canon(tuple((x + j) % 7 for x in TARGET_41)) for j in range(7)]
+    for k in range(5):
+        seen = set(seeds)
+        pending = list(seen)
+        while pending:
+            p = pending.pop()
+            n = len(p)
+            successors = X_moves_single_fast(p) | T_minus_all_raw(p) | {
+                canon(tuple((x + 1) % n for x in p)),
+                canon(tuple(n - 1 - x for x in reversed(p))),
+            }
+            pending.extend(successors - seen)
+            seen.update(successors)
+        counts.append(dict(Counter(map(len, seen))))
+        if k == 3:
+            seven = {p for p in seen if len(p) == 7}
+            assert seven == dihedral_orbit(TARGET_41) == set(rotations)
+        if k < 4:
+            seeds = {v for u in seen if len(u) + 2 <= 13 for v in T_plus_all_raw(u)}
+    assert counts == [{9: 9}, {9: 9, 11: 1584}, {9: 9, 11: 1628, 13: 240786},
+                      {7: 7, 9: 171, 11: 2002, 13: 252902},
+                      {7: 14, 9: 1503, 11: 45375, 13: 388492}]
+    assert canon(tuple(6 - x for x in reversed(TARGET_41))) == rotations[6]
+    seven = {p for p in seen if len(p) == 7}
+    orbits = sorted((rep, len(orbit)) for rep, orbit in orbit_representatives(seven))
+    new_rep = (0, 2, 5, 3, 1, 6, 4)
+    assert orbits == [(TARGET_41, 7), (new_rep, 7)]
+    C["verify_lean_transcript"](TARGET_41, [
+        ("tPlus", 0, 0, True), ("rot",), ("sym",), ("cyc", 8),
+        ("xMove", 4, 7), ("cyc", 6), ("tMinus",), ("cyc", 2),
+    ], new_rep, max_bound=9)
+    return counts, rotations, orbits
+
+
 def bfs_bounded(start, max_petals):
+    if len(start) > max_petals:
+        return {}
     start = canon(start)
     parent = {start: None}
     queue = deque([start])
@@ -355,6 +425,9 @@ def bfs_bounded(start, max_petals):
 
 
 def bfs_to_target(start, target, max_petals=13):
+    """Find a bounded path to the target orbit, allowing dihedral symmetry steps."""
+    if max(len(start), len(target)) > max_petals:
+        return {"found": False, "states": 0, "seconds": 0.0}
     start = canon(start)
     target_orbit = dihedral_orbit(target)
     started = time.perf_counter()
@@ -420,6 +493,9 @@ def main():
 
     rigid = {n: enumerate_rigid(n) for n in (5, 7, 9)}
     assert [len(rigid[n]) for n in (5, 7, 9)] == [2, 46, 2530]
+    a9 = sum(not C["has_T_minus_mod"](p) for p in canonical_words(9))
+    direct9 = sum(C["is_M0_rigid"](p) for p in canonical_words(9))
+    assert (a9, a9 - len(rigid[9]), direct9) == (3106, 576, 3208)
 
     count5 = Counter(jones_key(p) for p in rigid[5])
     minimal5 = sum(value for key, value in count5.items() if key not in jones_le_3)
@@ -472,8 +548,11 @@ def main():
     assert len(reachable_11) == 1593
     assert not any(len(word) == 7 for word in reachable_11)
 
-    # Topological certificate for the target: a reduced alternating four-crossing
-    # diagram with the standard figure-eight Gauss code and writhe zero.
+    target_code, target_crossings, target_writhe = grid_gauss_code(TARGET_41)
+    assert (target_crossings, target_writhe) == (9, 1)
+    assert target_code == EXPECTED_TARGET_GAUSS
+
+    # The auxiliary four-crossing grid identifies the figure-eight knot.
     w4_code, w4_crossings, w4_writhe = grid_gauss_code(W4)
     assert w4_crossings == 4 and w4_writhe == 0
     assert w4_code == EXPECTED_W4_GAUSS
@@ -485,8 +564,15 @@ def main():
     ]
     for a, b in chords:
         assert any((a < c < b) != (a < d < b) for c, d in chords)
-    assert TARGET_41 in dihedral_orbit(canon(tuple(6 - x for x in W4)))
-    C["verify_lean_transcript"](CANDIDATE, PATH_OPS, TARGET_41, max_bound=13)
+    complement = tuple(6 - x for x in W4)
+    assert TARGET_41 == canon(tuple((x + 6) % 7 for x in complement))
+    w = C["verify_lean_transcript"](CANDIDATE, PATH_OPS[:2], max_bound=13)
+    assert w == (0, 4, 8, 1, 5, 7, 9, 12, 2, 6, 10, 11, 3)
+    C["verify_lean_transcript"](w, PATH_OPS[2:], TARGET_41, max_bound=13)
+    nonincreasing_counts = verify_nonincreasing_closure(w)
+    v = (0, 7, 3, 5, 1, 6, 8, 2, 4)
+    exchanged = (0, 7, 8, 2, 4, 1, 6, 3, 5)
+    assert exchanged in C["X_moves_single"](v) and TARGET_41 in T_minus_all_raw(exchanged)
     search13 = bfs_to_target(CANDIDATE, TARGET_41, 13)
     assert search13["found"] and max(map(len, search13["path"])) == 13
     assert bfs_to_target((0,), (0,), max_petals=1)["path"] == [(0,)]
@@ -498,10 +584,13 @@ def main():
     else:
         raise AssertionError("initial bound violation was not rejected")
 
+    layer_counts, seven_endpoints, fourth_orbits = figure_eight_insertion_layers()
     summary = {
         "canonical_words": {str(n): words_by_n[n] for n in (5, 7)},
-        "canonical_words_9": 40320,
+        "canonical_words_9": math.factorial(8),
         "rigid_counts": {str(n): len(rigid[n]) for n in (5, 7, 9)},
+        "nine_petal_counts": {"A": a9, "R": len(rigid[9]), "R0": direct9,
+                              "A_intersect_B": a9 - len(rigid[9])},
         "rigid9_dihedral_orbits": len(representatives9),
         "jones_set_sizes": {"le5": len(jones_le_5), "le7": len(jones_le_7)},
         "minimal_by_jones_exclusion": {"5": minimal5, "7": sum(minimal7.values()), "9_at_least": outside9},
@@ -513,8 +602,23 @@ def main():
             poly_text(key): count for key, count in sorted(inside9.items())
         },
         "alexander_determinant_cross_checks": alexander_checks,
+        "thirteen_petal_figure_eight": {
+            "word": w,
+            "nonincreasing_counts_by_size": nonincreasing_counts,
+            "excess_M": 0,
+        },
         "candidate": {
             "word": CANDIDATE,
+            "counts_by_size_after_exactly_0_1_2_insertions": layer_counts[:3],
+            "after_3_insertions_cap_13": {
+                "counts_by_size": layer_counts[3],
+                "seven_petal_endpoints_by_height_shift_of_target": seven_endpoints,
+            },
+            "after_4_insertions_cap_13": {
+                "counts_by_size": layer_counts[4],
+                "seven_petal_orbits": [{"representative": rep, "size": size}
+                                       for rep, size in fourth_orbits],
+            },
             "M_rigid": True,
             "dihedral_orbit_size": len(orbit),
             "Tplus_orbit_size": len(insertion_layer),
@@ -522,8 +626,14 @@ def main():
             "BFS_le11_states": len(reachable_11),
             "path_max_petals": max(map(len, search13["path"])),
             "path_states_when_found": search13["states"],
-            "target_Gauss_code": w4_code,
-            "target_writhe": w4_writhe,
+            "target_word": TARGET_41,
+            "target_crossings": target_crossings,
+            "target_Gauss_code": target_code,
+            "target_writhe": target_writhe,
+            "auxiliary_W4": {
+                "word": W4, "crossings": w4_crossings,
+                "Gauss_code": w4_code, "writhe": w4_writhe,
+            },
             "excess_M": 4,
         },
         "seconds": time.perf_counter() - started,

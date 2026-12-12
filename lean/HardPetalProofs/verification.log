@@ -1,0 +1,378 @@
+Build completed successfully (35 jobs).
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Geometry/ReturnGrid
+Geometry/OriginalGrid
+Geometry/Scene
+Geometry/Endpoints
+Geometry/ReturnReal
+Geometry/AmbientTriangle
+AmbientTriangle.lean:85:28: warning: This simp argument is unused:
+  max_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F, height, tent, push, min_eq_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AmbientTriangle.lean:85:41: warning: This simp argument is unused:
+  min_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F, height, tent, push, max_eq_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AmbientTriangle.lean:90:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [F, push, min_eq_left h₁, max_eq_right h₀]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Geometry/LinearSeparation
+Geometry/RelativeTriangle
+RelativeTriangle.lean:31:74: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RelativeTriangle.lean:31:86: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RelativeTriangle.lean:31:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RelativeTriangle.lean:31:86: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Geometry/GridEmbedding
+Geometry/RealScene
+Geometry/Boundary
+Geometry/ChartMove
+Geometry/SideChart
+Geometry/FloorChart
+FloorChart.lean:38:41: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FloorChart.lean:38:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FloorChart.lean:42:41: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FloorChart.lean:42:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FloorChart.lean:46:41: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FloorChart.lean:46:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FloorChart.lean:50:41: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FloorChart.lean:50:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Geometry/CapChart
+Geometry/Frames
+Frames.lean:37:27: warning: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fromUnit, unitCoord, sub_ne_zero.mpr h.symm]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Frames.lean:39:27: warning: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fromUnit, unitCoord, sub_ne_zero.mpr h.symm]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Geometry/Rectangles
+Rectangles.lean:20:48: warning: Unused tactic linter: `skip` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Rectangles.lean:24:48: warning: Unused tactic linter: `skip` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Rectangles.lean:28:48: warning: Unused tactic linter: `skip` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Geometry/NormalizedDisk
+NormalizedDisk.lean:108:58: warning: This simp argument is unused:
+  Bool.not_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [face, square, Shape.forwardOld, Bool.not_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NormalizedDisk.lean:112:58: warning: This simp argument is unused:
+  Bool.not_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [face, square, Shape.forwardOld, Bool.not_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NormalizedDisk.lean:116:44: warning: This simp argument is unused:
+  Bool.not_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [face, square, Shape.forwardOld, Bool.not_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Geometry/Compose
+Geometry/DiskMoves
+DiskMoves.lean:64:76: warning: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [strandPoly, pathEdges, ↓reduceIte, polyAppend]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Geometry/PaperCoordinates
+PaperCoordinates.lean:22:29: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Geometry/ManuscriptRows
+ManuscriptRows.lean:49:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ManuscriptRows.lean:49:32: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ManuscriptRows.lean:49:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Geometry/Polyhedral
+Geometry/Checked
+'ReturnGrid.checkedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.checkedLemma31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.paperColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.paperRows' depends on axioms: [propext, Quot.sound]
+'ReturnGrid.finalEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.finalSpines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.manuscriptLemma31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.rowEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.manuscriptStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.firstDescentFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.firstDescentPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeGeometry.collarClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeGeometry.straightJoinClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeGeometry.upperArm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolygonEdges
+Adjacent
+PairFacts
+TerminalEdges
+CrossingLabels
+CrossingLabels.lean:42:39: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LocalBoxes
+LocalBoxes.lean:55:65: warning: Variable name `hh` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hh
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ParallelEdges
+Directions
+CrossingSigns
+CrossingSigns.lean:29:34: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CrossingSigns.lean:29:45: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CrossingSigns.lean:29:56: warning: Variable name `hr'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+TerminalCarrier
+TerminalCarrier.lean:15:46: warning: Unused tactic linter: `(subst e;
+  first
+  | exact vis
+  | apply lift)` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TerminalCarrier.lean:16:45: warning: Unused tactic linter: `contradiction` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TerminalCarrier.lean:15:56: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TerminalCarrier.lean:16:45: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+RoundedJoin
+RoundedJoin.lean:39:44: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RoundedJoin.lean:39:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JoinIsotopy
+EdgePorts
+EdgePorts.lean:15:4: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+EdgePorts.lean:15:34: warning: Unused tactic linter: `constructor <;>
+  first
+  | omega
+  | linarith` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+EdgePorts.lean:15:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JoinImage
+LocalSupport
+TerminalJoins
+Regularized
+Regularized.lean:21:27: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+RealCrossings
+VisitOrder
+GlobalTrack
+PairProbability
+PairProbability.lean:84:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PairProbability.lean:84:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ProbabilityBound
+FourMoves
+DescentPath
+FourBounded
+Proofs
+Proofs.lean:170:6: warning: Unused tactic linter: `trivial` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Proofs.lean:170:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Proofs.lean:224:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Proofs.lean:225:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Proofs.lean:279:29: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Proofs.lean:271:60: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Proofs.lean:466:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Proofs.lean:469:28: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signAtPoint_eq, hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PetalProjection.terminalPatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.regularPorts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.noBoxDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.doubleIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.signedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.visitOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.pointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.geometricCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.twoHeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.manuscriptCrossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.manuscriptSigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.regularizesTerminalKnot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.sameReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalDescent.fourMoves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalDescent.firstDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.probability_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.sumBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.finalFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.equiprobablePositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.counts5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PetalSmall.counts5._native.native_decide.ax_1_1]
+'PetalSmall.counts7and9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PetalSmall.counts7and9._native.native_decide.ax_1_1]
+'PetalSmall.noExchange_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RigidCounts
+'PetalSmall.orbitBlocked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.rigidSmall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PetalSmall.rigidSmall._native.native_decide.ax_1_1]
+Ribbon
+'PetalProjection.mateTwice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.rotationAndFaceWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CircleDomain
+CircleDomain.lean:32:51: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [advance, idx, following, next, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CircleDomain.lean:52:13: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'ReturnGrid.polygonCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CircleDomain.lean:132:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'PetalProjection.manuscriptCircleIsotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.manuscriptJoinDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
