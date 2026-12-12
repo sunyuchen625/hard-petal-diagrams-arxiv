@@ -233,6 +233,53 @@ Simultaneous reflection reverses both orders and gives the reflected
 old word in \(S\).
 \end{proof}
 
+Figure~\ref{fig:orders} illustrates Lemmas~\ref{lem:arc}
+and~\ref{lem:insert-delete}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    loopline/.style={draw=black!55,line width=.45pt},
+    marked/.style={black,line width=2.1pt},
+    paired/.style={black!50,line width=1.45pt},
+    interval/.style={black!20,line width=6pt},
+    point/.style={circle,draw,fill=white,inner sep=0pt,minimum size=15pt,font=\small},
+    base/.style={point,fill=black,text=white}]
+  \begin{scope}
+    \draw[loopline] (0,0) circle (1.78);
+    \foreach \j/\kind in {1/marked,3/paired,5/marked,7/paired,10/paired}
+      \draw[\kind] ({90+(3-\j)*360/11}:1.78)
+        arc[start angle={90+(3-\j)*360/11},delta angle={-360/11},radius=1.78];
+    \foreach \j/\v/\kind in {0/0/point,1/2/point,2/6/point,3/5/point,4/4/point,5/1/point,
+                              6/7/point,7/10/point,8/8/point,9/3/base,10/9/point}
+      \node[\kind] at ({90+(3-\j)*360/11}:1.78) {$\v$};
+    \foreach \j/\name in {2/c,3/a,4/b}
+      \node at ({90+(3-\j)*360/11}:2.28) {$\name$};
+    \draw[-latex,semithick] (120:1.02) arc[start angle=120,end angle=60,radius=1.02];
+    \node at (0,0) {$P_9$};
+  \end{scope}
+  \begin{scope}[xshift=5.65cm]
+    \draw[loopline] (0,0) circle (1.78);
+    \foreach \j/\steps/\kind in {1/1/marked,6/1/marked,3/2/interval,8/3/interval}
+      \draw[\kind] ({90+(5-\j)*360/11}:1.78)
+        arc[start angle={90+(5-\j)*360/11},delta angle={-\steps*360/11},radius=1.78];
+    \foreach \j in {0,...,10}
+      \node[point] at ({90+(5-\j)*360/11}:1.78) {$\j$};
+    \foreach \j/\name in {4/b,5/a,6/c}
+      \node at ({90+(5-\j)*360/11}:2.28) {$\name$};
+    \draw[-latex,semithick] (120:1.02) arc[start angle=120,end angle=60,radius=1.02];
+    \node[font=\small] at (0,0) {$m=1,\ w=6$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Traversal and height orders for the insertion of \(5,4\)
+after the third entry of \((0,2,4,1,5,8,6,3,7)\). Read clockwise from
+\(0\). The basepoint has height \(3\). The two black edges of \(P_9\)
+force \((5,4)\) on the even arc. The black height blocks separate the
+shaded intervals. Deleting \(a,c\) leaves \(b\) in the old position of
+\(c\) on both circles.}
+\label{fig:orders}
+\end{figure}
+
 \begin{proof}[Proof of Theorem~\ref{thm:obstruction}]
 Within \(N\) petals only the two symmetries can act on \(S\). For the
 second assertion let \(U\) be the dihedral closure of \(\Tp(S)\).
@@ -485,37 +532,47 @@ resulting projections.
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=0.42cm,y=0.41cm,
+\begin{tikzpicture}[x=0.42cm,y=0.39cm,
     first/.style={draw=black,line width=1.05pt,line join=round},
-    second/.style={draw=black!65,line width=0.95pt,dash pattern=on 5pt off 2pt,line join=round},
-    initial/.style={draw=black!40,thin,densely dotted},
-    gap/.style={preaction={draw=white,line width=3pt}}]
+    second/.style={draw=black!70,line width=1pt,dash pattern=on 4pt off 1.8pt,line join=round},
+    initial/.style={draw=black!45,thin,densely dotted},
+    gap/.style={solid,preaction={draw=white,solid,line width=4.4pt}},
+    flow/.style={solid,line width=.8pt,-latex}]
   \begin{scope}
-    \draw[initial] (2,1)--(2,9.1) (4,0)--(4,6.7);
-    \draw[first] (0,0)--(0,2)--(5,2)--(5,4)--(1,4)--(1,6)--(6,6)--(6,9.1)--(10,9.1)--(10,0.75)--(2,0.75)--(2,1);
-    \draw[second] (2,1)--(7,1)--(7,3)--(3,3)--(3,5)--(8,5)--(8,6.7)--(4,6.7)--(4,7.9)--(11,7.9)--(11,0)--(0,0);
-    \draw[first,gap] (5,2.8)--(5,3.2) (6,6.5)--(6,6.9) (10,7.7)--(10,8.1);
-    \draw[second,gap] (3,3.8)--(3,4.2) (5.8,7.9)--(6.2,7.9);
-    \foreach \x/\y/\lab in {6/6.7/1,6/7.9/2,10/7.9/3}
-      \fill (\x,\y) circle (1.1pt) node[above left=-1pt,font=\scriptsize] {$x_{\lab}$};
-    \node[font=\scriptsize,anchor=south] at (2,9.1) {$D_1$};
-    \node[font=\scriptsize,anchor=south] at (4,6.7) {$D_2$};
-    \node[font=\scriptsize,anchor=south] at (10,9.1) {$D_1'$};
-    \node[font=\scriptsize,anchor=west] at (11,7.9) {$D_2'$};
+    \draw[initial] (2,1.3)--(2,10.3) (4,0)--(4,7.5);
+    \draw[first] (0,0)--(0,2.35)--(5,2.35)--(5,4.45)--(1,4.45)--(1,6.55)--(6,6.55)--(6,10.3)--(10,10.3)--(10,0.65)--(2,0.65)--(2,1.3);
+    \draw[second] (2,1.3)--(7,1.3)--(7,3.4)--(3,3.4)--(3,5.5)--(8,5.5)--(8,7.5)--(4,7.5)--(4,8.9)--(11,8.9)--(11,0)--(0,0);
+    \draw[first,gap] (5,3.1)--(5,3.7) (6,7.2)--(6,7.8) (10,8.6)--(10,9.2);
+    \draw[second,gap] (3,4.15)--(3,4.75) (5.7,8.9)--(6.3,8.9);
+    \draw[first,flow] (4.88,4.45)--(4.23,4.45);
+    \draw[first,flow] (10,6.7)--(10,5.85);
+    \draw[second,flow] (6.55,3.4)--(5.7,3.4);
+    \draw[second,flow] (7.4,8.9)--(8.25,8.9);
+    \node[above right,font=\scriptsize] at (6,7.5) {$x_1$};
+    \node[above left,font=\scriptsize] at (6,8.9) {$x_2$};
+    \node[above left,font=\scriptsize] at (10,8.9) {$x_3$};
+    \node[font=\scriptsize,anchor=south] at (2,10.3) {$D_1$};
+    \node[font=\scriptsize,anchor=south east] at (4,7.5) {$D_2$};
+    \node[font=\scriptsize,anchor=south] at (10,10.3) {$D_1'$};
+    \node[font=\scriptsize,anchor=west] at (11,8.9) {$D_2'$};
     \node[font=\small] at (5.5,-1) {$(a)\quad L_9$};
   \end{scope}
   \begin{scope}[xshift=6.2cm]
-    \draw[initial] (5,1)--(5,9.1) (3,0)--(3,6.7);
-    \draw[first] (0,0)--(0,2.2)--(4,2.2)--(4,5.1)--(1,5.1)--(1,9.1)--(8,9.1)--(8,0.75)--(5,0.75)--(5,1);
-    \draw[second] (5,1)--(2,1)--(2,3.6)--(6,3.6)--(6,6.7)--(3,6.7)--(3,7.9)--(9,7.9)--(9,0)--(0,0);
-    \draw[second,gap] (2,2)--(2,2.4) (7.8,7.9)--(8.2,7.9);
-    \draw[first,gap] (4,3.4)--(4,3.8);
-    \foreach \x/\y/\lab in {4/3.6/1,8/7.9/2}
-      \fill (\x,\y) circle (1.1pt) node[above left=-1pt,font=\scriptsize] {$x_{\lab}$};
-    \node[font=\scriptsize,anchor=south,yshift=2pt] at (5,9.1) {$D_1$};
-    \node[font=\scriptsize,anchor=south east] at (3,6.7) {$D_2$};
-    \node[font=\scriptsize,anchor=south] at (8,9.1) {$D_1'$};
-    \node[font=\scriptsize,anchor=west] at (9,7.9) {$D_2'$};
+    \draw[initial] (5,1.3)--(5,10.3) (3,0)--(3,7.5);
+    \draw[first] (0,0)--(0,2.7)--(4,2.7)--(4,5.8)--(1,5.8)--(1,10.3)--(8,10.3)--(8,0.65)--(5,0.65)--(5,1.3);
+    \draw[second] (5,1.3)--(2,1.3)--(2,4.2)--(6,4.2)--(6,7.5)--(3,7.5)--(3,8.9)--(9,8.9)--(9,0)--(0,0);
+    \draw[second,gap] (2,2.4)--(2,3) (7.7,8.9)--(8.3,8.9);
+    \draw[first,gap] (4,3.9)--(4,4.5);
+    \draw[first,flow] (0.45,2.7)--(1.3,2.7);
+    \draw[first,flow] (8,6.7)--(8,5.85);
+    \draw[second,flow] (2.15,4.2)--(2.8,4.2);
+    \draw[second,flow] (5.6,8.9)--(6.45,8.9);
+    \node[above right,inner xsep=2.2pt,font=\scriptsize] at (4,4.2) {$x_1$};
+    \node[above left,font=\scriptsize] at (8,8.9) {$x_2$};
+    \node[font=\scriptsize,anchor=south] at (5,10.3) {$D_1$};
+    \node[font=\scriptsize,anchor=south east] at (3,7.5) {$D_2$};
+    \node[font=\scriptsize,anchor=south] at (8,10.3) {$D_1'$};
+    \node[font=\scriptsize,anchor=west] at (9,8.9) {$D_2'$};
     \node[font=\small] at (4.5,-1) {$(b)\quad L_7$};
   \end{scope}
   \begin{scope}[xshift=3.4cm,yshift=-2.8cm]
@@ -530,12 +587,12 @@ resulting projections.
     \node[font=\small] at (4,-1) {\((c)\quad y=N-1,\quad N=4k+1\)};
   \end{scope}
 \end{tikzpicture}
-\caption{The displaced returns for \(L_9\) and \(L_7\). In (a) and (b) dotted lines mark
-the original columns. The solid arc starts at row zero and the dashed
-arc at row one. The marked points are the last crossings on each arc,
-in order of traversal. In the \((x,z)\)-section in (c), push the
-dashed arc across the shaded disk to its right edge. The two marked
-ends and the horizontal tail to \(X_1\) stay fixed.}
+\caption{Displaced returns for \(L_9\) and \(L_7\). In (a) and (b)
+the dotted lines give the original columns. Row spacing is schematic.
+Follow the solid arc from row zero and the dashed arc from row one.
+The labels \(x_i\) mark the last crossings in traversal order on each arc.
+In the \((x,z)\)-section (c), push the dashed arc across the shaded disk
+to its right edge, fixing the marked endpoints and the tail to \(X_1\).}
 \label{fig:returns}
 \end{figure}
 

@@ -18,7 +18,7 @@ We give a criterion for an N-petal diagram to require at least N + 4 petals on e
 
 ## 上传文件
 
-- 主稿使用 [main.pdf](../paper/main.pdf)，可编辑源文件为 [main.tex](../paper/main.tex)、[references.bib](../paper/references.bib) 和 [main.bbl](../paper/main.bbl)。文中的图由主文件中的 TikZ 绘制。
+- 主稿使用 [main.pdf](../paper/main.pdf)，可编辑源文件为 [main.tex](../paper/main.tex)、[references.bib](../paper/references.bib) 和 [main.bbl](../paper/main.bbl)。图 1 的双圆与图 2 的返回弧均由主文件中的 TikZ 绘制。
 - 补充材料选为 **Online Resource 1**，上传 [supplement.pdf](../paper/supplement.pdf)。相应源文件为 [supplement.tex](../paper/supplement.tex)、[supplement.bbl](../paper/supplement.bbl)，与主稿共用参考文献库。
 - 投稿信使用 [initial-cover-letter.pdf](initial-cover-letter.pdf)。系统单列标题页时使用 [title-page-and-declarations.pdf](title-page-and-declarations.pdf)。
 

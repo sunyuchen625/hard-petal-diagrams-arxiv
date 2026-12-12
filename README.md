@@ -8,7 +8,7 @@ A thirteen-petal figure-eight diagram has excess zero, yet every path to a minim
 
 ## Files
 
-- [Article source](paper/main.tex) and [bibliography](paper/references.bib).
+- [Article source](paper/main.tex) and [bibliography](paper/references.bib). The [figure check](scripts/verify_overnight_figures.py) reads both TikZ diagrams and verifies the pairings, traversal directions and signed crossings.
 - [Supplementary calculations](paper/supplement.pdf) and [source](paper/supplement.tex). These contain finite reductions, the perturbed doubling words, the edge lists for the unknot construction, finite-size probabilities and the local geometry of the doubling grid.
 - Chinese edition: [article](paper/zh/main.pdf) and [supplement](paper/zh/supplement.pdf).
 - [Lean formalization](lean/HardPetal). The base Lake project formalizes words, moves and bounded reachability. The [geometric proofs](lean/HardPetalProofs/README.md) cover the return-disk isotopy in Lemma 3.1, the regularized projection and its signed crossings. [Petaluma.lean](lean/HardPetalProofs/Petaluma.lean) proves the finite probability bound in Theorem 5.1. The article gives the asymptotics and identifies the knots and their minimal petal numbers.
@@ -25,6 +25,7 @@ Run from the repository root with Lean 4.36.0 and Python 3.9 or later. The geome
 python3 -I scripts/verify_all.py
 python3 -I scripts/verify_small_n.py
 python3 -I scripts/verify_overnight_petaluma.py
+python3 -I scripts/verify_overnight_figures.py
 (cd paper && latexmk -pdf main.tex supplement.tex)
 (cd paper/zh && latexmk -xelatex main.tex supplement.tex)
 (cd submission && latexmk -pdf initial-cover-letter.tex title-page-and-declarations.tex)
