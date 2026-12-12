@@ -1,0 +1,12 @@
+pdfTeX 3.141592653-2.6-1.40.27 (TeX Live 2025)
+Input files only:
+./main.bbl
+./main.tex
+./supplement.bbl
+./supplement.tex
+main.pdf, 3 passes with -shell-restricted, no final warning
+Pages:           18
+supplement.pdf, 3 passes with -shell-restricted, no final warning
+Pages:           12
+main: .bbl and rendered page text agree with the article.
+supplement: .bbl and rendered page text agree with the article.

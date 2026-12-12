@@ -1,0 +1,15 @@
+pdfTeX 3.141592653-2.6-1.40.27 (TeX Live 2025)
+Input files only:
+./main.bbl
+./main.tex
+./supplement.bbl
+./supplement.tex
+713:Package epstopdf Warning: Shell escape feature is not enabled.
+No shell escape. Last pass diagnostics:
+main:
+713:Package epstopdf Warning: Shell escape feature is not enabled.
+825:Output written on main.pdf (18 pages, 548690 bytes).
+Extracted text identical to delivered PDF
+supplement:
+467:Output written on supplement.pdf (12 pages, 455848 bytes).
+Extracted text identical to delivered PDF

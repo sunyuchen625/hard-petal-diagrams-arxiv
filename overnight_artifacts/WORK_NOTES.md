@@ -14,9 +14,9 @@
 - b23c1b0 为 C 的两幅正式 TikZ 图和坐标验证。中英文图页检查通过，gate-C.log 为 0。保留 S4 数表，抽样折线图因样本分辨率低且重复数表而否决。
 - D 已处理实际空间提升、PL 延拓及接头、消去下标、重名的符号、插入闭包口径、验证覆盖和双语排版。检查脚本直接读表和路径，按轨道重算层、按端口重算 Jones。投稿图件从 TikZ 导出并在 logs/D-print.log 比对。Lean 基础工程从空目录冷编译完成 60 个任务，独立概率 Lake 工程 3,428 个任务均通过。
 
-## 当前进度
+## 终审结果
 
 - D 已在 62b3d48 提交。完整门禁与独立复跑均返回 0，记录在 logs/gate-D.log、logs/gate-D-review.log。D-types.log 核对 1,213 条原声明的类型及假设。两份发布日志已刷新。独立容斥和转移矩阵见 02 和 D-circles.log。
 - 中文首页已补回 2000。D-msc.log 显示三份首页的版本及号码一致，仅中文首页分类行像素变化。六份稿件已从空目录编译，见 final-source-only.log。
 - 给定环境变量及标签下 logs/gate-final.log 八项完整通过，退出码 0。最后编译目录的公理结果 logs/final-axioms.log 与 D-axioms.log 逐字节相同，86 模块，1,241 次直接打印，含内部项 10,860 条。/usr/bin/python3 3.9.6 运行六份脚本通过。final-bilingual.log 给出双语对比。
-- 终审在最后门禁后运行 BASE_TAG=baseline-pre-astra-20261213-0129 bash overnight_artifacts/checks/diff.sh 及 python3 -I overnight_artifacts/checks/final_review.py。结合 pdftotext -tsv 及 Ghostscript bbox 检查边界。待阅读差异稿和正式稿关键页、复核链接、撰写晨报并移除自建临时目录 proof-work/。
+- 终审在最后门禁后运行 BASE_TAG=baseline-pre-astra-20261213-0129 bash overnight_artifacts/checks/diff.sh 及 python3 -I overnight_artifacts/checks/final_review.py。结合 pdftotext -tsv 及 Ghostscript bbox 检查边界。两份差异稿共 31 页和关键成稿页已目检。八份 PDF 共 87 页、44,583 个文字框在页内，18 张 300 dpi 整页图与成稿重渲染一致。中文首页在 ca25566 提交。报告入口为 MORNING_REPORT.md，作者核对事项列于末节。

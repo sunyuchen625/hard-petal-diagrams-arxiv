@@ -1,0 +1,11 @@
+Poppler pdftotext version 26.04.0
+Ghostscript 10.08.1
+paper/main.pdf 18 pages, 10106 text boxes, all within page bounds. Min margin (text 80.63 pt, ink 82.08 pt)
+paper/supplement.pdf 12 pages, 7101 text boxes, all within page bounds. Min margin (text 80.63 pt, ink 82.08 pt)
+paper/zh/main.pdf 14 pages, 4830 text boxes, all within page bounds. Min margin (text 84.86 pt, ink 92.16 pt)
+paper/zh/supplement.pdf 10 pages, 4012 text boxes, all within page bounds. Min margin (text 84.86 pt, ink 91.92 pt)
+submission/initial-cover-letter.pdf 1 pages, 212 text boxes, all within page bounds. Min margin (text 75.60 pt, ink 74.40 pt)
+submission/title-page-and-declarations.pdf 1 pages, 254 text boxes, all within page bounds. Min margin (text 40.00 pt, ink 42.00 pt)
+overnight_artifacts/diff/diff_main.pdf 19 pages, 10892 text boxes, all within page bounds. Min margin (text 80.63 pt, ink 82.08 pt)
+overnight_artifacts/diff/diff_supplement.pdf 12 pages, 7176 text boxes, all within page bounds. Min margin (text 80.63 pt, ink 82.08 pt)
+Checked 87 pages and 44583 text boxes.
