@@ -1,9 +1,7 @@
 """Replay the printed moves and evaluate the edge tables in both editions, from the repository root."""
 from ast import literal_eval
 from collections import Counter
-from functools import cache
 from itertools import chain, permutations, product
-from math import comb
 from pathlib import Path
 import re
 
@@ -102,7 +100,7 @@ def paths(main, s):
     assert shifted == (1,3,5,2,4,6,0) and move(shifted, 'D0') == old
     for word in (inserted, shifted, cut(old,1)):
         assert str(word).replace(' ', '') in s
-    starts = {r'\gamma': G, 'f': F, 'a': (0,8,2,4,6,9,1,3,7,10,5), r'\alpha_4': (0,2,4,1,5,7,3,8,6)}
+    starts = {r'\gamma': G, 'f': F, 'a': (0,8,2,4,6,9,1,3,7,10,5)}
     starts.update({f'L_{{{n}}}': linear(n) for n in range(7,16,2)})
     starts.update({rf'\Omega_{{{n}}}': omega(n) for n in (9,11,13,15)})
     for block in re.findall(r'\\smallskip\\noindent(.*?)(?=\n\n)', s, re.S):
@@ -239,26 +237,6 @@ def check_block(p, uv, t, length, offset, starts):
     return s
 
 
-def perturbations():
-    for k in range(3, 51):
-        h = 4*k
-        p = (*range(0,h-3,2), 1,h-3,h-1, *range(3,h-4,2), h,h-2)
-        assert {(b-a) % (h+1) for a,b in edges(p)} == {2,3,5,6,h-4,h-1}
-        assert candidates(p) == {(2*k-1,h)}
-        assert p[2*k-1:2*k+1] == (1,h-3) and p[-1] == h-2
-        for i in range(2*k+1,h,2):
-            # In the odd arc, the basepoint leaves a whole pair across the two intervals.
-            pairs = zip(cut(p,p[i])[1::2],cut(p,p[i])[2::2])
-            assert any((2 <= a <= h-4) != (2 <= b <= h-4) for a,b in pairs)
-        for op in (f'I+{p.index(h)},{h-3}', f'X{h},{h-2},{h+1}', f'D{h}', f'X{h},0,{h-2}'):
-            p = move(p,op)
-        assert cut(p,h) == (h,*range(3,h-4,2), h-3,h-2,1, *range(2,h-3,2), 0,h-1)
-        for op in (f'D{h-3}', 'D1', f'D{h-5}', 'D0'):
-            p = move(p,op)
-        assert p == linear(h-7)
-    print('S2 unique candidate, odd arc, intermediate word and descent for k=3..50 OK')
-
-
 def residual(p):
     n = len(p)
     k = (n+1)//4
@@ -338,137 +316,33 @@ def edge_tables(main, supp):
     print('Tables 1, S2, S3, exceptional pairs and all reductions through N=201 OK')
 
 
-def grid(p):
-    """Follow the oriented grid, recording incoming compass ports N,E,S,W = 0,1,2,3."""
-    n = len(p)
-    c = [(j*(n//2+1))%n for j in range(n)]
-    rows = [p[(j+1)%n] for j in range(n)]
-    verticals = {x:(u,v) for x,u,v in zip(c,p,rows)}
-    horizontals = {y:(u,v) for y,(u,v) in zip(rows,edges(c))}
-    visits, labels, signs = [], {}, {}
-    for x,y in zip(c,rows):
-        u,v = verticals[x]
-        step = 1 if u<v else -1
-        for r in range(u+step,v,step):
-            left,right = horizontals[r]
-            if min(left,right)<x<max(left,right):
-                i = labels.setdefault((x,r),len(labels))
-                visits.append(4*i+(2 if step==1 else 0))
-                signs[i] = step if left>right else -step
-        u,v = horizontals[y]
-        step = 1 if u<v else -1
-        for col in range(u+step,v,step):
-            low,high = verticals[col]
-            if min(low,high)<y<max(low,high):
-                i = labels.setdefault((col,y),len(labels))
-                visits.append(4*i+(3 if step==1 else 1))
-    assert len(visits)==len(set(visits))==2*len(signs)==2*len(labels)
-    assert {port^2 for port in visits}.isdisjoint(visits)
-    return visits, signs
-
-
-def jones(diagram):
-    visits, signs = diagram
-    if not visits:
-        return ((0,1),)
-    # Outside strands form a matching. Smooth the last crossing and splice its two pairs.
-    mates = [None]*(2*len(visits))
-    for u,v in edges(visits):
-        mates[u^2], mates[v] = v,u^2
-
-    @cache
-    def bracket(match):
-        if not match:
-            return Counter({(0,0):1})
-        count = Counter()
-        j = len(match)-4
-        for exponent,step in ((1,1),(-1,3)):
-            a = list(match)
-            circles = 0
-            for u,v in ((j,j+step),(j+2,j+4-step)):
-                x,y = a[u],a[v]
-                if x==v:
-                    circles += 1
-                else:
-                    a[x],a[y] = y,x
-            for (power,loops),size in bracket(tuple(a[:j])).items():
-                count[power+exponent,loops+circles] += size
-        return count
-    poly = Counter()
-    w = sum(signs.values())
-    states = bracket(tuple(mates))
-    assert sum(states.values()) == 2**len(signs)
-    for (power,loops),size in states.items():
-        assert loops>0
-        for i in range(loops):
-            q = power - 3*w + 4*i - 2*(loops-1)
-            assert q%4==0
-            poly[-q//4] += (-1 if (loops-1+w)%2 else 1)*comb(loops-1,i)*size
-    assert sum(poly.values())==1
-    return tuple(sorted((k,v) for k,v in poly.items() if v))
-
-
-def check_gauss(s):
-    aux = (0,5,3,1,4,6,2)
-    assert "q'=" + str(aux).replace(' ', '') in s
-    assert cut(tuple((12-x)%7 for x in aux))==Q
-    codes = []
-    for p,w in ((Q,1),(aux,0)):
-        visits,signs = grid(p)
-        assert sum(signs.values())==w
-        codes.extend(('U' if t%2 else 'O',str(t//4+1),'+' if signs[t//4]==1 else '-')
-                     for t in visits)
-    assert codes==re.findall(r'([OU])_(\d)\^([+-])',s)
-    assert jones(grid(Q))==jones(grid(aux))==((-2,1),(-1,-1),(0,1),(1,-1),(2,1))
-    print('S1 oriented Gauss codes, writhes and both figure-eight polynomials OK')
-
-
 def independent_census():
-    for p in (EXCEPTION[9],EXCEPTION[11],EXCEPTION[15],(0,8,2,4,6,9,1,3,7,10,5),(0,2,4,1,5,7,3,8,6)):
+    for p in (EXCEPTION[9],EXCEPTION[11],EXCEPTION[15],(0,8,2,4,6,9,1,3,7,10,5)):
         assert all(1 < abs(a-b) < len(p)-1 for a,b in edges(p))
         assert not any(list(exchanges(u)) for u in orbit(p))
-    print('Rigid orbits of the three exceptions, a and alpha_4 OK')
-    short = {jones(grid((0,))),jones(grid((0,1,2))),jones(grid((0,2,1)))}
-    assert short=={((0,1),)}
-    for n in (5,7,9):
-        matched = set()
-        seen = set()
-        sizes = []
-        polynomials = set()
+    print('Rigid orbits of the three exceptions and a OK')
+    for n, expected in ((5,(2,2)),(7,(46,46)),(9,(3106,2530))):
+        gap_free = 0
+        rigid = 0
         for rest in permutations(range(1,n)):
             p = (0,)+rest
-            if n<9:
-                polynomials.add(jones(grid(p)))
-            if p in seen or any(abs(a-b) in (1,n-1) for a,b in edges(p)):
+            if any(abs(a-b) in (1,n-1) for a,b in edges(p)):
                 continue
-            group = orbit(p)
-            seen.update(group)
-            if any(list(exchanges(u)) for u in group):
-                continue
-            sizes.append(len(group))
-            diagram = min(map(grid,sorted(group)),key=lambda g:len(g[0]))
-            if jones(diagram) in short:
-                matched.update(group)
-        if n==7:
-            assert matched=={linear(7),cut(tuple(6-x for x in linear(7)))}
-        if n==9:
-            assert len(sizes)==186
-        assert (sum(sizes),len(matched))=={5:(2,0),7:(46,2),9:(2530,470)}[n]
-        print(f'N={n}: {len(sizes)} rigid orbits, {sum(sizes)} words, '
-              f'{len(matched)} matches, {sum(sizes)-len(matched)} exclusions against {len(short)} polynomials')
-        short.update(polynomials)
+            gap_free += 1
+            if not any(list(exchanges(u)) for u in orbit(p)):
+                rigid += 1
+        assert (gap_free, rigid) == expected
+        print(f'N={n}: gap-free={gap_free}, rigid={rigid}, loss={gap_free-rigid}')
 
 
 if __name__ == '__main__':
     insertion_counts()
     independent_census()
-    perturbations()
     layer_counts = insertion_layers()
     for folder in (Path('paper'),Path('paper/zh')):
         print(folder)
         supplement = (folder/'supplement.tex').read_text()
         main = (folder/'main.tex').read_text()
         paths(main, supplement)
-        check_gauss(supplement)
         nonincreasing(supplement, layer_counts)
         edge_tables(main, supplement)

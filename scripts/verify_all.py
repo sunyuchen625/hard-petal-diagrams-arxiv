@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check petal moves, finite reductions, family formulas and Petaluma samples."""
+"""Check petal moves, finite reductions, family formulas and Petaluma bounds."""
 
 from collections import deque
 import fractions
@@ -284,7 +284,7 @@ verify_lean_transcript(gamma, [
 ], (0,), max_bound=13)
 print("[OK] Theorem 1.1: gamma has |S0|=18, |T+(S0)|=2916, |S1_tilde|=3168, 0 X-moves, T- -> S0 (exact shift formula checked on 1980 cases), and 10-move transcript -> e_M(gamma)=4.")
 
-# ---------- 3. Theorem 1.2: Linear family L_N, displaced grid & Gauss code, L_7, L_9, alpha_{2k}, determinants & Jones ----------
+# ---------- 3. Theorem 1.2: Linear family L_N, displaced grid & Gauss code, L_7, L_9, determinants & Jones ----------
 def linear_word(N):
     return tuple((2 * j) % N for j in range(N))
 
@@ -459,43 +459,6 @@ def bfs_bounded_M(start, max_petals):
 l9_reach_11 = bfs_bounded_M(linear_word(9), 11)
 assert len(l9_reach_11) == 177 and min(len(w) for w in l9_reach_11) == 9
 print("[OK] Doubling and related words: L_9 11-petal BFS (177 canonical states, min length 9) and bounded paths to lengths 7, 9 at N=9, 13.")
-
-# alpha_{2k} -> L_{4k-7} (k=3..12) and alpha_4 -> (0)
-def alpha_even(k):
-    n = 2 * k
-    return tuple(range(0, 2 * n - 3, 2)) + (1, 2 * n - 3, 2 * n - 1) + tuple(range(3, 2 * n - 4, 2)) + (2 * n, 2 * n - 2)
-
-verify_lean_transcript(alpha_even(2), [
-    ('tPlus', 7, 5, False), ('cyc', 10), ('xMove', 6, 9), ('cyc', 10), ('tMinus',),
-    ('cyc', 5), ('xMove', 0, 6), ('cyc', 2), ('tMinus',), ('tMinus',), ('cyc', 2),
-    ('tMinus',), ('cyc', 2), ('tMinus',),
-], (0,), max_bound=11)
-
-for k in range(3, 13):
-    ak = alpha_even(k)
-    N = 4 * k + 1
-    assert is_M_rigid(ak), f"alpha_{2*k} not M-rigid"
-    diffs = {(ak[(i + 1) % N] - ak[i]) % N for i in range(N)}
-    assert diffs == {2, 3, 5, 6, 4 * k - 4, 4 * k - 1}
-    cands = []
-    for i in range(N):
-        a, b = ak[i], ak[(i + 1) % N]
-        for j in range(i + 2, N):
-            if i == 0 and j == N - 1:
-                continue
-            c1, d1 = ak[j], ak[(j + 1) % N]
-            if {c1, d1} in ({(a + 1) % N, (b - 1) % N}, {(a - 1) % N, (b + 1) % N}):
-                cands.append((i, (a, b), j, (c1, d1)))
-    assert cands == [(2 * k - 1, (1, 4 * k - 3), 4 * k, (4 * k - 2, 0))]
-    ops = [
-        ('tPlus', 4 * k - 1, 4 * k - 3, False), ('cyc', 4 * k + 2),
-        ('xMove', 4 * k - 2, 4 * k + 1), ('cyc', 4 * k + 2), ('tMinus',),
-        ('cyc', 2 * k + 1), ('xMove', 0, 4 * k - 2), ('cyc', 2 * k - 2),
-        ('tMinus',), ('tMinus',), ('cyc', 2 * k - 2), ('tMinus',),
-        ('cyc', 4 * k - 6), ('tMinus',), ('cyc', 2 * k - 4),
-    ]
-    verify_lean_transcript(ak, ops, linear_word(4 * k - 7), max_bound=N + 2)
-print("[OK] Doubling and related words: alpha_{2k} (k=2..12) M-rigidity structure and 8-move reduction to L_{4k-7} (and alpha_4 -> (0)) verified.")
 
 # Determinants & Jones polynomials of L_N and minimal 5-petal exhaustion
 def det_mat(M):
@@ -842,29 +805,5 @@ for N in range(9, 33, 2):
                  for c in range(1, k + 1))
         assert abs(sk - (2**k) / math.factorial(k)) <= 2.0 * k * k * (2**k) / (math.factorial(k) * N) + 1e-12
 print("[OK] Enumeration and probability bounds: N=7 exact (46/720, 0/720, 66/720, 8/720), a=0 example, Omega_{4k-1} band gaps, Bonferroni M<=N/2, inclusion-exclusion and pairing bounds verified.")
-
-random.seed(20261126)
-samples = 50000
-print(f"\nPetaluma Monte Carlo (samples={samples}, limit e^-2 = {math.exp(-2):.6f}):")
-print("N | P(no T^-_mod) | P(M-rigid) | P(M0-rigid) | P(A_N cap B_N)")
-for N in [7, 9, 11, 15, 21, 31, 51, 101]:
-    c_no_tm = 0
-    c_m_rig = 0
-    c_m0_rig = 0
-    for _ in range(samples):
-        arr = list(range(1, N))
-        random.shuffle(arr)
-        p = (0,) + tuple(arr)
-        if not has_T_minus_mod(p):
-            c_no_tm += 1
-            if not has_X_in_rot_orbit(p):
-                c_m_rig += 1
-        if is_M0_rigid(p):
-            c_m0_rig += 1
-    p_a = c_no_tm / samples
-    p_mr = c_m_rig / samples
-    p_m0r = c_m0_rig / samples
-    p_ab = (c_no_tm - c_m_rig) / samples
-    print(f"{N:3d} | {p_a:.5f} | {p_mr:.5f} | {p_m0r:.5f} | {p_ab:.5f}")
 
 print("\nALL CHECKS PASSED")

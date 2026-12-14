@@ -1,12 +1,9 @@
-"""Independent checks of the short-interval bound and both versions of Table S4."""
+"""Independent checks of the finite bounds and small-size exact counts in Theorem 5.1."""
 from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
 from itertools import permutations
-from math import comb, exp, factorial
-from pathlib import Path
-from random import Random
-import re
+from math import comb, exp
 
 
 @lru_cache(None)
@@ -99,26 +96,13 @@ def tally(n, words, exhaustive=False):
     total = counts['total']
     assert 0 <= counts['multiplicity']-counts['short'] <= counts['pairs']
     assert 0 <= counts['loss']-counts['short'] <= counts['long']
-    if exhaustive:
+    if exhaustive and n >= 7:
         assert single == [total//((n-2)*(n-4))]*n
         assert counts['loss']*(n-2)*(n-4)*(n-6) <= n*(n+2)*total
     print(f"{n:3d} / {total:7d}  A,R,R0,loss =",
           *(counts[k] for k in ('A','R','R0','loss')),
           f" short={counts['short']} long={counts['long']} N*loss/P(A)={n*counts['loss']/counts['A']:.6f}")
     return tuple(Fraction(counts[k], total) for k in ('A','R','R0','loss'))
-
-
-def read_table(path):
-    s = path.read_text().split(r'\label{tab:sample}')[1].split(r'\bottomrule')[0]
-    rows = {}
-    for line in s.splitlines():
-        if line[:1].isdigit():
-            size, *fields = line.rstrip('\\').split('&')
-            n = int(size.split()[0])
-            row = (n, len(size.split()) == 2)
-            assert row not in rows
-            rows[row] = tuple(Fraction(re.sub(r'[\\()]', '', f)) for f in fields)
-    return rows
 
 
 def bounds():
@@ -132,25 +116,21 @@ def bounds():
         weighted = sum(f[a//2]*(a if a % 2 else n-4-a) for a in range(4, m+1))
         raw = Fraction(n, (n-2)*(n-4))*(1 + weighted)
         bound = Fraction(n*(n+2), (n-2)*(n-4)*(n-6))
-        assert raw <= bound < Fraction(3*n, (n-2)*(n-6))
-    print('[OK] Exact rational bounds for odd N=9..1005. Tail constant 8 attained at m=6.')
+        assert raw <= bound <= Fraction(9, n)
+        assert bound < Fraction(3*n, (n-2)*(n-6))
+    print('[OK] Exact rational bounds for odd N=9..1005 (including <= 9/N). Tail constant 8 attained at m=6.')
 
 
 if __name__ == '__main__':
     bounds()
-    rows = {}
-    for n in (7, 9):
-        rows[n, True] = tally(n, ((0,)+q for q in permutations(range(1, n))), True)
-        assert rows[n, True][3] == (0 if n == 7 else Fraction(1, 70))
-    rng = Random(20261126)
-    for n in (7, 9, 11, 15, 21, 31, 51, 101):
-        def draws():
-            for _ in range(50000):
-                q = list(range(1, n))
-                rng.shuffle(q)
-                yield (0,)+tuple(q)
-        rows[n, False] = tally(n, draws())
-    root = Path(__file__).resolve().parents[1]/'paper'
-    for path in (root/'supplement.tex', root/'zh/supplement.tex'):
-        assert rows == read_table(path)
-    print(f'[OK] Both tables, 2 exact and 8 sampled rows, seed 20261126. exp(-2)={exp(-2):.7f}.')
+    for n, expected in (
+        (5, (Fraction(2, 24), Fraction(2, 24), Fraction(0, 24))),
+        (7, (Fraction(46, 720), Fraction(46, 720), Fraction(0, 720))),
+        (9, (Fraction(3106, 40320), Fraction(2530, 40320), Fraction(1, 70))),
+    ):
+        a_prob, r_prob, _, loss_prob = tally(n, ((0,)+q for q in permutations(range(1, n))), True)
+        assert (a_prob, r_prob, loss_prob) == expected
+        if n >= 9:
+            assert abs(float(a_prob) - exp(-2)) <= 75 / n
+            assert abs(float(r_prob) - exp(-2)) <= 84 / n
+    print(f'[OK] Exact small-size counts (N=5,7,9) and finite bounds verified. exp(-2)={exp(-2):.7f}.')

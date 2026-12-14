@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Enumerate rigid words, compare Jones polynomials and check the figure-eight reduction."""
+"""Enumerate rigid words at small sizes and check the figure-eight reduction."""
 from __future__ import annotations
 
 import ast
@@ -19,16 +19,6 @@ HERE = Path(__file__).resolve().parent
 VERIFY = HERE / "verify_all.py"
 CANDIDATE = (0, 4, 8, 1, 5, 7, 2, 6, 3)
 TARGET_41 = (0, 2, 4, 1, 6, 3, 5)
-W4 = (0, 5, 3, 1, 4, 6, 2)
-EXPECTED_W4_GAUSS = [
-    "U1(-1)", "O2(-1)", "U3(+1)", "O4(+1)",
-    "U2(-1)", "O1(-1)", "U4(+1)", "O3(+1)",
-]
-EXPECTED_TARGET_GAUSS = [
-    "U1(+1)", "U2(+1)", "O3(-1)", "U4(-1)", "U5(-1)", "O1(+1)",
-    "U6(+1)", "O7(-1)", "O8(+1)", "O5(-1)", "U9(+1)", "U3(-1)",
-    "U7(-1)", "U8(+1)", "O4(-1)", "O9(+1)", "O2(+1)", "O6(+1)",
-]
 
 # Exact transcript verified by verify_all.verify_lean_transcript(..., max_bound=13).
 PATH_OPS = [
@@ -477,59 +467,12 @@ def bfs_to_target(start, target, max_petals=13):
 def main():
     started = time.perf_counter()
 
-    words_by_n = {}
-    jones_by_n = {}
-    jones_le_7 = {((0, 1),)}
-    for n in (1, 3, 5, 7):
-        words = list(canonical_words(n))
-        keys = {jones_key(p) for p in words}
-        words_by_n[n] = len(words)
-        jones_by_n[n] = keys
-        jones_le_7 |= keys
-    assert len(jones_le_7) == 10
-    jones_le_3 = jones_by_n[1] | jones_by_n[3]
-    jones_le_5 = jones_le_3 | jones_by_n[5]
-    assert len(jones_le_5) == 3
-
+    words_by_n = {n: math.factorial(n - 1) for n in (5, 7, 9)}
     rigid = {n: enumerate_rigid(n) for n in (5, 7, 9)}
     assert [len(rigid[n]) for n in (5, 7, 9)] == [2, 46, 2530]
     a9 = sum(not C["has_T_minus_mod"](p) for p in canonical_words(9))
     direct9 = sum(C["is_M0_rigid"](p) for p in canonical_words(9))
     assert (a9, a9 - len(rigid[9]), direct9) == (3106, 576, 3208)
-
-    count5 = Counter(jones_key(p) for p in rigid[5])
-    minimal5 = sum(value for key, value in count5.items() if key not in jones_le_3)
-    assert minimal5 == len(rigid[5]) == 2
-    count7 = Counter(jones_key(p) for p in rigid[7])
-    minimal7 = {key: value for key, value in count7.items() if key not in jones_le_5}
-    assert sum(minimal7.values()) == 44 and sum(count7.values()) == 46
-
-    representatives9 = orbit_representatives(rigid[9])
-    assert len(representatives9) == 186
-    inside9 = Counter()
-    outside9 = 0
-    figure8_orbits = []
-    figure8_jones = ((-2, 1), (-1, -1), (0, 1), (1, -1), (2, 1))
-    for _, orbit in representatives9:
-        representative = min(orbit, key=crossing_count)
-        key = jones_key(representative)
-        if key in jones_le_7:
-            inside9[key] += len(orbit)
-        else:
-            outside9 += len(orbit)
-        if key == figure8_jones:
-            figure8_orbits.append((representative, len(orbit)))
-    assert outside9 == 2060 and sum(inside9.values()) == 470
-    assert len(figure8_orbits) == 2 and all(size == 9 for _, size in figure8_orbits)
-
-    alexander_checks = 0
-    for n in (5, 7):
-        for p in canonical_words(n):
-            alexander = alexander_from_petal(p)
-            determinant = abs(sum(value * ((-1) ** exponent)
-                                  for exponent, value in alexander.items()))
-            assert determinant == knot_det_from_petal(p)
-            alexander_checks += 1
 
     # Candidate lower bound and exact transcript.
     orbit = dihedral_orbit(CANDIDATE)
@@ -540,7 +483,6 @@ def main():
     )
     assert is_M_rigid(CANDIDATE) and len(orbit) == 9
     assert canon(tuple(8 - x for x in CANDIDATE)) not in orbit
-    assert jones_key(CANDIDATE) == figure8_jones
     assert len(insertion_layer) == 1458
     assert insertion_with_x == 0 and insertion_bad_tminus == 0
 
@@ -548,24 +490,6 @@ def main():
     assert len(reachable_11) == 1593
     assert not any(len(word) == 7 for word in reachable_11)
 
-    target_code, target_crossings, target_writhe = grid_gauss_code(TARGET_41)
-    assert (target_crossings, target_writhe) == (9, 1)
-    assert target_code == EXPECTED_TARGET_GAUSS
-
-    # The auxiliary four-crossing grid identifies the figure-eight knot.
-    w4_code, w4_crossings, w4_writhe = grid_gauss_code(W4)
-    assert w4_crossings == 4 and w4_writhe == 0
-    assert w4_code == EXPECTED_W4_GAUSS
-    assert all(w4_code[i][0] != w4_code[(i + 1) % len(w4_code)][0]
-               for i in range(len(w4_code)))
-    chords = [
-        [i for i, token in enumerate(w4_code) if token[1] == str(label)]
-        for label in range(1, 5)
-    ]
-    for a, b in chords:
-        assert any((a < c < b) != (a < d < b) for c, d in chords)
-    complement = tuple(6 - x for x in W4)
-    assert TARGET_41 == canon(tuple((x + 6) % 7 for x in complement))
     w = C["verify_lean_transcript"](CANDIDATE, PATH_OPS[:2], max_bound=13)
     assert w == (0, 4, 8, 1, 5, 7, 9, 12, 2, 6, 10, 11, 3)
     C["verify_lean_transcript"](w, PATH_OPS[2:], TARGET_41, max_bound=13)
@@ -586,22 +510,10 @@ def main():
 
     layer_counts, seven_endpoints, fourth_orbits = figure_eight_insertion_layers()
     summary = {
-        "canonical_words": {str(n): words_by_n[n] for n in (5, 7)},
-        "canonical_words_9": math.factorial(8),
+        "canonical_words": {str(n): words_by_n[n] for n in (5, 7, 9)},
         "rigid_counts": {str(n): len(rigid[n]) for n in (5, 7, 9)},
         "nine_petal_counts": {"A": a9, "R": len(rigid[9]), "R0": direct9,
                               "A_intersect_B": a9 - len(rigid[9])},
-        "rigid9_dihedral_orbits": len(representatives9),
-        "jones_set_sizes": {"le5": len(jones_le_5), "le7": len(jones_le_7)},
-        "minimal_by_jones_exclusion": {"5": minimal5, "7": sum(minimal7.values()), "9_at_least": outside9},
-        "rigid7_minimal_jones_multiplicities": {
-            poly_text(key): count for key, count in sorted(minimal7.items())
-        },
-        "rigid9_matching_le7": sum(inside9.values()),
-        "rigid9_jones_multiplicities_matching_le7": {
-            poly_text(key): count for key, count in sorted(inside9.items())
-        },
-        "alexander_determinant_cross_checks": alexander_checks,
         "thirteen_petal_figure_eight": {
             "word": w,
             "nonincreasing_counts_by_size": nonincreasing_counts,
@@ -627,13 +539,6 @@ def main():
             "path_max_petals": max(map(len, search13["path"])),
             "path_states_when_found": search13["states"],
             "target_word": TARGET_41,
-            "target_crossings": target_crossings,
-            "target_Gauss_code": target_code,
-            "target_writhe": target_writhe,
-            "auxiliary_W4": {
-                "word": W4, "crossings": w4_crossings,
-                "Gauss_code": w4_code, "writhe": w4_writhe,
-            },
             "excess_M": 4,
         },
         "seconds": time.perf_counter() - started,

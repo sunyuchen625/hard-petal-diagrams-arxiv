@@ -42,11 +42,11 @@ The lower bounds come from examining what a deletion can undo after a
 single insertion. For the unknot, every odd \(N\ge9\) admits an
 \(N\)-petal diagram that requires two extra petals to reach one petal
 and attains this bound with a single insertion. Finally, for a uniform
-cyclic word of odd length \(N\), the probability that its dihedral
-orbit admits neither a deletion nor a crossing exchange is
-\(e^{-2}(1-5/N)+O(N^{-2})\). Among all words, those whose orbit
-admits an exchange but no deletion have probability
-\(e^{-2}/N+O(N^{-2})\).
+cyclic word of odd length \(N\ge9\), the probability that its dihedral
+orbit admits neither a deletion nor a crossing exchange differs from
+\(e^{-2}\) by at most \(84/N\), while words whose orbit admits an
+exchange but no deletion have probability at most
+\(N(N+2)/((N-2)(N-4)(N-6))\).
 \end{abstract}
 \maketitle
 
@@ -467,7 +467,7 @@ the adjacent triangles in turn until \(a\) has become \(PvQ\).
 Reversing the same construction on the other boundary arc completes
 the move. Each elementary triangle move is a PL ambient isotopy
 relative to the rest of the polygonal knot~\cite[Section~2]{HassLagarias2001}.
-Section~S5 of the supplement gives the two ends for each rectangle.
+Section~S3 of the supplement gives the two ends for each rectangle.
 
 Write \(I_1=[1,N-1]\), \(I_2=[0,N-2]\) and \(J_i=[o_i,X_i]\). Use
 the larger original column first, namely \(o_2\) for \(4k+1\) and
@@ -531,7 +531,7 @@ Within each square the two segments can therefore be joined by an
 embedded arc with the prescribed end tangents. The straight spatial
 chord gives a polygonal representative of the same diagram by at most
 two elementary triangle moves, even at joins of unequal heights
-(Section~S5 of the supplement). Figure~\ref{fig:returns} shows the
+(Section~S3 of the supplement). Figure~\ref{fig:returns} shows the
 resulting projections.
 
 \begin{figure}[htbp]
@@ -605,7 +605,7 @@ strictly between \(c_{n+s}\) and \(c_{n+s+1}\) for \(A\) to cross
 \(B\). At even row \(2s+2\), \(0\le s<n-1\), the test is whether
 \(c_{n+1+s}\) lies strictly between \(c_s\) and \(c_{s+1}\).
 Substituting the two column formulas gives the crossing rows below.
-The endpoint columns for each parity are given in Section~S5 of the supplement.
+The endpoint columns for each parity are given in Section~S3 of the supplement.
 \[
 \begin{array}{c|cc}
  & N=4k+1 & N=4k+3\\ \hline
@@ -658,7 +658,7 @@ overpass or underpass thus gives the same cyclic list of visits,
 roles and signs. At \(k=1\) the first passages are \(O_1U_2O_3\)
 for \(L_5\) and \(U_1O_2U_3\) for \(L_7\).
 
-Take the chord representative in Section~S5 of the supplement and
+Take the chord representative in Section~S3 of the supplement and
 a polygonal braid closure.
 Each label gives a vertex, and successive visits, including the last
 and first, give directed edges. Match edges by the visits at their
@@ -725,8 +725,6 @@ in Theorem~\ref{thm:linear-family}. The words and their mirrors supply
 hard diagrams of both chiralities of every nontrivial two-strand torus
 knot, as asked by Vernitski~\cite[Question~7.4]{Vernitski2026Hard}.
 For \(k\ge2\) each chirality admits both first-decrease behaviors.
-A perturbation of the doubling word reduces in eight moves to
-\(L_{4k-7}\) for \(k\ge3\) (Supplement, Section~S2).
 
 \section{Hard diagrams of the unknot}\label{sec:unknot}
 We construct a word \(\Omega_N\) in which an insertion of \((6,7)\)
@@ -748,7 +746,7 @@ The first is Vernitski's \(\beta\). All three are rigid and reduce to
 \((0)\) within \(N+2\) petals. In the displayed representatives,
 insert \((6,7)\) after the first \(2,8,9\) entries for \(N=9,11,15\),
 respectively. Each reduction then uses two exchanges and, in total,
-\(5,6,8\) deletions, respectively. Sections~S1 and~S3 of the supplement give the reductions and exclude all initial exchanges.
+\(5,6,8\) deletions, respectively. Sections~S1 and~S2 of the supplement give the reductions and exclude all initial exchanges.
 
 For all other odd \(N\ge13\), the low heights in \(\Omega_N\) occur
 in the same order. Three blocks \(P,Q,R\) fill the intervening gaps.
@@ -835,7 +833,7 @@ A deletion would require a modular unit gap. Within the odd and even
 lists in~\eqref{eq:omega}, every absolute gap is even and lies between
 \(2\) and \(N-10\). At their joins and between the displayed single
 heights the gaps lie between \(2\) and \(N-2\)
-(Supplement, Section~S3). This excludes a deletion at every height cut.
+(Supplement, Section~S2). This excludes a deletion at every height cut.
 
 Write \(E_i=(p_i,p_{i+1})\) for a cyclic edge, including the edge
 at \(i=N-1\). Two disjoint edges are \emph{candidates} if, writing
@@ -865,7 +863,7 @@ One shift of \(\widehat{U}_i\) gives \(\widehat{V}_i\). The other gives \(\wideh
 when \(i<k-4\), and is absent from the edge list when \(i=k-4\). These are the two
 indexed rows in the first block of Table~\ref{tab:blockers}.
 The complete comparison by residue, including the closing edge and the
-endpoint values of \(k\), appears in Section~S3 of the supplement.
+endpoint values of \(k\), appears in Section~S2 of the supplement.
 \end{proof}
 
 \begin{table}[htbp]
@@ -928,30 +926,33 @@ without identifying its knot. How often does it occur? Choose a cyclic
 word uniformly from the \((N-1)!\) possibilities, as in the Petaluma
 model~\cite{EvenZohar2016Invariants,EvenZohar2018Distribution}.
 Let \(A_N\) be the event that no two cyclic neighbors differ by
-\(\pm1\bmod N\), and let \(B_N\) be the event that some word in the
-dihedral orbit admits an exchange. By Lemma~\ref{lem:arc}, rigidity
-has probability \(\Prob(A_N)-\Prob(A_N\cap B_N)\).
+\(\pm1\bmod N\), let \(B_N\) be the event that some word in the
+dihedral orbit admits an exchange, and let \(R_N=A_N\setminus B_N\)
+be the event of rigidity. By Lemma~\ref{lem:arc},
+\(\Prob(R_N)=\Prob(A_N)-\Prob(A_N\cap B_N)\).
 
 The traversal order and the increasing order of the heights, both
-taken cyclically, have no common edge precisely on \(A_N\). By
-Tauraso's circular dinner-table estimate
-\cite[Section~1 and Proposition~1]{Tauraso2006Dinner},
-\[
- \Prob(A_N)=a_{N,0}/N!=e^{-2}(1-4/N)+O(N^{-2}).
-\]
+taken cyclically, have no common edge precisely on \(A_N\). For this
+gap-avoidance event alone, Tauraso~\cite[Section~1 and
+Proposition~1]{Tauraso2006Dinner} gives the expansion
+\(\Prob(A_N)=e^{-2}(1-4/N)+O(N^{-2})\). The following theorem gives
+explicit finite bounds for \(\Prob(A_N\cap B_N)\), \(\Prob(A_N)\) and
+\(\Prob(R_N)\), establishing the limit \(e^{-2}\) with rate
+\(O(N^{-1})\) directly.
 
 \begin{theorem}\label{thm:petaluma}
-For odd \(N\ge9\),
+For every odd \(N\ge9\),
 \[
- \Prob(A_N\cap B_N)\le\frac{N(N+2)}{(N-2)(N-4)(N-6)}.
+ \Prob(A_N\cap B_N)\le\frac{N(N+2)}{(N-2)(N-4)(N-6)}
 \]
-As \(N\) tends to infinity through odd values,
+and
 \[
- \Prob(A_N\cap B_N)=e^{-2}/N+O(N^{-2}).
+ \bigl|\Prob(A_N)-e^{-2}\bigr|\le\frac{75}{N},\qquad
+ \bigl|\Prob(R_N)-e^{-2}\bigr|\le\frac{84}{N}.
 \]
-The probability of rigidity is \(e^{-2}(1-5/N)+O(N^{-2})\).
-The chosen word itself admits neither deletion nor exchange with
-probability \(e^{-2}(1-3/N)+O(N^{-2})\).
+In particular, \(\Prob(A_N\cap B_N)=O(N^{-1})\) and
+\(\Prob(R_N)=e^{-2}+O(N^{-1})\) as \(N\) tends to infinity through
+odd values.
 \end{theorem}
 
 \begin{proof}
@@ -1020,59 +1021,89 @@ The sum is empty for \(m=2,3\). For \(m\ge4\), the ratio
  \end{aligned}
 \]
 Indeed, the last inequality reduces to \(5(m-6)(m-7)\ge0\).
-This proves the bound and gives \(O(N^{-2})\) for the contribution
-from \(a\ge4\).
+This proves the first inequality.
 
-Condition on \(E_x\) and the position of \(x+2\). The ordered choice
-of two pairs is uniform. Only \(O(n)\) of the \(n(n-1)\) choices
-place the pairs next to each other or a pair next to the basepoint.
-In all other cases there is no unit gap among adjacent fixed
-entries. Fix the five entries in such a case and
-delete them from both circles, closing the gaps. The remaining
-permutation is uniform. Each of at most six edges between fixed and
-free positions had probability \(O(N^{-1})\) of a unit gap.
-Closing the circles creates at most three position edges and just
-one height edge, since the five heights are consecutive. Each new
-edge has probability \(2/(N-6)\) of occurring in the other circle.
-Thus the two avoidance events differ with probability \(O(N^{-1})\).
-Tauraso's estimate at \(N-5\) gives
-\(\Prob(A_N\mid E_x)=e^{-2}+O(N^{-1})\), uniformly in \(x\).
-
-Two distinct starts require four distinct undirected edges, of
-circular lengths two and four. If they occur, they form disjoint
-paths. Contracting the paths gives probability at most
-\(16(N-5)!/(N-1)!\), allowing both directions on each path.
-The sum over pairs of starts is \(O(N^{-2})\). Hence
+For the second inequality, if \(9\le N<64\) then both \(\Prob(A_N)\)
+and \(e^{-2}\) lie in \([0,1]\), so
+\(|\Prob(A_N)-e^{-2}|\le 1<75/N\). Assume now that \(N\ge64\), put
+\(r=\lceil\log_2 N\rceil\ge6\), and set \(K=2r\); then \(3K\le N\)
+and \(N\le 2^r\). For each \(i\in\Z/N\Z\) and \(\sigma\in\{+1,-1\}\),
+let \(E_{i,\sigma}\) be the event that a uniform linear permutation
+\(p\) satisfies \(p(i+1)\equiv p(i)+\sigma\pmod N\), and set
 \[
- \Prob(A_N\cap B_N)=\sum_x\Prob(A_N\cap E_x)+O(N^{-2})
- =e^{-2}/N+O(N^{-2}).
+ S_k=\sum_{|T|=k}\Prob\!\Bigl(\bigcap_{e\in T}E_e\Bigr).
 \]
-Subtracting from \(\Prob(A_N)\) gives the rigidity estimate.
+Let \(1\le k<N\) and let \(T\) be a \(k\)-set of events \(E_{i,\sigma}\)
+at distinct positions \(i\). Fixing \(p(i)\in\Z/N\Z\) (\(N\) choices)
+for one edge \((i,\sigma)\in T\), deleting \(i+1\) from the position
+circle and \(p(i)+\sigma\) from the height circle, and recording the
+induced permutation of size \(N-1\) with the image of \(i\) pinned
+gives an injection into the height-rotation-invariant solution set of
+the remaining \(k-1\) constraints on \(\Z/(N-1)\Z\), and a bijection
+whenever the \(k\) positions are pairwise nonadjacent modulo \(N\).
+By induction on \(k\),
+\[
+ \Bigl|\bigcap_{e\in T}E_e\Bigr|\le N(N-1-k)!,
+\]
+with equality whenever the \(k\) positions form an independent set on
+the \(N\)-cycle.
 
-Finally \(\Prob(B_N)=O(N^{-1})\). Indeed, without the restriction
-\(A_N\), restore the term \((N-3)f(1)=(N-3)/(N-6)\) in parentheses
-above. For \(a=0\) each \(x\) requires two disjoint adjacencies,
-of probability \(4/((N-1)(N-2))\).
-Of the \(N\) height cuts at most two destroy a given exchange,
-by splitting one of its two height blocks. Interchanging the blocks
-just interchanges the intervals. By rotation invariance, the probability of \(B_N\)
-with no direct exchange is at most \(2\Prob(B_N)/N=O(N^{-2})\).
-A deletion can be missed only if the sole modular unit pair is
-\(\{0,N-1\}\). Its joint probability with \(B_N\) is at most
-\(\Prob(B_N)/N\), since at most one cut works.
-The specified pair occurs with probability
-\(2/(N-1)\). Conditional on it, deleting the pair and closing both
-circles as above gives probability \(e^{-2}+O(N^{-1})\) of no
-further unit pair. This adds \(2e^{-2}/N+O(N^{-2})\) to the rigidity
-probability, as claimed.
+Summing over the \(2^k\binom{N}{k}\) choices of \(k\) distinct
+positions and signs yields
+\[
+ S_k\le\frac{2^k\binom{N}{k}\,N(N-1-k)!}{N!}
+ =\frac{2^k}{k!}\cdot\frac{N}{N-k}.
+\]
+Conversely, for \(3k\le N\), choosing \(k\) pairwise nonadjacent
+positions greedily forbids at most three vertices per step, giving at
+least \(\frac{1}{k!}\prod_{j=0}^{k-1}(N-3j)\) independent
+\(k\)-sets. Since \(N!\le N^k\cdot N(N-1-k)!\),
+\[
+ S_k\ge\frac{2^k}{k!}\prod_{j=0}^{k-1}\Bigl(1-\frac{3j}{N}\Bigr)
+ \ge\frac{2^k}{k!}\Bigl(1-\frac{3k^2}{2N}\Bigr).
+\]
+For \(1\le k\le K\) we have \(3k\le N\), so
+\(\frac{N}{N-k}-1=\frac{k}{N-k}\le\frac{3k}{2N}\le\frac{3k^2}{2N}\),
+and hence
+\[
+ \Bigl|S_k-\frac{2^k}{k!}\Bigr|\le\frac{3}{2N}\cdot\frac{k^2 2^k}{k!}.
+\]
+Because \(8^r\le(2r)!\) for all \(r\ge6\), we have
+\(2^K/K!\le 2^{2r}/8^r=2^{-r}\le 1/N\) and thus
+\(S_K\le\frac{3}{2}\cdot\frac{2^K}{K!}\le\frac{3}{2N}\). Since \(K\)
+is even, the Bonferroni inequalities give
+\[
+ \sum_{k=0}^{K-1}(-1)^k S_k\le\Prob(A_N)\le\sum_{k=0}^{K}(-1)^k S_k,
+\]
+so \(\bigl|\Prob(A_N)-\sum_{k=0}^K(-1)^k S_k\bigr|\le S_K\le\frac{3}{2N}\).
+Moreover, \(\sum_{k=0}^K k^2 2^k/k!<6e^2<48\) and the alternating
+Taylor remainder for \(e^{-2}\) satisfies
+\(\bigl|e^{-2}-\sum_{k=0}^K(-2)^k/k!\bigr|\le 2^K/K!\le 1/N\) for
+\(K\ge4\). The triangle inequality therefore yields
+\[
+ \bigl|\Prob(A_N)-e^{-2}\bigr|
+ \le\frac{3}{2N}+\frac{3}{2N}\cdot 48+\frac{1}{N}
+ =\frac{149}{2N}<\frac{75}{N}.
+\]
+
+Finally, for odd \(N\ge9\) the identity
+\[
+\begin{aligned}
+ 9(N-2)(N-4)(N-6)-N^2(N+2)
+ &=8(N-9)^3+106(N-9)^2\\
+ &\qquad+360(N-9)+54>0
+\end{aligned}
+\]
+gives \(\Prob(A_N\cap B_N)\le 9/N\). Since
+\(\Prob(R_N)=\Prob(A_N)-\Prob(A_N\cap B_N)\), the triangle inequality
+gives \(|\Prob(R_N)-e^{-2}|\le 75/N+9/N=84/N\).
 \end{proof}
 
-At nine petals, \(3{,}106\) of the \(8!\) cyclic words have no
-modular unit gap and \(2{,}530\) are rigid. Thus
-\(\Prob(A_9\cap B_9)=576/8!=1/70\). A rigid diagram is hard precisely when it is nonminimal. For
-example, precisely two of the 46 rigid seven-petal words are hard,
-\(L_7\) and its mirror. The other 44 have Jones polynomials absent
-at all smaller sizes (Supplement, Section~S4).
+At five, seven and nine petals, the numbers of rigid cyclic words are
+\(2\) of \(4!\), \(46\) of \(6!\) and \(2{,}530\) of \(8!\),
+respectively. At nine petals, \(3{,}106\) cyclic words lie in \(A_9\),
+so \(\Prob(A_9\cap B_9)=576/8!=1/70\). A rigid diagram is hard precisely
+when it is nonminimal.
 
 What proportion of petal diagrams are hard, either among all words or
 among unknot words~\cite[Question~7.3]{Vernitski2026Hard}? For the
@@ -1093,15 +1124,19 @@ the proofs and wrote the Lean and Python code. Cheng Chen wrote the first
 draft and prepared the figures. Both authors revised the manuscript.
 
 \paragraph{Data and code availability.} The supplement gives explicit
-reductions, the exchange-pair lists and the finite counts used in the
-proofs. The repository contains the Lean proofs for word moves and bounded
-paths in \texttt{lean/HardPetal}. In \texttt{lean/HardPetalProofs} it
-gives the relative PL isotopy of Lemma~\ref{lem:return-disks}, the isotopy
-of embeddings at the rounded joins, the signed crossing data and their
-cyclic orders, and the finite probability bound in
-Theorem~\ref{thm:petaluma}. The extension over the faces and into
-\(S^3\) is proved in Lemma~\ref{lem:closed-braid}. The Python programs
-reproduce the finite enumerations. The project repository is
+reductions, the exchange-pair lists and the local geometry used in the
+proofs. The Lean~4 files in \texttt{lean/HardPetal} formalize word moves,
+bounded reductions, insertion-layer counts, and the rigidity and
+reductions of the doubling and unknot families;
+\texttt{lean/HardPetalProofs} formalizes the relative PL isotopy of
+Lemma~\ref{lem:return-disks}, the polygonal chord moves and rounded-join
+isotopy, the signed crossing data and cyclic orders of
+Lemma~\ref{lem:closed-braid}, the exact small-size rigidity counts and
+the full proof of Theorem~\ref{thm:petaluma} on cyclic words. Only the
+standard two- and three-dimensional PL extension in
+Lemma~\ref{lem:closed-braid} and the cited external results lie outside
+Lean. The Python programs independently cross-check the enumerations and
+figures. The project repository is
 \url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv}.
 
 \paragraph{Use of artificial intelligence.} The authors used GPT~6.2 Astra

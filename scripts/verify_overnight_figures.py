@@ -175,4 +175,4 @@ if __name__=='__main__':
         assert ('AD_1&'+'&'.join(q)) in supp and ('BD_2&'+'&'.join(b)) in supp
         assert r'\(x_1,x_2,x_3\)' in supp and r'\(3,4,5\)' in supp
     assert versions[0]==versions[1]
-    print('Both editions use identical coordinates and agree with S5.')
+    print('Both editions use identical coordinates and agree with S3.')
