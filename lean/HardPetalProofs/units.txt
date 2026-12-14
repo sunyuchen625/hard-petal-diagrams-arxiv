@@ -15,6 +15,7 @@ JoinImage
 LocalSupport
 TerminalJoins
 Regularized
+PolygonalChord
 RealCrossings
 VisitOrder
 GlobalTrack
@@ -23,6 +24,8 @@ ProbabilityBound
 SharpProbability
 ExchangeCount
 Petaluma
+CircularGap
+PetalumaBridge
 FourMoves
 DescentPath
 FourBounded

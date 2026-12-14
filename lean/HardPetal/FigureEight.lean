@@ -300,5 +300,26 @@ theorem insertion_excess_chain : HasExcess 7 f 4 ∧ HasExcess 7 f₁ 2 ∧ HasE
   have next : Insertions f₁ 1 start := Insertions.refl.snoc second_insertion
   exact ⟨hf, h₁, next.excess h₁⟩
 
+/-- The second nine-petal figure-eight word `v`, reducing to `target` within 9 petals (excess 0). -/
+def v : Word := [0, 7, 3, 5, 1, 6, 8, 2, 4]
+
+theorem v_reduces : ReachableBounded 9 v target :=
+  (ReachableNonincreasing.of_transcript [.cyc 6, .xMove 0 6, .cyc 8, .tMinus, .cyc 6]
+    (by decide)).bounded (by decide)
+
+theorem v_excess_zero : HasExcess 7 v 0 := by
+  intro B
+  exact ⟨fun ⟨_, _, path⟩ => path.head_le, fun hB => ⟨target, rfl, v_reduces.mono hB⟩⟩
+
+/-- Deleting a mixed inserted/old pair across the cyclic position cut on `L_5`. -/
+theorem L5_cyclic_cut_deletion :
+    let L5 : Word := [0, 2, 4, 1, 3]
+    let ins := tPlusAt L5 0 0 false
+    let shifted := rotPos 2 (ins.map fun x => (x + 6) % 7)
+    ins = [0, 1, 2, 4, 6, 3, 5] ∧
+    shifted = [1, 3, 5, 2, 4, 6, 0] ∧
+    TMinusAtHead (rotPos 6 shifted) (rotPos 3 L5) :=
+  ⟨rfl, rfl, ⟨0, 1, [3, 5, 2, 4, 6], rfl, Or.inl rfl, rfl⟩⟩
+
 end FigureEight
 end HardPetal

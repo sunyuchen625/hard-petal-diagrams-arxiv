@@ -56,6 +56,13 @@ JoinImage
 LocalSupport
 TerminalJoins
 Regularized
+PolygonalChord
+'PetalProjection.triangleMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.terminal_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.polygonalChordReplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.manuscriptChordReplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.chordToRounding_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.chordToRounding_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
 RealCrossings
 VisitOrder
 GlobalTrack
@@ -89,6 +96,18 @@ Petaluma
 'PetalProbability.loss_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 '_private.Petaluma.0.PetalProbability.prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PetalProbability.exchangeLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+CircularGap
+'CircularGap.bonf_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularGap.bonf_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularGap.gapFree_prob_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularGap.rigid_prob_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+PetalumaBridge
+'PetalumaBridge.toWord_isPetalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalumaBridge.rigid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalumaBridge.card_cyclicCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalumaBridge.cyclic_exchangeLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalumaBridge.cyclic_gapFree_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalumaBridge.cyclic_rigid_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
 FourMoves
 DescentPath
 FourBounded

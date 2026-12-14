@@ -6,6 +6,7 @@ import HardPetal.GammaSuperRigid
 import HardPetal.UnknotSpectrum
 import HardPetal.OmegaSpectrum
 import HardPetal.FigureEightCounts
+import HardPetal.InsertionCounts
 
 #print axioms HardPetal.closed_set_unreachable
 #print axioms HardPetal.rigid_orbit_locks
@@ -49,12 +50,6 @@ import HardPetal.FigureEightCounts
 #print axioms HardPetal.Omega.minus_one_insertion
 #print axioms HardPetal.Omega.requires_insertion
 #print axioms HardPetal.Omega.min_insertions
-#print axioms HardPetal.alpha4_excess_two
-#print axioms HardPetal.alpha6_hard_trefoil
-#print axioms HardPetal.alpha8_reduces_to_7petal
-#print axioms HardPetal.alpha8_excess_two
-#print axioms HardPetal.alpha10_reduces_to_9petal
-#print axioms HardPetal.alpha10_excess_two
 #print axioms HardPetal.gamma_excess_four
 #print axioms HardPetal.gamma13_nonincreasing
 #print axioms HardPetal.gamma13_zero_insertions
@@ -96,3 +91,8 @@ import HardPetal.FigureEightCounts
 #print axioms HardPetal.FigureEight.target_to_new_rep
 #print axioms HardPetal.FigureEight.f_requires_three
 #print axioms HardPetal.FigureEight.min_insertions_chain
+#print axioms HardPetal.FigureEight.v_reduces
+#print axioms HardPetal.FigureEight.v_excess_zero
+#print axioms HardPetal.FigureEight.L5_cyclic_cut_deletion
+#print axioms HardPetal.InsertionCounts.f_counts
+#print axioms HardPetal.InsertionCounts.gamma_counts
