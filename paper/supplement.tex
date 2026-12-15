@@ -156,18 +156,18 @@ Orbit & Representative & Size & Exchange & Deletion\\
 \end{tabular}
 \end{table}
 
-To verify a row, generate all height rotations of its representative
-and of its simultaneous reflection, reading each result from zero.
-For each distinct word, try every cyclic neighbor pair of ordinary
-difference one for deletion. For each basepoint, pair the remaining
-entries and apply the exchange test above. Replace each output by
-the least word in its own orbit and collect the labels separately
-for the two moves. The starting word \(w\) belongs to \(A\).
-From \(A\) one reaches \(B,C,D\), then \(E,F,G\) by the indicated
-deletions. Thus the table is closed and all seven rows are reachable.
-The three levels contain \(3\cdot26=78\), \(3\cdot22=66\) and \(9\)
-cyclic words. The shortest have nine petals, so no nonincreasing
-path reaches a seven-petal figure-eight diagram.
+To verify each row, generate all height rotations of its representative
+and of its simultaneous reflection, reading each result from zero. For
+every distinct word, test each cyclic neighbor pair of ordinary
+difference one for deletion, and for each basepoint pair the remaining
+entries and apply the exchange test above; replacing each output by the
+lexicographically least word in its orbit gives the destination labels
+for the two move types. The starting word \(w\) lies in \(A\), from
+which exchanges and deletions reach \(B,C,D\) and then \(E,F,G\), so the
+table is closed and every row is reachable. The three levels contain
+\(3\cdot26=78\), \(3\cdot22=66\), and \(9\) cyclic words; because the
+shortest have nine petals, no nonincreasing path reaches a seven-petal
+figure-eight diagram.
 
 \subsection*{Paths with a prescribed number of insertions}
 Let \(C(S)\) be the set of cyclic words reachable
@@ -340,12 +340,13 @@ k&3&4&5&6&7\\ \hline
 (2k+14,2k+15)\bmod N&(7,8)&(5,6)&(3,4)&(1,2)&(28,0).
 \end{array}
 \]
-At \(k=3\) neither shift of \((8,12)\), namely \(\{9,11\},\{7,0\}\),
-occurs. The same holds for \((12,9)\), with shifts
-\(\{0,8\},\{11,10\}\). At \(k=4\) only \((8,14)\) has a repeated
-sum, and neither \(\{9,13\}\) nor \(\{7,15\}\) occurs.
-The remaining three columns have no collision. For \(k\ge8\)
-the two sums are distinct and strictly between \(2k+6\) and \(N\).
+At \(k=3\), neither shift of \((8,12)\) (namely \(\{9,11\}\) and
+\(\{7,0\}\)) nor either shift of \((12,9)\) (namely \(\{0,8\}\) and
+\(\{11,10\}\)) appears in the edge list. At \(k=4\), only \((8,14)\)
+shares a residue with another edge, and neither \(\{9,13\}\) nor
+\(\{7,15\}\) occurs. The remaining three columns have no residue
+collisions, and for \(k\ge8\) the two sums are distinct and lie strictly
+between \(2k+6\) and \(N\).
 
 Of the remaining edges, those of sum \(5\) have two even heights.
 Their shifts have two odd heights except for \(\{5,0\}\) from
@@ -417,11 +418,10 @@ N&(u,v)&(a,b)&(s,\ell)&t&E_t\\ \hline
 15&(4,10)&(3,7)&(6,4)&6&(6,14)
 \end{array}
 \]
-In each row exactly one endpoint of \(E_t\) belongs to the open
-interval from \(a+1\) to \(b\) in increasing height order. Thus
-every candidate fails the exchange rule. The three displayed words
-in the article also have no cyclic height gap of \(\pm1\bmod N\);
-this proves rigidity in the exceptional cases.
+In each row, exactly one endpoint of \(E_t\) lies in the open interval
+from \(a+1\) to \(b\) in increasing height order, ruling out every
+candidate pair. Because none of the three exceptional words has a cyclic
+height gap of \(\pm1\bmod N\), all three are rigid.
 
 \section{The projection of the doubling grid}
 \subsection*{The rectangles of Lemma 3.1}
@@ -531,14 +531,13 @@ For positive interpolation time the \(\ell\)-coordinate is strictly
 increasing, as a convex combination of a nondecreasing function
 and a strictly increasing one with positive weight. At time zero,
 any constant interval of the old projection parametrizes the
-nondegenerate vertical connector injectively. Both tips stay fixed,
-and the interior of the interpolating arc stays in the open
-\(\delta\)-square. These finitely many replacements agree with the
-fixed knot at the tips. Pasting gives an isotopy of the knot. The
-planar arcs fit with nonzero matching tangents after constant-speed
-reparametrization of the straight parts. Every transverse crossing
-of the straight edges lies at a lattice point outside all these
-squares, so its two heights and its sign are preserved.
+nondegenerate vertical connector injectively. Both tips stay fixed while the interior of the interpolating arc remains
+in the open \(\delta\)-square, so pasting these finitely many local
+replacements with the fixed knot yields an isotopy of embeddings. After
+constant-speed reparametrization of the straight segments, the planar
+arcs meet with matching nonzero tangents. Because every transverse
+crossing of the straight edges occurs at a lattice point outside all
+\(\delta\)-squares, its two heights and crossing sign remain unchanged.
 
 \subsection*{Columns at a crossing}
 Return to the original row coordinate \(y=Y/4\). For each grid row let $(L,V,R)$ denote the column at the start of the horizontal,
