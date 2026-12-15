@@ -333,4 +333,23 @@ theorem min_insertions_chain :
   have h := f_requires_three hq (.insert (B := 13) (by decide) (.refl f) first_step path)
   omega
 
+private def rotHIter : Nat → Word → Word
+  | 0, p => p
+  | k + 1, p => rotHeight (rotHIter k p)
+
+def namedEndpoints : List Word :=
+  (List.range 7).map fun j => fromZero (rotHIter j target)
+
+/-- Exact Supplement S1 indexing of the seven-petal endpoints `q_0, …, q_6`:
+    each `q_j` is the zero-initial representative of `R^j q`, all seven are distinct,
+    they match `sevenEndpoints` as a set, and `fromZero (symWord target) = q_6`. -/
+theorem sevenEndpoints_named_list :
+    namedEndpoints =
+      [[0,2,4,1,6,3,5], [0,4,6,1,3,5,2], [0,2,4,6,3,1,5], [0,4,2,6,1,3,5],
+       [0,2,4,6,1,5,3], [0,2,6,4,1,3,5], [0,5,2,4,6,1,3]] ∧
+    namedEndpoints.Nodup ∧
+    namedEndpoints.Perm sevenEndpoints ∧
+    fromZero (symWord target) = namedEndpoints[6]! := by
+  decide
+
 end HardPetal.FigureEight

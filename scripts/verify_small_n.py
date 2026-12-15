@@ -7,7 +7,6 @@ from collections import Counter, deque
 import itertools
 import json
 import math
-from fractions import Fraction
 from pathlib import Path
 import platform
 import time
@@ -37,8 +36,7 @@ def load_core():
     names = {
         "canon", "dihedral_orbit", "has_T_minus_mod", "has_X_in_rot_orbit",
         "T_plus_all_raw", "T_minus_all_raw", "X_moves_single", "X_moves_single_fast",
-        "is_M_rigid", "is_M0_rigid", "jones_from_petal", "knot_det_from_petal", "det_mat",
-        "verify_lean_transcript",
+        "is_M_rigid", "is_M0_rigid", "verify_lean_transcript",
     }
     tree = ast.parse(VERIFY.read_text(encoding="utf-8"), filename=str(VERIFY))
     body = [
@@ -48,7 +46,6 @@ def load_core():
     ns = {
         "itertools": itertools,
         "math": math,
-        "fractions": __import__("fractions"),
     }
     exec(compile(ast.Module(body=body, type_ignores=[]), str(VERIFY), "exec"), ns)
     return ns
@@ -61,137 +58,9 @@ T_plus_all_raw = C["T_plus_all_raw"]
 T_minus_all_raw = C["T_minus_all_raw"]
 X_moves_single_fast = C["X_moves_single_fast"]
 is_M_rigid = C["is_M_rigid"]
-jones_from_petal = C["jones_from_petal"]
-knot_det_from_petal = C["knot_det_from_petal"]
 
 
-# ---------- Laurent polynomials and the winding-matrix Alexander formula ----------
-
-def clean(poly):
-    return {k: v for k, v in poly.items() if v}
-
-
-def padd(a, b):
-    out = dict(a)
-    for k, v in b.items():
-        out[k] = out.get(k, 0) + v
-    return clean(out)
-
-
-def pneg(a):
-    return {k: -v for k, v in a.items()}
-
-
-def psub(a, b):
-    return padd(a, pneg(b))
-
-
-def pmul(a, b):
-    out = {}
-    for i, x in a.items():
-        for j, y in b.items():
-            out[i + j] = out.get(i + j, 0) + x * y
-    return clean(out)
-
-
-def pscale(a, c):
-    return clean({k: c * v for k, v in a.items()})
-
-
-def pdiv_exact(a, b):
-    """Exact division in Z[t,t^-1]."""
-    a, b = clean(a), clean(b)
-    if not b:
-        raise ZeroDivisionError
-    out = {}
-    while a:
-        ea, ca = max(a), a[max(a)]
-        eb, cb = max(b), b[max(b)]
-        if ca % cb:
-            raise ValueError(f"non-exact coefficient division {ca}/{cb}")
-        exponent, coefficient = ea - eb, ca // cb
-        out[exponent] = out.get(exponent, 0) + coefficient
-        a = psub(a, {exponent + k: coefficient * v for k, v in b.items()})
-    return clean(out)
-
-
-def pdet_bareiss(matrix):
-    n = len(matrix)
-    if n == 0:
-        return {0: 1}
-    a = [[dict(entry) for entry in row] for row in matrix]
-    sign, previous = 1, {0: 1}
-    for k in range(n - 1):
-        pivot_row = next((i for i in range(k, n) if a[i][k]), None)
-        if pivot_row is None:
-            return {}
-        if pivot_row != k:
-            a[k], a[pivot_row] = a[pivot_row], a[k]
-            sign = -sign
-        pivot = a[k][k]
-        for i in range(k + 1, n):
-            for j in range(k + 1, n):
-                numerator = psub(pmul(a[i][j], pivot), pmul(a[i][k], a[k][j]))
-                a[i][j] = pdiv_exact(numerator, previous)
-            a[i][k] = {}
-        previous = pivot
-    return pscale(a[n - 1][n - 1], sign)
-
-
-def winding_matrix(p):
-    n = len(p)
-    columns = [(j * ((n - 1) // 2 + 1)) % n for j in range(n)]
-    verticals = []
-    for j in range(n):
-        y1, y2 = p[j], p[(j + 1) % n]
-        verticals.append((columns[j], y1, y2, 1 if y2 > y1 else -1))
-    matrix = []
-    for y in range(n):
-        row = []
-        yy = y + 0.5
-        for x in range(n):
-            xx = x + 0.5
-            winding = sum(
-                sign for column, y1, y2, sign in verticals
-                if column > xx and min(y1, y2) < yy < max(y1, y2)
-            )
-            row.append({winding: 1})
-        matrix.append(row)
-    return matrix
-
-
-def normalize_alexander(poly):
-    poly = clean(poly)
-    if not poly:
-        return poly
-    lead = poly[max(poly)]
-    poly = {k: Fraction(v, lead) for k, v in poly.items()}
-    denominator = 1
-    for value in poly.values():
-        denominator = math.lcm(denominator, value.denominator)
-    poly = {k: int(value * denominator) for k, value in poly.items()}
-    divisor = 0
-    for value in poly.values():
-        divisor = math.gcd(divisor, abs(value))
-    poly = {k: value // divisor for k, value in poly.items()}
-    low, high = min(poly), max(poly)
-    if (low + high) % 2 == 0:
-        shift = (low + high) // 2
-        poly = {k - shift: value for k, value in poly.items()}
-    if sum(poly.values()) < 0:
-        poly = pneg(poly)
-    return poly
-
-
-def alexander_from_petal(p):
-    """det(t^w)/(1-t)^(N-1), normalized symmetrically with Delta(1)=1."""
-    poly = pdet_bareiss(winding_matrix(p))
-    for _ in range(len(p) - 1):
-        poly = pdiv_exact(poly, {0: 1, 1: -1})
-    return normalize_alexander(poly)
-
-
-# ---------- Enumeration and invariants ----------
+# ---------- Enumeration ----------
 
 def canonical_words(n):
     for permutation in itertools.permutations(range(1, n)):
@@ -200,109 +69,6 @@ def canonical_words(n):
 
 def enumerate_rigid(n):
     return [p for p in canonical_words(n) if is_M_rigid(p)]
-
-
-def jones_key(p):
-    return tuple(sorted(jones_from_petal(p).items()))
-
-
-def poly_text(poly):
-    if isinstance(poly, tuple):
-        poly = dict(poly)
-    if not poly:
-        return "1"
-    return " + ".join(f"{v}*t^{k}" for k, v in sorted(poly.items()))
-
-
-def crossing_count(p):
-    n = len(p)
-    columns = [(j * ((n - 1) // 2 + 1)) % n for j in range(n)]
-    total = 0
-    for j in range(n):
-        c1, c2 = columns[j], columns[(j + 1) % n]
-        row = p[(j + 1) % n]
-        for column in range(min(c1, c2) + 1, max(c1, c2)):
-            m = columns.index(column)
-            if min(p[m], p[(m + 1) % n]) < row < max(p[m], p[(m + 1) % n]):
-                total += 1
-    return total
-
-
-def grid_gauss_code(p):
-    """Return the signed Gauss code in actual traversal order.
-
-    Segments are stored in knot order: V_0,H_1,V_1,H_2,...,V_{N-1},H_N.
-    Events are sorted by (segment index, distance along segment), then crossing
-    labels are assigned at first encounter.
-    """
-    n = len(p)
-    columns = [(j * ((n - 1) // 2 + 1)) % n for j in range(n)]
-    segments = []
-    for j in range(n):
-        y1, y2 = p[j], p[(j + 1) % n]
-        segments.append(((columns[j], y1), (columns[j], y2), 1, f"V{j}"))
-        segments.append(((columns[j], y2), (columns[(j + 1) % n], y2), 0, f"H{j+1}"))
-
-    events = []
-    crossing_id = 0
-    for a in range(len(segments)):
-        p1, p2, za, _ = segments[a]
-        for b in range(a + 1, len(segments)):
-            q1, q2, zb, _ = segments[b]
-            if za == zb:
-                continue
-            point = None
-            if p1[0] == p2[0] and q1[1] == q2[1]:
-                x, y = p1[0], q1[1]
-                if (min(p1[1], p2[1]) < y < max(p1[1], p2[1])
-                        and min(q1[0], q2[0]) < x < max(q1[0], q2[0])):
-                    point = (x, y)
-            elif p1[1] == p2[1] and q1[0] == q2[0]:
-                x, y = q1[0], p1[1]
-                if (min(q1[1], q2[1]) < y < max(q1[1], q2[1])
-                        and min(p1[0], p2[0]) < x < max(p1[0], p2[0])):
-                    point = (x, y)
-            if point is None:
-                continue
-
-            over, under = (a, b) if za > zb else (b, a)
-            x, y = point
-            over_tangent = (
-                segments[over][1][0] - segments[over][0][0],
-                segments[over][1][1] - segments[over][0][1],
-            )
-            under_tangent = (
-                segments[under][1][0] - segments[under][0][0],
-                segments[under][1][1] - segments[under][0][1],
-            )
-            determinant = (over_tangent[0] * under_tangent[1]
-                           - over_tangent[1] * under_tangent[0])
-            sign = 1 if determinant > 0 else -1
-            over_distance = (abs(x - segments[over][0][0])
-                             + abs(y - segments[over][0][1]))
-            under_distance = (abs(x - segments[under][0][0])
-                              + abs(y - segments[under][0][1]))
-            events.append((over, over_distance, crossing_id, "O", sign))
-            events.append((under, under_distance, crossing_id, "U", sign))
-            crossing_id += 1
-
-    events.sort(key=lambda event: (event[0], event[1]))
-    labels = {}
-    roles = {}
-    signs = {}
-    code = []
-    for _, _, crossing, role, sign in events:
-        if crossing not in labels:
-            labels[crossing] = len(labels) + 1
-        label = labels[crossing]
-        roles.setdefault(label, []).append(role)
-        signs[label] = sign
-        code.append(f"{role}{label}({sign:+d})")
-
-    assert len(labels) == crossing_id
-    assert all(len(value) == 2 and sorted(value) == ["O", "U"]
-               for value in roles.values())
-    return code, crossing_id, sum(signs.values())
 
 
 def orbit_representatives(words):

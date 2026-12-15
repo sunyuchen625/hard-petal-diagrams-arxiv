@@ -7,6 +7,8 @@ import HardPetal.UnknotSpectrum
 import HardPetal.OmegaSpectrum
 import HardPetal.FigureEightCounts
 import HardPetal.InsertionCounts
+import HardPetal.Mirror
+import HardPetal.Lemma21
 
 #print axioms HardPetal.closed_set_unreachable
 #print axioms HardPetal.rigid_orbit_locks
@@ -96,3 +98,15 @@ import HardPetal.InsertionCounts
 #print axioms HardPetal.FigureEight.L5_cyclic_cut_deletion
 #print axioms HardPetal.InsertionCounts.f_counts
 #print axioms HardPetal.InsertionCounts.gamma_counts
+#print axioms HardPetal.compWord_reachableBounded_iff
+#print axioms HardPetal.compWord_hasLeastPeak
+#print axioms HardPetal.compWord_hasExcess
+#print axioms HardPetal.mirror_linearWord_hard_all
+#print axioms HardPetal.Omega.orbit_admits_deletion_iff
+#print axioms HardPetal.Omega.onFullEvenArc_of_onEvenArc
+#print axioms HardPetal.Omega.paired_of_fullEvenArc
+#print axioms HardPetal.Omega.basepoint_not_on_fullEvenArc
+#print axioms HardPetal.Omega.lemma21_evenArc
+#print axioms HardPetal.FigureEight.tableS1_exact_reachable
+#print axioms HardPetal.FigureEight.tableS1_reps_lex_min
+#print axioms HardPetal.FigureEight.sevenEndpoints_named_list

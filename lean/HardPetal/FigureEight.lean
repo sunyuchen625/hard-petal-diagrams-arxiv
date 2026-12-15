@@ -1,5 +1,5 @@
 import HardPetal.InsertionPeak
-import HardPetal.Nonincreasing
+import HardPetal.PathComposition
 
 namespace HardPetal
 
@@ -320,6 +320,163 @@ theorem L5_cyclic_cut_deletion :
     shifted = [1, 3, 5, 2, 4, 6, 0] ∧
     TMinusAtHead (rotPos 6 shifted) (rotPos 3 L5) :=
   ⟨rfl, rfl, ⟨0, 1, [3, 5, 2, 4, 6], rfl, Or.inl rfl, rfl⟩⟩
+
+private def rotHStep : Nat → Word → Word
+  | 0, p => p
+  | k + 1, p => rotHeight (rotHStep k p)
+
+private theorem rotHStep_noninc (k : Nat) (p : Word) :
+    ReachableNonincreasing p (rotHStep k p) := by
+  induction k with
+  | zero => exact .refl p
+  | succ k ih =>
+    exact ih.trans (.step .rot (by simp) (.refl _))
+
+private theorem rotHStep_map {p : Word} (hlt : ∀ x ∈ p, x < p.length) (k : Nat) :
+    rotHStep k p = p.map (fun x => (x + k) % p.length) := by
+  induction k with
+  | zero =>
+    simp only [rotHStep, Nat.add_zero]
+    calc
+      p = p.map id := (List.map_id p).symm
+      _ = p.map (fun x => x % p.length) :=
+        List.map_congr_left fun x hx => (Nat.mod_eq_of_lt (hlt x hx)).symm
+  | succ k ih =>
+    rw [rotHStep, ih]
+    unfold rotHeight
+    rw [List.length_map, List.map_map]
+    apply List.map_congr_left
+    intro x _
+    dsimp [Function.comp]
+    rw [Nat.mod_add_mod, Nat.add_assoc]
+
+private theorem row_rep_lt (r : Row) : ∀ x ∈ r.rep, x < r.rep.length := by
+  have h : r.rep.all (fun x => decide (x < r.rep.length)) = true := by cases r <;> decide
+  intro x hx
+  exact of_decide_eq_true (List.all_eq_true.mp h x hx)
+
+private theorem symWord_involutive {u : Word} (hlt : ∀ x ∈ u, x < u.length) :
+    symWord (symWord u) = u := by
+  unfold symWord
+  rw [List.length_map, List.length_reverse, ← List.map_reverse, List.reverse_reverse, List.map_map]
+  calc
+    u.map ((fun x => u.length - 1 - x) ∘ fun x => u.length - 1 - x) = u.map id :=
+      List.map_congr_left fun x hx => by
+        have := hlt x hx; dsimp [Function.comp]; omega
+    _ = u := List.map_id u
+
+private theorem symWord_lt {u : Word} (hlt : ∀ x ∈ u, x < u.length) :
+    ∀ x ∈ symWord u, x < (symWord u).length := by
+  intro x hx
+  unfold symWord at hx
+  rw [List.mem_map] at hx
+  rcases hx with ⟨y, hy, rfl⟩
+  have hylt := hlt y (List.mem_reverse.mp hy)
+  simp only [symWord_length]
+  omega
+
+private theorem cyclic_noninc {p q : Word} (hc : CyclicEq p q) : ReachableNonincreasing p q :=
+  .step (.cyclic hc) (Nat.le_of_eq (cyclicEq_length hc).symm) (.refl q)
+
+private theorem inRow_equiv_rep {r : Row} {p : Word} (hp : InRow r p) :
+    ReachableNonincreasing r.rep p ∧ ReachableNonincreasing p r.rep := by
+  obtain ⟨u, hu, hup⟩ := hp
+  have hcert : r.members.all (fun w =>
+      [r.rep, symWord r.rep].any fun base =>
+        (List.range base.length).any fun k =>
+          w == fromZero (base.map fun x => (x + k) % base.length)) = true := by
+    cases r <;> decide
+  have hmem := (List.all_eq_true.mp hcert) u hu
+  simp only [List.any_eq_true, List.mem_cons, List.not_mem_nil, or_false,
+    List.mem_range, beq_iff_eq] at hmem
+  rcases hmem with ⟨base, hbase, k, hk, rfl⟩
+  have hrep_lt := row_rep_lt r
+  have hbase_lt : ∀ x ∈ base, x < base.length := by
+    rcases hbase with rfl | rfl
+    · exact hrep_lt
+    · exact symWord_lt hrep_lt
+  have hto_base : ReachableNonincreasing r.rep base := by
+    rcases hbase with rfl | rfl
+    · exact .refl _
+    · exact .step .sym (by simp) (.refl _)
+  have hfrom_base : ReachableNonincreasing base r.rep := by
+    rcases hbase with rfl | rfl
+    · exact .refl _
+    · exact .step .sym (by simp) (by rw [symWord_involutive hrep_lt]; exact .refl _)
+  let shifted := base.map (fun x => (x + k) % base.length)
+  have hshift_eq : shifted = rotHStep k base := (rotHStep_map hbase_lt k).symm
+  have hshift_lt : ∀ x ∈ shifted, x < shifted.length := by
+    intro x hx
+    rw [List.mem_map] at hx
+    rcases hx with ⟨y, _, rfl⟩
+    simpa [shifted] using Nat.mod_lt (y + k) (by omega : 0 < base.length)
+  have hback_eq : rotHStep (base.length - k) shifted = base := by
+    rw [rotHStep_map hshift_lt]
+    simp only [shifted, List.length_map, List.map_map]
+    calc
+      base.map ((fun x => (x + (base.length - k)) % base.length) ∘
+          fun x => (x + k) % base.length) = base.map id := by
+        apply List.map_congr_left
+        intro x hx
+        have hxlt := hbase_lt x hx
+        dsimp [Function.comp]
+        rw [Nat.mod_add_mod, show x + k + (base.length - k) = x + base.length by omega,
+            Nat.add_mod_right, Nat.mod_eq_of_lt hxlt]
+      _ = base := List.map_id base
+  constructor
+  · exact hto_base.trans ((hshift_eq ▸ rotHStep_noninc k base).trans
+      ((cyclic_noninc ⟨_, rfl⟩).trans (cyclic_noninc hup)))
+  · exact (cyclic_noninc (cyclicEq_symm hup)).trans
+      ((cyclic_noninc (cyclicEq_symm ⟨_, rfl⟩)).trans
+        ((hback_eq ▸ rotHStep_noninc (base.length - k) shifted).trans hfrom_base))
+
+private theorem row_step_x {r d : Row} (hd : d ∈ r.exchanges) :
+    ReachableNonincreasing r.rep d.rep := by
+  obtain ⟨p, q, hp, hx, hq⟩ := (tableS1 r).1.2 d hd
+  exact (inRow_equiv_rep hp).1.trans
+    ((ReachableNonincreasing.step (.xMove hx) (Nat.le_of_eq (xMoveAtZero_length hx)) (.refl q)).trans
+      (inRow_equiv_rep hq).2)
+
+private theorem row_step_d {r d : Row} (hd : d ∈ r.deletions) :
+    ReachableNonincreasing r.rep d.rep := by
+  obtain ⟨p, q, hp, hdel, hq⟩ := (tableS1 r).2.2 d hd
+  have hlen := tMinusAtHead_length hdel
+  exact (inRow_equiv_rep hp).1.trans
+    ((ReachableNonincreasing.step (.tMinus hdel) (by omega) (.refl q)).trans
+      (inRow_equiv_rep hq).2)
+
+/-- Exact characterization of Table S1: a word is reachable from `w` (`start`) by nonincreasing
+    moves if and only if it belongs to one of the seven orbits in Table S1. -/
+theorem tableS1_exact_reachable {q : Word} :
+    ReachableNonincreasing start q ↔ ∃ r : Row, InRow r q := by
+  have hstartA : InRow .A start := inRow_of_check (by decide)
+  constructor
+  · intro h
+    exact stays_in_table h ⟨.A, hstartA⟩
+  · rintro ⟨r, hr⟩
+    have hA_to_r : ReachableNonincreasing Row.A.rep r.rep := by
+      cases r with
+      | A => exact .refl _
+      | C => exact row_step_x (by decide)
+      | D => exact row_step_x (by decide)
+      | B => exact row_step_d (by decide)
+      | F => exact (row_step_x (r := .A) (d := .C) (by decide)).trans (row_step_d (by decide))
+      | G => exact (row_step_x (r := .A) (d := .D) (by decide)).trans (row_step_d (by decide))
+      | E => exact (row_step_d (r := .A) (d := .B) (by decide)).trans (row_step_d (by decide))
+    exact (inRow_equiv_rep hstartA).2.trans (hA_to_r.trans (inRow_equiv_rep hr).1)
+
+/-- Lexicographic order on petal words. -/
+def wordLe : Word → Word → Bool
+  | [], _ => true
+  | _ :: _, [] => false
+  | a :: as, b :: bs => if a == b then wordLe as bs else decide (a < b)
+
+/-- Every Table S1 row representative is lexicographically least among the zero-initial words
+    in its dihedral orbit. -/
+theorem tableS1_reps_lex_min (r : Row) :
+    ∀ u ∈ r.members, wordLe r.rep u = true := by
+  have h : r.members.all (fun u => wordLe r.rep u) = true := by cases r <;> decide
+  exact List.all_eq_true.mp h
 
 end FigureEight
 end HardPetal

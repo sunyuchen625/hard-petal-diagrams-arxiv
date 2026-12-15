@@ -104,8 +104,14 @@ def projection(panel, n):
     labels = {int(i):coordinates(x)[0] for x,i in
               re.findall(r'at (\([\d.]+,[\d.]+\)) \{\$x_(\d)\$\}',panel)}
     assert labels==dict(enumerate(p[-(3 if n==9 else 2):],1))
-    origin = [coordinates(part)[0] for part in re.findall(r'at (\([\d.]+,[\d.]+\)) \{\$D_',panel)]
-    assert origin == [dotted[1],dotted[3],paths[0][-4],paths[1][-3]]
+    d_labels = [(name, coordinates(pos)[0]) for pos, name in
+                re.findall(r'at (\([\d.]+,[\d.]+\)) \{\$(D_\d\'?)\$\}', panel)]
+    assert d_labels == [
+        ('D_1', dotted[1]),
+        ('D_2', dotted[3]),
+        ("D_1'", paths[0][-4]),
+        ("D_2'", paths[1][-3]),
+    ]
     print(f'L_{n}: {actual}, {q}/{b}, 4 orientation arrows, all bridges and labels OK')
     return actual,q,b
 

@@ -714,7 +714,7 @@ Thus \(L_5\) is the trefoil with the chirality of
 \cite[Fig.~2(e)]{LeeLee2024PetalGrid}. The two-bridge knot with single
 Conway coefficient \(2k+1\) has petal number \(2k+3\)
 by \cite[Theorem~4.8]{Adams2015Petal}, as does its mirror.
-Both branches have determinant \(2k+1\). It follows that \(L_5\) is
+It follows that \(L_5\) is
 minimal and every \(L_N\) with \(N\ge7\) is hard.
 
 For \(L_7\) the four moves above already reach five petals. The
@@ -1038,10 +1038,11 @@ at distinct positions \(i\). Fixing \(p(i)\in\Z/N\Z\) (\(N\) choices)
 for one edge \((i,\sigma)\in T\), deleting \(i+1\) from the position
 circle and \(p(i)+\sigma\) from the height circle, and recording the
 induced permutation of size \(N-1\) with the image of \(i\) pinned
-gives an injection into the height-rotation-invariant solution set of
-the remaining \(k-1\) constraints on \(\Z/(N-1)\Z\), and a bijection
-whenever the \(k\) positions are pairwise nonadjacent modulo \(N\).
-By induction on \(k\),
+gives an injection into one pinned fibre of the height-rotation-invariant
+solution set of the remaining \(k-1\) constraints on \(\Z/(N-1)\Z\),
+and a bijection onto that fibre whenever the \(k\) positions are pairwise
+nonadjacent modulo \(N\). Since height rotation makes all \(N-1\) pinned
+fibres equinumerous, induction on \(k\) yields
 \[
  \Bigl|\bigcap_{e\in T}E_e\Bigr|\le N(N-1-k)!,
 \]
@@ -1125,18 +1126,24 @@ draft and prepared the figures. Both authors revised the manuscript.
 
 \paragraph{Data and code availability.} The supplement gives explicit
 reductions, the exchange-pair lists and the local geometry used in the
-proofs. The Lean~4 files in \texttt{lean/HardPetal} formalize word moves,
-bounded reductions, insertion-layer counts, and the rigidity and
-reductions of the doubling and unknot families;
-\texttt{lean/HardPetalProofs} formalizes the relative PL isotopy of
-Lemma~\ref{lem:return-disks}, the polygonal chord moves and rounded-join
-isotopy, the signed crossing data and cyclic orders of
+proofs. The Lean~4 files in \texttt{lean/HardPetal} formalize the move
+system, Lemma~\ref{lem:arc} (deletion characterization and cyclic even-arc
+forcing), mirror height complementation, bounded reductions, Table~S1
+reachability and insertion-layer counts, and the rigidity and reductions
+of the doubling and unknot families; \texttt{lean/HardPetalProofs}
+formalizes the relative PL isotopy of Lemma~\ref{lem:return-disks},
+the global polygonal chord replacement, boundary-relative planar
+chord-to-rounding isotopy and spatial rounding isotopy of Section~S3,
+the signed crossing data and cyclic orders of
 Lemma~\ref{lem:closed-braid}, the exact small-size rigidity counts and
-the full proof of Theorem~\ref{thm:petaluma} on cyclic words. Only the
-standard two- and three-dimensional PL extension in
-Lemma~\ref{lem:closed-braid} and the cited external results lie outside
-Lean. The Python programs independently cross-check the enumerations and
-figures. The project repository is
+the full proof of Theorem~\ref{thm:petaluma} on cyclic words. Outside the
+checked Lean proofs lie the standard two- and three-dimensional PL sphere
+extension in Lemma~\ref{lem:closed-braid}, the cited external
+knot-theoretic results, and expository intermediate tables or
+inequalities where the Lean proofs establish the same conclusions
+directly (the modular-sum columns of Section~S2 and two auxiliary prose
+steps in Section~\ref{sec:prob}). The Python programs independently
+cross-check the enumerations and figures. The project repository is
 \url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv}.
 
 \paragraph{Use of artificial intelligence.} The authors used GPT~6.2 Astra

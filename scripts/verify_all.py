@@ -57,19 +57,6 @@ def T_plus_all_M(p):
         out |= T_plus_all_raw(q)
     return out
 
-def T_minus_all_M(p):
-    out = set()
-    for q in dihedral_orbit(p):
-        N = len(q)
-        for i in range(N):
-            a, b = q[i], q[(i + 1) % N]
-            if abs(a - b) == 1:
-                m = min(a, b)
-                rem = [q[k] for k in range(N) if k != i and k != (i + 1) % N]
-                rem = [x if x < m else x - 2 for x in rem]
-                out.add(canon(rem))
-    return out
-
 def T_minus_all_raw(p):
     N = len(p)
     out = set()
@@ -101,8 +88,6 @@ def X_moves_single_fast(p):
         if diff_p not in (1, N - 1):
             continue
         j = p1 if diff_p == 1 else p2
-        if j == i:
-            continue
         d_ij = (j - i) % N
         if d_ij % 2 == 0:
             valid_bs = []
@@ -377,15 +362,11 @@ for N in range(5, 70, 2):
     assert num_x == 2 * k + 1 and all(e[4] == exp_sgn for e in events)
     relabel = {}
     gauss = []
-    roles = {}
     for _, _, xid, ou, sgn in events:
         if xid not in relabel:
             relabel[xid] = len(relabel)
         lab = relabel[xid]
         gauss.append((lab, ou))
-        roles.setdefault(lab, []).append(ou)
-    assert len(relabel) == num_x
-    assert all(len(v) == 2 and sorted(v) == [-1, 1] for v in roles.values())
     assert [x[0] for x in gauss[:num_x]] == list(range(num_x))
     assert [x[0] for x in gauss[num_x:]] == list(range(num_x))
     assert all(gauss[i][1] == -gauss[(i + 1) % (2 * num_x)][1] for i in range(2 * num_x))

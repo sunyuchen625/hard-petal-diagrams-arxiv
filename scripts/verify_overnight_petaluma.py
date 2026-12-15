@@ -3,7 +3,7 @@ from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
 from itertools import permutations
-from math import comb, exp
+from math import comb, exp, factorial
 
 
 @lru_cache(None)
@@ -121,6 +121,20 @@ def bounds():
     print('[OK] Exact rational bounds for odd N=9..1005 (including <= 9/N). Tail constant 8 attained at m=6.')
 
 
+def exact_gap_free_prob(n):
+    """Exact P(A_n) on uniform cyclic words of length n via inclusion-exclusion."""
+    total = Fraction(1)
+    for k in range(1, n):
+        sk = sum(
+            Fraction(n * comb(k - 1, c - 1) * comb(n - k - 1, c - 1) * (2 ** c) * factorial(n - k - 1),
+                     c * factorial(n - 1))
+            for c in range(1, min(k, n - k) + 1)
+        )
+        total += (-1) ** k * sk
+    total += (-1) ** n * Fraction(2, factorial(n - 1))
+    return total
+
+
 if __name__ == '__main__':
     bounds()
     for n, expected in (
@@ -130,7 +144,13 @@ if __name__ == '__main__':
     ):
         a_prob, r_prob, _, loss_prob = tally(n, ((0,)+q for q in permutations(range(1, n))), True)
         assert (a_prob, r_prob, loss_prob) == expected
-        if n >= 9:
-            assert abs(float(a_prob) - exp(-2)) <= 75 / n
-            assert abs(float(r_prob) - exp(-2)) <= 84 / n
-    print(f'[OK] Exact small-size counts (N=5,7,9) and finite bounds verified. exp(-2)={exp(-2):.7f}.')
+        assert exact_gap_free_prob(n) == a_prob
+    for n in (85, 105, 201, 501):
+        assert 75 / n < 1 and 84 / n < 1
+        a_prob = exact_gap_free_prob(n)
+        loss_ub = Fraction(n * (n + 2), (n - 2) * (n - 4) * (n - 6))
+        err_a = abs(float(a_prob) - exp(-2))
+        assert err_a <= 75 / n
+        assert loss_ub <= Fraction(9, n)
+        assert err_a + float(loss_ub) <= 84 / n
+    print(f'[OK] Exact small-size counts (N=5,7,9) and nontrivial finite bounds (N=85,105,201,501) verified. exp(-2)={exp(-2):.7f}.')
