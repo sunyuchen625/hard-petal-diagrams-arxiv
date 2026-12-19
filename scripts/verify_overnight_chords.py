@@ -75,6 +75,45 @@ def construct(p, a, b, h):
     return v
 
 
+def construct_fixed(p, a, b, h):
+    """Direct construction with no change to either cut before insertion."""
+    assert a < b
+    m = a+1
+    lift = lambda t: t + 2*(t >= m)
+    old = tuple(map(lift, p))
+    j, base, sign = p.index(h)+1, lift(h), '+'
+    if b > m:
+        t = p.index(b-1)
+        offset = (t-p.index(h)) % len(p)
+        if offset and offset % 2 == 0:
+            j, sign = t, '-'
+        else:
+            j = t+1
+            if not offset:
+                base = m+1
+    pair = (m,m+1) if sign == '+' else (m+1,m)
+    v = old[:j]+pair+old[j:]
+    move = reader['move']
+    assert move(p, f'I{sign}_{j},{m}') == reader['cut'](v)
+    assert (base,a,b+1) in exchanges(v), (p,a,b,h,v,base)
+    assert any(True for _ in witnesses(v))
+    move(v, f'X_{base},{a},{b+1}')
+    return v
+
+
+def boundary_examples():
+    move, cut = reader['move'], reader['cut']
+    p = (0,1,2,3,4)
+    v = (1,0,2,3,4,5,6)
+    assert move(p,'I-0,0') == cut(v)
+    assert move(v,'D2') == cut((1,0,2,3,4)) not in orbit(p)
+    assert (6,0,2) in exchanges((0,3,2,1,4,5,6))
+    u = (4,0,1,2,3)
+    v = (6,0,3,4,5,1,2)
+    assert move(u,'I+5,1') == cut(v)
+    assert (2,0,5) in exchanges(v)
+
+
 def insertion_enables(p):
     """All cyclic position gaps and height gaps, allowing a final height rotation."""
     for m in range(len(p)):
@@ -108,6 +147,7 @@ def small(n):
         assert {(a,b) for a,b,h in chords} == set(by_runs(p))
         for a,b,h in chords:
             construct(p,a,b,h)
+            construct_fixed(p,a,b,h)
         assert bool(chords) == insertion_enables(p)
         if n <= 7 or not chords:
             rep = min(orbit(p))
@@ -177,6 +217,7 @@ def families():
 
 if __name__ == '__main__':
     printed_runs()
+    boundary_examples()
     for n in (5,7,9):
         small(n)
     rng = Random(2612096)
@@ -185,6 +226,7 @@ if __name__ == '__main__':
             p = tuple(rng.sample(range(n),n))
             for a,b,h in isolate(p):
                 construct(p,a,b,h)
+                construct_fixed(p,a,b,h)
             assert bool(list(by_runs(p)))==insertion_enables(p)
     families()
     print('[OK] Isolated chords, odd runs, ordinary exchange witnesses and grid sweeps.')
