@@ -1,6 +1,6 @@
 """Run only inside a disposable directory. Reject an unrelated failure.
 
-The two tests of printed S1 data take as input the independently replayed
+The tests of printed S1 data take as input the independently replayed
 layer matrix. The full gate recomputes it before running these tests.
 """
 from pathlib import Path
@@ -116,4 +116,12 @@ if __name__ == '__main__':
         shutil.copyfile(Path('lean/HardPetalProofs')/lean,root/lean)
         execute(root,lean,'6*Real.exp 2 < 48 :=','6*Real.exp 2 < 42 :=',
                 ['lean','-j1',lean], 'linarith failed', 'false moment bound', env=env)
-        print(f'[OK] Rejected {len(cases)+1} targeted changes with positive controls.')
+        lean = 'BlockTheorem.lean'
+        shutil.copyfile(Path('lean/HardPetalProofs')/lean,root/lean)
+        execute(root,lean,'if M=9 then 0 else','if M=9 then 7 else',
+                ['lean','-j1',lean], 'nine hp', 'transposed survivor at nine', env=env)
+        execute(root,lean,'if M=15 then 10 else (M+13)/2','if M=15 then 10 else (M+11)/2',
+                ['lean','-j1',lean], 'rewrite',
+                'survivor off by one', env=env)
+        assert len(cases)==23
+        print(f'[OK] Rejected {len(cases)+3} targeted changes with positive controls.')

@@ -204,5 +204,7 @@ def cylinder():
 if __name__ == '__main__':
     total = sum(ribbon(2*k+1,sgn) for k in range(41) for sgn in (False,True))
     print('[OK] ribbon links, directed edges, face partition, both signs, odd m=1..81', total, 'triangles',flush=True)
+    assert total == 134480
     cylinder()
+    assert dict(counts)==dict(points=33390,seam=2680,moved=630)
     print('[OK] rational rays, homogeneous pieces, forward/inverse, both collars',dict(counts))
