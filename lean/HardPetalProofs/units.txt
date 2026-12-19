@@ -30,6 +30,7 @@ FourMoves
 DescentPath
 FourBounded
 SevenMoves
+Residues
 Proofs
 RigidCounts
 Ribbon
