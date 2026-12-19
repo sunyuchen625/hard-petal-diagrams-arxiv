@@ -37,6 +37,9 @@ ChordPair
 ChordContract
 ChordInsertion
 ChordLock
+ChordOrbit
+GapReturn
+ChordStride
 Residues
 Exceptional
 SmallCensus
