@@ -12,34 +12,32 @@
 \begin{letter}{The Editors\\\textit{Mediterranean Journal of Mathematics}}
 \opening{Dear Editors,}
 
-Please consider our manuscript \textit{Obstructions to simplifying petal
-diagrams of knots} for publication in the
-\textit{Mediterranean Journal of Mathematics}.
+Please consider our research article \textit{Obstructions to simplifying
+petal diagrams of knots} for the \textit{Mediterranean Journal of Mathematics}.
 
-Unlike grid diagrams of the unknot, which can always be simplified
-without increasing grid size, petal diagrams admit a more restricted
-move set; Vernitski recently found nine-petal unknot diagrams that must
-pass through additional petals before untangling. In this article we
-establish a criterion forcing every path from an \(N\)-petal diagram to
-a shorter one to reach at least \(N+4\) petals, and we construct a rigid
-unknot diagram of excess two at every odd size \(N\ge9\) whose optimal
-peak is achieved with a single insertion.
+Every grid diagram of the unknot can be simplified without increasing its
+size. For petal diagrams Vernitski found an unknot that requires an
+increase and asked whether this can happen for nontrivial knots. We
+answer his question for every knot. Given any minimum diagram, we
+construct a diagram at each odd size at least eight petals larger
+from which every shortening path must first grow. One insertion
+suffices to reach the prescribed minimum along an optimal path.
 
-Applying this obstruction to the doubling permutations \(L_N(j)=2j\bmod N\),
-which represent the two-strand torus knots \(T(2,2k+1)\) and their
-mirrors, we show that the first-decrease cost depends on \(N\bmod 4\):
-every shortening path reaches at least \(N+4\) petals when \(N=4k+1\)
-(\(k\ge2\)), whereas four moves reach \(N-2\) petals within \(N+2\)
-petals when \(N=4k+3\) (\(k\ge1\)). For a uniform random cyclic word of
-odd length \(N\ge9\) in the Petaluma model, we further show that the
-probability of rigidity lies within \(84/N\) of \(e^{-2}\).
+The proof uses two cyclic orders on the strands. We replace a surviving
+strand of a rigid unknot diagram by the prescribed diagram and show
+that, before an insertion, every exchange stays inside the replacement
+block. The same two orders yield a chord test for a stronger obstruction.
+For two-strand torus knots it distinguishes first decreases costing two
+or four extra petals. In a uniform random cyclic word the stronger
+obstruction has limiting probability \(e^{-3}\). We believe this link
+between diagram moves, permutations and probability will interest
+readers beyond knot theory.
 
-Explicit reductions, exchange-pair lists, and local geometric details
-are provided in the online supplement, and the accompanying Lean~4
-formalization and Python verification scripts are archived in the public
-repository cited in the manuscript. This manuscript is original and is
-not under consideration elsewhere. Yuchen Sun is the corresponding
-author and Cheng Chen is the submitting author.
+The supplement gives explicit paths, geometric details and counts.
+The manuscript identifies the parts verified in Lean~4 and describes
+the use of AI tools. This manuscript is original and is not under
+consideration elsewhere. Yuchen Sun is the corresponding author and
+Cheng Chen is the submitting author.
 
 \closing{Sincerely,}
 \end{letter}
