@@ -244,7 +244,7 @@ private theorem prefactor (m : ℕ) {N : ℝ} (h : N=2*(m:ℝ)+5) :
   field_simp
   ring
 
-/-- The explicit upper bound of Theorem 5.1 for uniform linear representatives. -/
+/-- The explicit upper bound of Section S4 for uniform linear representatives. -/
 theorem exchangeLoss {m : ℕ} (hm : 2 ≤ m) :
     let N : ℝ := 2*m+5
     ((loss m).card : ℝ) / Fintype.card (Cycle m) ≤ N*(N+2)/((N-2)*(N-4)*(N-6)) := by

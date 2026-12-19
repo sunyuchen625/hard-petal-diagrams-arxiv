@@ -26,11 +26,14 @@ ExchangeCount
 Petaluma
 CircularGap
 PetalumaBridge
+ShortExchange
+FiniteEstimates
 FourMoves
 DescentPath
 FourBounded
 SevenMoves
 Residues
+Exceptional
 SmallCensus
 Proofs
 RigidCounts

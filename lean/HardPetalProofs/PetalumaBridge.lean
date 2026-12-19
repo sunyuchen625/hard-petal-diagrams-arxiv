@@ -669,9 +669,9 @@ private theorem hasExchange_shift_pos {m : ℕ} (p : Cycle m) (s : Height m) :
   have hp : p.trans (Equiv.addRight (0 : Height m)) = p := by ext x; simp
   rwa [hp] at this
 
-/-! ### Main Theorem 5.1 directly on uniform cyclic words and `HardPetal.Omega.Rigid` -/
+/-! ### Section S4 estimates directly on uniform cyclic words and `HardPetal.Omega.Rigid` -/
 
-/-- Explicit finite bound of Theorem 5.1 on uniform cyclic words and `HardPetal.Omega.Rigid`. -/
+/-- Explicit finite bound of Section S4 on uniform cyclic words and `HardPetal.Omega.Rigid`. -/
 theorem cyclic_exchangeLoss {m : ℕ} (hm : 2 ≤ m) :
     let N : ℝ := 2 * m + 5
     ((univ.filter fun q : CyclicCycle m =>
@@ -710,7 +710,7 @@ theorem cyclic_gapFree_approx {m : ℕ} (hm : 2 ≤ m) :
   have hNcast : ((2 * m + 5 : ℕ) : ℝ) = N := by dsimp [N]; push_cast; ring
   rwa [hNcast] at hg
 
-/-- Rigidity estimate of Theorem 5.1 on uniform cyclic words and `HardPetal.Omega.Rigid`:
+/-- Rigidity estimate of Section S4 on uniform cyclic words and `HardPetal.Omega.Rigid`:
     `|\Pr(R_N) - e^{-2}| ≤ 84 / N` for every odd `N = 2m + 5 ≥ 9`. -/
 theorem cyclic_rigid_approx {m : ℕ} (hm : 2 ≤ m) :
     let N : ℝ := 2 * m + 5
