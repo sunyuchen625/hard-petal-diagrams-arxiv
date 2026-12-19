@@ -53,18 +53,16 @@ for py in scripts/verify_all.py scripts/verify_small_n.py scripts/verify_overnig
     FAIL=1
   fi
 done
-echo "[PASS] Python verification suite finished."
 
 # 5. 编译英文主文与补充材料，并扫描致命 LaTeX 日志警告
 echo "[Gate 5] Compiling paper/main.tex & paper/supplement.tex..."
 if (cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex supplement.tex >/dev/null); then
   for logf in paper/main.log paper/supplement.log; do
-    if grep -nE 'Undefined control sequence|Reference .* undefined|Citation .* undefined|Multiply defined|There were undefined references' "$logf"; then
+    if grep -nE 'Undefined control sequence|Reference .* undefined|Citation .* undefined|[Mm]ultiply[- ]defined|There were undefined references' "$logf"; then
       echo "[FAIL] Unresolved LaTeX warnings/errors in $logf"
       FAIL=1
     fi
   done
-  echo "[PASS] English paper & supplement compiled cleanly."
 else
   echo "[FAIL] English LaTeX compilation failed!"
   FAIL=1
@@ -72,7 +70,7 @@ fi
 
 # 6. 编译中文版（如修改过 paper/zh）与投稿包（如修改过 submission）
 echo "[Gate 6] Compiling Chinese edition & submission package..."
-if (cd paper/zh && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex supplement.tex >/dev/null); then
+if (cd paper/zh && latexmk -g -xelatex -interaction=nonstopmode -halt-on-error main.tex supplement.tex >/dev/null); then
   echo "[PASS] paper/zh compiled cleanly."
 else
   echo "[FAIL] paper/zh compilation failed!"

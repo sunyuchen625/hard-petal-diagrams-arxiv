@@ -1,4 +1,5 @@
 \documentclass[11pt]{amsart}
+\pdfglyphtounicode{hatwide}{005E}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,booktabs,microtype}
 \usepackage[hidelinks]{hyperref}
@@ -456,8 +457,8 @@ vertex may still have positive length in the height direction.
 
 Choose coordinates \((x,Y,z)=(x,4y,z)\) and orient the
 projection plane by \((x,Y)\). Suppress interior subdivisions of each
-connector parallel to the \(z\)-axis. The projected starts of the
-remaining directed edges are distinct lattice points. An endpoint is
+connector parallel to the \(z\)-axis. The directed edges with nondegenerate
+projections start at distinct projected lattice points. An endpoint is
 in the interior of no projected edge. Indeed, the ascending edges are
 \[
  \begin{array}{@{}l@{\quad}l@{}}
@@ -469,9 +470,9 @@ in the interior of no projected edge. Indeed, the ascending edges are
 \]
 Here the first and third families have \(0\le j<n\), and the
 second and fourth have \(0\le j<n-1\). Different verticals on an
-ascending arc occupy distinct columns. Its successive horizontal
-rows differ by eight, and the other ascending arc uses the rows
-congruent to four modulo eight. The four return-arm levels are \(8n,8n-3,3,0\). The short vertical joins occupy \([8n-4,8n-3]\)
+ascending arc occupy distinct columns. On each ascending arc successive horizontal
+rows differ by eight. They are congruent to zero modulo eight on \(A\)
+and four modulo eight on \(B\). The four return-arm levels are \(8n,8n-3,3,0\). The short vertical joins occupy \([8n-4,8n-3]\)
 and \([3,4]\). On the top level of the negative branch the two
 successive horizontal intervals are \([k,3k+2]\) and
 \([3k+2,X_1]\). On level zero the two successive intervals are

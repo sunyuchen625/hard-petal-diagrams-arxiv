@@ -1,4 +1,26 @@
 \documentclass[11pt]{amsart}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\pdfglyphtounicode{circleplustext}{2A01}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{intersectiondisplay}{22C2}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{mapsto}{007C}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage{microtype}
@@ -39,8 +61,9 @@ a first decrease depends on \(N\bmod 4\): when \(N=4k+1\) with \(k\ge2\),
 every path to a shorter word reaches at least \(N+4\) petals, whereas
 when \(N=4k+3\) with \(k\ge1\), the least peak is \(N+2\). For each
 \(k\ge1\), these two words represent the torus knot \(T(2,2k+1)\) and
-its mirror, and the lower bounds follow from analyzing which pairs a
-single deletion can cancel after one insertion. For the unknot, every
+its mirror. Rigidity gives the \(N+2\) bound. For \(N=4k+1\), \(k\ge2\),
+one insertion allows no exchange and every deletion returns to the
+original orbit, giving the \(N+4\) bound. For the unknot, every
 odd \(N\ge9\) admits an \(N\)-petal diagram whose excess to one petal is
 two and whose optimal peak is attained using a single insertion.
 Finally, for a uniform cyclic word of odd length \(N\ge9\), the
@@ -478,8 +501,11 @@ join an interior point \(v\) of \(D\) to its boundary vertices, including
 \(P,Q\). Replace one edge of \(a\) by its two radii to \(v\), then sweep
 the adjacent triangles in turn until \(a\) has become \(PvQ\).
 Reversing the same construction on the other boundary arc completes
-the move. Each elementary triangle move is a PL ambient isotopy
-relative to the rest of the polygonal knot~\cite[Section~2]{HassLagarias2001}.
+the move. For elementary triangle moves see~\cite[Section~2]{HassLagarias2001}.
+The PL ambient isotopy for the rectangles used here fixes every
+point of the complementary arc at every time. See \texttt{chartMove}
+in \texttt{ChartMove.lean} and \texttt{manuscriptStep} in
+\texttt{Checked.lean} for the relative construction.
 Section~S3 of the supplement gives the two ends for each rectangle.
 
 Write \(I_1=[1,N-1]\), \(I_2=[0,N-2]\) and \(J_i=[o_i,X_i]\). Use
@@ -736,7 +762,7 @@ explicit reductions in Section~S1 of the supplement carry \(L_9\) and
 first-decrease bounds, these reductions establish the excess values in
 Theorem~\ref{thm:linear-family}. Together with their mirrors, the words
 \(L_N\) furnish hard diagrams of both chiralities for every nontrivial
-two-strand torus knot, answering~\cite[Question~7.4]{Vernitski2026Hard};
+two-strand torus knot, answering~\cite[Question~7.4]{Vernitski2026Hard} for this family;
 for \(k\ge2\), each chirality exhibits both first-decrease behaviors.
 
 \section{Hard diagrams of the unknot}\label{sec:unknot}
@@ -938,7 +964,7 @@ et~al.~\cite[Section~5]{Adams2015Petal} likewise has excess two
 Because the obstruction to an immediate decrease depends only on the
 cyclic word and not on its knot type, we estimate its frequency under
 the uniform distribution on the \((N-1)!\) cyclic words of odd length
-\(N\), as in the Petaluma
+\(N\ge3\), as in the Petaluma
 model~\cite{EvenZohar2016Invariants,EvenZohar2018Distribution}. Let
 \(A_N\) be the event that no two cyclic neighbors differ by
 \(\pm1\bmod N\), let \(B_N\) be the event that some word in the dihedral
@@ -1094,7 +1120,7 @@ so \(\bigl|\Prob(A_N)-\sum_{k=0}^K(-1)^k S_k\bigr|\le S_K\le\frac{3}{2N}\).
 Moreover, \(\sum_{k=0}^K k^2 2^k/k!<6e^2<48\) and the alternating
 Taylor remainder for \(e^{-2}\) satisfies
 \(\bigl|e^{-2}-\sum_{k=0}^K(-2)^k/k!\bigr|\le 2^K/K!\le 1/N\) for
-\(K\ge4\). The triangle inequality therefore yields
+this choice of \(K\). The triangle inequality therefore yields
 \[
  \bigl|\Prob(A_N)-e^{-2}\bigr|
  \le\frac{3}{2N}+\frac{3}{2N}\cdot 48+\frac{1}{N}
@@ -1145,9 +1171,10 @@ cross-checks are archived at
 \url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv}.
 The \texttt{lean/HardPetal} library checks the move system,
 Lemma~\ref{lem:arc}, mirror height complementation, bounded reductions,
-Table~S1 reachability and insertion-layer counts, and the rigidity and
-reductions of the doubling and unknot families;
-\texttt{lean/HardPetalProofs} checks the relative PL isotopy of
+Table~S1 reachability and insertion-layer counts, rigidity and five explicit
+reductions for the doubling words, and rigidity and reductions for the
+unknot family. The \texttt{lean/HardPetalProofs} library checks the general
+first-decrease bounds for the doubling words, the relative PL isotopy of
 Lemma~\ref{lem:return-disks}, the global polygonal chord replacement,
 boundary-relative planar chord-to-rounding isotopy and spatial rounding
 isotopy of Section~S3, the signed crossing data and cyclic orders of

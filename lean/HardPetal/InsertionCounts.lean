@@ -123,7 +123,7 @@ def delOrdWitness (w : Word) : Option (Word × Nat × Nat × Bool) :=
       some (u, j, m, rev)
     | _ => none
 
-/-- Every adjacent cyclic pair of `w` has modular unit difference iff it is `{10, 0}`. -/
+/-- The cyclic neighbors include `{10, 0}` and no ordinary unit pair. -/
 def soleWrapUnitPair (w : Word) : Bool :=
   let pairs := adjPairs w
   let hasWrap := pairs.any fun (a, b) => (Nat.beq a 10 && Nat.beq b 0) || (Nat.beq a 0 && Nat.beq b 10)

@@ -2,7 +2,7 @@ import HardPetal.LinearFamily
 import HardPetal.OmegaBlockers
 import HardPetal.OmegaCandidates
 /-! General first-descent lower bound for doubling words of length 4*k+1.
-The public statement is `Referee.firstDescentPeak` at the end of the file.
+The public statement is `Referee.firstDescentPeak`.
 All word, move and reachability definitions are imported from HardPetal. -/
 namespace Referee
 open HardPetal

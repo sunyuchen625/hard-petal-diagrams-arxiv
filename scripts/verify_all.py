@@ -94,7 +94,7 @@ def X_moves_single_fast(p):
             cur = (j + 2) % N
             while True:
                 b_cand = (cur - 1) % N
-                if (i - b_cand) % N % 2 == 1 and b_cand not in (i, (i + 1) % N, j, (j + 1) % N):
+                if (i - b_cand) % N % 2 == 1:
                     valid_bs.append(b_cand)
                 if cur == i:
                     break
@@ -104,7 +104,7 @@ def X_moves_single_fast(p):
             cur = (i + 2) % N
             while True:
                 b_cand = (cur - 1) % N
-                if (j - b_cand) % N % 2 == 1 and b_cand not in (i, (i + 1) % N, j, (j + 1) % N):
+                if (j - b_cand) % N % 2 == 1:
                     valid_bs.append(b_cand)
                 if cur == j:
                     break
@@ -750,7 +750,7 @@ for N in itertools.chain(range(9, 63, 2), omega_extension):
 print(f"[OK] Omega_N rigidity and prescribed one-insertion reductions to (0): odd N=9..61 and {omega_extension}.")
 print(f"[OK] Omega_N exact exchange-edge census and forced pairs: odd N=9..61 and {omega_extension}.")
 
-# ---------- 5. Theorem 5.1: Exact N=7 counts, analytic bounds, and Monte Carlo ----------
+# ---------- 5. Seven-petal counts, Omega band gaps and probability estimates ----------
 cnt_a7 = cnt_ab7 = cnt_m7 = cnt_a7_0 = cnt_ab7_0 = cnt_m7_0 = 0
 for perm in itertools.permutations(range(1, 7)):
     p = (0,) + perm
@@ -785,6 +785,6 @@ for N in range(9, 33, 2):
         sk = sum((N / c) * math.comb(k - 1, c - 1) * math.comb(N - k - 1, c - 1) * (2**c) * math.factorial(N - k - 1) / math.factorial(N - 1)
                  for c in range(1, k + 1))
         assert abs(sk - (2**k) / math.factorial(k)) <= 2.0 * k * k * (2**k) / (math.factorial(k) * N) + 1e-12
-print("[OK] Enumeration and probability bounds: N=7 exact (46/720, 0/720, 66/720, 8/720), a=0 example, Omega_{4k-1} band gaps, Bonferroni M<=N/2, inclusion-exclusion and pairing bounds verified.")
+print("[OK] Enumeration and probability bounds: N=7 exact (46/720, 0/720, 66/720, 8/720), a=0 example, Omega_{4k-1} band gaps, even cutoff and size checks (odd N=9..31), inclusion-exclusion and pairing bounds verified.")
 
 print("\nALL CHECKS PASSED")

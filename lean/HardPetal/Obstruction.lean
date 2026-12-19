@@ -3,7 +3,7 @@ import HardPetal.Moves
 
 namespace HardPetal
 
-/-- Theorem 1.1 (Abstract Invariant Obstruction): Any property closed under bounded M-steps
+/-- Invariant lemma used in Theorem 1.1. Any property closed under bounded M-steps
     cannot exit to a word violating it within the petal bound B. -/
 theorem closed_set_unreachable {B : Nat} (Inv : Word → Prop)
     (hclosed : ∀ u v, Inv u → v.length ≤ B → StepM u v → Inv v)
@@ -13,7 +13,7 @@ theorem closed_set_unreachable {B : Nat} (Inv : Word → Prop)
   | step p r _ _ hstep hrest ih =>
     exact ih (hclosed p r hp (ReachableBounded.head_le hrest) hstep)
 
-/-- Theorem 1.1(1) (Finite Rigid Orbit Obstruction, Excess >= 2):
+/-- First bound of Theorem 1.1. No shorter target at cap N.
     If a finite list S0 of length-N words is closed under rotPos 1, rotHeight, and symWord,
     and no word in S0 admits TMinusAtHead or XMoveAtZero, then no word in S0 can reach any
     word of length < N without exceeding N petals. -/
@@ -58,7 +58,7 @@ theorem rigid_orbit_locks
   have hqlen : q.length = N := hlen q hqS0
   omega
 
-/-- Theorem 1.1(2) (1-Step Super-Rigidity Obstruction, Excess >= 4):
+/-- Second bound of Theorem 1.1. No shorter target at cap N+2.
     If S0 (length N) and S1 (length N+2) satisfy:
     - S0 is closed under rotPos 1, rotHeight, symWord, with no TMinus and no XMove;
     - S1 is closed under rotPos 1, rotHeight, symWord, with no XMove;
@@ -128,7 +128,7 @@ theorem super_rigid_locks
   · have := hlen0 q h0; omega
   · have := hlen1 q h1; omega
 
-/-- Canonical Orbit Obstruction: only checks the 2N canonical words in G0, using
+/-- Canonical orbit obstruction. Check the representatives in G0, using
     rotHeight_rotPos and symWord_rotPos to lift CyclicEq invariance automatically. -/
 theorem rigid_orbit_locks_canon
     (N : Nat) (hN : N ≥ 1) (G0 : List Word)
@@ -183,7 +183,7 @@ theorem rigid_orbit_locks_canon
   omega
 
 -- ============================================================================
--- Generalized Theorem 1.1(2): Automatic 1-step super-rigidity for arbitrary odd N >= 5
+-- Second bound of Theorem 1.1 for arbitrary odd N >= 5
 -- ============================================================================
 
 private theorem rotPos_append_swap_gen (A B : List Nat) (hAB : A.length > 0 ∨ B.length > 0) :
@@ -761,13 +761,13 @@ theorem tPlusAt_rotHeight_gen (u : Word) (N : Nat) (_hlen : u.length = N) (hlt :
         omega
     rw [hp, hgp]
 
-/-! ### Full Theorem 1.1(2): General N-generic 1-Step Super-Rigidity
+/-! ### Second bound of Theorem 1.1 by one-step super-rigidity
 
 We prove that every `TMinusAtHead` from any cyclic/height rotation of `tPlusAt u j m rev`
 returns to the `G0`-orbit, and every `XMoveAtZero` at any height shift `r` reduces via
 height-shift equivariance (or modularity in the wrap case `m + r = N + 1`) to checking
-`XMoveAtZero` solely at `r = 0` (`tPlusAt u j m rev`). Consequently, finite checks over `G0`
-and its `r = 0` `tPlusAt` extensions prove full `ReachableBounded (N + 2)` lock-in. -/
+`XMoveAtZero` at `r = 0` over all representatives, insertion parameters and cuts.
+These finite checks prove full `ReachableBounded (N + 2)` lock-in. -/
 
 def InOrbit (G0 : List Word) (p : Word) : Prop :=
   ∃ u ∈ G0, CyclicEq p u

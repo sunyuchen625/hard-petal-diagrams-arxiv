@@ -128,8 +128,8 @@ private theorem second_exchange (P Q R : Word) (ho : (reductionWord P Q R).lengt
   simp only [List.map_append, List.map_cons, List.map_nil, swap_high 3 10 (by decide)] at path
   simpa [shortened, swapMW, List.append_assoc] using path
 
-/-- The common low-height part of both reductions. The two exchanges use the
-even arc based at the inserted 6 and the surviving 5 respectively. -/
+/-- The common low-height part of both reductions. The exchanges use basepoint
+heights 6 and 5, respectively, in the current word. -/
 theorem reduction_prefix_one (P Q R : Word) (hQ : Q.length % 2 = 1)
     (ho : (reductionWord P Q R).length % 2 = 1) :
     ReachableWithInsertions ((reductionWord P Q R).length + 2) 1

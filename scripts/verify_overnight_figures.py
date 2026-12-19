@@ -112,7 +112,7 @@ def projection(panel, n):
         ("D_1'", paths[0][-4]),
         ("D_2'", paths[1][-3]),
     ]
-    print(f'L_{n}: {actual}, {q}/{b}, 4 orientation arrows, all bridges and labels OK')
+    print(f'L_{n}: {actual}, {q}/{b}, 4 orientation arrows, bridges and x/D label coordinates OK')
     return actual,q,b
 
 

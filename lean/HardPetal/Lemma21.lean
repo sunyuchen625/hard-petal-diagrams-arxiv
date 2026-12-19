@@ -154,7 +154,7 @@ theorem orbit_admits_deletion_iff {p : Word} (hp : IsPetalWord p) (hN : 3 ≤ p.
 def DisjointEdges (N u v : Nat) : Prop :=
   u + 2 ≤ v ∧ v < N ∧ (v + 1 < N ∨ 0 < u)
 
-/-- General cyclic even-arc predicate: `t` is the first vertex of a consecutive pair along the
+/-- General cyclic even-arc predicate: `t` starts a pair at an even offset along the
     unique even-length arc remaining after deleting `{u, u+1, v, v+1}` from `ℤ/Nℤ`, including
     wrapped offsets crossing `0`. -/
 def OnFullEvenArc (N u v t : Nat) : Prop :=
@@ -204,7 +204,7 @@ theorem paired_of_fullEvenArc {N b u v t : Nat} (hodd : N % 2 = 1)
       · simp only [hst, ↓reduceIte] at h1 h2
         split at pu <;> split at pv <;> split <;> omega
 
-/-- The unmatched basepoint `b` lies in the odd arc, never in the even arc. -/
+/-- The unmatched basepoint `b` cannot start a forced pair on the even arc. -/
 theorem basepoint_not_on_fullEvenArc {N b u v : Nat} (hodd : N % 2 = 1)
     (hb : b < N) (hd : DisjointEdges N u v)
     (pu : Paired N b u) (pv : Paired N b v) :
@@ -290,8 +290,8 @@ private theorem paired_mem_pairsAtZero_orbit {p : Word} (hp : IsPetalWord p)
 
 /-- Lemma 2.1 (second assertion, full cyclic generality for every odd `N ≥ 3`):
     if two disjoint edges `(u, u+1)` and `(v, v+1)` occur as the distinguished pairs of an exchange
-    after height rotation `r` and basepoint cut `b`, then every consecutive pair `(t, t+1)` along
-    the unique even-length cyclic arc is forced in `P_b` and its two rotated heights lie in the
+    after height rotation `r` and basepoint cut `b`, then each pair `(t, t+1)` starting at an even
+    offset on the unique even-length cyclic arc is forced in `P_b` and its two rotated heights lie in the
     same open height interval between `{m, m+1}` and `{w, w+1}`. -/
 theorem lemma21_evenArc {p : Word} (hp : IsPetalWord p) {r b u v m w : Nat}
     (_hr : r < p.length) (hb : b < p.length) (hd : DisjointEdges p.length u v)

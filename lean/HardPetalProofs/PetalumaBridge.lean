@@ -710,7 +710,7 @@ theorem cyclic_gapFree_approx {m : ℕ} (hm : 2 ≤ m) :
   have hNcast : ((2 * m + 5 : ℕ) : ℝ) = N := by dsimp [N]; push_cast; ring
   rwa [hNcast] at hg
 
-/-- Complete Theorem 5.1 on uniform cyclic words and `HardPetal.Omega.Rigid`:
+/-- Rigidity estimate of Theorem 5.1 on uniform cyclic words and `HardPetal.Omega.Rigid`:
     `|\Pr(R_N) - e^{-2}| ≤ 84 / N` for every odd `N = 2m + 5 ≥ 9`. -/
 theorem cyclic_rigid_approx {m : ℕ} (hm : 2 ≤ m) :
     let N : ℝ := 2 * m + 5

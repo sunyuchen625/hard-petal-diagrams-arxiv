@@ -5,7 +5,7 @@ import HardPetal.UnknotSpectrum
 
 namespace HardPetal.Omega
 
-/-- The two exchanges and the subsequent deletions reduce the positive branch to [0]. -/
+/-- One insertion, two exchanges separated by a deletion, and further deletions reduce the positive branch to [0]. -/
 theorem plus_one_insertion {k : Nat} (hk : 3 ≤ k) :
     ReachableWithInsertions (4*k+1+2) 1 (plusWord k) [0] := by
   by_cases h : k = 3

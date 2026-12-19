@@ -1,4 +1,4 @@
-"""Independent checks of the finite bounds and small-size exact counts in Theorem 5.1."""
+"""Check the finite bounds of Theorem 5.1 and the small-size counts in Section 5."""
 from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
@@ -71,8 +71,7 @@ def tally(n, words, exhaustive=False):
         a_free = 1 not in gaps and n-1 not in gaps
         matches = {(x, a): mask for x, a, mask in witnesses(p)}
         direct = {(x, a) for x, a in matches if x != n-1 and (x+a+2) % n != n-1}
-        if exhaustive:
-            assert (matches, direct) == definition(p)
+        assert (matches, direct) == definition(p)
         counts['R0'] += 1 not in gaps and not direct
         starts = 0
         for (x, a), mask in matches.items():
@@ -99,9 +98,10 @@ def tally(n, words, exhaustive=False):
     if exhaustive and n >= 7:
         assert single == [total//((n-2)*(n-4))]*n
         assert counts['loss']*(n-2)*(n-4)*(n-6) <= n*(n+2)*total
-    print(f"{n:3d} / {total:7d}  A,R,R0,loss =",
-          *(counts[k] for k in ('A','R','R0','loss')),
-          f" short={counts['short']} long={counts['long']} N*loss/P(A)={n*counts['loss']/counts['A']:.6f}")
+    if exhaustive:
+        print(f"{n:3d} / {total:7d}  A,R,R0,loss =",
+              *(counts[k] for k in ('A','R','R0','loss')),
+              f" short={counts['short']} long={counts['long']} N*loss/A={n*counts['loss']/counts['A']:.6f}")
     return tuple(Fraction(counts[k], total) for k in ('A','R','R0','loss'))
 
 
@@ -145,6 +145,8 @@ if __name__ == '__main__':
         a_prob, r_prob, _, loss_prob = tally(n, ((0,)+q for q in permutations(range(1, n))), True)
         assert (a_prob, r_prob, loss_prob) == expected
         assert exact_gap_free_prob(n) == a_prob
+    for p in ((0,6,1,5,2,4,8,10,7,9,3), (0,7,1,6,4,2,9,12,8,10,3,5,11)):
+        assert tally(len(p), [p]) == (1,0,0,1)
     for n in (85, 105, 201, 501):
         assert 75 / n < 1 and 84 / n < 1
         a_prob = exact_gap_free_prob(n)
@@ -153,4 +155,4 @@ if __name__ == '__main__':
         assert err_a <= 75 / n
         assert loss_ub <= Fraction(9, n)
         assert err_a + float(loss_ub) <= 84 / n
-    print(f'[OK] Exact small-size counts (N=5,7,9) and nontrivial finite bounds (N=85,105,201,501) verified. exp(-2)={exp(-2):.7f}.')
+    print(f'[OK] Exact counts for N=5,7,9 and gap-free probability and loss-bound estimates for N=85,105,201,501 checked. exp(-2)={exp(-2):.7f}.')

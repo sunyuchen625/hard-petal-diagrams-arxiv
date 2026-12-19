@@ -23,7 +23,7 @@ theorem rotPos_linearWord_getElem (n k i : Nat) (hi : i < (rotPos k (linearWord 
   simp only [linearWord_length]
   rw [Nat.mul_mod, Nat.mod_mod, ← Nat.mul_mod]
 
-/-- R(L_n) equals the cyclic shift of L_n by n + 1 positions. -/
+/-- R(L_{2n+1}) equals the cyclic shift of L_{2n+1} by n + 1 positions. -/
 theorem rotHeight_linearWord (n : Nat) :
     rotHeight (linearWord n) = rotPos (n + 1) (linearWord n) := by
   apply List.ext_getElem
@@ -37,7 +37,7 @@ theorem rotHeight_linearWord (n : Nat) :
     have h2n : 2 * (i + (n + 1)) = (2 * i + 1) + (2 * n + 1) := by omega
     rw [h2n, Nat.add_mod_right]
 
-/-- S(L_n) equals the cyclic shift of L_n by n + 1 positions. -/
+/-- S(L_{2n+1}) equals the cyclic shift of L_{2n+1} by n + 1 positions. -/
 theorem symWord_linearWord (n : Nat) :
     symWord (linearWord n) = rotPos (n + 1) (linearWord n) := by
   apply List.ext_getElem
@@ -86,7 +86,7 @@ theorem linearWord_consecutive_step (n k idx : Nat) (hidx : idx + 1 < (rotPos k 
   congr 1
   omega
 
-/-- No cyclic shift of L_n (for n >= 2) admits a T^- deletion. -/
+/-- No cyclic shift of L_{2n+1} (for n >= 2) admits a T^- deletion. -/
 theorem linearWord_no_TMinus (n : Nat) (hn : n ≥ 2) (k : Nat) {q : Word} :
     ¬ TMinusAtHead (rotPos k (linearWord n)) q := by
   rintro ⟨a, b, rest, heq, hab, _⟩
@@ -106,7 +106,7 @@ theorem linearWord_no_TMinus (n : Nat) (hn : n ≥ 2) (k : Nat) {q : Word} :
     rw [Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt (by omega)] at hstep
     omega
 
-/-- No cyclic shift of L_n (for n >= 2) admits an X-move at basepoint 0. -/
+/-- No cyclic shift of L_{2n+1} (for n >= 2) admits an X-move at basepoint 0. -/
 theorem linearWord_no_XMove (n : Nat) (hn : n ≥ 2) (k : Nat) {q : Word} :
     ¬ XMoveAtZero (rotPos k (linearWord n)) q := by
   rintro ⟨_, _, m, w, hmw, hwN, ⟨⟨u1, v1⟩, hmem1, hsp1⟩, ⟨⟨u2, v2⟩, hmem2, hsp2⟩, _, _⟩
@@ -154,7 +154,8 @@ theorem linearWord_no_XMove (n : Nat) (hn : n ≥ 2) (k : Nat) {q : Word} :
   rcases hsp2 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
   omega
 
-/-- Theorem 1.2(1): For all n >= 2, no M-move sequence
+/-- Cap-N consequence of rigidity in Theorem 1.2. For part (1) see `Referee.firstDescentPeak`.
+    For all n >= 2, no M-move sequence
     from L_{2n+1} within <= 2n+1 petals can reach any diagram with fewer than 2n+1 petals. -/
 theorem linearWord_hard_all (n : Nat) (hn : n ≥ 2) (q : Word) (hq : q.length < 2 * n + 1) :
     ¬ ReachableBounded (2 * n + 1) (linearWord n) q := by
@@ -262,7 +263,7 @@ theorem linearWord_isPetalWord (n : Nat) : IsPetalWord (linearWord n) := by
     rw [linearWord_length]
     exact Nat.mod_lt _ (by omega)
 
-/-- Explicit 1-step (13-petal) reduction of L_9 = [0,2,4,6,8,1,3,5,7] to the minimal 7-petal
+/-- Explicit seven-move (peak 13) reduction of L_9 = [0,2,4,6,8,1,3,5,7] to the minimal 7-petal
     T(2,5) torus knot diagram [0,2,5,1,4,6,3]. -/
 theorem L9_reduces :
     ReachableBounded 13 (linearWord 4) [0, 2, 5, 1, 4, 6, 3] := by
