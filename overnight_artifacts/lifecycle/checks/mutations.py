@@ -25,7 +25,15 @@ data = module('manuscript') + pair
 table = data + "u['nonincreasing'](s,[[0,9,0,0],[0,9,1584,0],[0,9,1628,240786]," \
                "[7,171,2002,252902],[14,1503,45375,388492]])"
 art = "run_path('scripts/verify_overnight_figures.py',run_name='__main__')"
+surface = 'overnight_artifacts/lifecycle/checks/extension.py'
+fiber = f"g=run_path('{surface}'); "
 cases = [
+    ('reversed visit order', surface, 'j + (1 if out else -1)', 'j - (1 if out else -1)',
+     fiber+"g['ribbon'](3,True)", 'turn[mate[j,out]] == target'),
+    ('missing passage switch', surface, '((j+1+m)%(2*m),False)', '((j+1)%(2*m),False)',
+     fiber+"g['ribbon'](3,False)", '== long_faces|bigons'),
+    ('collar at negative z', surface, '2-abs(z)', '2-z', fiber+"g['cylinder']()",
+     'assert q == via_pieces'),
     ('P9 pairing', M, '5/marked,7/paired', '6/marked,7/paired', art, 'assert set(arcs)'),
     ('L9 direction', M, '(4.88,4.45)--(4.23,4.45)', '(4.23,4.45)--(4.88,4.45)', art, 'assert any(all(contains'),
     ('S3 rational coordinate', S, '&(6,29/4)&(10,29/4)', '&(6,28/4)&(10,29/4)', art, 'assert actual==s5'),
@@ -92,7 +100,7 @@ def execute(work, source, old, new, cmd, reason, name, env=None):
 if __name__ == '__main__':
     with TemporaryDirectory(prefix='petal-negative-') as tmp:
         root = Path(tmp)
-        for f in [Path(M),Path(S),Path('paper/zh/main.tex'),Path('paper/zh/supplement.tex'),
+        for f in [Path(surface),Path(M),Path(S),Path('paper/zh/main.tex'),Path('paper/zh/supplement.tex'),
                   *Path('scripts').glob('verify*.py')]:
             (root/f).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f,root/f)
