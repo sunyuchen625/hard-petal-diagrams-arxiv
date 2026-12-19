@@ -131,4 +131,3 @@ end PetalProjection.Ribbon
 #print axioms PetalProjection.Ribbon.walk
 #print axioms PetalProjection.Ribbon.realized
 #print axioms PetalProjection.Ribbon.polygon_faces
-

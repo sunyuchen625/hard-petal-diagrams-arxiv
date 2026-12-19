@@ -288,4 +288,3 @@ end HardPetal.Chords
 #print axioms HardPetal.Chords.closure_to_chord
 #print axioms HardPetal.Chords.chord_to_direct
 #print axioms HardPetal.Chords.isolated_criterion
-

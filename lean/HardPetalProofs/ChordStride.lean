@@ -130,4 +130,3 @@ end HardPetal.Chords
 #print axioms HardPetal.Chords.stride_no_chord
 #print axioms HardPetal.Chords.stride_peak
 #print axioms HardPetal.Chords.torus_stride_peak
-

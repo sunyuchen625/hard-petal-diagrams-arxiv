@@ -212,4 +212,3 @@ theorem after_contraction {p q : Word} (hp : IsPetalWord p) (hi : TPlusStep p q)
 end HardPetal.Chords
 #print axioms HardPetal.Chords.matching_contract
 #print axioms HardPetal.Chords.after_contraction
-

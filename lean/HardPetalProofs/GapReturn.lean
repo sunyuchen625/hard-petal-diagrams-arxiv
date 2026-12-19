@@ -252,4 +252,3 @@ end HardPetal.Chords
 #print axioms HardPetal.Chords.orbit_desc
 #print axioms HardPetal.Chords.no_gaps_of_returns
 #print axioms HardPetal.Chords.return_iff
-

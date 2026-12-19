@@ -112,4 +112,3 @@ for n in range(5,402,2):
                 assert k==sum(len(list(a))%2 for _,a in groupby(lo<x<hi for x in w[2:]))
         total+=1
 print('[OK] Stride formula for odd N up to 401, all edge cuts up to 41.',total,'coprime cases.')
-

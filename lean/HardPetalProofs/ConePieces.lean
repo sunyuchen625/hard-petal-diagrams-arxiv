@@ -213,4 +213,3 @@ end AmbientTriangle
 
 #print axioms AmbientTriangle.Polyhedral.cont
 #print axioms AmbientTriangle.Disk.cone_polyhedral
-

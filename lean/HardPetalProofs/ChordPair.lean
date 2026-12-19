@@ -222,4 +222,3 @@ theorem recut_pull {p q : Word} (hp : IsPetalWord p) (hs : Recut p q) {two : Boo
 end HardPetal.Chords
 #print axioms HardPetal.Chords.two_of_exchange
 #print axioms HardPetal.Chords.recut_pull
-

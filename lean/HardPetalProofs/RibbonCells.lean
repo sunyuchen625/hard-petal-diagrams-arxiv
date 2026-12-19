@@ -211,4 +211,3 @@ end PetalProjection.Ribbon
 #print axioms PetalProjection.Ribbon.nondegenerate
 #print axioms PetalProjection.Ribbon.oriented
 #print axioms PetalProjection.Ribbon.identified
-
