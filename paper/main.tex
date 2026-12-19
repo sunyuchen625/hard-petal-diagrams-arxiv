@@ -109,10 +109,9 @@ its \emph{excess} \(e_{\Msys}(p)\) is the least peak over all paths from
 excess is called \emph{hard}, and a path is \emph{nonincreasing} if no
 move increases the petal number.
 
-A first decrease is a more local target. We stop as soon as the
-size falls below \(N\), even if the resulting diagram is still far
-from minimal. A lower bound for this peak also bounds the peak to a
-minimum whenever \(N>p(K)\).
+For a \emph{first decrease} we stop as soon as the size falls below
+\(N\). If \(N>p(K)\), a lower bound for this peak also bounds the
+peak to a minimum.
 
 We call a word \emph{rigid} if no word in its dihedral orbit admits a
 deletion or a crossing exchange, so that the first move leaving the
@@ -127,10 +126,10 @@ If \(N\ge5\) and no word of \(\Tp(S)\) admits an exchange, then
 any such path reaches at least \(N+4\) petals.
 \end{theorem}
 
-The first bound is the first-deletion argument used by Vernitski for
-unknot words~\cite[Lemma~5.1]{Vernitski2026Hard}. For the second, a deletion after one insertion always returns to the
-original orbit. Lemma~\ref{lem:chord} tests the remaining possibility,
-an exchange, on the original word alone.
+Vernitski used the first bound for unknot words~\cite[Lemma~5.1]{Vernitski2026Hard}.
+For a rigid word, an insertion followed by a deletion returns to \(S\)
+if only symmetries intervene. Lemma~\ref{lem:chord} tests for an
+intervening exchange on \(p\) alone.
 
 Both bounds are sharp for doubling words. The cost depends on
 which of their two increasing runs is odd. We write \(T(s,t)\)
@@ -260,34 +259,33 @@ meeting both. Undoing the height rotation preserves this partition.
 \end{proof}
 
 \begin{lemma}\label{lem:insert-delete}
-Let \(S\) be the dihedral orbit of a word of length \(N\ge5\) with
-no modular unit gap between cyclic neighbors. Every deletion from the
-dihedral closure of \(\Tp(S)\) has its endpoint in \(S\).
+Let \(S\) be the dihedral orbit of a word of length \(N\ge5\).
+Every deletion from the dihedral closure of \(\Tp(S)\) returns to
+\(S\) if and only if no cyclic neighbors have a modular unit gap.
 \end{lemma}
 \begin{proof}
-Record each entry on two oriented circles, one in traversal order and
-one in increasing height order. The insertion adds two entries \(a,b\)
-consecutive on each circle. Restricting either circle to the old
-entries recovers its old cyclic order. A deletion, even after changing
-either cut, removes a pair consecutive on both circles. Two old entries
-with this property would already have been consecutive on both old
-circles, contrary to the gap hypothesis.
+Record the entries on two oriented circles, in traversal and increasing
+height order. An insertion adds two entries \(a,b\) consecutive on
+both circles. A deletion removes a pair consecutive on both, even
+across the position cut or at heights \(\{N+1,0\}\) after rotation.
+Without a modular unit gap, the deleted entries cannot both be old,
+as they would have been neighbors on both old circles.
 
-Removing \(a,b\) restores both old circles. In the mixed case, name the
-deleted entries \(a,c\) with \(c\) old. On each circle the two neighbors
-of \(a\) are precisely \(b\) and \(c\) (in either order), so deleting
-\(a\) and \(c\) leaves \(b\) in the former position of \(c\). The
-bijection mapping \(b\) to \(c\) and fixing all other old entries
-therefore preserves both cyclic orders, and choosing a first position
-and zero height alters only the two cyclic cuts. Because the argument
-uses only cyclic adjacencies, it applies equally across the position cut
-and to the block \(\{N+1,0\}\) after a height rotation; simultaneous
-reflection reverses both orders and produces the reflected old word in
-\(S\).
+Deleting \(a,b\) restores the old orders. If we delete \(a\) and an
+old entry \(c\), the two neighbors of \(a\) on each circle must be
+\(b,c\) in some order. Thus \(b\) takes the place of \(c\) on both
+circles (Figure~\ref{fig:orders}). Changing either cut or reversing
+both orders leaves the result in \(S\).
+
+Conversely, given a modular unit gap, choose cuts so the word
+starts with \(0,1\) or \(1,0\). Insert these two heights in the opposite
+order at the start, then delete the old pair, now at heights \(2,3\).
+This reverses the initial pair and changes the number of cyclic
+descents by one. This number is constant on \(S\), since adding one
+modulo \(N\) interchanges the ascent and descent at the highest entry
+and simultaneous reflection preserves each comparison.
 \end{proof}
 
-Figure~\ref{fig:orders} illustrates Lemmas~\ref{lem:arc}
-and~\ref{lem:insert-delete}.
 
 \begin{figure}[htbp]
 \centering
@@ -344,36 +342,29 @@ in every matching containing it.
 Let \(S\) be the orbit of a word \(p\) of odd length \(N\ge5\).
 An exchange is possible in the dihedral closure of \(\Tp(S)\) if and
 only if some \(P_b\) of \(p\) has an isolated chord. In that case an
-exchange is already possible in \(\Tp(S)\).
+exchange is already possible after one insertion into \(p\) itself.
 \end{lemma}
 \begin{proof}
-Consider an exchange after insertion. If a distinguished pair is
-wholly old, remove the two new entries from both circles. When matched
-to each other they disappear. When matched separately, join their old
-partners, which become adjacent in traversal order. If a new entry is
-the basepoint, leave the other one's partner unmatched. In all cases
-we have a matching of cyclic neighbors missing one entry, hence
-\(P_b\) for that entry \(b\). The old distinguished chord remains
-isolated, since the two new entries were consecutive in height and
-therefore on the same side of it.
+Remove the two new entries. If paired together, discard their chord.
+If one was the basepoint, leave the partner of the other unmatched.
+Otherwise join their old partners, now neighbors in traversal order.
+In each case we recover \(P_i\) for the index \(i\) of the unmatched
+entry. A retained chord can cross the join only if it crossed a
+removed chord, since the new heights lay on the same side of it.
+Thus retained isolated chords stay isolated, and if both removed
+chords were isolated so is the join. We lose at most one isolated
+chord. An exchange gives two, so one was present before insertion.
+This argument is independent of cuts and simultaneous reflection.
 
-Otherwise each distinguished pair contains one new entry. Since the
-new entries are consecutive in height, they form one of the two
-transposed height blocks. Their old partners form the other. These
-partners are the two ends of the traversal edge cut by the insertion,
-so they were neighbors on both old circles. They give an isolated
-chord on choosing a matching containing that edge. In either case
-isolation is unchanged by moving the cuts or reversing both orders.
-
-Conversely, rotate heights so that an isolated chord has endpoints
-\(0,d\) with \(2\le d<N\), choosing the longer direction for a unit
-gap. Insert heights \(1,2\), raising the old positive heights by two.
-In traversal order split the pair containing the old \(d-1\), placing
-the new \(1\) next to this entry and the new \(2\) next to its partner.
-If \(d-1\) was the basepoint, insert \(1,2\) immediately after it
-and use \(2\) as the new basepoint. The resulting matching contains
-\(\{0,d+2\}\) and \(\{1,d+1\}\). The remaining pairs respect
-\([2,d]\) by isolation, so we can exchange at \((m,w)=(0,d+1)\).
+Conversely, let \(a<b\) be the ends of an isolated chord. Insert
+heights \(a+1,a+2\), raising each old height above \(a\) by two.
+If \(b=a+1\), insert just after the basepoint. For \(b>a+1\),
+if \(b-1\) was the basepoint, insert just after it and use \(a+2\)
+as basepoint. Otherwise split the pair containing the old \(b-1\),
+placing \(a+1\) next to it and \(a+2\) next to its partner, which
+by isolation lay strictly between \(a\) and \(b-1\).
+We obtain \(\{a,b+2\}\) and \(\{a+1,b+1\}\), with all other pairs
+respecting \([a+2,b]\). Exchange at \((m,w)=(a,b+1)\).
 \end{proof}
 
 There is a quadratic-time test. Remove the ends of a traversal edge,
@@ -383,6 +374,9 @@ some matching precisely when exactly one maximal run of equal marks
 has odd length. All runs have to pair internally except for one
 unmatched entry, which can be the first of the odd run. This takes
 one scan per edge.
+
+After any insertion the new pair is isolated in the matching based
+just before it. Thus some second insertion always permits an exchange.
 
 \begin{proof}[Proof of Theorem~\ref{thm:obstruction}]
 Within \(N\) petals only symmetries can act on \(S\). In the second
@@ -413,15 +407,13 @@ thirteen, attained in Section~S1 (Online Resource~1). For
 \((0,7,8,2,4,1,6,3,5)\), and deleting \(7,8\) produces \(q\). Hence
 \(e_{\Msys}(f)=4\) and \(e_{\Msys}(v)=0\).
 
-For Vernitski's unknot word we give the counts on the right.
+The same test on Vernitski's unknot word gives
 \[
  \gamma=(0,2,4,7,3,8,6,1,5),\qquad (3,3,3,5,3,3,5,3,3).
 \]
-His reduction attains the resulting lower bound of
-thirteen~\cite[Result~C]{Vernitski2026Hard}. Although the least peaks
-coincide, \(f\) requires at least three insertions to reach seven petals
-whereas \(\gamma\) needs only two to reach \((0)\); the explicit paths
-and insertion counts are recorded in Section~S1 of the supplement.
+His reduction attains the same peak of thirteen~\cite[Result~C]{Vernitski2026Hard}.
+Yet \(f\) requires three insertions to reach seven petals and
+\(\gamma\) only two to reach \((0)\) (Section~S1).
 
 \section{The doubling words}\label{sec:torus}
 Write \(N=2n+1\). The doubling word consists of two increasing runs,
@@ -1240,8 +1232,8 @@ exchange-pair lists, and the local geometry used in the proofs appear in
 the online supplement. The project repository for the Lean~4 proofs and independent
 computations is
 \url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv}.
-The Lean proofs cover the move system, Lemmas~\ref{lem:arc}
-and~\ref{lem:insert-delete}, bounded reductions, the finite layers
+The Lean proofs cover the move system, Lemmas~\ref{lem:arc}--\ref{lem:chord},
+the peak bound for larger steps, bounded reductions, the finite layers
 in Section~S1, the two sharp first peaks for doubling words, the
 unknot construction including the residue calculations of Section~S2,
 and the small rigidity counts. They also cover the relative PL moves
@@ -1250,8 +1242,8 @@ Section~S3, and the signed visits and cyclic orders in
 Lemma~\ref{lem:closed-braid}. For Section~\ref{sec:prob} they give
 the exact probability of \(E_x\) and the weaker bounds
 \(F_N,75/N,84/N\) of Section~S4. The sphere
-extension and matching of lifts, external results, the isolated-chord
-criterion, the larger-step braid computation, the block argument,
+extension and matching of lifts, external results,
+the larger-step braid computation, the block argument,
 and the sharper and asymptotic probability estimates use written proofs.
 
 \paragraph{Use of artificial intelligence.} The authors used Codex
