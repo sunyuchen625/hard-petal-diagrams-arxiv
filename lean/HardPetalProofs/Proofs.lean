@@ -8,6 +8,7 @@ import HardPetal.Moves
 import Mathlib.Data.List.Permutation
 import ProbabilityBound
 import FourBounded
+import SmallCensus
 
 /-! GeometryCount -/
 namespace PetalProjection
@@ -342,49 +343,6 @@ theorem equiprobablePositions {α β : Type*} [Fintype α] [Fintype β] [Decidab
   Nat.card_congr (transportPositions J s t h)
 end
 end PetalProbability
-
-/-! SmallCounts -/
-namespace PetalSmall
-open HardPetal
-def words (n : Nat) := ((List.range n).map (·+1)).permutations.map (0::·)
-theorem enumerates (p : Word) (n : Nat) : p∈words n ↔ ∃q,p=0::q ∧ q.Perm ((List.range n).map (·+1)) := by
-  simp only [words,List.mem_map,List.mem_permutations]; constructor
-  · rintro ⟨q,h,e⟩; exact ⟨q,e.symm,h⟩
-  · rintro ⟨q,e,h⟩; exact ⟨q,h,e.symm⟩
-def gapFree (p : Word) : Bool :=
-  (adjPairs p).all fun (a,b) => !((a+1)%p.length==b || (b+1)%p.length==a)
-def noExchange (p : Word) : Bool :=
-  (List.range p.length).all fun h=>
-    let w:=p.map (fun z=>(z+h)%p.length)
-    (List.range p.length).all fun j=> !hasXMoveAtZeroB (rotPos j w) && !hasXMoveAtZeroB (rotPos j (symWord w))
-def tally (n : Nat) :=
-  let all:=words n; let clear:=all.filter gapFree
-  (all.length,clear.length,(clear.filter noExchange).length)
-set_option maxRecDepth 100000
--- The structural enumeration reduces in the kernel. The library proof that
--- it is a permutation of the original list preserves both filters.
-private def structuralTally (n : Nat) :=
-  let all := ((List.range n).map (·+1)).permutations'.map (0::·)
-  let clear := all.filter gapFree
-  (all.length, clear.length, (clear.filter noExchange).length)
-
-private theorem structural_eq (n : Nat) : tally n = structuralTally n := by
-  have h := (List.permutations_perm_permutations' ((List.range n).map (·+1))).map (0::·)
-  exact Prod.ext h.length_eq (Prod.ext (h.filter gapFree).length_eq
-    ((h.filter gapFree).filter noExchange).length_eq)
-
-theorem counts5 : tally 4=(24,2,2) := by
-  rw [structural_eq]; decide +kernel
-
-set_option maxHeartbeats 10000000 in
-theorem counts7 : tally 6=(720,46,46) := by
-  rw [structural_eq]; decide +kernel
-
-theorem counts9 : tally 8=(40320,3106,2530) := by native_decide
-
-theorem counts7and9 : (tally 6).1=720 ∧ (tally 6).2.2=46 ∧ tally 8=(40320,3106,2530) := by
-  rw [counts7,counts9]; exact ⟨rfl,rfl,rfl⟩
-end PetalSmall
 
 /-! SmallSemantics -/
 namespace PetalSmall
