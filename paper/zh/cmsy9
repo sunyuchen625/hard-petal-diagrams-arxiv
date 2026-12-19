@@ -1,0 +1,39 @@
+%!PS-Adobe-3.0 Resource-CMap
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (TeX) /Ordering (cmsy9) /Supplement 0 >> def
+/CMapName /cmsy9-UCS def
+/CMapType 2 def
+1 begincodespacerange
+<00> <FF>
+endcodespacerange
+24 beginbfchar
+<00> <2212>
+<01> <00B7>
+<02> <00D7>
+<06> <00B1>
+<07> <2213>
+<11> <2261>
+<12> <2286>
+<14> <2264>
+<15> <2265>
+<21> <2192>
+<32> <2208>
+<36> <0338>
+<37> <007C>
+<4D> <004D>
+<5B> <222A>
+<5C> <2229>
+<62> <230A>
+<63> <230B>
+<64> <2308>
+<65> <2309>
+<66> <007B>
+<67> <007D>
+<6A> <007C>
+<6E> <005C>
+endbfchar
+endcmap
+CMapName currentdict /CMap defineresource pop
+end end
