@@ -10,6 +10,8 @@ from pathlib import Path
 from random import Random
 from runpy import run_path
 
+if not __debug__:
+    raise SystemExit('Please enable assertions.')
 assert __debug__
 reader = run_path(str(Path(__file__).with_name('verify_overnight_manuscript.py')))
 exchanges = reader['exchanges']
@@ -92,7 +94,7 @@ def small(n):
         for a,b,h in chords:
             construct(p,a,b,h)
         assert bool(chords) == insertion_enables(p)
-        if n <= 7:
+        if n <= 7 or not chords:
             rep = min(orbit(p))
             if rep not in checked:
                 assert bool(chords) == direct_orbit_search(p)

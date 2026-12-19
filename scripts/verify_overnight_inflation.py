@@ -10,6 +10,8 @@ from pathlib import Path
 from random import Random
 from runpy import run_path
 
+if not __debug__:
+    raise SystemExit('Please enable assertions.')
 assert __debug__
 folder = Path(__file__).parent
 ops = run_path(str(folder / 'verify_overnight_manuscript.py'))
