@@ -54,6 +54,13 @@ Exceptional
 SmallCensus
 Proofs
 RigidCounts
+BlockInflate
+BlockPrefix
+BlockPeel
+BlockEnds
+BlockEight
+BlockShort
+BlockTheorem
 Ribbon
 RibbonCells
 RibbonFaces
