@@ -46,7 +46,7 @@ Explicit reductions, exchange-pair lists, and the local geometry used in the pro
 
 **Use of artificial intelligence**
 
-During preparation and revision, the authors used GPT 6.2 Astra and Codex (GPT 6.3 Astra) to assist with proof checking, computations, Lean formalization, figures, and editing, and Gemini 4 Neon and Carbon to assist with drafting. All mathematical arguments, code, and text were verified by the authors, who take full responsibility for the paper.
+The authors used Codex (GPT 6.3 Astra) during preparation and revision to assist with proof development and checking, computations, Lean formalization, figure coordinate and crossing checks, and editing, and Gemini 4 Neon and Carbon to assist with drafting. Both authors reviewed and verified all mathematical arguments, code, and text, and take full responsibility for the paper.
 
 系统若单列 Ethics approval 或 Consent，均填 *Not applicable*。
 
