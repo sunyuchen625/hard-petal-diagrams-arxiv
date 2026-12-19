@@ -7,6 +7,12 @@
 \providecommand{\href}[2]{#2}
 \begin{thebibliography}{10}
 
+\bibitem{Adams2015Bounds}
+Colin Adams, Orsola Capovilla-Searle, Jesse Freeman, Daniel Irvine, Samantha
+  Petti, Daniel Vitek, Ashley Weber, and Sicong Zhang, \emph{Bounds on
+  {\"u}bercrossing and petal numbers for knots}, Journal of Knot Theory and Its
+  Ramifications \textbf{24} (2015), no.~2, 1550012, arXiv:1311.0526.
+
 \bibitem{Adams2015Petal}
 Colin Adams, Thomas Crawford, Benjamin DeMeo, Michael Landry, Alex~Tong Lin,
   MurphyKate Montee, Seojung Park, Saraswathi Venkatesh, and Farrah Yhee,

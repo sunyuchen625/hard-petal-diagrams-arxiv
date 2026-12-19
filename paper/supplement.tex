@@ -741,8 +741,10 @@ Each ray meets the boundary once and the inverse is the cone of the
 inverse boundary map. Time is
 affine on each cone segment and unchanged at its ends, hence is
 preserved. Let \(H_t\) be the resulting isotopy from the identity
-to \(h\). On a thickened sphere containing both lifts in its
-interior, apply \(H_t\) at each height. In the two outward collars
+to \(h\). Take a planar disk containing both projections as a
+flat patch of the PL sphere, using the ordinary vertical product
+over this disk. On the thickened sphere containing both lifts in
+its interior, apply \(H_t\) at each height. In the two outward collars
 use the maps
 \[
  (p,s)\longmapsto (H_{\min(t,1-s)}(p),s),\qquad 0\le s\le1,
@@ -775,6 +777,102 @@ component results of Flajolet and Noy~\cite{FlajoletNoy2000}.
 Indeed, with probability tending to one all components except the
 largest are single chords. The event \(C_N\) in Theorem~5.1 tests
 all \(N\) dependent matchings of the same word.
+
+\subsection*{Exchanges that lead to a deletion}
+We prove the second-order term for \(D_N\) in Theorem~5.1.
+Take \(N\) sufficiently large and write \(N=2n+1\). Work on
+labelled cyclic words, allowing all height cuts when testing for
+an exchange or a deletion. A symmetry can be moved past an exchange
+by conjugating it, so it suffices to follow exchanges up to the first
+common edge of the two circles. We use the notation \(a,E_x,L,f(t)\)
+of the exchange count in the article. A specified set of \(j\) distinct
+traversal edges costs \(O(N^{-j})\) for fixed \(j\), by contraction.
+
+\emph{A single short exchange.}
+Given \(E_0\), start at 2. The pair \(\{0,4\}\) occupies a uniform
+slot among the \(n\) slots, in either order. Each of 0 and 4 is
+adjacent to 2 with probability \(1/n\), by the first and last slots.
+The neighbor of 1 other than 3 is the basepoint with probability
+\(1/n\) and lies in the other prescribed pair with probability
+\((1-1/n)/(n-1)=1/n\). Each of the \(N-5\) unused heights therefore
+occurs there with probability \((1-2/n)/(N-5)=1/(N-1)\). The same
+holds for the neighbor of 3 other than 1. This proves the four
+probabilities in the article.
+
+Given \(E_0\) and any one of the four additional edges, the probability
+of \(A_N\) is \(e^{-2}+O(N^{-1})\). Indeed, after removing the five or
+six specified heights the remaining order is uniform. Apply the
+deletion comparison of Section~5, now bounding each incident unit
+edge by the four-edge bound divided by a probability of order \(N^{-3}\).
+Two additional edges at one start cost \(O(N^{-4})\). Two starts
+at circular distance at most six also cost \(O(N^{-4})\), using just
+the four edges specified by their two \(E\)'s. Farther apart they
+specify six distinct edges including the two additional ones.
+Thus on summing over starts the probability of a word in \(A_N\)
+with an immediate exit by a short exchange is
+\[
+ \frac{6N}{(N-1)(N-2)(N-4)}
+ \bigl(e^{-2}+O(N^{-1})\bigr)+O(N^{-3}).
+\]
+
+\emph{Arbitrary paths.}
+Let \(T_x\) denote \(E_x\) with the additional pair \(\{x-1,x+5\}\)
+in the same matching. This is exactly the configuration for
+\(a=3\) with start \(x-1\) on \(A_N\). Let \(H\subseteq A_N\)
+consist of words satisfying at least one of the following conditions:
+there is an exchange with \(a\ge4\), two \(E\)'s have starts at
+distance at most six, \(L\ge3\), or some \(T_x\) occurs together
+with \(E_y\) for \(y\ne x\). Then
+\[
+ \Prob(H)=O(N^{-3}),\qquad \mathbb E[(L)_3]=O(N^{-3}).
+\]
+For \(a=4,5\) the two distinguished pairs and two interior pairs
+prescribe four edges, with boundedly many choices per start.
+For \(a\ge6\) use the bound in Section~5 with the tail starting
+at \(t=3\), at most \(f(3)+m f(4)=O(N^{-3})\) for large \(m\).
+Two nearby starts cost four edges, three distinct starts six, and
+\(T_x,E_y\) five since the extra pair has circular length six.
+
+Starting words in \(H\) already have probability \(O(N^{-3})\).
+From \(A_N\setminus H\) follow a path until it first meets \(H\)
+or leaves \(A_N\).
+Before that time, apart from immobile words, there are just three
+possibilities. If \(E_x\) is the sole mark and \(T_x\) fails,
+only the short involution is available. Two distant
+\(E\)'s give commuting involutions on disjoint supports. A single
+\(T_x\) allows the two adjacent transpositions of its three nested
+pairs, acting in the same order on both sides of their center.
+The marked configuration persists, including on the last step.
+Indeed, a short exchange preserves its own two pairs as a set.
+It cannot create or destroy \(T_x\) at the same center, or any
+distant \(E_y\), since it fixes the relevant outer pair or all five
+positions, respectively. Both exchanges of a triple preserve the
+triple. The three groups thus give at most \(2,4,6\) words for fixed
+marks.
+
+An endpoint in \(H\) has at most \(O(L+L^2)\) choices of the
+persisting marks. Applying the same groups backwards bounds the
+total probability of initial words leading there by
+\[
+ O\bigl(\mathbb E[(L+L^2)\mathbf1_H]\bigr)
+ =O\bigl(\Prob(H)+\mathbb E[(L)_3]\bigr)=O(N^{-3}).
+\]
+If the first exit is instead from \(A_N\), a word carrying two distant
+marks or a triple still has all four or three prescribed edges.
+It also has a unit edge meeting a moved height, with boundedly many
+choices for fixed marks. The same backward count gives
+\(O(N^2 N^{-5}+N N^{-4})\). With just one short exchange available
+any exit is immediate. This proves the asserted difference
+\(\Prob(A_N\setminus D_N)\). The circular expansion has zero
+coefficient at order \(N^{-2}\)~\cite[Proposition~1]{Tauraso2006Dinner}.
+
+For instance, \((3,0,6,9,12,4,2,7,10,5,1,8,11)\) has just the two
+exchanges \((0\ 1)(5\ 6)\) and \((1\ 2)(4\ 5)\). Indeed, \(T_1\) occurs, \(\{1,5\}\)
+is the only edge of circular length four, and \(a=4\) would require
+two length-two interior edges, whereas only \(\{2,4\}\) has that
+length. Neither exchange alone creates a unit edge. In the indicated
+order they bring 3 next to 2.
+
 \subsection*{The switching estimate in Theorem 5.1}
 Write \(U_i\) for adjacency of heights \(i,i+1\bmod N\) on a
 uniform cyclic word, where \(N\ge9\) is odd. Use

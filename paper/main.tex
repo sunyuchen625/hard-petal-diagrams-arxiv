@@ -132,10 +132,10 @@ unknot words~\cite[Lemma~5.1]{Vernitski2026Hard}. For the second, a deletion aft
 original orbit. Lemma~\ref{lem:chord} tests the remaining possibility,
 an exchange, on the original word alone.
 
-The two bounds are sharp even among the doubling permutations.
-In this family the two increasing runs of heights have lengths
-differing by one. Which run has odd length determines the cost of
-the first decrease.
+Both bounds are sharp for doubling words. The cost depends on
+which of their two increasing runs is odd. We write \(T(s,t)\)
+for the closure of \((\sigma_{s-1}\cdots\sigma_1)^t\) in the
+convention of~\cite[Section~3]{LeeLee2024PetalGrid}.
 
 \begin{theorem}\label{thm:linear-family}
 For odd \(N\ge5\) let \(L_N(j)=2j\bmod N\). These words are rigid.
@@ -493,7 +493,8 @@ and minimum petal number of \(L_N\). In its grid diagram all vertical
 edges point upward except two; moving those two descending edges to the
 right of the grid reveals a closed two-strand braid.
 
-In the grid realization of a petal word~\cite[Lemmas~2.2--2.3]{LeeLee2024PetalGrid},
+Use the grid of~\cite[Remark~2.4]{Vernitski2026Hard}
+(see also~\cite[Lemmas~2.2--2.3]{LeeLee2024PetalGrid}). Here
 the vertical segment \(V_j\) at \(c_j=j(n+1)\bmod N\) joins row
 \(p_j\) to row \(p_{j+1}\). The horizontal segment \(H_{j+1}\) on
 that row joins \(c_j\) to \(c_{j+1}\). Vertical segments pass over
@@ -704,6 +705,8 @@ from the bottom, a downward pass gives
 \cite[Definitions~3.2 and~3.8]{LeeLee2024PetalGrid}. Conjugation by
 a half-twist reverses generator indices, taking \(\delta^{-1}\) to the
 mirror of \(\delta\). This proves the claim.
+At \(m=1\) the nontrivial examples recover, up to mirror,
+the words of~\cite[Corollary~3.1]{Adams2015Bounds}.
 
 For \(s\ge3,\ m\ge2\), each traversal edge cuts off \(s-1\ge2\)
 consecutive heights, no two of which can be paired. Even allowing
@@ -1013,7 +1016,7 @@ As \(N\) tends to infinity through odd values,
  \begin{aligned}
  \Prob(A_N\cap B_N)&=e^{-2}/N+O(N^{-2}),\\
  \Prob(R_N)&=e^{-2}(1-5/N)+O(N^{-2}),\\
- \Prob(D_N)&=e^{-2}(1-4/N)+O(N^{-2}),\\
+ \Prob(D_N)&=e^{-2}(1-4/N-6/N^2)+O(N^{-3}),\\
  \Prob(C_N)&=e^{-3}+O(N^{-1}).
  \end{aligned}
 \]
@@ -1027,11 +1030,12 @@ For every odd \(N\ge9\), writing \(F_N=N(N+2)/((N-2)(N-4)(N-6))\),
 
 The circular dinner-table expansion recorded by Aspvall and Liang
 and reproduced in~\cite[Proposition~1]{Tauraso2006Dinner} gives
-\(\Prob(A_N)=e^{-2}(1-4/N)+O(N^{-2})\).
+\(\Prob(A_N)=e^{-2}(1-4/N)+O(N^{-3})\).
 Short exchanges account for the extra term in the rigidity
 probability. Conditional on \(A_N\cap B_N\), with probability
 \(1-O(1/N)\) the only further exchange up to symmetry undoes the
-first. This explains the different correction for \(D_N\).
+first. An exchange that opens the way to a deletion needs an extra
+adjacency. This accounts for the second-order term for \(D_N\).
 
 \begin{proof}
 \emph{Counting exchanges.}
@@ -1145,24 +1149,20 @@ Thus \(\Prob(A_N\mid E_x)=\Prob(A_N)+O(N^{-1})\).
 Summing over starts and using the second factorial moment and the
 long-interval bound gives the first two expansions.
 
-An exchange with \(a=3\) may differ from the short exchange it forces,
-but prescribes three edges and hence costs \(O(N^{-2})\) over all
-starts. Let \(H\) be the exceptional subset of \(A_N\) with such an
-exchange, one with \(a\ge4\), or \(L\ge2\).
-Then \(\Prob(H)=O(N^{-2})\). Outside \(H\) on \(A_N\cap B_N\)
-the sole exchange, up to symmetries, is the involution at \(E_x\).
-It preserves \(E_x\). If it creates a unit gap, that gap meets a
-moved height, imposing a third edge in the image. By reversing the
-exchange this costs \(O(N^{-2})\) in total. Images in \(H\) account
-for at most
-\(\mathbb E[L\mathbf1_H]\le\Prob(H)+\mathbb E[L(L-1)]\).
-Indeed, on labelled words the involution
-\((x\ x+1)(x+3\ x+4)\) permutes \(E_x\), so images in \(H\) are
-counted with precisely this start multiplicity before restricting
-the source.
-In every other case the only exchange in the image undoes the first,
-and neither orbit permits deletion. Thus
-\(\Prob(A_N\setminus D_N)=O(N^{-2})\).
+It remains to distinguish an exchange from a decrease.
+Put \(x=0\) by translation. On \(A_N\cap E_0\) the exchange
+\((0\ 1)(3\ 4)\) creates a common edge precisely when one of
+\[
+ \{0,2\},\quad\{4,2\},\quad\{1,-1\},\quad\{3,5\}
+\]
+is a traversal edge, with heights taken modulo \(N\). Given \(E_0\)
+alone, their probabilities are \(2,2,1,1\) divided by \(N-1\).
+Section~S4 shows that paths needing more than one exchange contribute
+only \(O(N^{-3})\), and gives
+\[
+ \Prob(A_N\setminus D_N)=6e^{-2}/N^2+O(N^{-3}).
+\]
+Together with the circular expansion this proves the formula for \(D_N\).
 
 \emph{Isolated chords.}
 Write \(U_i\) for the adjacency of \(i,i+1\) and \(V_i\) for the
