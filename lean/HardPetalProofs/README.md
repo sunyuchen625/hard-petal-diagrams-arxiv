@@ -1,32 +1,35 @@
-# Lean proofs for the doubling diagrams and rigidity probabilities
+# Proof map
 
-The modules use the word and move definitions in [HardPetal](../HardPetal) and the coordinates of Section 3 and Section S3 of the [article and supplement](../../paper).
+The [article](../../paper/main.pdf) and [supplement](../../paper/supplement.pdf) use cyclic words. The core library models them by lists of natural numbers. [Moves](../HardPetal/Moves.lean) gives cyclic recutting, height rotation, simultaneous reversal, exchange, deletion and insertion. [Nonincreasing](../HardPetal/Nonincreasing.lean) counts insertions and [InsertionPeak](../HardPetal/InsertionPeak.lean) minimizes the cap for reaching a *specified length*. Determining the minimum petal number of a knot requires a separate topological argument.
 
-| Manuscript result | Lean declarations |
+| Manuscript | Where to start |
 |---|---|
-| The two bounds for a first decrease in Theorem 1.2 | [HardPetalReferee.lean](HardPetalReferee.lean) and [FourBounded.lean](FourBounded.lean) |
-| Lemma 3.1, intersection of each closed rectangle with the fixed arc and relative PL ambient isotopy | [Geometry/Checked.lean](Geometry/Checked.lean), `manuscriptStep` and `manuscriptLemma31` |
-| Global polygonal chord replacement by elementary 3D PL triangle moves and boundary-relative planar chord-to-rounding isotopy (Section S3) | [PolygonalChord.lean](PolygonalChord.lean), `polygonalChordReplace`, `globalPolygonalChordReplace`, `manuscriptGlobalChordReplace`, `chordToRounding_inj`, `chordToRounding_inside_open` and `chordToRoundingAmbient` |
-| Terminal knot, rounded joins, crossing count and crossing signs | [Proofs.lean](Proofs.lean) and [CircleDomain.lean](CircleDomain.lean) |
-| Traversal orders and cyclic orders of half-edges in Lemma 3.2 | [VisitOrder.lean](VisitOrder.lean) and [Ribbon.lean](Ribbon.lean) |
-| Whole-pair counting, ratios and the tail estimate in Theorem 5.1 | [PairProbability.lean](PairProbability.lean), [ProbabilityBound.lean](ProbabilityBound.lean) and [SharpProbability.lean](SharpProbability.lean) |
-| Counting permutations with an exchange and no modular unit gap | [ExchangeCount.lean](ExchangeCount.lean) and [Petaluma.lean](Petaluma.lean), `PetalProbability.exchangeLoss` |
-| Self-contained Bonferroni circle-contraction bounds for $A_N$ and $R_N$ | [CircularGap.lean](CircularGap.lean), `gapFree_prob_approx` and `rigid_prob_approx` |
-| Exact cyclic-word bridge to `HardPetal.Omega.Rigid` and full Theorem 5.1 | [PetalumaBridge.lean](PetalumaBridge.lean), `rigid_iff`, `cyclic_exchangeLoss`, `cyclic_gapFree_approx` and `cyclic_rigid_approx` |
-| Finite rigidity counts at five, seven and nine petals | [RigidCounts.lean](RigidCounts.lean), `rigidSmall`, using `native_decide` |
+| Theorem 1.1 and Lemmas 2.1–2.3 | [Lemma21](../HardPetal/Lemma21.lean), [Obstruction](../HardPetal/Obstruction.lean), [GapReturn](GapReturn.lean) `return_iff`, [ChordRuns](ChordRuns.lean) `tests_iff`, [ChordOrbit](ChordOrbit.lean) `closure_iff_orbit`, [ChordLock](ChordLock.lean) `first_peak`, `both_nine` |
+| Theorem 1.2, first decrease and larger strides | [HardPetalReferee](HardPetalReferee.lean), [FourBounded](FourBounded.lean) `fourFirstDecreaseIff`, [SevenMoves](SevenMoves.lean) `firstDecreaseIff`, [ChordStride](ChordStride.lean) `stride_peak` |
+| Lemma 3.1 | [Geometry/Checked](Geometry/Checked.lean) `manuscriptStep`, `manuscriptLemma31` for each return disk, its intersection with the fixed arc and the relative PL moves |
+| Lemma 3.2 and S3, geometry | [PolygonalChord](PolygonalChord.lean) `manuscriptGlobalChordReplace`, `chordToRoundingAmbient`, [CircleDomain](CircleDomain.lean), [Proofs](Proofs.lean) for the rounded projection, crossings and signs |
+| Lemma 3.2 and S3, combinatorics and local extension | [VisitOrder](VisitOrder.lean), [Ribbon](Ribbon.lean), [RibbonCells](RibbonCells.lean) `identified`, [RibbonFaces](RibbonFaces.lean) `polygon_faces`, [ConePieces](ConePieces.lean), [ConeIsotopy](ConeIsotopy.lean) `jointly_PL`, `seam` |
+| Theorem 1.3 and S2 | [OmegaSpectrum](../HardPetal/OmegaSpectrum.lean) `peak_to_zero`, `excess_two`, `min_insertions`, [Residues](Residues.lean) `plus_edge_sum`, `minus_edge_sum`, [Exceptional](Exceptional.lean) for the remaining candidates and blockers, [RigidCounts](RigidCounts.lean) `all_hosts_rigid` |
+| Theorem 1.4 and Lemma 4.2 | [BlockLock](BlockLock.lean) `preserve`, [BlockInflate](BlockInflate.lean) `at_height`, [BlockEnds](BlockEnds.lean) and [BlockShort](BlockShort.lean) for the marked strand, [BlockTheorem](BlockTheorem.lean) `theorem14` |
+| S1 | [FigureEight](../HardPetal/FigureEight.lean), [InsertionCounts](../HardPetal/InsertionCounts.lean), [FigureEightLayers](../HardPetal/FigureEightLayers.lean) and [FigureEightCounts](../HardPetal/FigureEightCounts.lean) for reachability and closure, the exact layers and minimum insertion counts |
+| Theorem 5.1, short exchanges and S4 | [ShortExchange](ShortExchange.lean) `cyclic_shortAt`, [PairProbability](PairProbability.lean), [ProbabilityBound](ProbabilityBound.lean), [SharpProbability](SharpProbability.lean), [ExchangeCount](ExchangeCount.lean) and [Petaluma](Petaluma.lean) `exchangeLoss` |
+| S4, contraction and the cyclic quotient | [CircularGap](CircularGap.lean) and [PetalumaBridge](PetalumaBridge.lean) `rigid_iff`, `cyclic_exchangeLoss`, `cyclic_gapFree_approx`, `cyclic_rigid_approx`, with [FiniteEstimates](FiniteEstimates.lean) for intermediate inequalities |
+| S4, small counts | [SmallCensus](SmallCensus.lean) `counts5`, `counts7`, `counts9`, [RigidCounts](RigidCounts.lean) `rigid_eq_tally`, `rigidSmall` |
 
-The circle isotopy for rounding is proved as an isotopy of embeddings, and [PolygonalChord.lean](PolygonalChord.lean) proves both the single-join and globally composed polygonal chord replacements of Section S3 via elementary polyhedral PL triangle moves together with the boundary-relative ambient planar isotopy inside each local square between the projected chord and $B(s)$. Passing from the signed diagram to the specified braid closure uses the standard two- and three-dimensional PL sphere extension in Lemma 3.2, and minimal petal numbers of the resulting knots are cited from the literature.
+## Scope of the formal statements
 
-For Theorem 5.1, `exchangeLoss` bounds the fraction of permutations of $N=2m+5$ heights ($m\ge 2$) that have no modular unit gap yet admit an exchange after some height rotation. [CircularGap.lean](CircularGap.lean) establishes the explicit finite Bonferroni bounds $|\mathbb{P}(A_N)-e^{-2}|\le 75/N$ and $|\mathbb{P}(R_N)-e^{-2}|\le 84/N$, and [PetalumaBridge.lean](PetalumaBridge.lean) identifies the permutation condition with `HardPetal.Omega.Rigid` (including dihedral reflection invariance) and lifts all three bounds through the $N$-to-$1$ quotient onto uniform cyclic words of odd length $N\ge 9$.
-
-In [Geometry/Polyhedral.lean](Geometry/Polyhedral.lean), each coordinate is affine on every cell of a finite cover by closed polyhedra; the bounding hyperplanes yield a common subdivision, and intersecting with a locally finite cubical grid and triangulating the bounded cells compatibly produces a locally finite triangulation on which both the map and its inverse are affine on every simplex.
+- For Theorem 1.4, `Safe p` says that no shorter word is reachable within the original cap. A minimal word satisfies it because the moves preserve the knot. The formal conclusion specifies the constructed word, its size, a lower bound for *all* shorter targets and a one-insertion path to the exact input list. It also covers the one-letter case.
+- The geometric modules use finite covers by closed polyhedra with affine pieces. [Geometry/Polyhedral](Geometry/Polyhedral.lean) gives the convention. The square-coordinate cone proof assumes mutually inverse boundary-fixing maps with the given piecewise affine data. The global PL sphere extension, matching the lifts, braid identification, larger-step braid calculation and external knot results are written arguments.
+- For $N\ge9$ odd, the unconditional probability bounds in Lean are $F_N$, $75/N$ and $84/N$, with $F_N=N(N+2)/((N-2)(N-4)(N-6))$. The improved finite bounds have some verified arithmetic and a conditional combination lemma. The matching and switching estimates themselves and the asymptotic expansions are proved in the paper. The last two rows of Table S4 are independent computations.
+- Three uses of `native_decide` in [FigureEightLayers](../HardPetal/FigureEightLayers.lean) rely on the compiled evaluator. They concern the finite layer checks. The 120 buckets in [SmallCensus](SmallCensus.lean) instead use kernel reduction. The [axiom inventory](../../overnight_artifacts/03_VERIFICATION_LOG.md) lists the transitive dependencies. Kernel replay accepts axiom declarations, including those generated by native evaluation.
 
 ## Reproduction
 
-With Lean 4.36.0 and a built mathlib checkout at commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, run from the repository root
+With Lean 4.36.0 and a built Mathlib checkout at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, run from the repository root
 
 ```sh
-./lean/HardPetalProofs/verify.sh /path/to/mathlib4
+export LEAN_NUM_THREADS=1
+./lean/HardPetalProofs/verify.sh "$MATHLIB4_DIR"
 ```
 
-The script builds the required word modules from the parent Lake project, compiles the geometric and counting proofs in dependency order and prints the axiom dependencies of the selected theorems. The [build log](verification.log) records the checked declarations.
+The script builds the required word modules, checks the [unit list](units.txt), then compiles the proofs in a fresh directory. Its last line gives that directory. For the complete replay and source checks see the [repository instructions](../../README.md).

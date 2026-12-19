@@ -50,12 +50,22 @@ def paired(part):
     en,zh=[read(s+'.tex') for s in d]
     a,b=[refs(read(s+'.aux')) for s in d]
     assert a==b and len(a)>0, (a,b)
+    env=r'\\begin\{(theorem|lemma|table|figure|proof|equation\*?)\}'
+    assert re.findall(env,en)==re.findall(env,zh)
     for s in en,zh:
+        address='Ocean University of China, Qingdao, China' if s==en else '中国海洋大学，中国青岛'
+        corr='Yuchen Sun is the corresponding author.' if s==en else '通信作者为 Yuchen Sun。'
+        assert re.findall(r'\\address\{(.*?)\}',s)==[address,address]
+        assert corr in re.search(r'\\thanks\{(.*)\}',s)[1]
+        for n,m in zip(names,mails):
+            assert r'\author{'+n+r'} \address{'+address+r'} \email{'+m+'}' in compact(s)
         assert re.findall(r'\\author\{(.*?)\}',s)==names
         assert re.findall(r'\\email\{(.*?)\}',s)==mails
         assert re.findall(r'\\label\{(.*?)\}',s)==list(a)
         assert 'pdfauthor={Yuchen Sun and Cheng Chen}' in s
         if part=='main':
+            assert re.findall(r'\\href\{https://orcid.org/([^}]+)\}\{([^}]+)\} \(([^)]+)\)',s)==[
+                (orcid[0],orcid[0],'Y. Sun'),(orcid[1],orcid[1],'C. Chen')]
             assert all('https://orcid.org/'+n+'}{'+n+'}' in s for n in orcid)
             assert re.findall(r'\d{2}[A-Z]\d{2}',re.search(r'\\subjclass\[2000\]\{([^}]+)\}',s)[1])==msc
         else:
@@ -107,6 +117,17 @@ for text in (compact(letter),compact(front),portal,compact(main)):
 for text in (compact(front),portal,compact(main)):
     assert keywords in text and all(x in text for x in orcid + msc + mails)
 assert '57K10' in portal
+assert 'Ocean University of China, Qingdao, China' in front and 'Ocean University of China, Qingdao, China' in portal
+assert r'Ocean University of China\\Qingdao, China' in letter
+assert r'\signature{Yuchen Sun\\on behalf of both authors}' in letter
+assert 'Yuchen Sun is the corresponding author and Cheng Chen is the submitting author.' in compact(letter)
+assert r'\href{mailto:'+mails[0]+'}{'+mails[0]+'}' in letter
+for role,n,m,o in zip(['corresponding','submitting'],names,mails,orcid):
+    assert '| '+role.capitalize()+' author | '+n+' · '+m+' · ORCID '+o+' |' in portal
+    assert (r'\textbf{'+n+'} ('+role+r' author)\\ \nolinkurl{'+m+r'}\\ ORCID \href{https://orcid.org/'+o+'}{'+o+'}') in compact(front)
+assert re.findall(r'\d{2}[A-Z]\d{2}',front)==msc and '(2000)' in front
+assert 'Primary 57K10, Secondary 05A16, 68R05' in portal
+assert 'Primary 57M25, Secondary 05A16, 68R05' in portal
 for identifier in orcid:
     digits=identifier.replace('-','')
     n=0
