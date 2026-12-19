@@ -18,13 +18,18 @@ Yuchen Sun and Cheng Chen · Ocean University of China, Qingdao, China
 
 Every knot admits hard petal diagrams. Given a minimal petal word of length p(K) for a knot K and any odd N ≥ p(K)+8, we construct an N-petal diagram of K that cannot be shortened without first increasing its size. A single insertion suffices to reach the prescribed word, so the least possible peak is N+2. The construction replaces one strand of a rigid unknot diagram by the given word. Before the first insertion, every exchange acts entirely within this block. A second obstruction comes from drawing matchings as chords on the height circle. If every chord meets another in each matching, any path to a shorter word reaches at least N+4 petals. For the doubling permutation j ↦ 2j mod N, the least peak for a first decrease is N+4 or N+2 according as N ≥ 7 is 1 or 3 modulo four. In the Petaluma model the probability of the chord obstruction tends to e⁻³, while the probability that no shorter word is reachable within the original size tends to e⁻².
 
-## 上传文件
+## 投稿文件
 
-- 主稿使用 [main.pdf](../paper/main.pdf)，可编辑源文件为 [main.tex](../paper/main.tex)、[references.bib](../paper/references.bib) 和 [main.bbl](../paper/main.bbl)。主文件保留 TikZ 源码。单独上传图件时用 600 dpi 无压缩灰度 TIFF，图 1 为[双圆](Fig1.tif)，图 2 为[返回弧](Fig2.tif)。
-- 补充材料文内标为 **Online Resource 1**，按门户实际的补充材料栏上传 [supplement.pdf](../paper/supplement.pdf)。相应源文件为 [supplement.tex](../paper/supplement.tex)、[supplement.bbl](../paper/supplement.bbl)，与主稿共用参考文献库。
-- 投稿信使用 [initial-cover-letter.pdf](initial-cover-letter.pdf)。系统单列标题页时使用 [title-page-and-declarations.pdf](title-page-and-declarations.pdf)。
+[投稿入口](https://submission.nature.com/new-submission/9/3)目前使用 Snapp。先核对系统显示的期刊和上传栏位。请在两位作者完成[签认](../overnight_artifacts/BLOCKERS_FOR_HUMAN.md)后重新生成文件。
 
-期刊要求各轮提交可编辑源文件。经费、作者贡献和利益冲突须在系统内填写，后两项的出版文字取自系统。初投稿可用 AMS-LaTeX，录用后转为期刊提供的 Birkhäuser 版式。期刊通常接收不超过 20 个印刷页的论文。 [投稿指南](https://link.springer.com/journal/9/submission-guidelines) · [办刊说明](https://link.springer.com/journal/9/aims-and-scope) · [投稿入口](https://submission.nature.com/new-submission/9/3)
+- 将 [MedJM 主稿源包](packages/medjm-main.zip) 放入主稿栏，选 pdfLaTeX。主稿是一个可编辑的 `main.tex`，内嵌 TikZ 和由 BibTeX 生成的参考文献。将系统返还的审稿 PDF 与[英文定稿样张](../paper/main.pdf)逐页比对。原始 [TeX](../paper/main.tex)、[文献库](../paper/references.bib)和 [BBL](../paper/main.bbl) 保留供编辑使用。
+- **Online Resource 1** 用 [supplement.pdf](../paper/supplement.pdf)。按实际补充材料栏提供[补充稿源包](packages/medjm-supplement.zip)。若需说明，可填 *Explicit reductions, cyclic edge lists, geometric details and finite counts.* 原 [TeX](../paper/supplement.tex) 和 [BBL](../paper/supplement.bbl) 共用主稿文献库。
+- 单独上传图件时，使用 600 dpi 无压缩灰度 TIFF [图 1](Fig1.tif) 和 [图 2](Fig2.tif)。[投稿信草稿](initial-cover-letter.pdf)与[标题页及声明](title-page-and-declarations.pdf)供相应栏位使用。投稿信需另补经核准的全体作者同意和正式未发表确认，说明公开早稿并重编日期。
+- 期刊要求各轮提交可编辑源文件。经费、作者贡献和利益冲突须在系统内填写，后两项的出版文字取自系统。初投稿可用 AMS-LaTeX，录用后转 Birkhäuser 版式。常规篇幅为不超过 20 个印刷页。[投稿指南](https://link.springer.com/journal/9/submission-guidelines) · [办刊说明](https://link.springer.com/journal/9/aims-and-scope) · [Snapp](https://www.springernature.com/gp/snapp/submitting/how-to-submit) · [LaTeX 支持](https://www.springernature.com/gp/authors/campaigns/latex-author-support)
+
+## arXiv
+
+[英文源码包](packages/arxiv-sources.zip) 含两个 TeX 入口、两份同名 BBL 和文献库。选 pdfLaTeX，按 `main.tex`、`supplement.tex` 的顺序选中两个顶层源文件，检查拼接预览。题录见 [arxiv-metadata.txt](arxiv-metadata.txt)。以实际稿件复核许可证、主分类和已发布记录。已有同稿记录时走换版。期刊审稿信、声明单页、中译本、校样和内部审计不放进 arXiv 包。[上传步骤](https://info.arxiv.org/help/submit/index.html) · [TeX 说明](https://info.arxiv.org/help/submit_tex.html) · [许可](https://info.arxiv.org/help/license/index.html)
 
 ## 系统声明
 
@@ -44,7 +49,7 @@ Yuchen Sun conceived the study, developed the proofs, and wrote the Lean and Pyt
 
 **Data and code availability**
 
-Explicit reductions, exchange-pair lists, and the local geometry used in the proofs appear in the online supplement. The project repository for the Lean 4 proofs and independent computations is <https://github.com/sunyuchen625/hard-petal-diagrams-arxiv>. The Lean proofs cover the move system, Lemmas 2.1–2.3, the peak bound for larger steps, bounded reductions, the finite layers in Section S1, the two sharp first peaks for doubling words, the unknot construction including the residue calculations of Section S2, and the small rigidity counts. They also cover the relative PL moves of Lemma 3.1, the chord replacement and rounding in Section S3, the signed visits, cyclic orders, triangle side pairings and face cycles in Lemma 3.2, and the cone and collar formulas in square coordinates. For Section 5 they give the exact probability of $E_x$ and the weaker bounds $F_N,75/N,84/N$ of Section S4. The global sphere extension and matching of lifts, external results, the larger-step braid computation, the block argument, and the sharper and asymptotic probability estimates use written proofs.
+The supplement gives explicit paths, tables and geometric details. The project repository is <https://github.com/sunyuchen625/hard-petal-diagrams-arxiv>. Lean 4 covers the peak bounds and constructions in the word model of Theorems 1.1–1.4, Lemmas 2.1–2.3, the larger-step peak bound, the layers and residues in Sections S1–S2, and the small rigidity counts. It also covers the relative PL moves of Lemma 3.1, the chord replacement and rounding in Section S3, and the signed visits, cyclic orders, triangle side pairings, face cycles and square-coordinate cone and collar formulas of Lemma 3.2. For Section 5 it gives the probability of $E_x$ and the weaker bounds $F_N,75/N,84/N$ of Section S4. The global sphere extension and matching of lifts, external results, larger-step braid computation and the new finite and asymptotic probability estimates use written proofs.
 
 **Use of artificial intelligence**
 
