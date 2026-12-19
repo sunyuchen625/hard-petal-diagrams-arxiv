@@ -122,7 +122,8 @@ int main(int argc,char **argv){
     assert(argc==2); n=atoi(argv[1]); assert(5<=n && n<=13 && n%2);
     Word p{}; for(int i=0;i<n;i++)p[i]=i;
     Count A=0,AB=0,C=0,D=0,noV=0,sumV=0,shortCount=0,sumShort=0,
-          pairsShort=0,longX=0,noShortX=0,multiple=0,classes=0,tested=0;
+          pairsShort=0,longX=0,noShortX=0,multiple=0,classes=0,tested=0,
+          incidences=0,shortStep=0,firstStep=0,later=0;
     do{
         if(!freeWord(p))continue;
         ++tested;
@@ -142,12 +143,36 @@ int main(int argc,char **argv){
         pairsShort+=w*count*(count-1)/2;
         if(count>=2)multiple+=w;
         if((int)actions.size()!=count)longX+=w;
-        if(locked(p,actions))D+=w;
+        bool shortNow=false, now=false;
+        for(auto [x,y]:actions){
+            Word v=p;
+            for(int &z:v) {
+                if(z==x || z==y)z=reduce(z+1);
+                else if(z==reduce(x+1) || z==reduce(y+1))z=reduce(z-1);
+            }
+            if(freeWord(v))continue;
+            now=true;
+            if(min(y-x,n+x-y)!=3)continue;
+            shortNow=true;
+            // Independently count the actual unit edges in the image.
+            for(int j=0;j<n;j++){
+                int d=abs(v[j]-v[(j+1)%n]);
+                incidences+=w*(d==1 || d==n-1);
+            }
+        }
+        bool stuck=locked(p,actions);
+        if(stuck)D+=w;
+        assert(!now || !stuck);
+        if(shortNow)shortStep+=w;
+        if(now)firstStep+=w;
+        if(!stuck && !now)later+=w;
     }while(next_permutation(p.begin()+1,p.begin()+n));
     assert(tested==A);
+    assert(shortStep<=firstStep && incidences>=shortStep && firstStep+later==A-D);
     cerr<<"classes "<<classes<<", sum of weights "<<tested<<endl;
-    cout<<"N A AxB R D C noV sumV short sumShort pairsShort longX noShortX multiple\n"
+    cout<<"N A AxB R D C noV sumV short sumShort pairsShort longX noShortX multiple triggers shortExit oneExit delayed\n"
         <<n<<' '<<A<<' '<<AB<<' '<<A-AB<<' '<<D<<' '<<C
         <<' '<<noV<<' '<<sumV<<' '<<shortCount<<' '<<sumShort<<' '<<pairsShort<<' '
-        <<longX<<' '<<noShortX<<' '<<multiple<<'\n';
+        <<longX<<' '<<noShortX<<' '<<multiple<<' '
+        <<incidences<<' '<<shortStep<<' '<<firstStep<<' '<<later<<'\n';
 }

@@ -10,7 +10,7 @@ if not __debug__:
 root = Path(__file__).resolve().parents[1]
 src = root / 'overnight_artifacts/lifecycle/checks'
 reference = run_path(str(root / 'scripts/verify_overnight_frequency.py'))['expected']
-columns = 'N A AxB R D C noV sumV short sumShort pairsShort longX noShortX multiple'.split()
+columns = 'N A AxB R D C noV sumV short sumShort pairsShort longX noShortX multiple triggers shortExit oneExit delayed'.split()
 
 
 def printed(path):
@@ -61,5 +61,9 @@ if __name__ == '__main__':
             original,quotient = [exact(path,n) for path in programs]
             assert original == quotient and original[:6] == line, (line,original,quotient)
             assert original[1:7]+(original[9],) == reference[n], (original,reference[n])
+            trigger_totals = {5:(0,0,0,0), 7:(0,0,0,0), 9:(792,396,396,0),
+                              11:(39248,28820,29656,1870), 13:(3470896,2756598,3017326,238290)}
+            assert original[-4:] == trigger_totals[n]
+            assert original[1]-original[4] == sum(original[-2:])
             print(*original,flush=True)
-    print('[OK] Both implementations, every printed row and the independent reference agree.')
+    print('[OK] Both implementations, every printed row and the stored reference agree.')

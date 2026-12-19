@@ -18,7 +18,7 @@ using W = array<unsigned char,13>;
 int n;
 unsigned adj[13], inside[13][13], pairsMask[13];
 U countA, countB, countC, countD, countShort, sumShort, pairsShort,
-  longX, noV, sumV, noShortX, multiple;
+  longX, noV, sumV, noShortX, multiple, shortExit, oneExit, delayed, triggers;
 struct Switch { int x,y; };
 inline int inc(int x){return x+1==n ? 0:x+1;}
 inline int dec(int x){return !x ? n-1:x-1;}
@@ -131,7 +131,29 @@ void record(const W& p){
     else noShortX++;
     if(s>1)multiple++;
     sumShort+=s;pairsShort+=s*(s-1)/2;
-    if(!canDrop(p,list,z))countD++;
+    bool shortNow=false, now=false;
+    for (int i=0;i<z;i++){
+        auto step=list[i];
+        bool exits=!gapFree(applySwitch(p,step));
+        now|=exits;
+        if(step.y!=inc(inc(inc(step.x))))continue;
+        int pos[13];
+        for(int j=0;j<n;j++)pos[p[j]]=j;
+        auto edge=[&](int a,int b){
+            int j=pos[(step.x+a+n)%n], k=pos[(step.x+b+n)%n];
+            return inc(j)==k || inc(k)==j;
+        };
+        int hits=edge(0,2)+edge(4,2)+edge(1,-1)+edge(3,5);
+        assert(exits==(hits>0));
+        triggers+=hits;
+        shortNow|=exits;
+    }
+    bool escape=canDrop(p,list,z);
+    if(!escape)countD++;
+    assert(!now||escape);
+    shortExit+=shortNow;
+    oneExit+=now;
+    delayed+=escape&&!now;
 }
 void visit(W& p,int h,unsigned todo){
     if(!todo){if(!common(p[n-1],0))record(p);return;}
@@ -154,8 +176,10 @@ int main(int argc,char** argv){
     assert(countC<=countA-countB && countA-countB<=countD && countD<=countA);
     assert(countC<=noV && countShort+noShortX==countB && sumShort>=countShort);
     assert((sumShort-countShort)<=pairsShort && sumShort%n==0 && sumV%n==0);
-    cout<<"N A AxB R D C noV sumV short sumShort pairsShort longX noShortX multiple\n"
+    assert(shortExit<=oneExit && shortExit<=triggers && oneExit+delayed==countA-countD);
+    cout<<"N A AxB R D C noV sumV short sumShort pairsShort longX noShortX multiple triggers shortExit oneExit delayed\n"
         <<n<<' '<<countA<<' '<<countB<<' '<<countA-countB<<' '<<countD<<' '<<countC
         <<' '<<noV<<' '<<sumV<<' '<<countShort<<' '<<sumShort<<' '<<pairsShort<<' '
-        <<longX<<' '<<noShortX<<' '<<multiple<<'\n';
+        <<longX<<' '<<noShortX<<' '<<multiple<<' '
+        <<triggers<<' '<<shortExit<<' '<<oneExit<<' '<<delayed<<'\n';
 }
