@@ -304,15 +304,21 @@ theorem fourth_seven_orbits (q : Word) :
   simp only [List.mem_filter, Std.HashSet.mem_toList, beq_iff_eq,
     show (fromZero q).length = q.length from rotPos_length _ _, and_comm]
 
+private theorem newTail : ReachableNonincreasing (tPlusAt target 0 0 true) newSevenRep :=
+  .of_transcript [.rot, .sym, .cyc 8, .xMove 4 7, .cyc 6, .tMinus, .cyc 2] (by decide)
+
+/-- This existence assertion needs only the two paths, not a census of the layers. -/
 theorem fourth_reaches_new_rep :
-    ReachableWithInsertions 13 4 f newSevenRep ∧ fromZero newSevenRep ∉ dihedralMembers target :=
-  ⟨((fourth_seven_orbits newSevenRep).mpr (Or.inr (by decide))).2, by decide⟩
+    ReachableWithInsertions 13 4 f newSevenRep ∧ fromZero newSevenRep ∉ dihedralMembers target := by
+  have h := append_insertion (r := tPlusAt target 0 0 true) f_three_insertions
+    ⟨0, 0, true, by decide, by decide, rfl⟩ (by decide)
+  exact ⟨h.append_nonincreasing newTail, by decide⟩
 
 /-- A fourth insertion at the old endpoint reaches the new orbit using at most nine petals. -/
 theorem target_to_new_rep : ReachableWithInsertions 9 1 target newSevenRep := by
   refine .insert (u := target) (v := tPlusAt target 0 0 true) (by decide) (.refl _)
     ⟨0, 0, true, by decide, by decide, rfl⟩ (.finish (by decide) ?_)
-  exact .of_transcript [.rot, .sym, .cyc 8, .xMove 4 7, .cyc 6, .tMinus, .cyc 2] (by decide)
+  exact newTail
 
 theorem f_requires_three {B k : Nat} {q : Word} (hq : q.length = 7)
     (path : ReachableWithInsertions B k f q) : 3 ≤ k := by

@@ -9,7 +9,7 @@ mathlib_dir=$(cd "$1" && pwd)
 scratch=$(mktemp -d "${TMPDIR:-/tmp}/hard-petal-verify.XXXXXXXX")
 math_path=$(cd "$mathlib_dir" && lake env printenv LEAN_PATH)
 word_dir=$(cd "$source_dir/.." && pwd)
-(cd "$word_dir" && lake build HardPetal.LinearFamily HardPetal.OmegaBlockers HardPetal.OmegaCandidates HardPetal.OmegaReductionMoves HardPetal.OmegaRigidity)
+(cd "$word_dir" && lake build HardPetal.LinearFamily HardPetal.OmegaBlockers HardPetal.OmegaCandidates HardPetal.OmegaReductionMoves HardPetal.OmegaRigidity HardPetal.OmegaSpectrum HardPetal.Lemma21)
 word_path="$word_dir/.lake/build/lib/lean"
 export LEAN_PATH="$scratch:$word_path:$math_path"
 cd "$source_dir"
