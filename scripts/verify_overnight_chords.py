@@ -29,6 +29,21 @@ def isolate(p):
                 yield x, y, h
 
 
+def printed_runs():
+    for key, expected in [('F',(5,3,3,7,3,3,5,3,3)), ('G',(3,3,3,5,3,3,5,3,3))]:
+        word = reader[key]
+        runs = []
+        for j in range(len(word)):
+            q = word[j:]+word[:j]
+            def side(a):
+                return (a-q[0]) % len(word) < (q[1]-q[0]) % len(word)
+            runs.append(sum(len(list(t))%2 for _,t in groupby(q[2:],side)))
+        assert tuple(runs) == expected and not list(isolate(word))
+        for path in ('paper/main.tex','paper/zh/main.tex'):
+            assert str(expected).replace(' ','') in Path(path).read_text()
+    print('Both printed odd-run lists agree with cyclic intervals and the direct test.')
+
+
 def by_runs(p):
     for j in range(len(p)):
         q = p[j:]+p[:j]
@@ -161,6 +176,7 @@ def families():
 
 
 if __name__ == '__main__':
+    printed_runs()
     for n in (5,7,9):
         small(n)
     rng = Random(2612096)

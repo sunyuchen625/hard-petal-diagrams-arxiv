@@ -87,8 +87,9 @@ orders, form the inserted word and again keep one representative
 starting at zero. Test every such word for exchanges. To do the latter
 test, for each basepoint form its pairs. For each pair \(\{u,v\}\),
 \(u<v\), with \(v-u\ge3\), look for \(\{u+1,v-1\}\). If it occurs,
-test all other pairs against \([u+2,v-2]\). The ordinary insertion
-sets contain 2,916 and 1,458 words, respectively. No word in either set
+test all other pairs against \([u+2,v-2]\). The starting orbits have
+18 and 9 words, respectively, and their ordinary insertion sets
+contain 2,916 and 1,458 words. No word in either set
 admits an exchange. Their dihedral closures contain 3,168 and 1,584
 words. The extra 252 and 126 words, respectively, have
 \(\{10,0\}\) as their only modular unit pair. Indeed, any ordinary
@@ -754,6 +755,13 @@ the lower vertex and finally the upper one. The vertical displacement
 thus misses the other strand. These elementary moves identify the lifts.
 
 \section{Finite probabilities and exact counts}
+For one fixed basepoint, removing its height leaves a uniform
+matching on \(N-1\) points. In that model the number of isolated
+chords converges in law to a Poisson variable of mean one, by the
+component results of Flajolet and Noy~\cite{FlajoletNoy2000}.
+Indeed, with probability tending to one all components except the
+largest are single chords. The event \(C_N\) in Theorem~5.1 tests
+all \(N\) dependent matchings of the same word.
 \subsection*{The switching estimate in Theorem 5.1}
 Write \(U_i\) for adjacency of heights \(i,i+1\bmod N\) on a
 uniform cyclic word, where \(N\ge9\) is odd. Use

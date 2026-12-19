@@ -159,7 +159,21 @@ def lifting():
     print('One-insertion lifts to prescribed endpoints', count)
 
 
+def after_insertion():
+    """The block invariant concerns the interval before the first insertion."""
+    host = omega(9)
+    p = (0,2,4,1,3)
+    y = cut(inflate(host,0,p))
+    z = move(move(y, 'I+0,0'), 'I-1,2')
+    assert z[:5] == (0,3,2,1,4)
+    assert z[4:9] == tuple(x+4 for x in p)
+    changed = move(z, 'X0,1,3')
+    assert changed[:5] == (0,4,1,2,3)
+    assert set(changed[4:9]) == {3,5,6,7,8}
+
+
 if __name__ == '__main__':
+    after_insertion()
     lifting()
     compression()
     print('[OK] Host contraction, internal exchanges and lifted reductions.')

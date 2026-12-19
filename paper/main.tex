@@ -59,8 +59,8 @@ knot \(K\) and any odd \(N\ge p(K)+8\), we construct an \(N\)-petal
 diagram of \(K\) that cannot be shortened without first increasing its
 size. A single insertion suffices to reach the prescribed word, so the
 least possible peak is \(N+2\). The construction replaces one strand
-of a rigid unknot diagram by the given word. We show that exchanges
-cannot move strands across the boundary of this block.
+of a rigid unknot diagram by the given word. Before the first insertion, every
+exchange acts entirely within this block.
 A second obstruction comes from drawing matchings as chords on the
 height circle. If every chord meets another in each matching, any path
 to a shorter word reaches at least \(N+4\) petals. For the doubling
@@ -401,20 +401,22 @@ Both reduce to \(q=(0,2,4,1,6,3,5)\), which is the minimal seven-petal
 figure-eight diagram of~\cite[Table~1]{Adams2015Petal} with heights
 numbered from zero, yet their least peaks differ by four.
 
-The dihedral orbit \(S\) of \(f\) consists of nine rigid words, and none
-of the 1,458 words in \(\Tp(S)\) admits an exchange; their dihedral
-closure consists of the 1,584 eleven-petal words in \(S_1\) (Online Resource~1,
-Section~S1). Theorem~\ref{thm:obstruction} therefore forces a peak of at
-least thirteen petals, which is attained by the path to \(q\). For
+Read the edges of \(f\) in the displayed order, including the closing
+edge. The numbers of odd runs in the nine tests above are
+\((5,3,3,7,3,3,5,3,3)\). Thus no chord is isolated. This proves
+rigidity and, by Lemma~\ref{lem:chord}, excludes exchanges after
+one insertion. Theorem~\ref{thm:obstruction} forces a peak of at least
+thirteen, attained in Section~S1 (Online Resource~1). For
 \(v\), taking height \(8\) as basepoint gives the pairs
 \((2,4),(0,7),(3,5),(1,6)\); the exchange at \((m,w)=(0,6)\) yields
 \((0,7,8,2,4,1,6,3,5)\), and deleting \(7,8\) produces \(q\). Hence
 \(e_{\Msys}(f)=4\) and \(e_{\Msys}(v)=0\).
 
-Vernitski's nine-petal unknot word \(\gamma=(0,2,4,7,3,8,6,1,5)\)
-satisfies the same four-petal obstruction: its orbit has 18 words, none
-of the 2,916 words obtained by one ordinary insertion admits an
-exchange, and Vernitski's reduction attains the peak of
+For Vernitski's unknot word we give the counts on the right.
+\[
+ \gamma=(0,2,4,7,3,8,6,1,5),\qquad (3,3,3,5,3,3,5,3,3).
+\]
+His reduction attains the resulting lower bound of
 thirteen~\cite[Result~C]{Vernitski2026Hard}. Although the least peaks
 coincide, \(f\) requires at least three insertions to reach seven petals
 whereas \(\gamma\) needs only two to reach \((0)\); the explicit paths
@@ -708,7 +710,8 @@ one basepoint, no such chord is isolated. This excludes both deletions
 and exchanges, and Lemma~\ref{lem:chord} applies. Moreover, for \(t=sm\pm1\)
 the petal number is at most
 \(2t+1-2\lfloor t/s\rfloor=N-2(m-1)\)
-by~\cite[Corollary~4.11]{LeeLee2024PetalGrid}. Thus both words
+by Kim, No and Yoo~\cite{KimNoYoo2022}
+(see also~\cite[Corollary~4.11]{LeeLee2024PetalGrid}). Thus both words
 are hard, of excess at least four.
 
 \section{From the unknot to an arbitrary knot}\label{sec:unknot}
@@ -914,7 +917,9 @@ orders, with internal word \(p\). Thus in fixed cuts we replace \(v\)
 by \(v+p\) and raise the old heights above \(v\) by \(|p|-1\).
 With \(v\) last and highest this is the direct sum construction
 for connected sums, with the orientations given by the readings~\cite[Proposition~4]{EvenZohar2018Permutations}.
-We track moves on the block to control the peak.
+Connected sums with hard unknot diagrams also give hard ordinary
+diagrams~\cite{BarbensiCeloria2020,Jablonowski2025}. Here we must
+control exchanges across the block boundary.
 
 \begin{lemma}\label{lem:block}
 Let \(q\) be rigid of length at least five and let \(p\) be a minimal
@@ -970,7 +975,9 @@ with the first subscript of \(X\) denoting the basepoint height, use
 \(X_{6,4,7},D_3,X_{5,3,6},D_4,D_2,D_1,D_1\).
 Only the original \(0\) and heights at least nine remain, none
 transposed. For \(M\ge17\) continue as above, finishing the five
-survivors by \(D_1D_0\). For \(M=9,11,13,15\) finish with the empty
+survivors by \(D_1D_0\). This leaves height \(4\) of the five,
+originally \(4+10+(M-15)/2=(M+13)/2\).
+For \(M=9,11,13,15\) finish with the empty
 sequence, \(D_0\), \(D_0D_0\), or \(D_0D_2D_1\), respectively.
 The surviving original heights are \(0,10,12,10\) in these four cases.
 The order of deletion matters here, as the alternative reduction
@@ -1209,14 +1216,13 @@ respectively. At nine petals \(A_9\) contains \(3106\) words and
 \(\Prob(A_9\cap B_9)=576/8!=1/70\). Section~S4 gives further counts and
 a second bound for \(\Prob(A_N)\) by inclusion and exclusion.
 
-Every minimal diagram lies in \(D_N\), and some, such as \(L_5\),
-also lie in \(C_N\). How often
-is an increase needed \emph{on the way to a minimum}? This asks for
-the frequency of hard diagrams, either among all words or among
-unknot words~\cite[Question~7.3]{Vernitski2026Hard}. Even on the
-doubling family we do not know whether the optimal first peak
-always suffices to reach a minimum. Does the maximum excess of an \(N\)-petal
-unknot diagram tend to infinity~\cite[Question~7.1]{Vernitski2026Hard}?
+Hardness and \(D_N\) are incomparable. The minimal word \(L_5\)
+lies even in \(C_5\), while the hard word \(\gamma_1\) of Section~S1
+allows a deletion. The frequency of hard words, in particular among
+unknot words, remains open~\cite[Question~7.3]{Vernitski2026Hard}.
+For the doubling words it is unknown whether the optimal first peak
+always suffices to reach a minimum. For unknot words the growth of
+the maximum excess is also open~\cite[Question~7.1]{Vernitski2026Hard}.
 
 \section*{Statements and Declarations}
 

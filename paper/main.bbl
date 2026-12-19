@@ -13,6 +13,11 @@ Colin Adams, Thomas Crawford, Benjamin DeMeo, Michael Landry, Alex~Tong Lin,
   \emph{Knot projections with a single multi-crossing}, Journal of Knot Theory
   and Its Ramifications \textbf{24} (2015), no.~3, 1550011.
 
+\bibitem{BarbensiCeloria2020}
+Agnese Barbensi and Daniele Celoria, \emph{The {Reidemeister} graph is a
+  complete knot invariant}, Algebraic \& Geometric Topology \textbf{20} (2020),
+  no.~2, 643--698.
+
 \bibitem{Colton2019Reidemeister}
 Leslie Colton, Cory Glover, Mark Hughes, and Samantha Sandberg, \emph{A
   {R}eidemeister type theorem for petal diagrams of knots}, Topology and its
@@ -45,6 +50,15 @@ Joel Hass and Jeffrey~C. Lagarias, \emph{The number of {Reidemeister} moves
 \bibitem{HsuehKegel2026}
 Chun-Sheng Hsueh and Marc Kegel, \emph{Monotone simplification of grid
   diagrams}, \href{https://arxiv.org/abs/2612.09626}{arXiv:2612.09626}, 2026.
+
+\bibitem{Jablonowski2025}
+Micha{\l} Jab{\l}onowski, \emph{Rigid and shaky hard link diagrams},
+  International Journal of Topology \textbf{2} (2025), no.~4, 16.
+
+\bibitem{KimNoYoo2022}
+Hyoungjun Kim, Sungjong No, and Hyungkee Yoo, \emph{Petal number of torus knots
+  using superbridge indices}, Journal of Knot Theory and Its Ramifications
+  \textbf{31} (2022), no.~13, 2250096.
 
 \bibitem{LeeLee2024PetalGrid}
 Eon-Kyung Lee and Sang-Jin Lee, \emph{Petal grid diagrams of torus knots},
