@@ -4,6 +4,8 @@
 \usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage[hidelinks]{hyperref}
+% Keep supplemental links local when the two PDFs are concatenated.
+\renewcommand*{\HyperDestNameFilter}[1]{supp-#1}
 \usepackage{xurl}
 \newcommand{\Tp}{\mathsf T^+}
 \newcommand{\Tm}{\mathsf T^-}

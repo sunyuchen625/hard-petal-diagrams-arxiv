@@ -1,5 +1,6 @@
 \documentclass[11pt]{amsart}
 \pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{openbullet}{2218}
 \pdfglyphtounicode{mapsto}{007C}
 \pdfglyphtounicode{parenleftbig}{0028}
 \pdfglyphtounicode{parenrightbig}{0029}
@@ -16,6 +17,8 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,booktabs,microtype}
 \usepackage[hidelinks]{hyperref}
+% Keep supplemental links local when the two PDFs are concatenated.
+\renewcommand*{\HyperDestNameFilter}[1]{supp-#1}
 \usepackage{xurl}
 \newcommand{\Tp}{\mathsf T^+}
 \newcommand{\Tm}{\mathsf T^-}

@@ -124,6 +124,7 @@ def glyphs(path):
             assert cm['CMSY9'][0x37]=='|' and cm['CMSY9'][0x21]=='→'
         else:
             assert cm['CMEX10'][0x52]==cm['CMEX10'][0x5a]=='∫'
+            assert cm['CMSY10'][0x0e]=='∘'
             assert cm['CMSY10'][0x36]=='\u0338'
     if 'zh' in path.parts:
         assert sum(name.startswith('Fandol') for name in used) == 3
@@ -138,6 +139,10 @@ def check(path, count):
     if '--pdf-only' not in sys.argv:
         bad = FAIL.findall(path.with_suffix('.log').read_text(errors='replace'))
         assert not bad, (name, bad)
+        if name in ('main','supplement'):
+            blg=path.with_suffix('.blg').read_text(errors='replace')
+            assert 'This is BibTeX' in blg and not re.search(
+                r'(?i)Warning--|error message|couldn.t open|undefined|repeated entry',blg), blg[-1000:]
     info = run('pdfinfo', str(path))
     print(info.rstrip())
     assert re.search(rf'^Pages:\s+{count}$', info, re.M)
@@ -171,8 +176,10 @@ def check(path, count):
         assert normalize(GB if zh else TITLE) in normalize(txt)
         for term in ('Yuchen Sun', 'Cheng Chen'):
             assert normalize(term) in normalize(txt)
-        symbols = {'main':'≥≤⊆∓⌊⌋∑∏⨁∩→', 'supplement':'≥≤⌊⌋⌈⌉∑∏∫⋂∩→'}.get(name, '')
+        symbols = {'main':'≥≤⊆∓⌊⌋∑∏⨁∩→', 'supplement':'≥≤⌊⌋⌈⌉∑∏∫⋂∩→∘'}.get(name, '')
         assert all(c in txt for c in symbols), (engine, set(symbols) - set(txt))
+        if name=='supplement':
+            assert txt.count('∘')==1 and '◦' not in txt, (engine, name)
         if zh:
             for phrase in ('花瓣', '化简', '纽结', '参考文献'):
                 assert phrase in normalize(txt), (engine, phrase)
