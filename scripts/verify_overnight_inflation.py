@@ -110,6 +110,7 @@ def reduction(n):
     assert q == (0,)
     v, = history[-1]
     assert v >= 0 and v not in touched
+    assert v == {9:0, 11:10, 13:12, 15:10}.get(n, (n+13)//2)
     return path, [labels.index(v) for labels in history]
 
 

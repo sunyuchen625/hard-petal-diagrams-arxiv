@@ -120,7 +120,7 @@ theorem noX_iff {p : Word} (hp : IsPetalWord p) :
     rw [shifted hp hr] at u v
     exact ⟨u,v⟩
 
-/-- The two enumerators agree on every admissible word, before counting. -/
+/-- The two enumerators agree on every admissible word of length at least three. -/
 theorem filters_eq {p : Word} (hp : IsPetalWord p) (hn : 3≤p.length) :
     orbitBlocked p = (noExchange p && gapFree p) := by
   apply Bool.eq_iff_iff.mpr
