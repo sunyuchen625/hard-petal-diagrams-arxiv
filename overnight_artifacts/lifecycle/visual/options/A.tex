@@ -1,0 +1,37 @@
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize,
+  every node/.style={inner sep=1.3pt}, > = latex, line width=.55pt,
+  long/.style={line width=1pt,line join=round},
+  short/.style={line width=.85pt,dash pattern=on 3pt off 2pt}]
+  \node[anchor=west] at (0,120) {\textbf{One insertion, $N\ge5$}};
+  \node[anchor=west] at (150,120) {\textbf{First decrease, $N\ge7$}};
+  \draw[black!30] (142,3)--(142,126);
+  \node[draw,circle,minimum size=23pt] (s) at (17,83) {$S$};
+  \node[draw,circle,minimum size=32pt] (u) at (104,83) {$U$};
+  \draw[->] (s) to[bend left=29] node[midway,above=2pt] {insert} (u);
+  \draw[->] (u) to[bend left=29] node[midway,below=2pt] {delete} (s);
+  \node at (17,58) {$N$};
+  \node at (104,58) {$N+2$};
+  \node[anchor=west] at (0,37) {$S$ is a rigid orbit.};
+  \node[anchor=west] at (0,22) {No exchange in $U$};
+  \node[anchor=west] at (0,7) {$\Rightarrow$ peak $\ge N+4$ to shorten.};
+  \foreach \y/\l in {40/{-2},59/{0},78/{2},97/{4}}{
+    \node[anchor=east] at (184,\y) {$\l$};
+    \draw[black!24,line width=.34pt] (187,\y)--(318,\y);
+  }
+  \node[rotate=90] at (154,68) {petals $-N$};
+  \draw[long] (188,59)--(206,78)--(224,97)--(242,97)--(260,97)--(278,78)--(296,59)--(314,40);
+  \draw[short] (206,78)--(224,78)--(242,59)--(260,40);
+  \foreach \x/\y in {188/59,206/78,224/97,242/97,260/97,278/78,296/59,314/40}
+    \fill (\x,\y) circle (1.9pt);
+  \foreach \x/\y in {188/59,206/78}
+    \draw[line width=.65pt] (\x,\y) circle (3.4pt);
+  \foreach \x/\y in {224/78,242/59,260/40}
+    \draw[fill=white,line width=.8pt] (\x,\y) circle (2.1pt);
+  \foreach \x/\i in {188/0,206/1,224/2,242/3,260/4,278/5,296/6,314/7}
+    \node at (\x,29) {$\i$};
+  \node[anchor=east] at (178,29) {move $i$};
+  \draw[long] (158,7)--(176,7); \fill (167,7) circle (1.9pt);
+  \node[anchor=west] at (180,7) {$L_{4k+1}$};
+  \draw[short] (243,7)--(261,7); \draw[line width=.8pt,fill=white] (252,7) circle (2.1pt);
+  \node[anchor=west] at (265,7) {$L_{4k+3}$};
+\end{tikzpicture}
