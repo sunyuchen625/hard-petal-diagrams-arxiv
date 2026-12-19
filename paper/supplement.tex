@@ -708,8 +708,9 @@ ends. At a positive crossing the counterclockwise order is over-out,
 under-out, over-in, under-in, and at a negative crossing it is reversed.
 Thus the correspondence preserves the cyclic orders of the half-edges.
 In small polygonal vertex disks match the four attaching intervals
-with transverse coordinate increasing to the left of each directed
-edge. Complete this correspondence around each boundary, cone from
+by the same transverse coordinate \(u\in[-1,1]\), increasing to the
+left of the directed edge and zero on its core. Thus \(u\) runs in
+opposite boundary directions at the two ends of each band. Complete this correspondence around each boundary, cone from
 the center to match the radial strands, and use the product map
 along each edge band. This also treats loops and parallel edges.
 
@@ -732,16 +733,16 @@ of the cut, and extend the resulting boundary map across the disk.
 It therefore descends under gluing.
 The maps \(g\) and \(g^{-1}h\) are supported in \(E\) and
 \(S^2\setminus\operatorname{int}D\), respectively. Each is PL
-isotopic to the identity by the Alexander trick. In convex disk
-coordinates cone the map on the top of the disk cylinder and the
-identity on its sides and bottom from the same fixed interior
-point in source and target. To see that this is a PL homeomorphism,
-triangulate the boundary map and cone the two boundary triangulations.
-Each ray meets the boundary once and the inverse is the cone of the
-inverse boundary map. Time is
-affine on each cone segment and unchanged at its ends, hence is
-preserved. Let \(H_t\) be the resulting isotopy from the identity
-to \(h\). Take a planar disk containing both projections as a
+isotopic to the identity by the Alexander trick. In square coordinates
+\(Q=[-1,1]^2\), cone the disk map \(f\) on the top of \(Q\times[0,1]\)
+and the identity on the sides and bottom from the same interior
+point \((0,0,1/2)\) in source and target. At time \(t\) this gives
+\(p\mapsto r f(p/r)\) on \(rQ\) for \(r=2t-1>0\), and the identity
+elsewhere. Coning the boundary triangulations makes this a PL
+homeomorphism with inverse obtained from \(f^{-1}\). Time is affine
+on each cone segment and unchanged at its ends. Composing the two
+isotopies in the order \(g\circ(g^{-1}h)\) now gives an isotopy
+\(H_t\) from the identity to \(h\). Take a planar disk containing both projections as a
 flat patch of the PL sphere, using the ordinary vertical product
 over this disk. On the thickened sphere containing both lifts in
 its interior, apply \(H_t\) at each height. In the two outward collars
