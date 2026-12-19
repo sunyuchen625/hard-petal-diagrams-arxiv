@@ -39,6 +39,15 @@ ChordInsertion
 ChordLock
 ChordOrbit
 GapReturn
+BlockMarks
+BlockSymmetry
+BlockTransport
+BlockPath
+BlockAdj
+BlockBoundary
+BlockCases
+BlockProject
+BlockLock
 ChordStride
 Residues
 Exceptional
