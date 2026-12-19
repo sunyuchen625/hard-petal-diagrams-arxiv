@@ -13,4 +13,13 @@ Colin Adams, Thomas Crawford, Benjamin DeMeo, Michael Landry, Alex~Tong Lin,
   \emph{Knot projections with a single multi-crossing}, Journal of Knot Theory
   and Its Ramifications \textbf{24} (2015), no.~3, 1550011.
 
+\bibitem{HassLagarias2001}
+Joel Hass and Jeffrey~C. Lagarias, \emph{The number of {Reidemeister} moves
+  needed for unknotting}, Journal of the American Mathematical Society
+  \textbf{14} (2001), no.~2, 399--428.
+
+\bibitem{Vernitski2026Hard}
+Alexei Vernitski, \emph{Some petal diagrams of the unknot are hard},
+  \href{https://arxiv.org/abs/2610.01596}{arXiv:2610.01596}, 2026.
+
 \end{thebibliography}
