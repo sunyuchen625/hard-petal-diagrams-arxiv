@@ -32,6 +32,7 @@ FourMoves
 DescentPath
 FourBounded
 SevenMoves
+ChordRuns
 Residues
 Exceptional
 SmallCensus
