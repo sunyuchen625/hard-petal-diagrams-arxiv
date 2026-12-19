@@ -34,6 +34,8 @@ relocated = {
 }
 chord_modules = {'ChordPair','ChordContract','ChordInsertion','ChordLock','ChordOrbit',
                  'GapReturn','ChordStride'}
+block_modules=set(('BlockMarks BlockSymmetry BlockTransport BlockPath BlockAdj BlockBoundary BlockCases BlockProject BlockLock '
+                   'BlockInflate BlockPrefix BlockPeel BlockEnds BlockEight BlockShort BlockTheorem').split())
 geo_modules = {'ConePieces','ConeIsotopy','RibbonCells','RibbonFaces'}
 mathlib = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
 
@@ -79,8 +81,10 @@ def sources(old):
     if old:
         assert len(files)==92
     else:
-        assert set(mods) >= chord_modules | geo_modules and len(set(mods)-geo_modules)==106
-        assert len(set(mods)-chord_modules-geo_modules)==99
+        assert set(mods) >= chord_modules | geo_modules | block_modules
+        assert len(set(mods)-block_modules)==110 and len(block_modules)==16
+        assert len(set(mods)-block_modules-geo_modules)==106
+        assert len(set(mods)-block_modules-chord_modules-geo_modules)==99
         assert {'SevenMoves','SmallCensus','ShortExchange','Exceptional','FiniteEstimates',
                 'ChordRuns','Residues'} <= set(mods)
     return mods
@@ -226,7 +230,14 @@ def record(scratch, target, modules, old):
         print('unchanged base signatures including multiplicities',len(ref))
         print('module relocations',len(report),*[item.split('\t')[1] for item in report])
         assert all(x.split('\t')[1].startswith('PetalSmall.') for x in report)
-        before_geo = [s for s in manifest if s.split('\t')[-1] not in geo_modules]
+        before_block = [s for s in manifest if s.split('\t')[-1] not in block_modules]
+        check = sha256(('\n'.join(sorted(before_block))+'\n').encode()).hexdigest()
+        assert n==13697 and len(before_block)==3691
+        assert Counter(s.split('\t')[0] for s in manifest)=={
+            'TYPE':1788,'BODY':1267,'PRIVATE':626,'CTOR':196,'IND':48}
+        assert check=='b60b2daf3c172bb004db723cdf9ac4e840120b8857a0f841f7906ce0f6e60ac8', check
+        print('unchanged intermediate 110 modules',len(before_block),check)
+        before_geo = [s for s in before_block if s.split('\t')[-1] not in geo_modules]
         latest = sha256(('\n'.join(sorted(before_geo))+'\n').encode()).hexdigest()
         assert latest=='a447e063fcdbe52167fc909a97f547c0bc7964349d402b020d1ba10f818fc706', latest
         print('unchanged intermediate 106 modules',len(before_geo),latest)
@@ -237,7 +248,7 @@ def record(scratch, target, modules, old):
     manifest_hash=sha256(names.read_bytes()).hexdigest()
     print('declarations.tsv',manifest_hash)
     assert manifest_hash==('2dcb3fbdc7cb44b57ca5f86b574634af35c68393664c9a28e9cd275d4aa42b30' if old else
-                           'b60b2daf3c172bb004db723cdf9ac4e840120b8857a0f841f7906ce0f6e60ac8')
+                           'a99f170a307951ea6e90c88e8c652b0b9034de0c78080993527e7c418c9013c4')
     print('[OK] No forbidden dependencies or undeclared project axioms')
 
 
