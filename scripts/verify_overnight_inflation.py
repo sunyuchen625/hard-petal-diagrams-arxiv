@@ -1,0 +1,162 @@
+"""Finite stress tests for block substitution. Run with python3 -I at the root.
+
+No test assumes that an internal word is minimal.  We check the stronger
+one-step assertion for all tested words with no common circular adjacency,
+including words that have an exchange.  Replay uses the printed move rules.
+"""
+from collections import Counter
+from itertools import permutations
+from pathlib import Path
+from random import Random
+from runpy import run_path
+
+assert __debug__
+folder = Path(__file__).parent
+ops = run_path(str(folder / 'verify_overnight_manuscript.py'))
+cut, move, omega = (ops[f] for f in ('cut', 'move', 'omega'))
+witnesses = run_path(str(folder / 'verify_overnight_petaluma.py'))['witnesses']
+
+
+def gap_free(q):
+    return all((a-b) % len(q) not in (1, len(q)-1)
+               for a,b in zip(q, q[1:] + q[:1]))
+
+
+def free_words(n):
+    for t in permutations(range(1,n)):
+        p = (0,) + t
+        if gap_free(p):
+            yield p
+
+
+def inflate(q, v, p):
+    r = len(p)-1
+    return tuple(y for a in q for y in
+                 (tuple(v+x for x in p) if a == v else (a+r*(a>v),)))
+
+
+def starts(q):
+    """Starting labels of the two transpositions in any height cut."""
+    for x, a, mask in witnesses(q):
+        assert mask
+        yield tuple(sorted((x, (x+a+2) % len(q))))
+
+
+def compression():
+    rng = Random(746665)
+    # Rotate the height circle of the host so that the chosen vertex is 0.
+    # Use every linearization in the inner word at lengths 5 and 7.
+    hosts = [q for n in (5,7) for q in free_words(n) if not list(starts(q))]
+    assert Counter(map(len,hosts)) == {5:2, 7:46}
+    hosts += [omega(m) for m in (9,11,13,15,17,19,21,23)]
+    assert all(gap_free(q) and not list(starts(q)) for q in hosts)
+    tested = Counter()
+    for n in (5,7,9):
+        words = list(free_words(n))
+        if n == 9:
+            words = rng.sample(words, 360)
+        for w in words:
+            inner = set(starts(w))
+            for i in range(n):
+                p = w[i:] + w[:i]
+                for q in hosts:
+                    v = 0 if len(q) < 9 else rng.randrange(len(q))
+                    y = inflate(q,v,p)
+                    assert gap_free(y)
+                    tested['products'] += 1
+                    for a,b in starts(y):
+                        assert v <= a < b < v+n-1, (q, v, p, a, b)
+                        assert (a-v,b-v) in inner
+                        z = {a:a+1, a+1:a, b:b+1, b+1:b}
+                        y1 = tuple(z.get(x,x) for x in y)
+                        new_p = tuple(z.get(x+v,x+v)-v for x in p)
+                        assert y1 == inflate(q,v,new_p)
+                        tested['exchanges'] += 1
+    assert tested['exchanges'] > 0
+    print('Compression', dict(tested), flush=True)
+
+
+def reduction(n):
+    # Track the strands by their ORIGINAL heights. Negative IDs are inserted.
+    q = omega(n)
+    path = ['I+%s,6' % (q.index(2)+1), 'X6,4,7','D3','X5,3,6',
+            'D4','D2','D1','D1']
+    if n <= 15:
+        path += {9:[], 11:['D0'], 13:['D0','D0'], 15:['D0','D2','D1']}[n]
+    else:
+        path += ['D0'] + ['R','D0']*((n-15)//2) + ['D1','D0']
+    history = [list(range(n))]
+    touched = set()
+    for op in path:
+        labels = history[-1].copy()
+        if op[0] == 'I':
+            labels[6:6] = [-1,-2]
+        elif op[0] == 'X':
+            _,a,b = map(int, op[1:].split(','))
+            for u in (a,b):
+                touched.update(labels[u:u+2])
+                labels[u:u+2] = labels[u:u+2][::-1]
+        elif op[0] == 'D':
+            m = int(op[1:])
+            del labels[m:m+2]
+        else:
+            assert op == 'R'
+            labels = labels[-1:] + labels[:-1]
+        q = move(q, op)
+        assert len(q) == len(labels)
+        history.append(labels)
+    assert q == (0,)
+    v, = history[-1]
+    assert v >= 0 and v not in touched
+    return path, [labels.index(v) for labels in history]
+
+
+def lift(n, p, path, heights):
+    q = omega(n)
+    r = len(p)-1
+    y = cut(inflate(q,heights[0],p))
+    peak = len(y)
+    for v,u,op in zip(heights,heights[1:],path):
+        def old(x):
+            assert x != v
+            return x+r*(x>v)
+        if op[0] == 'I':
+            j = y.index(old(2))+1
+            y = move(y, f'I+{j},{6+r*(6>v)}')
+        elif op[0] == 'D':
+            m = int(op[1:])
+            assert m+1 != v
+            y = move(y, f'D{old(m)}')
+        elif op[0] == 'X':
+            h,a,b = map(int, op[1:].split(','))
+            new_h = old(h) if h != v else v+p[0]
+            y = move(y, f'X{new_h},{old(a)},{old(b)}')
+        else:
+            assert op == 'R'
+            for _ in range(len(p) if v == len(q)-1 else 1):
+                y = move(y, 'R')
+        peak = max(peak,len(y))
+        q = move(q,op)
+        assert y == cut(inflate(q,u,p)), (n,p,op,q,u,y)
+    assert y == cut(p) and peak == n+r+2
+
+
+def lifting():
+    rng = Random(70134)
+    patterns = [(0,), (0,2,4,1,3), (0,2,4,1,6,3,5), (0,4,8,1,5,7,2,6,3)]
+    count = 0
+    for n in range(9,202,2):
+        path, heights = reduction(n)
+        if n <= 15:
+            print('Omega',n,'survivor',heights[0])
+            assert heights[0] == {9:0,11:10,13:12,15:10}[n]
+        for p in patterns + [tuple(rng.sample(range(m),m)) for m in (5,9,13,23)]:
+            lift(n,p,path,heights)
+            count += 1
+    print('One-insertion lifts to prescribed endpoints', count)
+
+
+if __name__ == '__main__':
+    lifting()
+    compression()
+    print('[OK] Host contraction, internal exchanges and lifted reductions.')
