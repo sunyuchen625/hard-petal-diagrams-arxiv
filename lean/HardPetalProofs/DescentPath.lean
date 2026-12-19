@@ -7,7 +7,7 @@ def W (j : Nat) := [0]++oddPart j++[1]++evenPart j++[2]
 def middle (j : Nat) := [0]++oddPart j++[4*j+5,4*j+6,1]++evenPart j++[2]
 def exchanged (j : Nat) := (based j).map (swapMW 1 (X j))
 def DeleteCyclic (p q : Word) := ∃r s,CyclicEq p r ∧ TMinusAtHead r s ∧ CyclicEq s q
-private theorem deleteCyclic (L R : Word) (x y : Nat) (hu : x+1=y ∨ y+1=x) :
+theorem deleteCyclic (L R : Word) (x y : Nat) (hu : x+1=y ∨ y+1=x) :
     DeleteCyclic (L++[x,y]++R) ((L++R).map (fun z=>if z<min x y then z else z-2)) := by
   let f := fun z=>if z<min x y then z else z-2
   refine ⟨x::y::(R++L),(R++L).map f,?_,⟨x,y,R++L,rfl,hu,rfl⟩,?_⟩
@@ -20,7 +20,7 @@ private theorem deleteCyclic (L R : Word) (x y : Nat) (hu : x+1=y ∨ y+1=x) :
       simpa [List.map_append,f] using rotPos_append_swap ((r::s).map f) (L.map f) (Or.inl (by simp))
 private theorem memShort {j x : Nat} (h : x∈oddPart j ∨ x∈evenPart j) : 3≤x ∧ x≤4*j+4 := by
   rcases h with h|h <;> obtain ⟨i,hi,rfl⟩:=List.mem_iff_getElem.mp h <;> simp at hi ⊢ <;> omega
-private theorem fixed {L : Word} {f : Nat→Nat} (h : ∀x∈L,f x=x) : L.map f=L := by
+theorem fixed {L : Word} {f : Nat→Nat} (h : ∀x∈L,f x=x) : L.map f=L := by
   simpa using (List.map_congr_left (g:=id) h)
 private theorem tailA (j : Nat) : A j=oddPart j++[4*j+5] := by
   change block 3 ((2*j+1)+1)=_; rw [lastBlock]; congr 2; omega

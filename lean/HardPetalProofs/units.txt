@@ -29,6 +29,7 @@ PetalumaBridge
 FourMoves
 DescentPath
 FourBounded
+SevenMoves
 Proofs
 RigidCounts
 Ribbon

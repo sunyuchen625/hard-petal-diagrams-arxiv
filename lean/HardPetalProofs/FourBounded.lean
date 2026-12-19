@@ -1,7 +1,7 @@
 import DescentPath
 namespace PetalDescent
 open HardPetal
-private theorem boundedDel {p q : Word} {B : Nat} (h : DeleteCyclic p q) (hp : p.length≤B) :
+theorem boundedDel {p q : Word} {B : Nat} (h : DeleteCyclic p q) (hp : p.length≤B) :
     ReachableBounded B p q := by
   obtain ⟨r,s,c,d,e⟩:=h
   have a:=cyclicEq_length c; have b:=cyclicEq_length e; have m:=tMinusAtHead_length d

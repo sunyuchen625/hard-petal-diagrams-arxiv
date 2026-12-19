@@ -9,7 +9,7 @@ private theorem shiftBlock (s n : Nat) : (block s n).map (gShift 0)=block (s+2) 
   apply List.ext_getElem
   · simp
   · intro i h h'; simp [gShift]; omega
-private theorem linBlocks (n : Nat) : linearWord n=block 0 (n+1)++block 1 n := by
+theorem linBlocks (n : Nat) : linearWord n=block 0 (n+1)++block 1 n := by
   apply List.ext_getElem
   · simp; omega
   · intro i h h'; rw [linearWord_getElem]
@@ -47,7 +47,7 @@ private theorem pairs (j : Nat) :
   rw [pairsAdj_append_even _ _ (by simp <;> omega)]
   simp only [pairsAdj]; rw [pairsAdj_append_even _ _ (by simp <;> omega)]
   simp [pairsAdj]
-private theorem inBlock {s n x : Nat} (h : x∈block s n) : s≤x ∧ x+2≤s+2*n := by
+theorem inBlock {s n x : Nat} (h : x∈block s n) : s≤x ∧ x+2≤s+2*n := by
   obtain ⟨i,hi,rfl⟩ := List.mem_iff_getElem.mp h
   simp at hi ⊢; omega
 private theorem inRange {j x : Nat} (hx : x∈A j ∨ x∈B j) : 3≤x ∧ x≤4*j+6 := by
