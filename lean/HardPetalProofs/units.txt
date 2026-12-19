@@ -33,6 +33,10 @@ DescentPath
 FourBounded
 SevenMoves
 ChordRuns
+ChordPair
+ChordContract
+ChordInsertion
+ChordLock
 Residues
 Exceptional
 SmallCensus
