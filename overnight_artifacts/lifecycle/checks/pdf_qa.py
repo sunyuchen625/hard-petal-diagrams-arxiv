@@ -16,8 +16,8 @@ import pymupdf as pdf
 
 if not __debug__:
     raise SystemExit("Run without optimization")
-PAGES = {'paper/main': 20, 'paper/supplement': 17, 'paper/zh/main': 15,
-         'paper/zh/supplement': 13, 'submission/initial-cover-letter': 1,
+PAGES = {'paper/main': 20, 'paper/supplement': 18, 'paper/zh/main': 15,
+         'paper/zh/supplement': 14, 'submission/initial-cover-letter': 1,
          'submission/title-page-and-declarations': 1}
 TITLE = 'Obstructions to simplifying petal diagrams of knots'
 AUTHORS = 'Yuchen Sun and Cheng Chen'

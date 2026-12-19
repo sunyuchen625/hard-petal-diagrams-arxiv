@@ -36,7 +36,7 @@ def resolved(page,offset):
 def boxes(page):
     return [(tuple(x['from']),str(x.get('to')),x.get('zoom')) for x in page.get_links()]
 
-for key,d,n,expected in [('en',Path('paper'),37,126),('zh',Path('paper/zh'),28,117)]:
+for key,d,n,expected in [('en',Path('paper'),38,127),('zh',Path('paper/zh'),29,118)]:
     paths=[d/'main.pdf',d/'supplement.pdf']
     sources=[PdfReader(p) for p in paths]
     a,b=[set(r.named_destinations) for r in sources]

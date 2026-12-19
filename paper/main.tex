@@ -1006,8 +1006,8 @@ even a peak of \(N+2\) does not suffice.
 As \(N\) tends to infinity through odd values,
 \[
  \begin{aligned}
- \Prob(A_N\cap B_N)&=e^{-2}/N+O(N^{-2}),\\
- \Prob(R_N)&=e^{-2}(1-5/N)+O(N^{-2}),\\
+ \Prob(A_N\cap B_N)&=e^{-2}(1/N+3/(2N^2))+O(N^{-3}),\\
+ \Prob(R_N)&=e^{-2}(1-5/N-3/(2N^2))+O(N^{-3}),\\
  \Prob(D_N)&=e^{-2}(1-4/N-6/N^2)+O(N^{-3}),\\
  \Prob(C_N)&=e^{-3}+O(N^{-1}).
  \end{aligned}
@@ -1066,9 +1066,9 @@ where \(n=(N-1)/2\), gives
 \[
  \frac{4Nn(n-1)}{N(N-1)(N-2)(N-3)}=\frac1{N-2}.
 \]
-The factor four counts the orders within the pairs. For \(E_x\)
-the basepoint height is prescribed as well, and the two pairs are
-uniquely located once the basepoint is known. Hence
+The factor four counts the orders within the pairs. Each word in
+\(E_x\) determines the basepoint of height \(x+2\) and both slots
+uniquely. Prescribing this fifth height gives
 \(\Prob(E_x)=1/((N-2)(N-4))\).
 
 For \(a\ge4\) let \(2t\) be the number of heights in \(J\) other
@@ -1123,9 +1123,9 @@ Any \(k\) prescribed distinct undirected adjacencies, \(1\le k<N-1\),
 occur with probability at most \(2^k/(N-1)_k\), where
 \((b)_k=b(b-1)\cdots(b-k+1)\). Indeed they must form paths, which
 we contract, choosing either direction for each. Equality holds for
-disjoint edges. Distinct starts \(x,y\) in \(E_x,E_y\) prescribe four
-distinct edges for large \(N\). Hence for \(L=\sum_x\mathbf1_{E_x}\)
-we have \(\mathbb E[L(L-1)]=O(N^{-2})\).
+disjoint edges. Mark \(x\) if \(E_x\) occurs. Two marks prescribe four
+distinct edges for large \(N\), so \(L=\sum_x\mathbf1_{E_x}\) satisfies
+\(\mathbb E[L(L-1)]=O(N^{-2})\).
 
 Given \(E_x\), start at \(x+2\), place the two prescribed pairs
 uniformly in distinct slots in either order and fill the other
@@ -1138,8 +1138,11 @@ between uniform remaining entries, and only a bounded number of unit
 edges touch the five heights. Each such edge costs \(O(N^{-1})\)
 even conditionally, by the three-edge bound divided by \(\Prob(E_x)\).
 Thus \(\Prob(A_N\mid E_x)=\Prob(A_N)+O(N^{-1})\).
-Summing over starts and using the second factorial moment and the
-long-interval bound gives the first two expansions.
+This gives the leading exchange probability \(e^{-2}/N\). Section~S4
+shows that the conditional error is in fact \(O(N^{-2})\) and that
+double marks subtract \(e^{-2}/(2N^2)+O(N^{-3})\) from the sum over
+starts. Since \(\Prob(E_x)=1/((N-2)(N-4))\), this gives the first
+two expansions.
 
 It remains to distinguish an exchange from a decrease.
 Put \(x=0\) by translation. On \(A_N\cap E_0\) the exchange

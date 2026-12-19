@@ -24,7 +24,7 @@ if '--write' in sys.argv:
 parts = ('main','supplement')
 files = {p+'.'+s:(paper/(p+'.'+s)).read_bytes() for p in parts for s in ('tex','bbl')}
 files['references.bib'] = (paper/'references.bib').read_bytes()
-release = {'main':20,'supplement':17}
+release = {'main':20,'supplement':18}
 exe = Path(which('pdflatex')).absolute()
 line = check_output([str(exe),'--version'], text=True).splitlines()[0]
 print(exe,line,flush=True)

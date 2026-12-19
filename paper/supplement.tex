@@ -783,7 +783,7 @@ largest are single chords. The event \(C_N\) in Theorem~5.1 tests
 all \(N\) dependent matchings of the same word.
 
 \subsection*{Exchanges that lead to a deletion}
-We prove the second-order term for \(D_N\) in Theorem~5.1.
+We prove the second-order terms of Theorem~5.1.
 Take \(N\) sufficiently large and write \(N=2n+1\). Work on
 labelled cyclic words, allowing all height cuts when testing for
 an exchange or a deletion. A symmetry can be moved past an exchange
@@ -819,7 +819,7 @@ with an immediate exit by a short exchange is
  \bigl(e^{-2}+O(N^{-1})\bigr)+O(N^{-3}).
 \]
 
-\emph{Arbitrary paths.}
+\emph{Exceptional configurations.}
 Let \(T_x\) denote \(E_x\) with the additional pair \(\{x-1,x+5\}\)
 in the same matching. This is exactly the configuration for
 \(a=3\) with start \(x-1\) on \(A_N\). Let \(H\subseteq A_N\)
@@ -837,6 +837,46 @@ at \(t=3\), at most \(f(3)+m f(4)=O(N^{-3})\) for large \(m\).
 Two nearby starts cost four edges, three distinct starts six, and
 \(T_x,E_y\) five since the extra pair has circular length six.
 
+\emph{Counting words with an exchange.}
+We compare a uniform word with one conditioned on \(E_0\).
+Expose the positions of \(0,\ldots,4\) and delete them, leaving a
+uniform cycle of \(M=N-5\) heights. Let \(q\) be the probability that
+this cycle avoids the original unit edges. If deletion creates \(j\)
+joins, the probability of avoidance off the joins is
+\(q+2je^{-2}/N+O(N^{-2})\). Indeed, each join is a unit edge with
+probability \(2/M\), and two specified joins both are with probability
+\(O(N^{-2})\), even if adjacent. Given the endpoints of one unit join,
+the other edges avoid unit gaps with probability \(e^{-2}+O(N^{-1})\)
+by the deletion comparison in Section~5, deleting these endpoints too.
+
+In the two experiments \(\mathbb E j\) is \(5+O(N^{-1})\) and
+\(3+O(N^{-1})\), respectively. The five exposed heights form five
+blocks or, under \(E_0\), three blocks, except for adjacencies of
+probability \(O(N^{-1})\). The six unit edges from \(\{-1,0\}\) through
+\(\{4,5\}\) have probabilities \(2/(N-1)\) each in the first experiment
+and \(1,1,2,2,1,1\) divided by \(N-1\) in the second, by the slot count
+above. Two of these edges together cost \(O(N^{-2})\) by contraction.
+Given any one, avoidance off the joins still has probability
+\(e^{-2}+O(N^{-1})\), by exposing its outside endpoint if present.
+Since \(10-12=6-8\), we obtain
+\(\Prob(A_N\mid E_0)=\Prob(A_N)+O(N^{-2})\).
+
+For starts at distance greater than six, fix their basepoint positions.
+Place the four labelled pairs in turn, each in \(n+O(1)\) slots of its
+own matching with either orientation. Averaging over the basepoint
+positions gives
+\(\Prob(E_x\cap E_y)=16(n+O(1))^4/(N-2)_8=N^{-4}+O(N^{-5})\).
+Deleting the ten heights gives the conditional factor
+\(e^{-2}+O(N^{-1})\) for \(A_N\), since each incident unit edge costs
+\(O(N^{-5})\) jointly with both marks. There are \(N^2/2+O(N)\)
+unordered distant pairs. The estimates for \(H\) and \((L)_3\) now give
+\[
+ \Prob(A_N\cap B_N)=\frac{N\Prob(A_N)}{(N-2)(N-4)}
+                  -\frac{e^{-2}}{2N^2}+O(N^{-3}).
+\]
+Here \(T_x\) already contributes to \(E_x\).
+
+\emph{Following exchanges.}
 Starting words in \(H\) already have probability \(O(N^{-3})\).
 From \(A_N\setminus H\) follow a path until it first meets \(H\)
 or leaves \(A_N\).
@@ -869,6 +909,9 @@ choices for fixed marks. The same backward count gives
 any exit is immediate. This proves the asserted difference
 \(\Prob(A_N\setminus D_N)\). The circular expansion has zero
 coefficient at order \(N^{-2}\)~\cite[Proposition~1]{Tauraso2006Dinner}.
+Apart from a set of probability \(O(N^{-2})\) (multiple marks, triples,
+paths to \(H\) or exits), a word in \(A_N\cap B_N\) therefore admits
+only a single involution throughout its exchange orbit.
 
 For instance, \((3,0,6,9,12,4,2,7,10,5,1,8,11)\) has just the two
 exchanges \((0\ 1)(5\ 6)\) and \((1\ 2)(4\ 5)\). Indeed, \(T_1\) occurs, \(\{1,5\}\)
@@ -1011,6 +1054,8 @@ gives \(\Prob(A_N\cap B_N)\le 9/N\). Since
 gives \(|\Prob(R_N)-e^{-2}|\le 75/N+9/N=84/N\).
 
 \subsection*{Exact counts for small words}
+For Table~\ref{tab:frequency} fix the initial height at zero.
+Discard words with a common edge of the two circles.
 \begin{table}[htbp]
 \caption{Counts among all \((N-1)!\) cyclic words. The events
 in Section~5 of the article can overlap.}
@@ -1029,9 +1074,8 @@ in Section~5 of the article can overlap.}
 \bottomrule
 \end{tabular}
 \end{table}
-For Table~\ref{tab:frequency} fix the initial height at zero.
-Discard words with a common edge of the two circles. Test the remaining
-words for isolated chords and for exchanges over all height cuts.
+Test the remaining words for isolated chords and for exchanges over
+all height cuts.
 For \(D_N\) follow exchanges until a common edge appears or the
 component is exhausted. The exchange relation taken over all height
 cuts and the common-edge test are invariant under the symmetries,
