@@ -21,7 +21,12 @@ do
   (cd Geometry && lean -j1 -o "$scratch/$unit.olean" "$unit.lean")
 done
 lean -j1 -o "$scratch/HardPetalReferee.olean" HardPetalReferee.lean
-for unit in $(cat units.txt)
+[ -s units.txt ] || { echo 'Missing or empty units.txt' >&2; exit 1; }
+units=$(cat units.txt)
+listed=$(printf '%s\n' HardPetalReferee $units | LC_ALL=C sort)
+found=$(printf '%s\n' *.lean | sed 's/\.lean$//' | LC_ALL=C sort)
+[ "$listed" = "$found" ] || { echo 'units.txt does not match the Lean sources' >&2; exit 1; }
+for unit in $units
 do
   echo "$unit"
   lean -j1 -o "$scratch/$unit.olean" "$unit.lean"

@@ -5,6 +5,9 @@ from itertools import chain, permutations, product
 from pathlib import Path
 import re
 
+if not __debug__:
+    raise SystemExit('Please enable assertions.')
+
 
 def cut(p, x=0):
     j = p.index(x)
@@ -105,6 +108,10 @@ def paths(main, s):
     starts.update({rf'\Omega_{{{n}}}': omega(n) for n in (9,11,13,15)})
     for block in re.findall(r'\\smallskip\\noindent(.*?)(?=\n\n)', s, re.S):
         name, end, cap, *steps = re.findall(r'\\\((.*?)\\\)', block)
+        assert re.fullmatch(r'\([0-9]+(?:,[0-9]+)*\)',end) and re.fullmatch(r'[0-9]+',cap)
+        assert steps and all(re.fullmatch(
+            r'I\^\{[+-]\}_\{[0-9]+,[0-9]+\}|X_\{[0-9]+,[0-9]+,[0-9]+\}|D_\{[0-9]+\}|[RS]', op)
+            for op in steps), ('bad printed instruction',name,steps)
         p = starts.pop(name)
         peak = len(p)
         for j, op in enumerate(steps):
@@ -194,6 +201,10 @@ def nonincreasing(s, counts):
     for line in s.splitlines():
         if re.match(r'\s*\\\([A-G]\\\)\s*&', line):
             name, p, size, x, d = re.sub(r'\\[()]|\\varnothing|\\\\|\s', '', line).split('&')
+            assert name not in rows and size.isdecimal()
+            for dest in (x,d):
+                assert re.fullmatch(r'(?:[A-G](?:,[A-G])*)?',dest)
+                assert not dest or len(set(dest.split(',')))==len(dest.split(','))
             rows[name] = literal_eval(p), int(size), set(x)-{','}, set(d)-{','}
     labels = {u:r for r,(p,*_) in rows.items() for u in orbit(p)}
     assert labels[W]=='A' and len(rows)==7 and len(labels)==153
@@ -213,6 +224,18 @@ def nonincreasing(s, counts):
     matrix = [[int(a) for a in re.findall(r'\d+', row)] for row in
               re.findall(r'u\\in S_\d\s*&(.*)',s.replace('{,}', ''))]
     assert matrix == counts
+    blocks = re.findall(r'\\begin\{array\}\{c\|rrrr\}(.*?)\\end\{array\}',s,re.S)
+    assert len(blocks)==1
+    head,body=blocks[0].split(r'\hline')
+    assert ''.join(head.split()) == r'&|u|=7&|u|=9&|u|=11&|u|=13\\'
+    strict=[]
+    for i,line in enumerate(body.strip().split(r'\\')):
+        label,*cells=[x.strip() for x in line.split('&')]
+        assert label == rf'u\in S_{i}' and len(cells)==4
+        assert all(re.fullmatch(r'(?:0|[1-9][0-9]{0,2}(?:\{,\}[0-9]{3})*)',x)
+                   for x in cells), ('bad layer entry',cells)
+        strict.append([int(x.replace('{,}','')) for x in cells])
+    assert strict == counts and len(strict)==5 and sum(map(sum,strict))==934491
     print('S1 exact destinations, orbit sizes, printed S0..S4 matrix OK')
 
 
