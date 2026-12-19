@@ -117,7 +117,7 @@
 
 \centering\small
 
-\caption{从 \(w\) 出发的不增路径。大小指轨道中的循环词数。末两列列出从该行轨道任一成员作一次交换或删除所能到达的全部轨道。}
+\caption{从 \(w\) 出发的不增路径。大小指轨道中的循环词数。末两列分别汇总一次交换或删除可达的轨道，对该行轨道的所有成员取并集。}
 \label{tab:nonincreasing}
 
 \begin{tabular}{@{}clccc@{}}
@@ -184,7 +184,7 @@
 
 \centering\small\setlength{\tabcolsep}{4.5pt}
 
-\caption{$\Omega_{4k+1}$ 的循环边，$k\ge3$。空范围不产生边。}
+\caption{$\Omega_{4k+1}$ 的循环边，$k\ge3$。末列空白不另限 $k$，无可取的 $i$ 则略去该行。}
 \label{tab:omega-plus-edges}
 
 \begin{tabular}{@{}clll@{}}
@@ -220,7 +220,7 @@ $4k$ & $(9,0)$ & $9$ & \\
 
 \centering\small\setlength{\tabcolsep}{4.5pt}
 
-\caption{$\Omega_{4k-1}$ 的循环边，$k\ge5$。空范围不产生边。}
+\caption{$\Omega_{4k-1}$ 的循环边，$k\ge5$。末列留空表示无附加限制。}
 \label{tab:omega-minus-edges}
 
 \begin{tabular}{@{}clll@{}}
@@ -505,7 +505,7 @@ N&(u,v)&(a,b)&(s,\ell)&t&E_t\\ \hline
 
 \subsection*{短词的精确计数}
 \begin{table}[htbp]
-\caption{两种首次下降障碍的循环词数。每行样本量为 \((N-1)!\)。}
+\caption{全部 \((N-1)!\) 个循环词中的计数。正文第 5 节的各事件可重叠。}
 \label{tab:frequency}
 \centering
 \small

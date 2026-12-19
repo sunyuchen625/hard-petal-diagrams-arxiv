@@ -212,6 +212,12 @@ def nonincreasing(s, counts):
         assert p==min(orbit(p)) and size==len(orbit(p))
         assert {labels[move(u, f'X{h},{m},{w}')] for u in orbit(p) for h,m,w in exchanges(u)} == x
         assert {labels[move(u, f'D{min(a,b)}')] for u in orbit(p) for a,b in edges(u) if abs(a-b)==1} == d
+    # Table S1 takes the union over each orbit. D need not exist at every cut.
+    rep = rows['A'][0]
+    rotated = cut(tuple((x-1) % len(rep) for x in rep))
+    assert rotated == (0,4,8,11,1,3,5,9,2,6,10,7,12)
+    assert labels[rotated] == 'A' and labels[move(rep,'D0')] == 'B'
+    assert all(abs(a-b) != 1 for a,b in edges(rotated))
     assert labels[F] == 'E' and Counter(map(len, labels)) == {13:78, 11:66, 9:9}
     reached = set()
     pending = {'A'}

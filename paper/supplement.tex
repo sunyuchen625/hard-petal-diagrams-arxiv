@@ -189,9 +189,8 @@ at zero.
 \begin{table}[htbp]
 \centering\small
 \caption{Nonincreasing paths from \(w\). Size counts cyclic words in each orbit.
-The last two columns list all
-destination orbits of a single exchange or deletion from any member
-of the indicated orbit.}\label{tab:nonincreasing}
+The last two columns give the destination orbits of a single exchange
+or deletion, taking the union over all members of the source orbit.}\label{tab:nonincreasing}
 \begin{tabular}{@{}clccc@{}}
 \toprule
 Orbit & Representative & Size & Exchange & Deletion\\
@@ -312,7 +311,8 @@ sum the only possible partners of \((u,v)\) are
 \(\{u+1,v-1\}\) and \(\{u-1,v+1\}\) modulo \(N\).
 \begin{table}[htbp]
 \centering\small\setlength{\tabcolsep}{4.5pt}
-\caption{Cyclic edges of $\Omega_{4k+1}$ for $k\ge3$. Empty ranges give no edges.}
+\caption{Cyclic edges of $\Omega_{4k+1}$ for $k\ge3$. A blank in the last column means no further restriction.
+An empty $i$-range gives no edges.}
 \label{tab:omega-plus-edges}
 \begin{tabular}{@{}clll@{}}
 \toprule
@@ -344,7 +344,7 @@ $4k$ & $(9,0)$ & $9$ & \\
 
 \begin{table}[htbp]
 \centering\small\setlength{\tabcolsep}{4.5pt}
-\caption{Cyclic edges of $\Omega_{4k-1}$ for $k\ge5$. Empty ranges give no edges.}
+\caption{Cyclic edges of $\Omega_{4k-1}$ for $k\ge5$. A blank in the last column means no further restriction.}
 \label{tab:omega-minus-edges}
 \begin{tabular}{@{}clll@{}}
 \toprule
@@ -1008,8 +1008,8 @@ gives \(|\Prob(R_N)-e^{-2}|\le 75/N+9/N=84/N\).
 
 \subsection*{Exact counts for small words}
 \begin{table}[htbp]
-\caption{Cyclic words at the two first-decrease obstructions.
-The sample size in each row is \((N-1)!\).}
+\caption{Counts among all \((N-1)!\) cyclic words. The events
+in Section~5 of the article can overlap.}
 \label{tab:frequency}
 \centering
 \small

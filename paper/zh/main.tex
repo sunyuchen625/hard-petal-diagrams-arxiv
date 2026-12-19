@@ -303,7 +303,7 @@ Vernitski 的化简恰达由此所得的十三瓣下界\cite[Result~C]{Vernitski
 \centering
 \begin{tikzpicture}[x=0.42cm,y=0.39cm,
     first/.style={draw=black,line width=1.05pt,line join=round},
-    second/.style={draw=black!70,line width=1pt,dash pattern=on 4pt off 1.8pt,line join=round},
+    second/.style={draw=black!70,line width=1pt,dash pattern=on 3.8pt off 1.66pt,dash phase=2pt,line join=round},
     initial/.style={draw=black!45,thin,densely dotted},
     gap/.style={solid,preaction={draw=white,solid,line width=4.4pt}},
     flow/.style={solid,line width=.8pt,-latex}]
@@ -326,7 +326,7 @@ Vernitski 的化简恰达由此所得的十三瓣下界\cite[Result~C]{Vernitski
     \node[font=\scriptsize,anchor=west] at (11,8.9) {$D_2'$};
     \node[font=\small] at (5.5,-1) {$(a)\quad L_9$};
   \end{scope}
-  \begin{scope}[xshift=6.2cm]
+  \begin{scope}[xshift=6.2cm,second/.append style={dash phase=.55pt}]
     \draw[initial] (5,1.3)--(5,10.3) (3,0)--(3,7.5);
     \draw[first] (0,0)--(0,2.7)--(4,2.7)--(4,5.8)--(1,5.8)--(1,10.3)--(8,10.3)--(8,0.65)--(5,0.65)--(5,1.3);
     \draw[second] (5,1.3)--(2,1.3)--(2,4.2)--(6,4.2)--(6,7.5)--(3,7.5)--(3,8.9)--(9,8.9)--(9,0)--(0,0);
@@ -336,7 +336,7 @@ Vernitski 的化简恰达由此所得的十三瓣下界\cite[Result~C]{Vernitski
     \draw[first,flow] (8,6.7)--(8,5.85);
     \draw[second,flow] (2.15,4.2)--(2.8,4.2);
     \draw[second,flow] (5.6,8.9)--(6.45,8.9);
-    \node[above right,inner xsep=2.2pt,font=\scriptsize] at (4,4.2) {$x_1$};
+    \node[above right,inner xsep=2pt,font=\scriptsize] at (4,4.2) {$x_1$};
     \node[above left,font=\scriptsize] at (8,8.9) {$x_2$};
     \node[font=\scriptsize,anchor=south] at (5,10.3) {$D_1$};
     \node[font=\scriptsize,anchor=south east] at (3,7.5) {$D_2$};
@@ -490,7 +490,7 @@ Vernitski 的化简恰达由此所得的十三瓣下界\cite[Result~C]{Vernitski
 
 \centering\small
 
-\caption{候选交换边 \(E_u,E_v\) 及被强制配对的边 \(E_t\)。偶数弧含 \(\ell\) 项，\(E_t\) 的起点相对弧首项的偏移量为 \(\delta\)。末列列出模 \(N\) 的两个高度块 \(\{a,a+1\},\{b,b+1\}\) 的起点 \(a,b\)。}
+\caption{候选交换边 \(E_u,E_v\) 及必配边 \(E_t\)，\(k,i\) 的范围见引理 \ref{lem:omega-candidates}。偶数弧含 \(\ell\) 项，\(E_t\) 的起点相对弧首项的偏移量为 \(\delta\)。末列列出模 \(N\) 的两个高度块 \(\{a,a+1\},\{b,b+1\}\) 的起点 \(a,b\)。}
 \label{tab:blockers}
 
 \setlength{\tabcolsep}{3.5pt}
