@@ -145,12 +145,13 @@ the unknot has a different behavior. Vernitski found }\DIFaddend a nine-petal
 unknot diagram that must pass through thirteen petals on \DIFdelbegin \DIFdel{any path to the one-petal
 diagram}\DIFdelend\space \DIFaddbegin \DIFadd{the way
 to one}\DIFaddend ~\cite[Result~C]{Vernitski2026Hard}. \DIFdelbegin \DIFdel{Here we examine how many
-extra petals a diagram must accumulate before it can first drop below
+extra petals a diagram must accumulate before it can first
+drop below
 its initial size
 }\DIFdelend \DIFaddbegin \DIFadd{He asked whether nontrivial
-knots also admit diagrams that must grow before they simplify
-\cite[Question~7.4]{Vernitski2026Hard}. We answer this question
-for every knot and every sufficiently large odd size
+knots admit diagrams that must grow on every path to minimum size
+\cite[Question~7.4]{Vernitski2026Hard}. We prove this even for the first
+decrease, for every knot and every sufficiently large odd size
 (Theorems~\ref{thm:all-knots} and~\ref{thm:four})}\DIFaddend .
 
 A petal projection has a single multiple crossing and no nested loops;
@@ -1098,8 +1099,7 @@ constructs the ambient isotopy and matches the lifts.
 }\DIFaddend \end{proof}
 
 Thus \(L_5\) represents the \DIFdelbegin \DIFdel{trefoil with the chirality shown
-in~\cite[Fig.~2(e)]{LeeLee2024PetalGrid}.
-}\DIFdelend \DIFaddbegin \DIFadd{trefoil with the chirality shown
+in~\cite[Fig.~2(e)]{LeeLee2024PetalGrid}. }\DIFdelend \DIFaddbegin \DIFadd{trefoil with the chirality shown
 in~\cite[Fig.~2(e)]{LeeLee2024PetalGrid}. }\DIFaddend By~\cite[Theorem~4.8]{Adams2015Petal},
 the two-bridge knot with single Conway coefficient \(2k+1\) and its
 mirror both have petal number \(2k+3\); consequently \DIFdelbegin \DIFdel{\(L_5\) is minimal
@@ -1151,7 +1151,8 @@ from the bottom, a downward pass gives
 a half-twist reverses generator indices, taking \(\delta^{-1}\) to the
 mirror of \(\delta\). This proves the claim.
 At \(m=1\) the nontrivial examples recover, up to mirror,
-the words of~\cite[Corollary~3.1]{Adams2015Bounds}.
+the words of~\cite[Corollary~3.1]{Adams2015Bounds}. For \(t=sm+1\),
+the construction in~\cite[Theorem~4.15]{Adams2015Petal} also uses \(2t-1\) petals.
 }
 
 \DIFadd{For \(s\ge3,\ m\ge2\), each traversal edge cuts off \(s-1\ge2\)
@@ -1160,7 +1161,7 @@ one basepoint, no such chord is isolated. This excludes both deletions
 and exchanges, and Lemma~\ref{lem:chord} applies. Moreover, for \(t=sm\pm1\)
 the petal number is at most
 \(2t+1-2\lfloor t/s\rfloor=N-2(m-1)\)
-by Kim, No and Yoo~\cite{KimNoYoo2022}
+by Kim, No and Yoo~\cite[Theorem~3]{KimNoYoo2022}
 (see also~\cite[Corollary~4.11]{LeeLee2024PetalGrid}). Thus both words
 are hard, of excess at least four.
 }
@@ -1374,10 +1375,9 @@ et~al.~\cite[Section~5]{Adams2015Petal} likewise has excess two
 \DIFdelbegin \par\medskip\noindent\textbf{\DIFdel{Rigidity of a random word}}\par
 %DIFDELCMD < \label{sec:prob}
 %DIFDELCMD < %%%
-\DIFdel{Because the obstruction to an immediate decrease depends only on the cyclic wordand not on its knot type, we estimate its frequency under
-the uniform distribution on the \((N-1)!\) cyclic words of odd length
-\(N\ge3\),
-as in the Petaluma
+\DIFdel{Because the obstruction to an immediate decrease depends only on the
+cyclic word and not on its knottype, we estimate its frequency under
+the uniform distribution on the \((N-1)!\) cyclic words of odd length \(N\ge3\), as in the Petaluma
 model~\cite{EvenZohar2016Invariants,EvenZohar2018Distribution}. }\DIFdelend \DIFaddbegin \subsection{\DIFadd{Replacing a surviving strand}}
 \DIFadd{Regard a strand as a point in each of the two cyclic orders. Replace
 a strand \(v\) of a word \(q\) by a block \(B\) consecutive in both
@@ -1387,13 +1387,15 @@ With \(v\) last and highest this gives the direct sum for connected
 sums oriented by the readings~\cite[Proposition~4]{EvenZohar2018Permutations}
 (see also~\cite{Adams2015Petal}). In ordinary diagrams, inserting unknot
 diagrams to block moves gives hard diagrams of every knot~\cite{BarbensiCeloria2020,Jablonowski2025}.
-Here we must control exchanges across the block boundary.
+Ozawa uses blocks to give every knot type a lattice polygon with
+no nonincreasing BFACF move~\cite[Theorem~11.11]{Ozawa2026}. Here we must control exchanges
+across the block boundary.
 }
 
 \begin{lemma}\label{lem:block}
-\DIFaddend Let \DIFdelbegin \DIFdel{\(A_N\) be the
-event that no twocyclic neighbors differ by
-\(\pm1\bmod N\), let \(B_N\) be the event that some word in }\DIFdelend \DIFaddbegin \DIFadd{\(q\) be rigid of length at least five, with \(|p|>1\).
+\DIFaddend Let \DIFdelbegin \DIFdel{\(A_N\) be the event that no two cyclic neighbors differ by \(\pm1\bmod N\), let \(B_N\) be the event that some word in the dihedral
+orbit admits an
+exchange }\DIFdelend \DIFaddbegin \DIFadd{\(q\) be rigid of length at least five, with \(|p|>1\).
 If \(p\) is minimal, every path from the resulting word to a shorter
 one uses an insertion. If \(p\) is rigid, so is the resulting word.
 }\end{lemma}
@@ -1416,8 +1418,7 @@ in the other, giving a common edge of \(p\).
 \DIFadd{Suppose at most one vertex is inside. Contracting \(B\) gives an
 exchange on \(q\), as follows. The matching has zero, one or two pairs
 across the traversal boundary of \(B\). Since \(|B|\) is odd,
-}\DIFaddend the \DIFdelbegin \DIFdel{dihedral
-orbit admits an exchange }\DIFdelend \DIFaddbegin \DIFadd{basepoint is inside exactly when this number is even. With none, make \(v\) the
+the basepoint is inside exactly when this number is even. With none, make \(v\) the
 basepoint. With one, retain that pair at \(v\) and keep the outside
 basepoint. With two, retain the distinguished one if present and
 otherwise either one, leaving the discarded outside endpoint as
@@ -1453,10 +1454,7 @@ survivors by \(D_1D_0\). This leaves height \(4\) of the five,
 originally \(4+10+(M-15)/2=(M+13)/2\).
 For \(M=9,11,13,15\) finish with the empty
 sequence, \(D_0\)}\DIFaddend , \DIFdelbegin \DIFdel{and set \(R_N=A_N\setminus B_N\) for the event
-of rigidity.
-By Lemma~\ref{lem:arc},
-\(\Prob(R_N)=\Prob(A_N)-\Prob(A_N\cap B_N)\).
-}\DIFdelend \DIFaddbegin \DIFadd{\(D_0D_0\), or \(D_0D_2D_1\), respectively.
+of rigidity. By Lemma~\ref{lem:arc}, \(\Prob(R_N)=\Prob(A_N)-\Prob(A_N\cap B_N)\). }\DIFdelend \DIFaddbegin \DIFadd{\(D_0D_0\), or \(D_0D_2D_1\), respectively.
 The surviving original heights are \(0,10,12,10\) in these four cases.
 The order of deletion matters here, as the alternative reduction
 of \(\Omega_9\) in Section~S1 retains a transposed strand.
@@ -1523,30 +1521,28 @@ to \(p\) by exactly two in Theorems~\ref{thm:all-knots} and~\ref{thm:four} (Sect
 Read Lee and Lee's representative of \(T(s,t)\) backwards, starting
 at one. It is \(1,b_1,2,b_2,\ldots,d,b_d,d+1\), with \(b_1=d+2\)
 the least high entry. This holds initially for \(T(s,s+1)\).
-Each stabilization at \(k\ge2\) inserts a new maximum before the
-last high entry in the original order
+Each stabilization at \(k\ge2\) leaves at least one old high entry
+after the new maximum in the original order
 \cite[Remark~4.4, Lemma~4.7 and Corollary~4.11]{LeeLee2024PetalGrid}.
 With a low basepoint all pairs join low to high, so \(b_1\) pairs
 with the least remaining low entry. Its chord crosses all others.
 With a high basepoint \(\{1,d+1\}\) does so. No edge is bad, so \(h=1\) works.
-Both constructions give rigid words for this knot and its mirror
-at all odd \(N\ge u+8\), of excesses two and four when \(u\) is
-minimal, as for \(s=2\) or \(t<2s\)~\cite{Adams2015Petal,LeeLee2024PetalGrid}.
+For the knot and its mirror both words are rigid at odd \(N\ge u+8\),
+of excess two and four if \(u\) is minimal, e.g. for \(s=2\) or
+\(t<2s\)~\cite{Adams2015Petal,LeeLee2024PetalGrid,Nie2023}.
 }
 
 \section{\DIFadd{The cost of a first decrease in the Petaluma model}}\label{sec:prob}
-\DIFadd{For odd \(N\ge5\), choose a cyclic word uniformly among the \((N-1)!\) possibilities, as in the Petaluma
-model~\cite{EvenZohar2016Invariants,EvenZohar2018Distribution}.
-Write }\DIFaddend \(A_N\) \DIFdelbegin \DIFdel{occurs precisely when the cyclic traversal order and the cyclic height order share no common edge.
-For \(A_N\) alone, Tauraso~\cite[Section~1 and Proposition~1]{Tauraso2006Dinner} obtained
+\DIFadd{Fix odd \(N\ge5\) and sample a uniform cyclic word
+from the \((N-1)!\) possibilities~\cite{EvenZohar2016Invariants,EvenZohar2018Distribution}.
+Let }\DIFaddend \(A_N\) \DIFdelbegin \DIFdel{occurs precisely when the cyclic traversal order and the cyclic height order share no common edge. For \(A_N\) alone, Tauraso~\cite[Section~1 and Proposition~1]{Tauraso2006Dinner} obtained
 the expansion \(\Prob(A_N)=e^{-2}(1-4/N)+O(N^{-2})\). The theorem below
 provides explicit finite bounds for \(\Prob(A_N\cap B_N)\), \(\Prob(A_N)\),
-}\DIFdelend \DIFaddbegin \DIFadd{for the absence of a common edge of the two circles,
-\(B_N\) for the existence of an exchange in the orbit and \(R_N=A_N\setminus
-B_N\) for rigidity. Let \(D_N\) mean that no shorter word is reachable
-under the cap \(N\), }\DIFaddend and \DIFdelbegin \DIFdel{\(\Prob(R_N)\), yielding the limit \(e^{-2}\) at rate \(O(N^{-1})\) directly. }\DIFdelend \DIFaddbegin \DIFadd{\(C_N\) that no matching has an isolated chord.
-Then \(C_N\subseteq R_N\subseteq D_N\subseteq A_N\). On \(C_N\)
-even a peak of \(N+2\) does not suffice.
+}\DIFdelend \DIFaddbegin \DIFadd{mean no common edge, \(B_N\) an exchange in the orbit and
+\(R_N=A_N\setminus B_N\) rigidity. Let \(D_N\) mean no decrease under
+the cap \(N\), }\DIFaddend and \DIFdelbegin \DIFdel{\(\Prob(R_N)\), yielding the limit \(e^{-2}\) at rate \(O(N^{-1})\) directly. }\DIFdelend \DIFaddbegin \DIFadd{\(C_N\) no isolated chord in any \(P_b\).
+Thus \(C_N\subseteq R_N\subseteq D_N\subseteq A_N\).
+On \(C_N\) even the cap \(N+2\) precludes a decrease.
 }\DIFaddend
 
 \begin{theorem}\DIFdelbegin %DIFDELCMD < \label{thm:petaluma}
@@ -1580,41 +1576,36 @@ even a peak of \(N+2\) does not suffice.
 odd values.
 }\DIFdelend \end{theorem}
 
-\DIFaddbegin \DIFadd{The circular dinner-table expansion recorded by Aspvall and Liang
-and reproduced in~\cite[Proposition~1]{Tauraso2006Dinner} gives
-\(\Prob(A_N)=e^{-2}(1-4/N)+O(N^{-3})\).
-Short exchanges account for the extra term in the rigidity
-probability. Conditional on \(A_N\cap B_N\), with probability
-\(1-O(1/N)\) the only further exchange up to symmetry undoes the
-first. An exchange that opens the way to a deletion needs an extra
-adjacency. This accounts for the second-order term for \(D_N\).
+\DIFaddbegin \DIFadd{The circular dinner-table expansion~\cite[Proposition~1]{Tauraso2006Dinner}
+gives \(\Prob(A_N)=e^{-2}(1-4/N)+O(N^{-3})\). Short exchanges
+affect rigidity at order \(N^{-1}\). With conditional probability
+\(1-O(N^{-1})\) on \(A_N\cap B_N\), the only further exchange up to
+symmetry undoes the first. An immediate deletion needs an extra
+adjacency, explaining the term of order \(N^{-2}\) for \(D_N\).
 }
 
 \DIFaddend \begin{proof}
 \DIFdelbegin \DIFdel{Choose a uniform linear permutation.
 Each cyclic word has exactly }\DIFdelend \DIFaddbegin \DIFadd{\emph{Counting exchanges.}
-Work with uniform linear representatives, }\DIFaddend \(N\) \DIFdelbegin \DIFdel{linear representatives, so the induced cyclic word is uniform. Fix a basepoint position \(b\) and an ordered choice of two distinct
+Use uniform linear representatives, }\DIFaddend \(N\) \DIFdelbegin \DIFdel{linear representatives, so the induced cyclic word is uniform. Fix a basepoint position \(b\) and an ordered choice of two distinct
 members of \(P_b\).
 If their heights match an exchange ,
-the two open height intervals have total size }\DIFdelend \DIFaddbegin \DIFadd{per word.
-An exchange in \(P_b\) cuts off two open intervals of total length
-}\DIFaddend \(N-4\). \DIFdelbegin \DIFdel{Name the shorter interval
-}\DIFdelend \DIFaddbegin \DIFadd{Call the shorter }\DIFaddend \(J\) \DIFdelbegin \DIFdel{and put \(a=|J|\), so \(0\le a\le m=(N-5)/2\).
-With a suitable
-ordering of the two pairs their heights }\DIFdelend \DIFaddbegin \DIFadd{, with \(a=|J|\le m=(N-5)/2\).
-The distinguished pairs }\DIFaddend are
+the two open height intervals have total size }\DIFdelend \DIFaddbegin \DIFadd{per word. An exchange cuts off
+open intervals of total length }\DIFaddend \(N-4\). \DIFdelbegin \DIFdel{Name the shorter interval
+}\DIFdelend \DIFaddbegin \DIFadd{For the shorter one }\DIFaddend \(J\) \DIFdelbegin \DIFdel{and put \(a=|J|\),
+so \(0\le a\le m=(N-5)/2\). With a suitable
+ordering of the two pairs their heights }\DIFdelend \DIFaddbegin \DIFadd{,
+put \(a=|J|\le m=(N-5)/2\). The two pairs and \(J\) }\DIFaddend are
 \[
  \{x,x+a+3\},\quad \{x+1,x+a+2\},\qquad
  J=\{x+2,\ldots,x+a+1\}\pmod N .
 \]
-\DIFdelbegin \DIFdel{Indeed, for exchange parameters \(m_0,w_0\), start at \(x=m_0\) if the ordinary interior interval is shorter. If the }\DIFdelend \DIFaddbegin \DIFadd{Start at the first height transposition or, if the }\DIFaddend complementary
-interval is shorter, \DIFdelbegin \DIFdel{start at \(x=w_0\) and interchange the two distinguished
-pairs.
-The two lengths sum to the odd number \(N-4\), so there is no tie.
-Rotation just changes }\DIFdelend \DIFaddbegin \DIFadd{at the second, interchanging the two pairs.
-Rotation translates }\DIFaddend \(x\) \DIFdelbegin \DIFdel{modulo \(N\)}\DIFdelend , and reflection was \DIFdelbegin \DIFdel{accounted
-for }\DIFdelend \DIFaddbegin \DIFadd{handled }\DIFaddend in
-Section~\ref{sec:moves}.
+\DIFdelbegin \DIFdel{Indeed, for exchange parameters \(m_0,w_0\), start at \(x=m_0\) if the ordinary interior interval is shorter. If the }\DIFdelend \DIFaddbegin \DIFadd{Start at the first transposition or, if the }\DIFaddend complementary interval
+is shorter, \DIFdelbegin \DIFdel{start at \(x=w_0\) and interchange the two distinguished
+pairs . The two lengths sum to the odd number \(N-4\), so there is no tie.
+Rotation just changes }\DIFdelend \DIFaddbegin \DIFadd{at the second with the pairs swapped. Rotations translate
+}\DIFaddend \(x\) \DIFdelbegin \DIFdel{modulo \(N\), and reflection was accounted
+for in }\DIFdelend \DIFaddbegin \DIFadd{. For reflections see }\DIFaddend Section~\ref{sec:moves}.
 
 Apart from the basepoint, \(J\) must consist of whole pairs.
 On \(A_N\), \(a=0\) is impossible since the inner pair has unit gap.
@@ -1626,27 +1617,27 @@ For \(a=3\) only the middle height \(x+3\) can be the basepoint,
 since either end leaves a unit pair. Now \(\{x+1,x+5\}\) and
 \(\{x+2,x+4\}\) give \(E_{x+1}\).
 
-For fixed \(a,x\), summing the probability of the four prescribed
+For fixed \(a,x\), \DIFdelbegin \DIFdel{summing the probability of the four prescribed
 heights over the \(Nn(n-1)\) choices of basepoint and ordered pairs,
-where \(n=(N-1)/2\), gives
-\[
+where }\DIFdelend \DIFaddbegin \DIFadd{count basepoints and ordered slots realizing
+the two pairs. With four orientations and }\DIFaddend \(n=(N-1)/2\), \DIFdelbegin \DIFdel{gives
+}\DIFdelend \DIFaddbegin \DIFadd{the mean is
+}\DIFaddend \[
  \frac{4Nn(n-1)}{N(N-1)(N-2)(N-3)}=\frac{1}{N-2}.
 \]
-The factor four counts the orders within the pairs. \DIFdelbegin \DIFdel{For }\DIFdelend \DIFaddbegin \DIFadd{Each word in
-}\DIFaddend \(E_x\) \DIFdelbegin \DIFdel{the basepoint height is prescribed as well, and the two pairs are
-uniquelylocated once the basepoint is known. Hence
-}\DIFdelend \DIFaddbegin \DIFadd{determines the basepoint of height \(x+2\) and both slots
-uniquely. Prescribing this fifth height gives
-}\DIFaddend \(\Prob(E_x)=1/((N-2)(N-4))\).
+\DIFdelbegin \DIFdel{The factor four counts the orders within the pairs. For }\DIFdelend \DIFaddbegin \DIFadd{On }\DIFaddend \(E_x\) \DIFdelbegin \DIFdel{the basepoint height is prescribed as well, and the two pairs are
+uniquely located once the basepoint is known. Hence
+}\DIFdelend \DIFaddbegin \DIFadd{both slots and the basepoint are unique. Fixing its
+height \(x+2\) gives }\DIFaddend \(\Prob(E_x)=1/((N-2)(N-4))\).
 
-For \(a\ge4\) let \(2t\) be the number of heights in \(J\) other
-than the basepoint height. For \(a=2t\) the basepoint lies outside
-\(J\), and for \(a=2t+1\) it lies inside. Given the four heights,
-the respective numbers of choices for its height are \(N-4-2t\)
-and \(2t+1\), totaling at most \(N-3\) when restricted to \(a\le m\).
-After fixing this height the \(2t\) positions form a uniform subset
-of the \(2m\) remaining positions. The chance of filling whole pairs
-is \(f(t)=\binom mt/\binom{2m}{2t}\). Thus
+For \DIFdelbegin \DIFdel{\(a\ge4\) let \(2t\) be the number of heights in }\DIFdelend \DIFaddbegin \DIFadd{\(a=2t,2t+1\) with \(t\ge2\) the basepoint lies outside,
+respectively inside, }\DIFaddend \(J\) \DIFdelbegin \DIFdel{other
+than the basepoint height. For \(a=2t\) the basepoint lies outside\(J\),
+and for \(a=2t+1\) it lies inside. Given the four heights, the respective numbers of choices for its height are }\DIFdelend \DIFaddbegin \DIFadd{. Its height has }\DIFaddend \(N-4-2t\) \DIFdelbegin \DIFdel{and }\DIFdelend \DIFaddbegin \DIFadd{, respectively
+}\DIFaddend \(2t+1\), \DIFdelbegin \DIFdel{totaling }\DIFdelend \DIFaddbegin \DIFadd{choices after fixing the four heights, }\DIFaddend at most \(N-3\) \DIFdelbegin \DIFdel{when restricted to }\DIFdelend \DIFaddbegin \DIFadd{in all
+for }\DIFaddend \(a\le m\). \DIFdelbegin \DIFdel{After fixing this height the }\DIFdelend \DIFaddbegin \DIFadd{The }\DIFaddend \(2t\) \DIFdelbegin \DIFdel{positions form }\DIFdelend \DIFaddbegin \DIFadd{remaining heights of \(J\) occupy }\DIFaddend a uniform
+subset of the \DIFdelbegin \DIFdel{\(2m\) remaining positions. The chance of }\DIFdelend \DIFaddbegin \DIFadd{remaining \(2m\) positions, }\DIFaddend filling whole pairs \DIFdelbegin \DIFdel{is }\DIFdelend \DIFaddbegin \DIFadd{with
+probability }\DIFaddend \(f(t)=\binom mt/\binom{2m}{2t}\). Thus
 \[
  \Prob(A_N\cap B_N)\le
  \frac{N}{(N-2)(N-4)}
@@ -1663,62 +1654,58 @@ ratio \(f(t+1)/f(t)=(2t+1)/(2m-2t-1)\) gives }\[
  \end{aligned}
 }\]%DIFAUXCMD
 \DIFdel{Indeed,
-the last inequality reduces to \(5(m-6)(m-7)\ge0\). This proves the first inequality}\DIFdelend\space \DIFaddbegin \DIFadd{at most \(8/((2m-1)(2m+2))\) for \(m\ge2\) by the
+the last inequality reduces to \(5(m-6)(m-7)\ge0\). This proves the
+first inequality}\DIFdelend\space \DIFaddbegin \DIFadd{at most \(8/((2m-1)(2m+2))\) for \(m\ge2\) by the
 ratio of consecutive terms (Section~S4). This gives \(F_N\),
 with contribution \(O(N^{-2})\) from \(a\ge4\).
-For a refinement, condition on the same slots. One even interval
-contains no basepoint and has a uniform matching. Avoiding matched
-neighbors there contributes a factor at most \(3/8\) by the fourth
-Bonferroni bound (Section~S4)}\DIFaddend .
+Given these slots the even interval excludes the basepoint and
+has a uniform matching. Avoiding matched neighbors gives the
+factor at most \(3/8\) by the fourth Bonferroni bound (Section~S4)}\DIFaddend .
 
-\DIFdelbegin \DIFdel{For the second inequality, if \(9\le N<64\) then both \(\Prob(A_N)\)
-and \(e^{-2}\) lie in \([0,1]\), so \(|\Prob(A_N)-e^{-2}|\le 1<75/N\).
-Assume now that \(N\ge64\), put
-\(r=\lceil\log_2 N\rceil\ge6\), and set \(K=2r\); then \(3K\le N\)
-and \(N\le 2^r\).
-For each \(i\in\Z/N\Z\) and \(\sigma\in\{+1,-1\}\),
-let \(E_{i,\sigma}\) be the event that a uniform linear permutation
-\(p\) }\DIFdelend \DIFaddbegin \DIFadd{\emph{Exchanges and first decreases.}
+\DIFdelbegin \DIFdel{For the second inequality, }\DIFdelend \DIFaddbegin \DIFadd{\emph{Exchanges and first decreases.}
 Any \(k\) prescribed distinct undirected adjacencies, \(1\le k<N-1\),
 occur with probability at most \(2^k/(N-1)_k\), where
 \((b)_k=\prod_{i=0}^{k-1}(b-i)\). Indeed they must form paths, which
 we contract, choosing either direction for each. Equality holds for
-disjoint edges. Mark \(x\) if \(E_x\) occurs. Two marks prescribe four
-distinct edges for large \(N\), so \(L=\sum_x\mathbf1_{E_x}\) }\DIFaddend satisfies
-\DIFdelbegin \DIFdel{\(p(i+1)\equiv p(i)+\sigma\pmod N\), and set
+disjoint edges. Mark \(x\) }\DIFaddend if \DIFdelbegin \DIFdel{\(9\le N<64\) then both \(\Prob(A_N)\)
+and \(e^{-2}\) lie in \([0,1]\),
+}\DIFdelend \DIFaddbegin \DIFadd{\(E_x\) occurs. Two marks prescribe four
+distinct edges for large \(N\), }\DIFaddend so \DIFdelbegin \DIFdel{\(|\Prob(A_N)-e^{-2}|\le 1<75/N\). Assume now that \(N\ge64\), put
+\(r=\lceil\log_2 N\rceil\ge6\), and set \(K=2r\); then \(3K\le N\)
+and \(N\le 2^r\). For each\(i\in\Z/N\Z\) and \(\sigma\in\{+1,-1\}\), let \(E_{i,\sigma}\) be the event that a uniform linear permutation
+\(p\) }\DIFdelend \DIFaddbegin \DIFadd{\(L=\sum_x\mathbf1_{E_x}\) }\DIFaddend satisfies
+\DIFdelbegin \DIFdel{\(p(i+1)\equiv p(i)+\sigma\pmod N\),
+and set
 }\[
  \DIFdel{S_k=\sum_{|T|=k}\Prob\!\Bigl(\bigcap_{e\in T}E_e\Bigr).
 }\]%DIFAUXCMD
 \DIFdelend \DIFaddbegin \DIFadd{\(\mathbb E[L(L-1)]=O(N^{-2})\).
 }
 
-\DIFadd{Given \(E_x\), place the prescribed pairs uniformly in distinct slots
-after \(x+2\), in either orientation, and fill the rest uniformly.
-Deleting the five prescribed heights leaves a uniform cycle.
-The gap test in the original labels changes with probability
-\(O(N^{-1})\), since at most five uniform joins are new and each unit edge touching the five labels
-costs \(O(N^{-1})\) by the three-edge bound divided by \(\Prob(E_x)\).
-This gives the leading term \(e^{-2}/N\). Section~S4 sharpens the
-comparison to \(\Prob(A_N\mid E_x)=\Prob(A_N)+O(N^{-2})\).
-Double marks subtract \(e^{-2}/(2N^2)+O(N^{-3})\) from the sum over
-starts, giving the first two expansions.
+\DIFadd{Given \(E_x\), the two pairs occupy uniform distinct slots after
+\(x+2\) with uniform orientations. Removing the five heights leaves
+a uniform cycle. The gap test in the original labels changes with
+probability \(O(N^{-1})\). There are at most five uniform new joins,
+and for incident unit edges we divide the three-edge bound by \(\Prob(E_x)\).
+Section~S4 improves this comparison to
+\(\Prob(A_N\mid E_x)=\Prob(A_N)+O(N^{-2})\). Summing over \(x\)
+and subtracting \(e^{-2}/(2N^2)+O(N^{-3})\) for double marks
+(Section~S4) gives the first two expansions.
 }
 
-\DIFadd{It remains to distinguish an exchange from a decrease.
-Put \(x=0\) by translation. On \(A_N\cap E_0\) the exchange
+\DIFadd{Put \(x=0\) by translation. On \(A_N\cap E_0\) the exchange
 \((0\ 1)(3\ 4)\) creates a common edge precisely when one of
 }\[
  \DIFadd{\{0,2\},\quad\{4,2\},\quad\{1,-1\},\quad\{3,5\}
 }\]\DIFaddend
 \DIFdelbegin \DIFdel{Let \(1\le k<N\) and let \(T\) be a \(k\)-set of events \(E_{i,\sigma}\)
 at distinct positions \(i\).
-Fixing \(p(i)\in\Z/N\Z\) (\(N\) choices)
-for one edge \((i,\sigma)\in T\), deleting \(i+1\) from the position
+Fixing \(p(i)\in\Z/N\Z\) (}\DIFdelend\space \DIFaddbegin \DIFadd{is a traversal edge, with heights taken modulo }\DIFaddend \(N\) \DIFdelbegin \DIFdel{choices) for one edge \((i,\sigma)\in T\), deleting \(i+1\) from the position
 circle and \(p(i)+\sigma\) from the height circle, and recording the induced permutation of size \(N-1\) with the image of \(i\) pinned
 gives an injection into one pinned fibre of the height-rotation-invariant
-solution set of the
-remaining \(k-1\) constraints on \(\Z/(N-1)\Z\), and a bijection onto that fibre whenever the \(k\) positions are pairwise
-nonadjacent }\DIFdelend \DIFaddbegin \DIFadd{is a traversal edge, with heights taken }\DIFaddend modulo \(N\). \DIFdelbegin \DIFdel{Since height rotation makes all }\DIFdelend \DIFaddbegin \DIFadd{Given \(E_0\)
+solution set of the remaining \(k-1\) constraints on \(\Z/(N-1)\Z\),
+and a bijection onto that fibre whenever the \(k\) positions are pairwise
+nonadjacent modulo \(N\). Since height rotation makes all }\DIFdelend \DIFaddbegin \DIFadd{. Given \(E_0\)
 alone, their probabilities are \(2,2,1,1\) divided by }\DIFaddend \(N-1\) \DIFdelbegin \DIFdel{pinned
 fibres equinumerous, induction on \(k\) yields
 }\[
@@ -1731,80 +1718,90 @@ only \(O(N^{-3})\), and gives
  \DIFadd{\Prob(A_N\setminus D_N)=6e^{-2}/N^2+O(N^{-3}).
 }\]\DIFaddend
 \DIFdelbegin \DIFdel{with equality whenever the \(k\) positions form an independent set on
-the \(N\)-cycle}\DIFdelend\space \DIFaddbegin \DIFadd{Together with the circular expansion this proves the formula for \(D_N\)}\DIFaddend .
+the \(N\)-cycle. }\DIFdelend \DIFaddbegin \DIFadd{Together with the circular expansion this proves the formula for \(D_N\).
+}\DIFaddend
 
-\DIFdelbegin \DIFdel{Summing over the \(2^k\binom{N}{k}\) choices of \(k\) distinct
-positions and signs yields
-}\[
- \DIFdel{S_k\le\frac{2^k\binom{N}{k}\,N(N-1-k)!}{N!}
- =\frac{2^k}{k!}\cdot\frac{N}{N-k}.
-}\]%DIFAUXCMD
-\DIFdel{Conversely, for \(3k\le N\), choosing \(k\) pairwise nonadjacent
-positions greedily forbids at most three vertices per step, giving
-at
-least \(\frac{1}{k!}\prod_{j=0}^{k-1}(N-3j)\) independent
-\(k\)-sets. Since \(N!\le N^k\cdot N(N-1-k)!\),
-}\[
- \DIFdel{S_k\ge\frac{2^k}{k!}\prod_{j=0}^{k-1}\Bigl(1-\frac{3j}{N}\Bigr)
- \ge\frac{2^k}{k!}\Bigl(1-\frac{3k^2}{2N}\Bigr).
-}\]%DIFAUXCMD
-\DIFdel{For \(1\le k\le K\) we have \(3k\le N\), so
-\(\frac{N}{N-k}-1=\frac{k}{N-k}\le\frac{3k}{2N}\le\frac{3k^2}{2N}\)}\DIFdelend\space \DIFaddbegin \DIFadd{\emph{Isolated chords and the construction.}
-Let \(X\) count adjacencies \(U_i\) of \(i,i+1\)}\DIFaddend , and \DIFdelbegin \DIFdel{hence
-}\[
- \DIFdel{\Bigl|S_k-\frac{2^k}{k!}\Bigr|\le\frac{3}{2N}\cdot\frac{k^2 2^k}{k!}.
-}\]%DIFAUXCMD
-\DIFdelend \DIFaddbegin \DIFadd{\(Y\) count
+\DIFdelbegin \DIFdel{Summing over the \(2^k\binom{N}{k}\) }\DIFdelend \DIFaddbegin \DIFadd{\emph{Isolated chords and the construction.}
+Let \(X\) count adjacencies \(U_i\) of \(i,i+1\), and \(Y\) count
 pairs \(V_i=\{i,i+2\}\) in the matching based at height \(i+1\).
 These are exactly the bad edges with \(a=0,1\) heights on their
 shorter open side. For \(a=2,3\) isolation requires a further
 adjacency inside, costing \(O(N^{-2})\) per start by contraction.
 For \(a\ge4\) use the slot count with one specified pair. For each
-start and length the \(Nn\) choices of basepoint and slot cancel
+start and length the \(Nn\) }\DIFaddend choices of \DIFdelbegin \DIFdel{\(k\) distinct positions and signs yields
+}\[
+ \DIFdel{S_k\le\frac{2^k\binom{N}{k}\,N(N-1-k)!}{N!}
+ =\frac{2^k}{k!}\cdot\frac{N}{N-k}.
+}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{basepoint and slot cancel
 the factor \(2/(N(N-1))\). Now \(m=(N-3)/2\) and lengths \(2j,2j+1\)
 together allow at most \(N-1\) basepoint heights, giving
 }\[
  \DIFadd{\frac{N(N-1)}{N-2}\sum_{j=2}^{\lfloor m/2\rfloor}
  \binom mj\Big/\binom{2m}{2j}=O(N^{-1}).
 }\]\DIFaddend
-\DIFdelbegin \DIFdel{Because \(8^r\le(2r)!\) for all \(r\ge6\), we have
+\DIFdelbegin \DIFdel{Conversely, for \(3k\le N\), choosing \(k\) pairwise nonadjacent
+positionsgreedily forbids at most three vertices per step,
+giving at
+least \(\frac{1}{k!}\prod_{j=0}^{k-1}(N-3j)\) independent
+\(k\)-sets.
+Since \(N!\le N^k\cdot N(N-1-k)!\), }\[
+ \DIFdel{S_k\ge\frac{2^k}{k!}\prod_{j=0}^{k-1}\Bigl(1-\frac{3j}{N}\Bigr)
+ \ge\frac{2^k}{k!}\Bigl(1-\frac{3k^2}{2N}\Bigr).
+}\]%DIFAUXCMD
+\DIFdelend \DIFaddbegin \DIFadd{Short edges sharing an endpoint cost \(O(N^{-1})\) in all by
+contraction. Thus the bad edges form a matching of size \(X+Y\)
+except with probability \(O(N^{-1})\).
+}
+
+\DIFaddend For \DIFdelbegin \DIFdel{\(1\le k\le K\) we have \(3k\le N\), so
+\(\frac{N}{N-k}-1=\frac{k}{N-k}\le\frac{3k}{2N}\le\frac{3k^2}{2N}\),
+and hence
+}\[
+ \DIFdel{\Bigl|S_k-\frac{2^k}{k!}\Bigr|\le\frac{3}{2N}\cdot\frac{k^2 2^k}{k!}.
+}\]%DIFAUXCMD
+\DIFdel{Because \(8^r\le(2r)!\) for all \(r\ge6\), we have
 \(2^K/K!\le 2^{2r}/8^r=2^{-r}\le 1/N\) and thus
 \(S_K\le\frac{3}{2}\cdot\frac{2^K}{K!}\le\frac{3}{2N}\). Since \(K\)
-is even,
-the Bonferroni inequalities give
+is even, the Bonferroni inequalities give
 }\[
  \DIFdel{\sum_{k=0}^{K-1}(-1)^k S_k\le\Prob(A_N)\le\sum_{k=0}^{K}(-1)^k S_k,
 }\]%DIFAUXCMD
-\DIFdelend \DIFaddbegin \DIFadd{Two short edges sharing an endpoint also cost \(O(N^{-1})\)
-in total by contraction. Thus except with probability \(O(N^{-1})\)
-the bad edges form a matching of size \(X+Y\).
-}
-
-\DIFadd{For \(k=r+j\le\log N+1\), choose \(r\) ordered distinct \(U\)'s
-and \(j\) ordered distinct \(V\)'s. Disjoint supports, including
-midpoints, give \(N^k(1+O(k^2/N))\) choices and their adjacencies
-cost \(2^k/(N-1)_k\). Fix the positions of these doubletons.
-Each midpoint must precede its doubleton by an odd cyclic distance,
-with \(N/2+O(k)\) eligible positions among \(N+O(k)\) remaining.
-The \(O(k^2N^{k-1})\) overlapping choices still obey the contraction
-bound. Hence
-}\[
- \DIFadd{\mathbb E\left[\binom Xr\binom Yj\right]
- =\frac{2^r}{r!j!}+O\left(\frac{k^2 2^k}{N r!j!}\right).
-}\]\DIFaddend
-\DIFdelbegin \DIFdel{so \(\bigl|\Prob(A_N)-\sum_{k=0}^K(-1)^k S_k\bigr|\le S_K\le\frac{3}{2N}\). Moreover, \(\sum_{k=0}^K k^2 2^k/k!<6e^2<48\) and the alternating
+\DIFdelend \DIFaddbegin \DIFadd{\(k=r+j\le\log N+1\), choose \(r\) ordered distinct \(U\)'s
+and \(j\) ordered distinct \(V\)'s. All choices obey the contraction
+bound, with equality for the adjacencies of the \(N^k(1+O(k^2/N))\)
+choices with disjoint supports, including midpoints. Fix the
+doubleton positions. Each midpoint must precede the first entry
+of its pair by an odd cyclic distance,
+with \(N/2+O(k)\) choices among \(N+O(k)\) free positions.
+The remaining \(O(k^2N^{k-1})\) choices of events give only an error, }\DIFaddend so
+\DIFdelbegin \DIFdel{\(\bigl|\Prob(A_N)-\sum_{k=0}^K(-1)^k S_k\bigr|\le S_K\le\frac{3}{2N}\). Moreover, \(\sum_{k=0}^K k^2 2^k/k!<6e^2<48\) and the alternating
 Taylor remainder for \(e^{-2}\) satisfies
 \(\bigl|e^{-2}-\sum_{k=0}^K(-2)^k/k!\bigr|\le 2^K/K!\le 1/N\) for
-this choice of \(K\). The triangle inequality therefore yields
+this choice of \(K\).
+The triangle inequality therefore yields
 }\[
  \DIFdel{\bigl|\Prob(A_N)-e^{-2}\bigr|
  \le\frac{3}{2N}+\frac{3}{2N}\cdot 48+\frac{1}{N}
  =\frac{149}{2N}<\frac{75}{N}.
 }\]%DIFAUXCMD
-%DIFDELCMD <
+\DIFdelend \DIFaddbegin \[
+ \DIFadd{\mathbb E\left[\binom Xr\binom Yj\right]
+ =\frac{2^r}{r!j!}+O\left(\frac{k^2 2^k}{N r!j!}\right).
+}\]\DIFaddend
+\DIFaddbegin \DIFadd{This gives independent Poisson laws of means \(2,1\) up to
+\(O(N^{-1})\) in total variation. Indeed, expand
+\(\mathbb E[(1+t(z-1))^X(1+t(w-1))^Y]\) in \(t\) from zero to one
+through degree \(\lfloor\log N\rfloor\). In the sum of absolute
+coefficients in \(z,w\), both linear factors have norm one on this
+interval. Thus the \(k\)-th derivative divided by \(k!\) has norm at
+most \(2^k\mathbb E\binom{X+Y}k\), and likewise for the Poisson pair.
+The two Taylor remainders are \(o(N^{-1})\), while coefficient errors
+sum to \(O(N^{-1})\) since \(\sum k^2 8^k/k!<\infty\).
+The event \(X=Y=0\) differs from \(C_N\) only on the exceptional set.
+}\DIFaddend
 
-%DIFDELCMD < %%%
-\DIFdel{Finally, for odd \(N\ge9\) the identity
+\DIFdelbegin \DIFdel{Finally, for odd \(N\ge9\) the identity
 }\[
 \DIFdel{\begin{aligned}
  9(N-2)(N-4)(N-6)-N^2(N+2)
@@ -1814,40 +1811,26 @@ this choice of \(K\). The triangle inequality therefore yields
 }\]%DIFAUXCMD
 \DIFdel{gives \(\Prob(A_N\cap B_N)\le 9/N\).
 Since
-\(\Prob(R_N)=\Prob(A_N)-\Prob(A_N\cap B_N)\), }\DIFdelend \DIFaddbegin \DIFadd{This gives independent Poisson laws of means \(2,1\) up to
-\(O(N^{-1})\) in total variation. Indeed, expand
-\(\mathbb E[(1+t(z-1))^X(1+t(w-1))^Y]\) in \(t\) from zero to one
-through degree \(\lfloor\log N\rfloor\). In the sum of absolute
-coefficients in \(z,w\), both linear factors have norm one on this
-interval. Thus the \(k\)-th derivative divided by \(k!\) has norm at
-most \(2^k\mathbb E\binom{X+Y}k\), and likewise for }\DIFaddend the \DIFdelbegin \DIFdel{triangle inequality
-gives \(|\Prob(R_N)-e^{-2}|\le 75/N+9/N=84/N\).
-}%DIFDELCMD < \end{proof}
-%DIFDELCMD < %%%
-\DIFdelend \DIFaddbegin \DIFadd{Poisson pair.
-The two Taylor remainders are \(o(N^{-1})\), while coefficient errors
-sum to \(O(N^{-1})\) since \(\sum k^2 8^k/k!<\infty\).
-The event \(X=Y=0\) differs from \(C_N\) only on the exceptional set.
-}\DIFaddend
+\(\Prob(R_N)=\Prob(A_N)-\Prob(A_N\cap B_N)\), the triangle inequality
+gives \(|\Prob(R_N)-e^{-2}|\le 75/N+9/N=84/N\). }\DIFdelend \DIFaddbegin \DIFadd{\emph{Finite bounds.}
+Comparing unit-edge counts before and after bringing \(0,1\)
+together gives \(|\Prob(A_N)-e^{-2}|\le9/(4N)\) (Section~S4).
+For \(N\ge23\), \(NF_N\) decreases and \(23F_{23}<2\). Thus the
+exchange bound costs at most \(3/(4N)\). For \(9\le N\le21\)
+use \(0\le\Prob(R_N)\le\Prob(A_N)\) and \(e^{-2}<3/N\).
+}\DIFaddend \end{proof}
 
 \DIFdelbegin \DIFdel{At five, seven, and nine petals, the numbers of
 rigid cyclic words are
-\(2\) out of \(4!\), \(46\) out of \(6!\), }\DIFdelend \DIFaddbegin \DIFadd{\emph{Finite bounds.}
-A switch that brings heights \(0,1\) together gives
-\(|\Prob(A_N)-e^{-2}|\le9/(4N)\). Section~S4 derives this estimate
-by comparing the unit-edge count before and after the switch.
-For \(N\ge23\), \(NF_N\) decreases and \(23F_{23}<2\). Thus the
-exchange bound costs at most \(3/(4N)\). For \(9\le N\le21\)
-use \(0\le\Prob(R_N)\le\Prob(A_N)\) }\DIFaddend and \DIFdelbegin \DIFdel{\(2{,}530\) out of
+\(2\) out of \(4!\), \(46\) out of \(6!\), and \(2{,}530\) out of
 \(8!\),
 respectively; at nine petals \(A_9\) contains \(3{,}106\) cyclic
 words, giving \(\Prob(A_9\cap B_9)=576/8!=1/70\).
 Because a rigid diagram is hard precisely when it is nonminimal, several natural
 problems remain open: determining the proportion of hard diagrams among
-all petal wordsor }\DIFdelend \DIFaddbegin \DIFadd{\(e^{-2}<3/N\).
-}\end{proof}
-
-\DIFadd{Let \(h\) be the least positive cover size in the proof of
+all petal words
+or among unknot
+words}\DIFdelend\space \DIFaddbegin \DIFadd{Let \(h\) be the least positive cover size in the proof of
 Theorem~\ref{thm:four}. Thus \(h=\max(1,X+Y)\) outside the same
 exceptional set. On \(A_N\), \(h=1\) rules out an exchange, which
 would need two disjoint bad edges. Hence
@@ -1859,16 +1842,16 @@ give rigid words at every odd size \(M\ge N+8\) with least peaks
 }
 
 \DIFadd{Hardness and \(D_N\) are incomparable. The minimal word \(L_5\)
-lies even in \(C_5\), while the hard word \(\gamma_1\) of Section~S1
-allows a deletion. The frequency of hard words, in particular }\DIFaddend among
-unknot words\DIFdelbegin \DIFdel{~\cite[Question~7.3]{Vernitski2026Hard}, deciding whether the maximum excess of an \(N\)-petal unknot diagram grows without bound
+lies in \(C_5\), while the hard word \(\gamma_1\) of Section~S1
+allows deletion. It remains open how frequent hard words
+are, even for unknots}\DIFaddend ~\cite[Question~7.3]{Vernitski2026Hard},
+\DIFdelbegin \DIFdel{deciding whether the maximum excess of an \(N\)-petal unknot diagram grows without bound
 with \(N\)~\cite[Question~7.1]{Vernitski2026Hard}, and determining
 whether the doubling words have excess four for all \(L_{4k+1}\)
-(\(k\ge2\)) and excess two for all \(L_{4k+3}\) (\(k\ge1\)), beyond the
-small sizes settled above. }\DIFdelend \DIFaddbegin \DIFadd{, remains open~\cite[Question~7.3]{Vernitski2026Hard}.
-Whether the optimal first peak for \(L_N\) suffices to reach a minimum
-is open. The maximum unknot excess at odd \(N\ge9\) is at least four
-by Theorem~\ref{thm:four}. Its growth remains open~\cite[Question~7.1]{Vernitski2026Hard}.
+(\(k\ge2\))and excess two for all \(L_{4k+3}\) (\(k\ge1\)), beyond the
+small sizes settled above. }\DIFdelend \DIFaddbegin \DIFadd{and whether the optimal first peak for \(L_N\) suffices to reach a minimum.
+The maximum unknot excess is at least four for odd \(N\ge9\)
+(Theorem~\ref{thm:four}). Its growth is open~\cite[Question~7.1]{Vernitski2026Hard}.
 }\DIFaddend
 
 \section*{Statements and Declarations}
