@@ -14,11 +14,24 @@
 |A6|补充文件如何路由、无障碍与图件最终核准|[带标签补件](../submission/ESM_1.pdf)需人工听读，抽听 S1 七个轨道与 S4 二阶分式，确认阅读顺序、表头和替代文字。核准[图像说明](../submission/figure-alt-text.md)。检查门户回编的 PDF、链接与补件能否一同送审。若补件计入页数或不接受这种分拆，先行询问，不能删除必需证明。|
 |A7|实际收信人、送稿日期、已发表相关稿件与潜在冲突人选|请以真实记录为准。版本 PDF 的日期为编译日，正式递交前重编。无冲突的推荐或排除人选应由作者授权，仅在系统提供相应栏时填写。|
 
-**只能作为签认后的增补候选**。以下不是作者事实，若事实不符请勿采用。现有贡献、经费、利益和 AI 声明未由本次审计代签或重写。用实际工具及版本代替统称，作者若没有进行某项检查应先完成检查或改写。
+### A2 的核对底稿
 
-> During revision we also used Codex to explore and check the strand-replacement arguments and the probability estimates, to draft and test parts of the Lean, Python and C++ code, and to prepare and revise the TikZ diagrams. We checked the arguments, the code and the resulting diagrams against the mathematical definitions and take responsibility for the final text and figures.
+以下是 Codex 在本隔离分支上的工作记录，供作者对照自己的研究笔记。记录的是这次工作涉及什么，不据 Git 的作者栏分配学术贡献。以 `git show --stat <提交>` 定位，再核 `git diff 39faee4 6cc38bd -- paper/main.tex paper/supplement.tex` 及两份红线。按本次日志，工作跨 2026-12-19 至 20 日 UTC。对照 `git show 39faee4 -- paper/main.tex` 和原会话与工具记录核实具体版本和使用时段。请求标题和 Git 身份都不能认证实际运行型号。
 
-图 1 若核实辅助生成了 TikZ 源码，可用 *Codex assisted in preparing the TikZ code for the two cyclic orders. The authors checked both orders and the indicated matching against the displayed word.* 图 2 若核实相应事实，可用 *Codex assisted in revising the TikZ paths, crossing gaps and labels. The authors checked the paths and crossings against the construction in Section 3 and Section S3.* 两句均应按真实系统名称、版本和参与范围修订。补齐声明及适用图注后须重测英文及 Birkhäuser 页数、中文和生成文件。期刊与出版社条款及信件备选见[报告 05](05_MEDJM_ACCEPTANCE_STRATEGY.md)。
+|范围|本轮 Codex 参与及比对点|两位作者需据实查明的事项|
+|---|---|---|
+|问题、构造、证明|按要求重审原四项结果，探索推广。参与提出、推导和写入指定最小词的二瓣构造、任意目标的四瓣构造及附加移动的结果。正支已有四瓣下界，本轮补出七步上界。负支已有四步首降，本轮复核并补强。查 `757f239`、`6f10bb0`、`f550840`、`4eca996`、`9ae98fe`、`facbe7c`，对应 M 125–202、§§2–4、S1|区分哪些思想和论证已在作者研究记录中，哪些在本轮生成。逐项说明假设、路径、反例与结论形成时由谁作实质性判断、何时质疑或修改，以及为何采纳。另查宿主幸存股与换位遮挡。|
+|几何与概率|参与修订图表与 PL 延拓论证，推导短交换与首降的二阶估计及条件比例。查 `cd9c2ea`、`42fc8f3`、`f54abb6`、`4013a8d`，对应 M §§3、5 及 S3–4|开原文核对所用结果和手性，独立解释补盘、提升匹配、接缝项与误差估计的理由。核实方法设计与分析、解释阶段的人工监督。|
+|可执行证据|生成及修订 Lean 证明、枚举和突变检查，运行核验。复查 `94f1053`、`4590658`、`0d4e3f6`、`c27ee40`、`e3263ca`，C++ 与 Python 对照另见 `af28e55`、`52d5f32`，突变核验见 `3e359ff`、`4f9208c` 及[验证报告](03_VERIFICATION_LOG.md)|谁设计或批准了编码、量词、外部输入及信任边界，怎样由原定义独立验证。三处原生求值和未形式化的论证分别核实。|
+|图文与递交|参与英文、中译、图 2、表、引用和信件的撰写与修订，查 `331c814`、`f8d361a`、`339b05a`、`ceccefb`、`6cc38bd`。图 1 及图 2(a)(b) 的早期路径、交叉处留白另查 `b23c1b0`。候选图和四份作者附记未放入投稿包。|逐图查原始来源、生成或修改代码、坐标检查、权利及适用图注，核对作者原稿与最终论断。若后来采用稿外材料，另作记录。|
+
+**如何使用这张表。** [本刊须知](https://link.springer.com/journal/9/submission-guidelines)的单纯润色例外不能涵盖上表工作。[集团问答](https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers)要求在稿件中交代工具版本、日期、提示词与介入程度。上表只定位变更。对照真实记录提取相关提示、输入、输出与人工作出的判断。保密内容先确认披露办法，不直接附会话导出。[研究政策](https://www.springernature.com/gp/policies/editorial-policies/using-ai-in-research)禁止在没有人工监督的情况下生成假设、分析或结论。若无法证实形成时有此监督，本报告建议暂停使用相关内容并向编辑部如实厘清。自动复核、另一个 AI 的反驳、事后重放及签名均不能建立这一历史事实。写清研究用途后再从文末声明指向该处。另依 [arXiv 规则](https://info.arxiv.org/help/moderation/index.html)在作品中披露重要使用并核实每位署名者对全部内容负责。
+
+**只能作为签认后的增补候选**。以下仅示范文末声明的一部分。不能凭此段满足全部披露要求。若事实不符请勿采用。现有贡献、经费、利益和 AI 声明未由本次审计代签或重写。现稿没有候选句所指的完整方法记录。先按事实补入，再以真实节号、系统名称、版本、图件的用途与范围代替统称。与 [M 1247–1253](../paper/main.tex#L1247) 合并核准，避免重复责任句。作者若没有进行某项检查应先完成检查或改写。
+
+> The account of computational methods identifies the tools and versions used, the dates and prompts, the material generated, and how the authors supervised and evaluated the work. We used Codex in developing and drafting the strand replacements and probability arguments, in writing and testing Lean, Python and C++ code, and in revising the diagrams and text. We verified the arguments, programs and figures against the definitions and accept responsibility for the entire manuscript.
+
+图 1 若核实辅助生成了 TikZ 源码，可用 *Codex assisted in preparing the TikZ code for the two cyclic orders. The authors checked both orders and the indicated matching against the displayed word.* 图 2 若核实相应事实，可用 *Codex assisted with the dash pattern, dash alignment at crossings, label spacing and caption. The authors checked the drawing against the construction in Sections 3 and S3.* 两句均应按真实系统名称、版本和参与范围修订。[双语核对程序](lifecycle/checks/alignment.py#L155)将两种语言的原声明锁至历史基线。若两位作者正式批准变动，另存双方批准的完整版本作逐字比对依据，保留旧版本比对记录与同等强度断言。同步更新英文、中文、标题页引用的片段、门户文字、源码包和审稿包，重测全部门禁以及 AMS、Birkhäuser 页数。期刊与出版社条款及信件备选见[报告 05](05_MEDJM_ACCEPTANCE_STRATEGY.md)。
 
 ## B　未闭合命题与可继续的方向
 
@@ -26,6 +39,6 @@
 2. **最短步数**。对奇数 $N\ge5$ 且无孤立弦的 $C_N$ 词，若存在首降路径，首降之前至少两次插入，计入首降步至少三次删除。六步候选恰有两插三删。单用插删可用双圆共同边约化的合流性排除。一次逆收缩至多损失一条孤立弦。继续追踪交换的四个端点后，IIXDDD 的外部顶点情形仍不能完全排除。停止，不作“七步最短”断言。若重开研究，先对至多 11 个标记顶点的相对圆序与间隙作可核验证书，剩余未配齐的局部状态不能算反例。见[反证簿 R40](REJECTED_PROPOSALS.md)。复核 seven69、minseven77、proofread100。
 3. **超额六及以上**。两插绝无交换的条件被普遍反例否定。第一次交换可撤销，存在交换不等于能下降。新稿所给最高一般障碍为多四瓣。是否有更高障碍以及最大值的增长性质留待研究。复核 sieve07、chord19、leaniso27。
 4. **难图比例**。D 包含最小词，难图可以先下降。$2/e$ 是 D 条件下 $h=\max(1,\tau)$ 等于一的概率极限，包含 $\tau=0$ 的词。[条件分布附记](lifecycle/research/cover/distribution.pdf)将事件 $h=1$ 算到二阶。泊松逼近的最优化针对 $\tau$，没有给出从哪个有限 N 开始适用。没有固定结型特别是平凡结上的均匀概率定理。应先控制同结型最小词的比例和下降后再次被阻的概率。复核 block18、escape22、density75、tau137、best146、readnote168。
-5. **全内核验证与拓扑边界**。小规模枚举已迁移。五层所用的三个原生断言直接归约在哈希表操作处受阻，另两条途径是更换可归约数据结构和按块验证完整的有序成员证书，尚未取得可接受的完整证明。未以反射性断言或自设公理代替。PL 补盘与提升拼接、外部结论、较大步长的辫词计算及 §5 渐近部分也须按书证审阅。1.4 固定切口上界与 5.1 三个有限界已另有 Lean 证明。独立[概率附记](lifecycle/research/dinner/finite-note.pdf)的更强常数、[交换附记](lifecycle/research/exchanges/isolation.pdf)及条件分布均供作者另审，未进入投稿正文。共同基点的单独 Lean 证明不覆盖复杂度、所有基点的包含关系或三阶系数。应按[验证报告](03_VERIFICATION_LOG.md)中的声明范围引用。
+5. **全内核验证与拓扑边界**。小规模枚举已迁移。五层所用的三个原生断言直接归约在哈希表操作处受阻，另两条途径是更换可归约数据结构和按块验证完整的有序成员证书，尚未取得可接受的完整证明。未以反射性断言或自设公理代替。PL 补盘与提升拼接、外部结论、较大步长的辫词计算及 §5 渐近部分也须按书证审阅。1.4 固定切口上界与 5.1 三个有限界已另有 Lean 证明。独立[概率附记](lifecycle/research/dinner/finite-note.pdf)的更强常数、[交换附记](lifecycle/research/exchanges/isolation.pdf)、[覆盖附记](lifecycle/research/cover/distribution.pdf)中的条件分布及[首删交换距离](lifecycle/research/descent/distance.pdf)均供作者另审，未进入投稿正文。共同基点的单独 Lean 证明不覆盖复杂度、所有基点的包含关系或三阶系数。应按[验证报告](03_VERIFICATION_LOG.md)中的声明范围引用。
 
-A 组复核由 ethics17、policy04、copy65、medjm53、strategy78、access40、ua49、archive37、pack39 与 reply83 分别覆盖。A 组事实的最终决定权在作者。没有在本报告预填任何签字或确认日期。
+A 组复核由 ethics17、policy04、copy65、medjm53、strategy78、access40、ua49、archive37、pack39、reply83、ethics207 与 disclosures208 分别覆盖。A 组事实的最终决定权在作者。没有在本报告预填任何签字或确认日期。
