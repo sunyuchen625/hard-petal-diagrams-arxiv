@@ -96,7 +96,8 @@ theorem outgoing {r s e x : List Hint} (ok : t.sane=true)
     obtain ⟨a,b,t',heq,_,rfl⟩ := hv
     have el := congrArg List.length heq
     rw [rotPos_length] at el
-    rw [fromZero,rotPos_length,el,List.length_map]; simp
+    have len (p : Word) : (fromZero p).length = p.length := rotPos_length _ _
+    rw [len,el,List.length_map]; simp
   · rw [XMoveAtZero,rotPos_length] at hv
     obtain ⟨odd,big,m,w,g₁,g₂,g₃,g₄,g₅,rfl⟩ := hv
     have valid : isValidXMW (pairsAtZero (rotPos j (row i t.data))) (row i t.data).length m w=true := by

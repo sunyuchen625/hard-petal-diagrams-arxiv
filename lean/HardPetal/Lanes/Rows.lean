@@ -96,7 +96,8 @@ theorem row_scan (h : on u i) (p t : Matrix) (j : Nat) :
 def norm (u : Nat) (p : Matrix) := scan u p p 0
 @[simp] theorem row_norm (h : on u i) (p : Matrix) :
     row i (norm u p) = fromZero (row i p) := by
-  rw [norm,row_scan h,Nat.zero_add,fromZero]
+  rw [norm,row_scan h,Nat.zero_add]
+  rfl
 
 /-- Order the *actual* decoded words. No injectivity of the binary
 representation is needed. -/

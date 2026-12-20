@@ -125,7 +125,11 @@ private theorem equations : Rules closeLoop successors := by
 
 private theorem all_next : ExactNext successors := by
   intro p q
-  simp only [Follows,successors,List.mem_cons,List.mem_flatMap,List.mem_range,List.mem_append,
+  have step : successors p = rotHeight p :: symWord p ::
+      (List.range p.length).flatMap (fun j =>
+        let v := rotPos j p
+        deleteAt v ++ exchangeAt v) := rfl
+  simp only [Follows,step,List.mem_cons,List.mem_flatMap,List.mem_range,List.mem_append,
     deleteAt_spec,exchangeAt_spec]
   constructor
   · rintro (rfl|rfl|⟨j,hj,v,hv,rfl⟩)
@@ -139,7 +143,10 @@ private theorem all_next : ExactNext successors := by
 
 private theorem all_plus : ExactPlus insertions := by
   intro p q
-  simp only [Inserted,insertions,List.mem_flatMap,List.mem_range,List.mem_cons,List.not_mem_nil,
+  have step : insertions p = (List.range p.length).flatMap (fun j =>
+      (List.range (p.length + 1)).flatMap (fun m =>
+        [tPlusAt p j m false, tPlusAt p j m true])) := rfl
+  simp only [Inserted,step,List.mem_flatMap,List.mem_range,List.mem_cons,List.not_mem_nil,
     or_false,Nat.lt_succ_iff]
   constructor
   · rintro ⟨j,m,r,hj,hm,rfl⟩
