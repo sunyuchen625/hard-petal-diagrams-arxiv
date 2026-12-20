@@ -110,7 +110,7 @@
 |R87|在所有模块中合计 14,534 行就有同样多的不同定理名|[独立检查首轮](lifecycle/logs/delivery/receipts1)在第二处 `HardPetal.FigureEight.fromZero.eq_1` 被拒。九组等式名跨模块重复，共多 13 行，按名称有 14,521 项。[按完整键核对](lifecycle/logs/delivery/receipts2)。|duplicates210|
 |R88|用表 S1 的七个轨道核对五层表的七瓣列|[表 S1](lifecycle/visual/plates1/en-tabS1.png)从 $w$ 做非增闭包。[下一页数组](lifecycle/visual/arrays/en-supplement-1.png)才是从 $f$ 出发的五层计数。[日志的前三个字典](lifecycle/logs/gate3/layers.log#L34)无键 7 即零。|reader212、precision215|
 |R89|将 $L_{13}$ 的七步、十九步和 61 条指令读成同一条路或最短路|七步首降至 11。[S1](../paper/supplement.tex#L78)和[B2](logs/B2.log#L4)到 9 的路径在第六步已不同，后者[另展开](lifecycle/logs/archive2)读位与跨缝转高。同峰只控制大小。|finite219|
-|R90|重算总清单即可独立确认每个归档日志和报告都来自正确轮次|混入别轮日志或将 11 文档及校验值整套回滚仍可重算出自洽清单。检查原始目录树和首次交付清单时两者均[被拒绝](lifecycle/logs/delivery/proofpost1)。|delivery213、tripwire216|
+|R90|重算总清单即可独立确认每个归档日志和报告都来自正确轮次|将本轮核心重放日志换到联合重放日志的位置，或把 11 份文档及校验值整套回滚仍可重算出自洽清单。检查原始目录树和首次交付清单时两者均[被拒绝](lifecycle/logs/delivery/proofpost1)。|delivery213、tripwire216|
 |R91|已上 arXiv 就不能参加 In Review，或有 arXiv 授权就可直接加入|[参与名单](https://www.springernature.com/gp/authors/campaigns/in-review/journals)包括本刊。[官方问答](https://www.springernature.com/gp/authors/campaigns/in-review/faqs)允许已有预印本，但另需共同作者同意永久公开。|snapp218|
 
 ## 复核入口

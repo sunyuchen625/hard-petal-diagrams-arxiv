@@ -95,7 +95,7 @@ for path in sorted(documents):
                 counts["PDF pages"] += 1
             else:
                 raise AssertionError((path, n, marker))
-assert len(rows) >= 87
+assert len(rows) >= 91 and "R91" in rows
 print("Markdown documents", len(documents), "ledger headings by ID", len(ids))
 print("Distinct reviewers cited in", rows[0], "through", rows[-1], len(reviewers))
 print("Link occurrences and table starts", dict(counts))

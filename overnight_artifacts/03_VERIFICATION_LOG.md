@@ -228,3 +228,7 @@ for part in decls extras; do
         "$d/logs/gate3/$part/axioms.log" | LC_ALL=C sort | sha256sum
 done
 ```
+
+**加固后的复验。** [第二轮](lifecycle/logs/delivery/proofpost2)以 `e9eedc0` 为来源，复制到新的临时目录。分别用 `GIT_DIR`、`GIT_WORK_TREE`、`GIT_INDEX_FILE` 及 `GIT_COMMON_DIR` 给出不应当创建的位置。正对照前后都通过，源索引及 HEAD 字节未变。16 个 Git 副本对照加 11 个证明日志对照分别命中。后者包括同目录别名和十个内容变异，新加一项只改普通定理名，维持所有统计数量。两次试运行的[外层命令](lifecycle/logs/delivery/trials/)依赖当时的临时目录和提交，复测只需 `python3 -I "$d/test_delivery.py"`，每项 Git 变异在新的临时副本里形成一个分离头提交，测试结束后删除该副本。以上次数均另计于主门禁的 60 次拒绝。
+
+[离线路径和公理重读](lifecycle/logs/delivery/postread1)也取自 `e9eedc0`，当时 20 份 Markdown 含 1,027 处本地引用、91 个行号和 15 个页码落点。报告更新后数量相应改变。[路径程序](lifecycle/read_links.py)核验行存在且非空、本地 PDF 页数范围、表格列数和反证表的复核 ID。它不会读取外部网页内容，也不能保证具体行或网页证明了对应主张。复核簿内出现的名字按任务路径计，含中断前已回传结果的委托。47 和 48 的工作另由 217 和 218 补核。
