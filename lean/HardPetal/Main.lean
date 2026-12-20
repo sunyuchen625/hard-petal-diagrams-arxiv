@@ -86,6 +86,8 @@ import HardPetal.Lemma21
 #print axioms HardPetal.FigureEight.third_seven_orbit
 #print axioms HardPetal.FigureEight.Layers.fourth_checked
 #print axioms HardPetal.FigureEight.Layers.fourth_orbit_sizes
+#print axioms HardPetal.FigureEight.Layers.replay
+#print axioms HardPetal.FigureEight.Layers.record_count
 #print axioms HardPetal.FigureEight.fourth_other_lengths
 #print axioms HardPetal.FigureEight.fourth_layer_exact
 #print axioms HardPetal.FigureEight.fourth_seven_orbits

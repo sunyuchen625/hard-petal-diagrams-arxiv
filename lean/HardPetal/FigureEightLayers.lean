@@ -1,5 +1,6 @@
 import HardPetal.FigureEight
 import Std.Data.HashSet.Lemmas
+import HardPetal.Lanes.Census
 
 namespace HardPetal.FigureEight.Layers
 
@@ -111,8 +112,130 @@ private def census :=
   [s₀, s₁, s₂].all fun s => s.toList.all fun p =>
     p.head? == some 0 && [9, 11, 13].contains p.length
 
-set_option maxHeartbeats 0 in
-private theorem verified : (certificate && census) = true := by native_decide
+open HardPetal.Lanes
+
+/-! A proof about the original queue, including the counter. The
+certificate supplies a closed finite set with a strictly ranked path
+back to the seeds for every row. Its size bounds the fuel actually used. -/
+private theorem equations : Rules closeLoop successors := by
+  constructor
+  · intro todo s; rw [closeLoop]
+  · intro n s; rw [closeLoop]
+  · intro n p todo s; rw [closeLoop]; rfl
+
+private theorem all_next : ExactNext successors := by
+  intro p q
+  simp only [Follows,successors,List.mem_cons,List.mem_flatMap,List.mem_range,List.mem_append,
+    deleteAt_spec,exchangeAt_spec]
+  constructor
+  · rintro (rfl|rfl|⟨j,hj,v,hv,rfl⟩)
+    · exact ⟨_,.inl rfl,rfl⟩
+    · exact ⟨_,.inr (.inl rfl),rfl⟩
+    · exact ⟨_,.inr (.inr ⟨j,hj,hv⟩),rfl⟩
+  · rintro ⟨v,(rfl|rfl|⟨j,hj,hv⟩),rfl⟩
+    · exact .inl rfl
+    · exact .inr (.inl rfl)
+    · exact .inr (.inr ⟨j,hj,v,hv,rfl⟩)
+
+private theorem all_plus : ExactPlus insertions := by
+  intro p q
+  simp only [Inserted,insertions,List.mem_flatMap,List.mem_range,List.mem_cons,List.not_mem_nil,
+    or_false,Nat.lt_succ_iff]
+  constructor
+  · rintro ⟨j,m,r,hj,hm,rfl⟩
+    refine ⟨_,⟨j,hj,m,hm,?_⟩,rfl⟩
+    cases r <;> simp
+  · rintro ⟨v,⟨j,hj,m,hm,h|h⟩,rfl⟩
+    · exact ⟨j,m,false,hj,hm,by rw [h]⟩
+    · exact ⟨j,m,true,hj,hm,by rw [h]⟩
+
+private theorem id₀ : Identifies s₀ b0 := by
+  apply identify c0 equations all_next (fuel:=440000) (s:={f}) (by decide +kernel)
+  · intro p hp
+    change p∈(∅ : Layer).insert f at hp
+    rcases Std.HashSet.mem_insert.mp hp with e|e
+    · exact (beq_iff_eq.mp e) ▸ containsSeed
+    · simp at e
+  · simp
+  · simp [Book.inputs,emptyBook]
+
+private theorem all_inputs {s : Layer} {b : Book} (h : Identifies s b) (z : b.d.size=0) :
+    ∀ p, p∈s ↔ p∈b.inputs := by
+  have d : b.d.words=[] := List.length_eq_zero_iff.mp ((Table.length _).trans z)
+  intro p
+  rw [h]
+  simp only [Book.inputs,Book.words,d,List.append_nil]
+
+private theorem id₁ : Identifies s₁ b1 :=
+  identify_next equations all_next all_plus c1 l1 (fuel:=440000)
+    (by decide +kernel) (all_inputs id₀ rfl)
+private theorem id₂ : Identifies s₂ b2 :=
+  identify_next equations all_next all_plus c2 l2 (fuel:=440000)
+    (by decide +kernel) (all_inputs id₁ rfl)
+
+private theorem linking {s t : Layer} {a b : Book}
+    (m : ∀ p, p∈s ↔ p∈a.inputs) (n : Identifies t b) (e : Linked a b) :
+    linked s t=true := by
+  simp only [linked,List.all_eq_true,Std.HashSet.mem_toList,Std.HashSet.contains_iff_mem]
+  exact fun p hp v hv => (n _).mpr (e.grow ((m p).mp hp) ((all_plus _ _).mpr ⟨v,hv,rfl⟩))
+
+private theorem closure {s : Layer} {a b : Book} {init : Bool} {k : Nat}
+    (m : Identifies s b) (c : Certified b a init)
+    (lo : k≤7 ∨ (k≤9 ∧ b.a.size=0)) : closed s k=true := by
+  simp only [closed,List.all_eq_true,Std.HashSet.mem_toList,Bool.and_eq_true,
+    decide_eq_true_eq,Std.HashSet.contains_iff_mem]
+  intro p hp
+  have h := (m p).mp hp
+  have w := (c.shape h).2
+  exact ⟨by omega, fun v hv =>
+    (m _).mpr (c.stable h ((all_next _ _).mpr ⟨v,hv,rfl⟩)).1⟩
+
+private theorem members {s : Layer} {a b : Book} {init : Bool} (m : Identifies s b)
+    (c : Certified b a init) :
+    (s.toList.all fun p => p.head? == some 0 && [7,9,11,13].contains p.length)=true := by
+  simp only [List.all_eq_true,Bool.and_eq_true,beq_iff_eq,List.contains_iff_mem,
+    List.mem_cons,List.not_mem_nil,or_false,Std.HashSet.mem_toList]
+  intro p hp
+  have z := c.shape ((m _).mp hp)
+  exact ⟨z.1,by have := z.2; omega⟩
+
+private theorem large_members {s : Layer} {a b : Book} {init : Bool} (m : Identifies s b)
+    (c : Certified b a init) (z : b.a.size=0) :
+    (s.toList.all fun p => p.head? == some 0 && [9,11,13].contains p.length)=true := by
+  simp only [List.all_eq_true,Bool.and_eq_true,beq_iff_eq,List.contains_iff_mem,
+    List.mem_cons,List.not_mem_nil,or_false,Std.HashSet.mem_toList]
+  intro p hp
+  have w := c.shape ((m _).mp hp)
+  exact ⟨w.1,by have := w.2; omega⟩
+
+private theorem count_row {s : Layer} {a b : Book} {init : Bool} (m : Identifies s b)
+    (c : Certified b a init) :
+    censusRow s=[b.b.size,b.c.size,b.d.size] := by
+  simp only [censusRow,List.map_cons,List.map_nil,countAt,m.count c]
+  simp
+
+private theorem count_full {s : Layer} {a b : Book} {init : Bool} (m : Identifies s b)
+    (c : Certified b a init) :
+    [7,9,11,13].map (countAt s)=[b.a.size,b.b.size,b.c.size,b.d.size] := by
+  simp only [List.map_cons,List.map_nil,countAt,m.count c]
+  simp
+
+private theorem sevens {s : Layer} {a b : Book} {init : Bool} (m : Identifies s b)
+    (c : Certified b a init) :
+    (s.toList.filter fun p => p.length == 7).Perm b.a.words := by
+  simpa using m.filter c 7
+
+private theorem verified : (certificate && census) = true := by
+  rw [Bool.and_eq_true]
+  constructor
+  · simp only [certificate,Bool.and_eq_true]
+    exact ⟨Std.HashSet.contains_iff_mem.mpr ((id₀ _).mpr containsSeed),
+      closure id₀ c0 (.inr ⟨by decide,rfl⟩),closure id₁ c1 (.inr ⟨by decide,rfl⟩),
+      closure id₂ c2 (.inr ⟨by decide,rfl⟩),linking (all_inputs id₀ rfl) id₁ l1,
+      linking (all_inputs id₁ rfl) id₂ l2⟩
+  · simp only [census,Bool.and_eq_true,beq_iff_eq,List.map_cons,List.map_nil,
+      count_row id₀ c0,count_row id₁ c1,count_row id₂ c2,List.all_cons,List.all_nil, and_true]
+    exact ⟨rfl,large_members id₀ c0 rfl,large_members id₁ c1 rfl,large_members id₂ c2 rfl⟩
 
 private theorem certificate_and_census : certificate = true ∧ census = true := by
   simpa only [Bool.and_eq_true] using verified
@@ -151,12 +274,35 @@ def sevenEndpoints : List Word :=
 
 theorem endpoint_orbit : sevenEndpoints.Perm (dihedralMembers target) := by decide
 
-set_option maxHeartbeats 0 in
+private theorem eligible_inputs {s : Layer} {a b : Book} {init : Bool} (m : Identifies s b)
+    (c : Certified b a init) : ∀ p, p∈eligible s ↔ p∈b.inputs := by
+  intro p
+  rw [mem_eligible,m,c.inputs]
+
+private theorem eligible_closure {s : Layer} {a b : Book} {init : Bool} {k : Nat}
+    (m : Identifies s b) (c : Certified b a init)
+    (lo : k≤7 ∨ (k≤9 ∧ b.a.size=0)) : closed (eligible s) k=true := by
+  simp only [closed,List.all_eq_true,Std.HashSet.mem_toList,Bool.and_eq_true,mem_eligible,
+    decide_eq_true_eq,Std.HashSet.contains_iff_mem]
+  intro p hp
+  have h := (m p).mp hp.1
+  have w := (c.shape h).2
+  refine ⟨by omega,fun v hv => ?_⟩
+  have step := c.stable h ((all_next _ _).mpr ⟨v,hv,rfl⟩)
+  exact ⟨(m _).mpr step.1, Nat.le_trans (Nat.add_le_add_right step.2 2) hp.2⟩
+
+private theorem id₃ : Identifies s₃ b3 :=
+  identify_next equations all_next all_plus c3 l3 (fuel:=440000)
+    (by decide +kernel) (eligible_inputs id₂ c2)
+
 theorem third_checked :
     closed thirdSources = true ∧ linked thirdSources s₃ = true ∧ closed s₃ 7 = true ∧
     (s₃.toList.all fun p => p.head? == some 0 && [7,9,11,13].contains p.length) = true ∧
     [7,9,11,13].map (countAt s₃) = [7,171,2002,252902] ∧
-    (s₃.toList.filter fun p => p.length == 7).Perm sevenEndpoints := by native_decide
+    (s₃.toList.filter fun p => p.length == 7).Perm sevenEndpoints := by
+  refine ⟨eligible_closure id₂ c2 (.inr ⟨by decide,rfl⟩),linking (eligible_inputs id₂ c2) id₃ l3,
+    closure id₃ c3 (.inl (by decide)),members id₃ c3,count_full id₃ c3,?_⟩
+  exact (sevens id₃ c3).trans (by decide +kernel)
 
 def s₄ := nextLayer (eligible s₃)
 
@@ -167,12 +313,31 @@ theorem fourth_orbit_sizes :
     (dihedralMembers target).length = 7 ∧ (dihedralMembers newSevenRep).length = 7 ∧
     (dihedralMembers target ++ dihedralMembers newSevenRep).Nodup := by decide
 
-set_option maxHeartbeats 0 in
+private theorem id₄ : Identifies s₄ b4 :=
+  identify_next equations all_next all_plus c4 l4 (fuel:=440000)
+    (by decide +kernel) (eligible_inputs id₃ c3)
+
 theorem fourth_checked :
     closed (eligible s₃) 7 = true ∧ linked (eligible s₃) s₄ = true ∧ closed s₄ 7 = true ∧
     (s₄.toList.all fun p => p.head? == some 0 && [7,9,11,13].contains p.length) = true ∧
     [7,9,11,13].map (countAt s₄) = [14,1503,45375,388492] ∧
     (s₄.toList.filter fun p => p.length == 7).Perm
-      (dihedralMembers target ++ dihedralMembers newSevenRep) := by native_decide
+      (dihedralMembers target ++ dihedralMembers newSevenRep) := by
+  refine ⟨eligible_closure id₃ c3 (.inl (by decide)),linking (eligible_inputs id₃ c3) id₄ l4,
+    closure id₄ c4 (.inl (by decide)),members id₄ c4,count_full id₄ c4,?_⟩
+  exact (sevens id₄ c4).trans (by decide +kernel)
+
+/-- Exact agreement between the original hash sets and the independently
+checked tables, including every record of all five layers. -/
+theorem replay :
+    s₀.toList.Perm b0.words ∧ s₁.toList.Perm b1.words ∧ s₂.toList.Perm b2.words ∧
+    s₃.toList.Perm b3.words ∧ s₄.toList.Perm b4.words :=
+  ⟨id₀.perm c0,id₁.perm c1,id₂.perm c2,id₃.perm c3,id₄.perm c4⟩
+
+theorem record_count :
+    s₀.size + s₁.size + s₂.size + s₃.size + s₄.size = 934491 := by
+  simp only [←Std.HashSet.length_toList,replay.1.length_eq,replay.2.1.length_eq,
+    replay.2.2.1.length_eq,replay.2.2.2.1.length_eq,replay.2.2.2.2.length_eq,Book.len]
+  decide +kernel
 
 end HardPetal.FigureEight.Layers
