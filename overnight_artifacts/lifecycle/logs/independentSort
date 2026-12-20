@@ -1,0 +1,14 @@
+Sun Dec 20 12:41:17 UTC 2026
+  934491 cpp.records
+  934491 lean.records
+  934491 python.records
+ 2803473 total
+b09cbeb9ecef38c7be9fbd6140cea9a98323d045e916d182f2df86a047dbb0d3  cpp.records
+ee1ce636ba2785047fdb54e064f1ffaf41939a4b67ab0aa9b2e3dd067bddc042  lean.records
+776d89b9c891fb129ec0d29ca558fb70d86758c2e1d35ea9f3f531b6fe46a4e9  python.records
+33ee8af4b64f97fa71acdc1e6885bc3ad310d3c28dc270de6c8b9de5dc63d0e8  cpp.sorted
+33ee8af4b64f97fa71acdc1e6885bc3ad310d3c28dc270de6c8b9de5dc63d0e8  lean.sorted
+33ee8af4b64f97fa71acdc1e6885bc3ad310d3c28dc270de6c8b9de5dc63d0e8  python.sorted
+cpp.sorted: OK
+[OK] All three record sets agree after bytewise sorting, without deduplication.
+Sun Dec 20 12:41:19 UTC 2026

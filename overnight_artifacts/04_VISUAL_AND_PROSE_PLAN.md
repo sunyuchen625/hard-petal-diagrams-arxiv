@@ -108,3 +108,7 @@ done
 重新看[英文 19](lifecycle/visual/paper42/en19.png)及[20](lifecycle/visual/paper42/en20.png)、[中文 15](lifecycle/visual/paper42/zh15.png)、Birkhäuser [19](lifecycle/visual/paper42/birk19.png)及[20](lifecycle/visual/paper42/birk20.png)、[标题页](lifecycle/visual/paper42/title.png)和[信](lifecycle/visual/paper42/cover.png)。旧说法只涵盖准许高度轮转的 1.4 路径及较弱的 5.1 数值界。现在明确写 *For Theorem 1.4 this includes a path with a fixed height cut.* 另将三个有限界与渐近部分分开。正文数据说明及标题页的对应段落变化。作者贡献和 AI 使用事实仍按原文，待作者核准。
 
 两种英文排法在第 19 页放下全部声明。AMS 版文献 2、Birkhäuser 版文献 1 跨页，能从上下两页连读。较长的仓库地址在用户名或域名内折行，印刷抄录须连读，电子稿另核 URI。中文地址、作者名、图表定位和公式均以提交时的双语跳转检查为准。合卷每种 39 枚书签、109 个内部跳转。另见[截图与源 PDF 散列](lifecycle/logs/pages42)和[双语检查](lifecycle/logs/draft42/align.log)。独立审阅 pages133。
+
+## 另供作者阅读的图版
+
+[五页](lifecycle/research/dinner/finite-note.pdf)、[七页](lifecycle/research/exchanges/isolation.pdf)和[十一页](lifecycle/research/cover/distribution.pdf)三份推导均在分支内单列，不进入期刊样张和补件。分布附记另存 300 dpi 灰度截图。按[第 1 页条件列](lifecycle/visual/notes/cover-table-01.png)、[第 2 页事件表](lifecycle/visual/notes/cover-table-02.png)、[第 6 页形状计数表](lifecycle/visual/notes/cover-table-06.png)、[第 8 页内部配对](lifecycle/visual/notes/cover-table-08.png)、[第 11 页计数](lifecycle/visual/notes/cover-table-11.png)依次核对。第 6–7 页分子、分母需按图像与 TeX 横向对应，不能按抽取文本的先后顺序直接读。第 11 页各行保留整数计数，末列统计在 A 中仅计 V、L 会低估覆盖数的词。同页下方把可交换的十五瓣无单位边词分为一次交换后能降、需多次交换后才能降、无法在原峰值内降三类。[定位与散列](lifecycle/logs/cover/pplates2)及[源文、抽取和计数核对](lifecycle/logs/cover/proofprint1)互补。复核 plates169、comparisons170。

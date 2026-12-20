@@ -2,7 +2,7 @@
 
 **证据边界**　时间均为 UTC。基线为 `39faee44fa77212e5dad9484d391022c863cf753`。本轮数学与排版源为 `6cc38bd6568156194ef67b044a4f28d5a6fe7868`，含检查逻辑和审稿包的门禁输入锁在 `a25f7e0e2ce88afcdef48befe6d1dca074fd5cc1`。其后单独提交证据、研究附记和报告。报告会随核查更新。脚本、论文和图表的重建不依赖研究笔记。所有 Lean、Python、C++、TeX 和 PDF 运算均在 AutoDL 的 `/root/autodl-tmp/knot-audit` 内运行，CPU 侧，无 GPU 作业。本地负责编辑、版本管理、传输和目检。见[环境与版本实测](lifecycle/logs/runtime)。历史的 [02 日志](02_VERIFICATION_LOG.md)仅对应上一轮。独立审阅索引见[复核簿](lifecycle/REVIEW_LEDGER.md)。
 
-**冷门禁状态**　第一次运行在 `630b70d` 的 Gate 2 退出 1，子进程 Lean 返回 134。修复资源问题后第二次运行于 2026-12-20 09:03:20 开始，236 项输入清单 SHA-256 为 `8c0f05e47efefe84871d8d092b3af251beaf48601721f413e569346e8c93f2b1`。这轮对应 `b9c42c5` 的 140 模块。扩充后的[预检](lifecycle/logs/wpv3)记录 283 项[门禁输入](lifecycle/logs/preV3/inputs.sha256)，清单 SHA-256 为 `bbd54e95f7a188ae1628a627499f411575984fca230c1e10a3a46e2533d647be`。预检只确认输入、文献元数据及打包。下列分项成绩对应注明的独立运行。
+**冷门禁状态**　第一次运行在 `630b70d` 的 Gate 2 退出 1，子进程 Lean 返回 134。修复资源问题后第二次运行于 2026-12-20 09:03:21 开始，236 项输入清单 SHA-256 为 `8c0f05e47efefe84871d8d092b3af251beaf48601721f413e569346e8c93f2b1`。这轮对应 `b9c42c5` 的 140 模块，11:16:59 [完成](lifecycle/logs/gatev2)，[退出 0](lifecycle/logs/gatev2.exit)，用时 133 分 38.371 秒。对另 29 个模块的[独立运行](lifecycle/logs/extratest1)在 11:18:02 [退出 0](lifecycle/logs/extratest1.exit)，耗时 42 分 43.541 秒，含合并内核重放与十项对照。两轮不能合称完整新门禁。扩充后的[预检](lifecycle/logs/wpv3)记录 283 项[门禁输入](lifecycle/logs/preV3/inputs.sha256)，清单 SHA-256 为 `bbd54e95f7a188ae1628a627499f411575984fca230c1e10a3a46e2533d647be`。预检只确认输入、文献元数据及打包。下列分项成绩对应注明的独立运行。
 
 ## 1　环境和重放入口
 
@@ -137,14 +137,36 @@ time bash scripts/verify_overnight_gate.sh 2>&1 | tee "$root/run.log"
 
 在 169 个证明模块之外，[逐词脚本](lifecycle/research/layers/run.sh)以已构建的核心为输入。它先用 [C++17](lifecycle/research/layers/orbit.cpp) 直接在循环差分的轨道上求闭包，再拦截[原 Python 搜索](lifecycle/research/layers/read_python.py)每层空队列时的全部成员，最后用 [Lean 导出](lifecycle/research/layers/LayerDump.lean)读取五个定义本身。三路保留层号、完整词和重层，检查长度、排列与层内重复后排序逐项比较。首次拆分运行的 [C++](lifecycle/logs/orbit3)、[Python](lifecycle/logs/pydump1)、[Lean](lifecycle/logs/layerdump1) 及[直接比较](lifecycle/logs/compare1)各通过。额外六个拒绝测试含一条同层等长的合法替换。输出按完整排序记录的 SHA-256 为 `33ee8af4b64f97fa71acdc1e6885bc3ad310d3c28dc270de6c8b9de5dc63d0e8`。三方未比较每一条中间边。C++ 内的对照枚举共用若干基础函数。这项复核不消除编译器信任。见 [计数说明](lifecycle/research/layers/README.md)及 orbit104、members105、weights106。
 
-[完整串行复跑](lifecycle/logs/replaylayers1)用时 9 分 42.687 秒，[退出码为 0](lifecycle/logs/replaylayers1.exit)。源码、原脚本及 FigureEightLayers.olean 的散列在前后比对。一条命令为 `bash overnight_artifacts/lifecycle/research/layers/run.sh`，在设定 TMPDIR 并完成核心构建后执行。脚本检查已有 olean 的存在与本次运行内的稳定性。其来源另由本轮冷构建给出。
+另取保留的三个未排序导出文件做[系统排序比较](lifecycle/logs/independentSort)。各含 934,491 条。三文件原散列不同，按字节排序，不加去重选项，逐字节和散列结果相同。直接检查次序会误报差异。保留重数可查同一词多输出一次的情形。
+
+[完整串行复跑](lifecycle/logs/replaylayers1)用时 9 分 42.687 秒，[退出码为 0](lifecycle/logs/replaylayers1.exit)。源码、原脚本及 FigureEightLayers.olean 的散列在前后比对。一条命令为 `bash overnight_artifacts/lifecycle/research/layers/run.sh`，在设定 TMPDIR 并完成核心构建后执行。脚本检查已有 olean 的存在与本次运行内的稳定性。另有同源的冷构建记录。未将这次单独复跑使用的 olean 与冷构建的产物按散列对照。
 
 ## 8　补入的 29 个证明模块
 
-**切口与量词。** 140 个模块外加[固定切口的 11 个](lifecycle/research/fixedcut/README.md)和[概率的 18 个](lifecycle/research/finite/README.md)，共 169。`Opening` 限定顺序而 `Counts` 记录三种步数。对任意合法内词，`ordinary_path` 给上界脚本。加上 `Safe p`，`theorem14_fixed` 才把同一个起点的峰下界、普通脚本、首三步合并、刚性条件和精确代价写在一个存在量词下。内词的结型极小性需外证。[主定理调用](lifecycle/checks/extra_contracts.lean.in)只带稿件所需的组合前提。另一调用把 $A\setminus R$ 换成 $A\cap B$。奇数 $N=2m+5$ 只需 $m\ge2$。除了文中三个有限界，中间还得 $61/(28N)$。切换法中确定的翻段只在正向扇区上均匀，反向靠反序给计数同分布。不能将两者误合成原词均匀分布。
+**切口与量词。** 140 个模块外加[固定切口的 11 个](lifecycle/research/fixedcut/README.md)和[概率的 18 个](lifecycle/research/finite/README.md)，共 169。`Opening` 限定顺序而 `Counts` 记录三种步数。对任意合法内词与奇数 $M\ge9$，`ordinary_path` 给上界脚本。另取奇数 $N\ge\operatorname{length}(p)+8$ 并假设 `Safe p`，`theorem14_fixed` 才把同一个起点的峰下界、普通脚本、首三步合并、刚性条件和精确代价写在一个存在量词下。内词的结型极小性需外证。[主定理调用](lifecycle/checks/extra_contracts.lean.in)只带稿件所需的组合前提。另一调用把 $A\setminus R$ 换成 $A\cap B$。奇数 $N=2m+5$ 只需 $m\ge2$。除了文中三个有限界，中间还得 $61/(28N)$。切换法中确定的翻段只在正向扇区上均匀，反向靠反序给计数同分布。不能将两者误合成原词均匀分布。
 
 **清单和反例。** [独立清单](lifecycle/logs/extraDigest2)增加含辅助定理 546 项，投影记录 316 条，合计 14,534 个含辅助项的定理、4,456 条声明记录。投影记录类型等信息，源文件清单另核证明文本。新增投影 SHA-256 为 `3825be7eb57ae7f5aeb2798816234d938e44c858cb470eaa23554cf4bc88fecf`。新增项里 propext、Classical.choice、Quot.sound 的传递依赖各 523、204、473 项，未增加原生依赖。见[公理原文](lifecycle/logs/extraDigestOut2/axioms.log)。[最初未锁定清单](lifecycle/logs/extraDigest1)和[突变锚点不唯一](lifecycle/logs/mutextra1)均使检查非零。定位第二个边界后，[十项拒绝](lifecycle/logs/mutextra3)连同前后正对照通过。两项人为加前提 `Rigid p`、$m\ne2$ 仍能编译，且公理不变。调用和类型比对都拒绝。另四项破坏交换数、常数、剥离界及区间，四项删除、替换、重复、乱序导入。[故障输出](lifecycle/logs/mutextraOut3/rejection.log)中故意失败后 Lean 产生的恢复占位不能用于说明正式依赖。
 
-**独立试算。** [专用脚本](lifecycle/checks/extra_examples.py)及[实测](lifecycle/logs/examples3)逐个奇 $9\le M\le203$ 用五个内词回放 490 例。同一开头可按 $IXDX$ 或 $IXXD$ 计步，在第四步同词，第五步首次下降。交叉验证 99 个匹配分布的 813 个正阶矩。在 5、7、9 瓣对全部线性排列检查定向扇区、两符号误差和首尾接缝。复核 matchlean110、switch111、stein112、pathcost113、addproof114、examples115、ordermoves116、contracts117、synthesis130、conjunction131、gatedocs132。
+**独立试算。** [专用脚本](lifecycle/checks/extra_examples.py)及[实测](lifecycle/logs/examples3)逐个奇 $9\le M\le203$ 用五个内词回放 490 例。同一开头可按 $IXDX$ 或 $IXXD$ 计步，在第四步同词，第五步首次低于起始长度 N。交叉验证 99 个匹配分布的 813 个正阶矩。在 5、7、9 瓣对全部线性排列检查定向扇区、两符号误差和首尾接缝。复核 matchlean110、switch111、stein112、pathcost113、addproof114、examples115、ordermoves116、contracts117、synthesis130、conjunction131、gatedocs132。
 
-**稿外附记。** 在仓库根目录执行 `python3 -I overnight_artifacts/lifecycle/research/dinner/review.py`。另需 SymPy 1.14。见[五页成品](lifecycle/research/dinner/finite-note.pdf)、[排版](lifecycle/logs/dprint5)、[独立验算](lifecycle/logs/dreview5)。首次把脚本目录与仓库根分开，[清单根目录不一致](lifecycle/logs/dreview1)，随后[缺少间接脚本](lifecycle/logs/dreview2)。最后在同一目录核全五个依赖脚本和标记级数，验算两种递推、端点、反例和五行表。六个破坏样本均被拒绝。附记单独检查，不计入稿件六份 PDF、169 个 Lean 模块或主门禁。复核 analytical127、note128、dcheck129。
+## 9　三个稿外推导及独立复查
+
+**圆桌误差。** 在仓库根目录执行 `python3 -I overnight_artifacts/lifecycle/research/dinner/review.py`。另需 SymPy 1.14。见[五页成品](lifecycle/research/dinner/finite-note.pdf)、[排版](lifecycle/logs/dprint6)、[独立验算](lifecycle/logs/dreview6)。首次把脚本目录与仓库根分开，[清单根目录不一致](lifecycle/logs/dreview1)，随后[缺少间接脚本](lifecycle/logs/dreview2)。最后在同一目录核全五个依赖脚本和标记级数，验算两种递推、端点、反例和五行表。六个破坏样本均被拒绝。附记单独检查，不计入稿件六份 PDF、169 个 Lean 模块或主门禁。第 2 页引表及递推，第 5 页列文献。另见[原页出处](lifecycle/research/dinner/README.md)及[三份扫描的散列](lifecycle/logs/poulet5)，未将原刊拷入仓库。复核 analytical127、note128、dcheck129、poulet158、old171。
+
+**交换识别。** [七页附记](lifecycle/research/exchanges/isolation.pdf)的[排版日志](lifecycle/logs/exchanges/fastprint3)和[计算](lifecycle/logs/exchanges/exall7)单列。逐字匹配与扫描器检查全部五、七、九瓣有向循环词。又在 5–101 的 49 个奇数规模各查七个打乱的词与两类极值族。之字词在 $N=100\,001$ 时有 99,998 个动作，2,499,950,000 个带基点的动作由压缩表示求数，没有逐项展开。极值构造检 4,094 个有序分拆，另验 2,155,270 条颜色串、六种段长下 $m=0,\ldots,99$ 的两种计算，排除 $N<5$ 的 $(c,m)=(1,0)$ 后共 599 组。十个负例覆盖端点及阻挡证书。[另查](lifecycle/research/exchanges/literal.py#L169)两个对易但不能连续执行的动作，先执行任一个都会使另一个失效。复核 nested149 至 fast152、run154 至 readfast157。
+
+**覆盖分布。** [十一页附记](lifecycle/research/cover/distribution.pdf)与[排版](lifecycle/logs/cover/probprint4)。[两组 C++ 和 Python 程序](lifecycle/research/cover/README.md)在[完整运行](lifecycle/logs/cover/covercheck2)中逐字节重建 14 个表，7 分 12.724 秒，[退出 0](lifecycle/logs/cover/covercheck2.exit)。普通表有 766 个键，含 58 个显式零值。标记表有 11,838 个键，无零值。检 2,577 个非整圈分量多重集、112 个铺满全圈的平移类。另取 17–43 的 14 个奇数规模，比较先通分再插值所得低阶系数并留出数值检验。独立四变量核查用 625 个精确点。正向搜索与逆项链计数得到五至十五瓣 1、4、20、135、754、2,236 个正权格。十五瓣另用无单位边的词数及其短标记总数交叉比较。[版面和数值对照](lifecycle/logs/cover/proofprint1)拒绝十种损坏。有限比较无法代替余项的证明。复核 moments134 至 spectrum148、census153、momentlogs161、coeff163 至 comparisons170。
+
+**复查命令。** 在完整仓库根目录运行，先在 §1 的 CPU 环境指定独立临时目录。需要 Python 3.10 或更高、SymPy、Poppler、PyMuPDF、GNU coreutils、支持 128 位无符号整数的 C++17 编译器和 Lean 4.36.0 与 Lake。单独的共同基点复查不依赖 Mathlib。最后的版面对照读取归档的 covercheck2、退出码与抽取文本。紧前一步重建了与归档字节一致的表，两步凭这些表衔接。阅读纸面证明时注意两份附记用 a 统计的开区间不同。见[02 的提案 2、3](02_INNOVATION_AND_OPEN_PROBLEMS.md)。
+
+~~~sh
+set -euo pipefail
+d=overnight_artifacts/lifecycle/research
+python3 -I "$d/dinner/review.py"
+python3 -I "$d/exchanges/literal.py" 9
+python3 -I "$d/exchanges/extrema.py"
+python3 -I "$d/exchanges/stacks.py"
+bash "$d/exchanges/check-nested.sh"
+bash "$d/cover/verify.sh" all
+python3 -I "$d/verify-distribution.py"
+~~~

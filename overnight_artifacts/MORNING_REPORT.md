@@ -9,7 +9,7 @@
 |黄　机器边界|92→126→137→140，另加 29，共 169 模块。原生求值 6→3。含固定切口及三项有限界。空间延拓、外引、较大步长的辫词与渐近仍需书证。16 套 Python、38 个基础负例等正在冷复验。[证据](03_VERIFICATION_LOG.md)|
 |红　对外递交|作者审定、披露与权属、公开代码版本、门户回编和辅助阅读仍待确认。未推送、未投稿、未关机。[签认单](BLOCKERS_FOR_HUMAN.md) · [策略及八问](05_MEDJM_ACCEPTANCE_STRATEGY.md)|
 
-**优先次序**　① 必须逐条核准新增定理、贡献、AI 使用和未并投等事实，再将批准的源码固定到读者可取得的版本。② 强烈建议先读 S1 两个计数口径、§4 的切口和 S4 二阶系数，预演投稿系统里的主稿与补件配对。③ 选做扩展，另读[五页概率附记](lifecycle/research/dinner/finite-note.pdf)及其 $7/(8N)$ 界，继续研究倍增词到最小的路径。保留三个候选图供口头报告，正文不加页。
+**优先次序**　① 必须逐条核准新增定理、贡献、AI 使用和未并投等事实，再将批准的源码固定到读者可取得的版本。② 强烈建议先读 S1 两个计数口径、§4 的切口和 S4 二阶系数，预演投稿系统里的主稿与补件配对。③ 三份内部附记另审，分别给[更紧的 $7/(8N)$ 界](lifecycle/research/dinner/finite-note.pdf)、[快速交换判据](lifecycle/research/exchanges/isolation.pdf)和[覆盖数二阶分布](lifecycle/research/cover/distribution.pdf)。正文不加页。
 
 **已淘汰**　每一次交换都能删除、两插后仍无交换、首降自动到最小、用有限程序声称无限族精确超额、以内核回放冒充消除原生信任。反例见[反证簿](REJECTED_PROPOSALS.md)，任务 ID 与依据见[独立复核簿](lifecycle/REVIEW_LEDGER.md)。
 

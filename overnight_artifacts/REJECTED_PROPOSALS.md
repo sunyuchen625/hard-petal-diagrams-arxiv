@@ -76,6 +76,18 @@
 |R58|圆桌展开的五阶系数可照录为 $736/15$ 或把纠正算作本稿首创|[两种递推](lifecycle/logs/dreview5)均余 $20x^6$。$796/15$ 已见 [OEIS 2012 年条目](https://oeis.org/A089222)。本文只用至二阶。|analytical127、note128、dcheck129|
 |R59|抽取预计的五个行首足以检出所有多余行|多插行首为 19 的一行仍通过旧筛选。改为完整表段与全页核对，已拒绝[额外行、错序和缺格](lifecycle/logs/dreview5)。|dcheck129|
 |R60|声明能编译、公理没变即排除额外前提|分别增添内词刚性、$m\ne2$，编译及公理仍可通过。原接口调用和声明投影同时[拒绝](lifecycle/logs/mutextra3)。|contracts117、gatedocs132|
+|R61|Poulet 的末列或线性答案就是有向圆序计数，原式可下推一项|[原表](https://oeis.org/A326411/a326411_1.pdf)的首列乘二。线性 $P_4=2$，圆序 $a_4=0$。[式 (6)](https://oeis.org/A326411/a326411_2.pdf)须用 $n-2>5$，以 $a_2=0$ 外推得 $Q_7=-34$。|poulet158、old171|
+|R62|无单位边且无中点配对就没有孤立弦|$(8,3,1,4,2,5,0,6,9,7,10)$ 的边 06 和 05 分别可取基高 3,4,5 和 6,7,8。共一个顶点，覆盖数为一。[完整清单](lifecycle/logs/cover/scompare1)|polynomial140、compare164|
+|R63|用截短事件给出无孤立弦概率的二阶项|$X=Y=0$ 的括号内二阶系数 $87/8$。补短弧内四、五个高度的孤立边后为 $55/8$。两者在十一瓣已有差别。[第 8 页](lifecycle/research/cover/distribution.pdf#page=8)|cluster139、polynomial140、degrees166|
+|R64|两个不同短标记的两个内边一定不共顶|$(2,6,8,1,3,5,10,7,9,0,4)$ 的 $L_0,L_2$ 分别在基高 2、4 出现，内边 13、35 共享 3。[程序](lifecycle/research/cover/corrections.py#L147)|coeff163、local167|
+|R65|大规模阶乘矩的有理式适用每个小 N|七瓣的下降阶乘矩 $\mathbb E[(Y)_4]=24(14+70)/720=14/5$。大规模公式约去 $N-7$ 后代入七得 $217/60$。铺满全圈的支撑需另算。[对照](lifecycle/logs/cover/covercheck2)|momentlogs161、poly165|
+|R66|消去符号或仅比边际就够了|十七瓣一对异号原始项从 56、1008 同增 2，差不变。十五瓣另能互换两个格子的权而保持所查边际。逐格及按符号比较均会[拒绝](lifecycle/logs/cover/covercheck2)。|momentlogs161、compare164、comparisons170|
+|R67|一次交换可从后继词唯一还原|在 $(0,3,2,1,4)$ 同时对换 01、23 或 12、34，各得 $(1,2,3,0,4)$、$(0,4,1,2,3)$。两词只差轮换。七瓣每个基点另计也会把 1008 个动作变成 1344。[枚举](lifecycle/logs/exchanges/exall7)|uncut150、run154|
+|R68|两个高度置换对易，便可先后自由执行|$(0,8,5,1,10,7,4,2,9,6,3)$ 中两者都换 12，一者还换 9 与 10，另一者还换 45。任一先做都会破坏另一动作的配对条件。[第 2 页](lifecycle/research/exchanges/isolation.pdf#page=2)|stack151、run154|
+|R69|固定交换参数失败即可排除全轨道上的交换|$(0,4,5,1,3,2,6)$ 在 $(m,w)=(0,3)$ 的基点表为空，$(0,5)$ 则允许位置 1。全轨道的否定另以八字结词证明。[用例](lifecycle/research/exchanges/Cases.lean.in#L17)|proofcuts160、recut162|
+|R70|将右端严格比较放宽到允许相等，一定能靠最终动作表发现|[旧测试失败](lifecycle/logs/exchanges/extreme1)，共端点的读边在步长二的序上相距 n 或 $n+1$，截断至 n 掩盖了伪相交。加入逐次严格相交不变量后，[十项负例](lifecycle/logs/exchanges/exall7)全部触发。|fast152、sweep156|
+|R71|一次 verbose 回放必打印所有导入模块的逐项确认|[第一次包装器](lifecycle/logs/exchanges/nestedall1)[退出 1](lifecycle/logs/exchanges/nestedall1.exit)。4.36 只打印请求目标的回放行，改成[六次单独请求](lifecycle/logs/exchanges/nestedall2)。这是五条具名用例的早期运行，未含 R69 的全轨道用例。|proofcuts160、recut162|
+|R72|按基点加权的长交换期望与存在概率同阶，或可直接读成所有交换的三阶项|前者是 $3/N^2+O(N^{-3})$，存在概率为 $39/N^3+O(N^{-4})$。$13e^{-2}$ 是联合概率 $\Pr(A\cap G\cap M^c)$ 的三阶系数。以 $A\cap M^c$ 为条件时系数为 13。[第 6–7 页](lifecycle/research/exchanges/isolation.pdf#page=6)|nested149、uncut150、readfast157|
 
 ## 复核入口
 
