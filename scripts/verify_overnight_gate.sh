@@ -70,6 +70,7 @@ echo "[Gate 3] All extension modules in a fresh scratch directory $(date -u)"
 scratch=$(grep -E '^/.*/hard-petal-verify\.[[:alnum:]]+$' "$out/extensions.log" | tail -n1)
 test -d "$scratch"
 test -s "$scratch/BlockTheorem.olean"
+test -s "$scratch/ShieldTheorem.olean"
 test -s "$scratch/RibbonFaces.olean"
 test -s "$scratch/ConeIsotopy.olean"
 time python3 -I "$checks/lean_audit.py" "$scratch" "$out/decls" | tee "$out/declarations.log"
@@ -83,7 +84,8 @@ if grep -nE 'sorryAx|ofReduceBool|trustCompiler' "$out/decls/axioms.log"; then e
   export LEAN_PATH="$scratch:$project:$math"
   cd "$scratch"
   grep '^import ' AllDeclarations.lean > KnotAudit.lean
-  test "$(wc -l <KnotAudit.lean)" -eq 127
+  test "$(grep -cv '^import Shield' KnotAudit.lean)" -eq 127
+  test "$(wc -l <KnotAudit.lean)" -eq 138
   time lean -j1 -o KnotAudit.olean KnotAudit.lean
   time leanchecker --fresh --verbose KnotAudit
 ) 2>&1 | tee "$out/combined-checker.log"

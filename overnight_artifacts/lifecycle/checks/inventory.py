@@ -58,7 +58,8 @@ def inputs():
     assert {d/'visual/options'/f'{k}.pdf' for k in 'ABC'} <= result
     assert d/'logs/base-decls/native.tsv' in result
     assert d/'checks/base-declarations.tsv' in result
-    assert len([f for f in result if f.suffix=='.lean' and f.name!='lakefile.lean'])==126
+    lean={f for f in result if f.suffix=='.lean' and f.name!='lakefile.lean'}
+    assert len(lean)==137 and len([f for f in lean if not f.stem.startswith('Shield')])==126
     assert {Path('submission/ESM_1.pdf'),Path('submission/accessible/supplement.bbl'),
             Path('submission/accessible/supplement.tex'),Path('submission/figure-alt-text.md')} <= result
     assert {Path('scripts/verify_overnight_gate.sh'),Path('lean/HardPetalProofs/units.txt')} <= result
@@ -92,7 +93,7 @@ def inspect():
         assert f.read_bytes()!=git('show',base+':'+str(f)),f
     for name in ('MORNING_REPORT','03_VERIFICATION_LOG'):
         text=(art/(name+'.md')).read_text()
-        assert '39faee4' in text and 'lifecycle/' in text and '126' in text,name
+        assert '39faee4' in text and 'lifecycle/' in text and '126' in text and '137' in text,name
     for n in ('main','supplement'):
         assert (art/'diff'/f'old_{n}.tex').read_bytes()==git('show',base+':paper/'+n+'.tex')
     assert (art/'diff/references.bib').read_bytes()==Path('paper/references.bib').read_bytes()

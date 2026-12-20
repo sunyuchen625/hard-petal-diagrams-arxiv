@@ -36,6 +36,8 @@ chord_modules = {'ChordPair','ChordContract','ChordInsertion','ChordLock','Chord
                  'GapReturn','ChordStride'}
 block_modules=set(('BlockMarks BlockSymmetry BlockTransport BlockPath BlockAdj BlockBoundary BlockCases BlockProject BlockLock '
                    'BlockInflate BlockPrefix BlockPeel BlockEnds BlockEight BlockShort BlockTheorem').split())
+shield_modules=set(('ShieldRuns ShieldBlock ShieldEdges ShieldCover ShieldPlain ShieldMinus '
+                    'ShieldExchange ShieldCode ShieldCertificates ShieldIterate ShieldTheorem').split())
 geo_modules = {'ConePieces','ConeIsotopy','RibbonCells','RibbonFaces'}
 mathlib = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
 
@@ -81,10 +83,11 @@ def sources(old):
     if old:
         assert len(files)==92
     else:
-        assert set(mods) >= chord_modules | geo_modules | block_modules
-        assert len(set(mods)-block_modules)==110 and len(block_modules)==16
-        assert len(set(mods)-block_modules-geo_modules)==106
-        assert len(set(mods)-block_modules-chord_modules-geo_modules)==99
+        assert set(mods) >= chord_modules | geo_modules | block_modules | shield_modules
+        assert len(set(mods)-shield_modules)==126 and len(shield_modules)==11
+        assert len(set(mods)-shield_modules-block_modules)==110 and len(block_modules)==16
+        assert len(set(mods)-shield_modules-block_modules-geo_modules)==106
+        assert len(set(mods)-shield_modules-block_modules-chord_modules-geo_modules)==99
         assert {'SevenMoves','SmallCensus','ShortExchange','Exceptional','FiniteEstimates',
                 'ChordRuns','Residues'} <= set(mods)
     return mods
@@ -142,6 +145,7 @@ def record(scratch, target, modules, old):
     manifest, axioms, seen, used = [], [], [], defaultdict(list)
     restored = set()
     n = 0
+    thms = Counter()
     with (target/'axioms.log').open('w') as ax, output.open() as lines:
         for s in lines:
             if s.startswith(('TYPE ','BODY ','PRIVATE ','CTOR ','IND ')):
@@ -173,6 +177,7 @@ def record(scratch, target, modules, old):
                 for term in filter(None,m[2].split(', ')):
                     assert term in standard | (before if old else native), (key,term)
                     used[term].append(key)
+                thms[seen[-1]] += 1
                 n += 1
     assert restored == (set() if old else set(relocated))
     assert seen == modules and n>0
@@ -230,10 +235,21 @@ def record(scratch, target, modules, old):
         print('unchanged base signatures including multiplicities',len(ref))
         print('module relocations',len(report),*[item.split('\t')[1] for item in report])
         assert all(x.split('\t')[1].startswith('PetalSmall.') for x in report)
-        before_block = [s for s in manifest if s.split('\t')[-1] not in block_modules]
+        before_shield = [s for s in manifest if s.split('\t')[-1] not in shield_modules]
+        subtotal=sum(k for mod,k in thms.items() if mod not in shield_modules)
+        assert subtotal==13697 and len(before_shield)==3925
+        previous = sha256(('\n'.join(sorted(before_shield))+'\n').encode()).hexdigest()
+        assert previous=='a99f170a307951ea6e90c88e8c652b0b9034de0c78080993527e7c418c9013c4', previous
+        print('unchanged intermediate 126 modules',len(before_shield),previous)
+        assert n==13913 and Counter(s.split('\t')[0] for s in manifest)=={
+            'TYPE':1874,'BODY':1328,'PRIVATE':630,'CTOR':207,'IND':52}
+        assert {k:len(used[k]) for k in standard}=={
+            'Classical.choice':4218,'Quot.sound':12030,'propext':13263}
+        print('new theorem entries',n-subtotal,{m:thms[m] for m in sorted(shield_modules)})
+        before_block = [s for s in before_shield if s.split('\t')[-1] not in block_modules]
         check = sha256(('\n'.join(sorted(before_block))+'\n').encode()).hexdigest()
-        assert n==13697 and len(before_block)==3691
-        assert Counter(s.split('\t')[0] for s in manifest)=={
+        assert subtotal==13697 and len(before_block)==3691
+        assert Counter(s.split('\t')[0] for s in before_shield)=={
             'TYPE':1788,'BODY':1267,'PRIVATE':626,'CTOR':196,'IND':48}
         assert check=='b60b2daf3c172bb004db723cdf9ac4e840120b8857a0f841f7906ce0f6e60ac8', check
         print('unchanged intermediate 110 modules',len(before_block),check)
@@ -248,7 +264,7 @@ def record(scratch, target, modules, old):
     manifest_hash=sha256(names.read_bytes()).hexdigest()
     print('declarations.tsv',manifest_hash)
     assert manifest_hash==('2dcb3fbdc7cb44b57ca5f86b574634af35c68393664c9a28e9cd275d4aa42b30' if old else
-                           'a99f170a307951ea6e90c88e8c652b0b9034de0c78080993527e7c418c9013c4')
+                           'a94377b0cb4a34d56ac4c60bb6f72a335cd0ce3dc5f28223e9e28c2fa0952185')
     print('[OK] No forbidden dependencies or undeclared project axioms')
 
 
