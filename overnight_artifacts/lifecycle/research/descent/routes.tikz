@@ -1,0 +1,43 @@
+% Fixed labels from the second example. The edge list is checked in graph.py.
+\begin{tikzpicture}[x=18.8mm,y=10mm,
+  state/.style={circle,draw=black,line width=.63pt,minimum size=6.9mm,
+                inner sep=0pt,font=\sffamily\small},
+  origin/.style={state,fill=black,text=white},
+  finish/.style={state,double,double distance=1.2pt,line width=.52pt},
+  via/.style={draw=black,line width=.92pt},
+  off/.style={draw=black!75,line width=.69pt,dash pattern=on 3.35pt off 2.55pt},
+  op/.style={midway,fill=white,inner xsep=2pt,inner ysep=1.6pt,font=\normalsize}]
+\node[origin] (p0) at (0,0) {0};
+\node[state] (p1) at (1,1.1) {1};
+\node[state] (p2) at (1,-1.1) {2};
+\node[state] (p3) at (2,1.1) {3};
+\node[state] (p4) at (2,-1.1) {4};
+\node[state] (p5) at (3,0) {5};
+\node[state] (p6) at (3,2.2) {6};
+\node[state] (p7) at (2.32,3.3) {7};
+\node[state] (p8) at (4,1.1) {8};
+\node[state] (p9) at (4,-1.1) {9};
+\node[state] (p10) at (3.32,4.4) {10};
+\node[state] (p11) at (5,1.1) {11};
+\node[state] (p12) at (5,-1.1) {12};
+\node[state] (p13) at (6,0) {13};
+\node[finish] (p14) at (7,0) {14};
+\draw[via] (p0) -- node[op] {$U$} (p1);
+\draw[via] (p0) -- node[op] {$V$} (p2);
+\draw[via] (p1) -- node[op] {$V$} (p3);
+\draw[via] (p2) -- node[op] {$U$} (p4);
+\draw[via] (p3) -- node[op] {$U$} (p5);
+\draw[via] (p4) -- node[op] {$V$} (p5);
+\draw[via] (p3) -- node[op] {$W$} (p6);
+\draw[off] (p3) -- node[op] {$H$} (p7);
+\draw[off] (p6) -- node[op] {$H$} (p10);
+\draw[off,dash pattern=on 3.65pt off 2.70pt] (p7) -- node[op] {$W$} (p10);
+\draw[via] (p6) -- node[op] {$U$} (p8);
+\draw[via] (p5) -- node[op] {$W$} (p8);
+\draw[via] (p5) -- node[op] {$Z$} (p9);
+\draw[via] (p8) -- node[op] {$Z$} (p11);
+\draw[via] (p9) -- node[op] {$W$} (p12);
+\draw[via] (p11) -- node[op] {$W$} (p13);
+\draw[via] (p12) -- node[op] {$Z$} (p13);
+\draw[via] (p13) -- node[op] {$T$} (p14);
+\end{tikzpicture}

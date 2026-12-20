@@ -1,0 +1,31 @@
+Sun Dec 20 13:51:21 UTC 2026
+First example: 324 base sequences, 13 cuts per base, two with m=0.
+0 026AC37B158E9D4 . [(1, 'U'), (2, 'V')]
+1 0269D37B158EAC4 U [(0, 'U'), (3, 'V')]
+2 026AC37B159D8E4 V [(0, 'V'), (4, 'U')]
+3 0268E37B159DAC4 UV [(1, 'V'), (5, 'U'), (6, 'W'), (7, 'H')]
+4 0269D37B15AC8E4 VU [(2, 'U'), (5, 'V')]
+5 0268E37B15AC9D4 UVU [(3, 'U'), (4, 'V'), (8, 'W'), (9, 'Z')]
+6 E368027B159DAC4 UVW [(3, 'W'), (8, 'U'), (10, 'H')]
+7 0259E37B168DAC4 UVH [(3, 'H'), (10, 'W')]
+8 E368027B15AC9D4 UVUW [(5, 'W'), (6, 'U'), (11, 'Z')]
+9 0268D47B15AC9E3 UVUZ [(5, 'Z'), (12, 'W')]
+10 E359027B168DAC4 UVWH [(6, 'H'), (7, 'W')]
+11 D468027B15AC9E3 UVUWZ [(8, 'Z'), (13, 'W')]
+12 E368D47B15AC902 UVUZW [(9, 'W'), (13, 'Z')]
+13 D468E37B15AC902 UVUWZW [(11, 'W'), (12, 'Z'), (14, 'T')]
+Rejected 6 figure changes.
+Vector figure, words 33 embedded font resources 2
+TIFF (3473, 1657) grayscale 8 bit 600 dpi, uncompressed.
+Traceback (most recent call last):
+  File "/root/autodl-tmp/knot-audit/sieve/overnight_artifacts/lifecycle/research/descent/graph.py", line 188, in <module>
+    main()
+  File "/root/autodl-tmp/knot-audit/sieve/overnight_artifacts/lifecycle/research/descent/graph.py", line 182, in main
+    verify_output(Path(sys.argv[1]),expected_graph)
+  File "/root/autodl-tmp/knot-audit/sieve/overnight_artifacts/lifecycle/research/descent/graph.py", line 163, in verify_output
+    assert img.mode=='L' and all(abs(2*a-b)<=1 for a,b in zip(img.size,(w,h),strict=True))
+AssertionError
+
+real	0m0.389s
+user	0m0.344s
+sys	0m0.045s
