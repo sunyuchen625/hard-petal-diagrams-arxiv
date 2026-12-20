@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+export CUDA_VISIBLE_DEVICES=""
+set -euo pipefail
+source "$KROOT/env"
+taskset -pc 3 $$ >/dev/null
+export LEAN_NUM_THREADS=1
+ulimit -v 440000
+cd "$KROOT"
+trap 'echo $? > "$KROOT/logs/freshregistry1.exit"' EXIT
+date -u
+cd stage
+s="$KROOT/sources"
+d=overnight_artifacts/lifecycle
+test ! -e "$s/registry3"
+time python3 -I -u "$d/checks/registry.py" --raw "$s/registry2"
+time python3 -I -u "$d/checks/registry.py" --download "$s/registry3"
+time python3 -I -u - <<'PY'
+from pathlib import Path
+import sys,runpy,os,json,hashlib
+base=Path('overnight_artifacts/lifecycle/checks')
+locked=json.loads((base/'registry.json').read_text())
+def load(folder):
+    f=Path(os.environ['KROOT'])/'sources'/folder
+    sys.argv=[str(base/'registry.py'),'--raw',str(f)]
+    state=runpy.run_path(sys.argv[0])
+    return state['rows']
+a=load('registry2')
+b=load('registry3')
+assert a==locked and a.keys()==b.keys()
+assert len(a)==17
+print('[OK] Original normalized reports and all 17 raw byte digests match registry.json.')
+different=0
+for k in sorted(a):
+    assert a[k].keys()==b[k].keys()
+    fields=[z for z in sorted(a[k]) if a[k][z]!=b[k][z]]
+    if fields: different+=1
+    print(k, 'source',a[k]['source'], 'raw SHA256', a[k]['raw_sha256'], b[k]['raw_sha256'], 'changed', fields)
+    if 'state' in a[k]:print('DataCite',k,b[k]['registered'],b[k]['state'],b[k]['url'])
+    for z in fields:
+        if z!='raw_sha256': print('inspect', k, z, a[k][z], b[k][z])
+assert all(all(a[k][z]==b[k][z] for z in a[k] if z!='raw_sha256') for k in a)
+print('[OK] Same normalized bibliographic fields on a second transfer. Raw changes', different, 'out of',len(a))
+PY
+date -u
