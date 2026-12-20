@@ -13,7 +13,7 @@
 |版面|[六份正式 PDF](lifecycle/logs/gate3/pdf.log)与[双语字段](lifecycle/logs/gate3/alignment.log)、[两图](lifecycle/logs/gate3/print.log)、[投递包](lifecycle/logs/gate3/packages.log)、[合卷](lifecycle/logs/gate3/merge.log)、[无障碍补件](lifecycle/logs/gate3/accessible.log)和[红线](lifecycle/logs/gate3/diff.log)均通过。[24 种试排](lifecycle/logs/gate3/budget/budget.tsv)含故意超预算的备选。正式 AMS 与[官方类样张](lifecycle/logs/gate3/budget/release.pdf)主文均为 20 页。|
 |最终页面复查|[逐页比较](lifecycle/logs/delivery/v3raster1)在门禁结束后另做，用 [PyMuPDF](lifecycle/logs/delivery/compare_pages.py) 以 300 dpi 比对页面尺寸、旋转和 RGB 渲染。六篇 72 页、带标签补件 20 页、两份红线 50 页、Birkhäuser 版 20 页合计 162 页，与前一隔离目录一致。两份合卷另与本次单篇比对 70 页。这 232 次对照包含重复版面。没有要求 PDF 元数据逐字节不变。|
 
-**公理如何计数。** [独立脚本首轮](lifecycle/logs/delivery/receipts1)错误地假设不同模块不可能打印同一个名称，在 `fromZero.eq_1` 失败。原门禁脚本及封存结果均未改。修正独立复算中的错误前提，按“模块、名称”检查唯一性，再要求所有跨模块重名都在逐项核准的九组中，[打印出的类型投影与依赖](lifecycle/logs/delivery/receipts2)逐组相同。原审计器在联合环境按名称调用 `collectAxioms`。这一比对没有逐个比较重名副本的证明体。见[脚本](lifecycle/read_receipts.py)与[复算](lifecycle/logs/delivery/receipts2)。这九个 `eq_1` 中六个出现两次，两个三次，一个四次，合并少 13 条。仅 `PetalProjection.planar.eq_1` 同时依赖三项标准公理且出现两次。其余八组不依赖公理。故 169 模块按记录计 propext、Classical.choice、Quot.sound 为 13,861、4,442、12,568，按名称计为 13,860、4,441、12,567。三项原生涉及的 21 个定理名与 28 对依赖均未变化。按类别的 4,456 条声明投影为 TYPE 2,102、BODY 1,405、PRIVATE 660、CTOR 229、IND 60。合并同名后只有 TYPE 减至 2,089。无公理记录从 667 条合并为 655 个名称。见[原生转移表](lifecycle/logs/gate3/decls/native.tsv)、[主体公理](lifecycle/logs/gate3/decls/axioms.log)与[新增公理记录](lifecycle/logs/gate3/extras/axioms.log)。本节数字由 gate209、duplicates210 分别复核。
+**公理如何计数。** [独立脚本首轮](lifecycle/logs/delivery/receipts1)错误地假设不同模块不可能打印同一个名称，在 `fromZero.eq_1` 失败。原门禁脚本及封存结果均未改。修正独立复算中的错误前提，按“模块、名称”检查唯一性，再要求所有跨模块重名都在逐项核准的九组中，[打印出的类型投影与依赖](lifecycle/logs/delivery/receipts2)逐组相同。原审计器在联合环境按名称调用 `collectAxioms`。这一比对没有逐个比较重名副本的证明体。见[脚本](lifecycle/read_receipts.py)与[逐项复算](lifecycle/logs/delivery/receipts3a#L11)。有 167 个模块打印 THM，另两个模块为 `HardPetal` 和 `HardPetal.Main`。这九个 `eq_1` 中六个出现两次，两个三次，一个四次，合并少 13 条。仅 `PetalProjection.planar.eq_1` 同时依赖三项标准公理且出现两次。其余八组不依赖公理。故 169 模块按记录计 propext、Classical.choice、Quot.sound 为 13,861、4,442、12,568，按名称计为 13,860、4,441、12,567。三项原生涉及的 21 个定理名与 28 对依赖均未变化。按类别的 4,456 条声明投影为 TYPE 2,102、BODY 1,405、PRIVATE 660、CTOR 229、IND 60。合并同名后只有 TYPE 减至 2,089。无公理记录从 667 条合并为 655 个名称。见[原生转移表](lifecycle/logs/gate3/decls/native.tsv)、[主体公理](lifecycle/logs/gate3/decls/axioms.log)与[新增公理记录](lifecycle/logs/gate3/extras/axioms.log)。本节数字由 gate209、duplicates210 分别复核。
 
 ## 1　环境和重放入口
 
@@ -200,4 +200,31 @@ python3 -I "$d/verify-distribution.py"
 
 ## 11　中文晨报与离线抽检
 
-[单页晨报](MORNING_REPORT.pdf)是作者内部用纸，排在正式六份 PDF 与主门禁之外。按 reader212、precision215 意见区分表 S1 与补件第 4 页的无编号数组，明确位置 8 的基点高度 5，解释离开对称轨道须先插入。见[抽检表](MORNING_REPORT.md)和[修订样记录](lifecycle/logs/delivery/brdo2)。[最终编译](lifecycle/logs/delivery/brdo3)及[末轮日志](lifecycle/logs/delivery/brief/morning.log)对应[可编辑源](lifecycle/brief/morning.tex)。A4 一页，18 个字体均已嵌入，三套 Fandol 补入 Adobe 映射后页面流、链接与 180 dpi 像素不变。四个页脚链接区域彼此分离。Poppler、PyMuPDF、pdfminer.six 和 pypdf 各通过指定的中英数字抽查，NFKC 去空白后各 1,385 个字符。这项检查没有断言四路阅读顺序相同。已目检[180 dpi 定稿](lifecycle/brief/morning.png)。PDF 的 SHA-256 为 `cfcbe3ca26b3092f07aff7e14f1f99dcf514b817ab139cf0fee3263c03dbb370`。用 [qa.py](lifecycle/brief/qa.py) 可以只查现件，或从仓库根目录用 [build.sh](lifecycle/brief/build.sh) 在树外新建一个输出目录重排。压缩包和两份正式主稿均不含这张纸。
+[单页晨报](MORNING_REPORT.pdf)是作者内部用纸，排在正式六份 PDF 与主门禁之外。按 reader212、precision215 意见区分表 S1 与补件第 4 页的无编号数组，明确位置 8 的基点高度 5，解释离开对称轨道须先插入。见[抽检表](MORNING_REPORT.md)和[修订样记录](lifecycle/logs/delivery/brdo2)。[第三版](lifecycle/logs/delivery/brdo3)后据 finite219 补全倍增族的十二个有限例。[最终编译](lifecycle/logs/delivery/brdo4)及[末轮日志](lifecycle/logs/delivery/brief/morning.log)对应[可编辑源](lifecycle/brief/morning.tex)。A4 一页，18 个字体均已嵌入，三套 Fandol 补入 Adobe 映射后页面流、链接与 180 dpi 像素不变。四个页脚链接区域彼此分离。Poppler、PyMuPDF、pdfminer.six 和 pypdf 各通过指定的中英数字抽查，NFKC 去空白后各 1,384 个字符。这项检查没有断言四路阅读顺序相同。已目检[180 dpi 定稿](lifecycle/brief/morning.png)。PDF 的 SHA-256 为 `11c45a8e48f2168cfec6b7d01fa2d528474493b31aa47a6471ef43f0ff656292`。用 [qa.py](lifecycle/brief/qa.py) 可以只查现件，或从仓库根目录用 [build.sh](lifecycle/brief/build.sh) 在树外新建一个输出目录重排。压缩包和两份正式主稿均不含这张纸。
+
+## 12　异时重取书目与文件交付检查
+
+**登记快照。** [17 条原始记录摘要](lifecycle/checks/registry.json)由 12 条 Crossref、5 条 DataCite 组成。[书目](../paper/references.bib)共 18 条，另有一条未用 DOI 核准，直接核对 [PP2018 文集](https://2018.permutationpatterns.com/docs/pp2018-program.pdf#page=76)。2026-12-20 14:53–14:54 由 AutoDL 以[原脚本](lifecycle/checks/registry.py)重取全部 17 份。先对早期下载逐条重算，所有旧响应摘要和字段符合快照。再在空目录下载，逐个比对 DOI、作者、标题、年份及相应刊期、页码或登记信息。[两次摘要和字段检查](lifecycle/logs/delivery/freshregistry1)显示各条采用的字段都一致。只有 [Hass 与 Lagarias 的 Crossref 记录](https://api.crossref.org/works/10.1090/S0894-0347-01-00358-7)的原始字节发生变化，逐项[差异](lifecycle/logs/delivery/freshregistry2)局限于索引更新与动态引用计数。未据此评估影响力。下载命令与比较程序留在[运行记录](lifecycle/logs/delivery/queries/)，其中两个下载目录均在计算实例内。没有将完整 API 响应收入分支。新查询可在仓库根目录执行 `python3 -I overnight_artifacts/lifecycle/checks/registry.py --download "$(mktemp -d)"`。它会检查所用字段，不要求未来记录保持原字节。外部定理范围仍须核原文，见[文献定位](02_INNOVATION_AND_OPEN_PROBLEMS.md)。
+
+**原件与终稿。** [门禁快照](lifecycle/logs/gate3/files.sha256)中 283 项输入、39 项生成件和 11 份文档分组记录。17 项生成件由 Git 在原位置跟踪，22 份原 TeX 辅助文件另存[专用目录](lifecycle/logs/gate3/tex-outputs/)，分别为英文稿件 6、中文稿件 8、红线 6、信件及标题页 2。原始文档对应 `60f547d`，原门禁归档树固定于 `38fd7bb`。后续报告和附记单列。`paper/verification.log` 与 `lean/HardPetalProofs/verification.log` 是旧环境记录，另有两份上一轮的报告，均不能当成本轮重建。两份旧日志按原规则不属于 283 项输入，随整树记录核对。
+
+**离线复核。** 在完整历史的干净 Linux 交付签出中，从根目录按 §1 设置好私有树外 `TMPDIR`、CPU 配额及空的 `CUDA_VISIBLE_DEVICES` 后执行。不要在刚重编写过 PDF 或重签声明的仓库中执行。完整性检查只验证给定版本，可先用另存的提交号与总清单 SHA-256 做对照。
+
+```sh
+d=overnight_artifacts/lifecycle
+python3 -I "$d/verify_delivery.py"
+python3 -I "$d/read_receipts.py"
+python3 -I "$d/read_links.py"
+python3 -I "$d/brief/qa.py" overnight_artifacts/MORNING_REPORT.pdf
+```
+
+[交付核查](lifecycle/verify_delivery.py)先验证整树，再在临时的本地独立克隆中复原 22 项，按旧脚本的 `finish` 验清单和文档，不重制生成件清单。整树清单按路径字符串排序、排除清单自身。原门禁按 `Path` 分量排序，保留两种原顺序。程序比对第一次交付文档清单及整树清单所在提交，以识别同时退回旧文件和旧摘要的误操作。后续正式改稿应保存原交付提交，另建新版本证据。相同文件名、干净状态或一次重算散列各自都不充分。所有证据与检查程序同库，不提供对蓄意改写完整历史和检查程序的身份认证。
+
+**交付副本的反向试验。** [第一轮](lifecycle/logs/delivery/proofpost1)在 `75da0a0` 的临时副本中加入试验用清单，临时提交号只用于识别试验，未合入交付分支。16 次 Git 试验中 15 次在修改后重算整树清单，原报告连同整套校验值回退、错用分日志、换掉 ZIP、重制输入或输出清单、缺执行位等均被拒绝。另有十次证明日志试验和前后正对照。随后的[补强复算](lifecycle/logs/delivery/receipts3b)按模块和整行 THM 记录作逐字节排序摘要，避免新名称保持总数时漏检。`bash` 下的独立算法如下，对两个目录分别运行。
+
+```sh
+for part in decls extras; do
+    awk '/^MODULE / {m=substr($0,8)} /^THM / {print m "\t" $0}' \
+        "$d/logs/gate3/$part/axioms.log" | LC_ALL=C sort | sha256sum
+done
+```

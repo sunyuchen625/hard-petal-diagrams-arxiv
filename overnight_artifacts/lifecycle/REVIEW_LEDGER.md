@@ -374,7 +374,7 @@
 ## /root/cutcore107、/root/matching109
 
 - 107 复核刚性传递和[固定切口](research/fixedcut/Anchored.lean)的四个小规模起点及两支归纳。M=15 使用遍历缝，未跨高度缝。M=17 按另一脚本逐层再平移，十五和五瓣分别需加 2 和 1，同一整数不能兼容。内词只假设 Safe 无法保证构造出的词刚性。取表 S4 的 180 个九瓣无首降但可交换词之一，选择允许普通交换的读法与标号，在九瓣宿主的零槽代入。新增八项在基点后的偶长尾部，配对均在外，交换仍然合法。这一反例并未假设内词结型极小。审阅指出初稿路径谓词不计交换次数。根据建议另立显式步骤证书，仍不主张记录了具名股的所有中间位置。
-- 109 重推 [S4](../../paper/supplement.tex#L891) 末边递推。均匀性在指定四高、基点和整对槽的纤维上使用，须先于筛选 separated。即使层计数的宽松上界纳入 m=4、t=2、y=4、a=5 的纤维，也应取 [9,13)。在去掉基点的 {2,3,5,6} 上误用原编号邻边，其成功比例为 2/3。在 m=4、a=4、y=8 时若允许四个左槽单独组成 s，所有 4!² 个分配都可避免相邻，故 whole 必要。m=2 的唯一 t=0 行在 [5,9) 上有 24 个分配，8 个避免相邻，后者对换标不封闭。
+- 109 重推 [S4 的均匀匹配](../../paper/supplement.tex#L891)、[末边递推](research/finite/Moments.lean#L44)和[闭式](research/finite/Moments.lean#L66)。均匀性在指定四高、基点和整对槽的纤维上使用，须先于筛选 separated。即使层计数的宽松上界纳入 m=4、t=2、y=4、a=5 的纤维，也应取 [9,13)。在去掉基点的 {2,3,5,6} 上误用原编号邻边，其成功比例为 2/3。在 m=4、a=4、y=8 时若允许四个左槽单独组成 s，所有 4!² 个分配都可避免相邻，故 whole 必要。m=2 的唯一 t=0 行在 [5,9) 上有 24 个分配，8 个避免相邻，后者对换标不封闭。
 
 ## /root/matchlean110、/root/switch111、/root/stein112
 
@@ -388,7 +388,7 @@
 
 ## /root/tail118、/root/average119、/root/disclose120、/root/pack121
 
-- 118–119 对照[分层计数](research/dinner/finite-note.tex#L159)和[离散端点](research/dinner/exact.py)。指定基高的另一半很可能带孔，必须保持等势纤维、先平均再筛。按相邻长度合并时中央层只能取一次。覆盖用并集上界，无须假设不同见证独立。另见 127–129 的反例和余量检查。
+- 118–119 对照[分层计数](research/dinner/finite-note.tex#L217)和[离散端点](research/dinner/exact.py)。指定基高的另一半很可能带孔，必须保持等势纤维、先平均再筛。按相邻长度合并时中央层只能取一次。覆盖用并集上界，无须假设不同见证独立。另见 127–129 的反例和余量检查。
 - 120–121 涉及形式化范围和包的重建。两语正文及标题页分开写明固定切口、三个有限界与未机检的渐近。扩展程序包含内核回放和五层枚举，读者压缩包与整套稿件门禁有不同入口。证据见[导出包短测](logs/rpack5)、[预检](logs/wpv3)、[双语比较](logs/draft42/align.log)，另见 132。
 
 ## /root/circular122、/root/dinner123、/root/third124、/root/residual125、/root/edge126
@@ -530,7 +530,7 @@
 ## /root/package202、/root/summary203
 
 - 202 审核[审稿包入口](reviewer/check.sh#L19)、[打包逻辑](reviewer/pack.py#L22)与[门禁](../../scripts/verify_overnight_gate.sh#L49)。140 与 29 的联合导入另计 Lean，共 170 条。171 份 Lean 文件另有构建配置与层读取器。包内 all 含十项扩展和六项层对照试验，未包含 38 项旧突变、制版与外层打包。外部 ZIP 要另验散列，内含 222 条清单记录及其自身。不能由包内重放断言预构建数学库的来源。
-- 203 对照[第三阶结果](research/descent/distance.tex#L53)、[实测局部量](logs/descent/jcheck3)及[逐格计数](logs/descent/distance2/distance.tsv)复查第 02 号报告。建议在二项矩中写明 $L$ 与 A，区分单个 $E_0$ 和全体 L，并说明小半径排列对应的外段条件。已采纳。
+- 203 对照[第三阶结果](research/descent/distance.tex#L55)、[实测局部量](logs/descent/jcheck3)及[逐格计数](logs/descent/distance2/distance.tsv)复查第 02 号报告。建议在二项矩中写明 $L$ 与 A，区分单个 $E_0$ 和全体 L，并说明小半径排列对应的外段条件。已采纳。
 - 203 另在[已列词的第 16 行](logs/descent/distance2/words.tsv#L16)反查 §6.1，纠正原摘要将起点与中间词混用的错误。第 02 号报告补出词、参数及正确页码。86 组指带原始标号的条件，未对同构分类。
 
 ## /root/negative204、/root/archive205
@@ -558,10 +558,17 @@
 
 ## /root/reader212、/root/delivery213、/root/pl214
 
-- 212 读[晨报初样记录](logs/delivery/brdo1)，对照[补件](../../paper/supplement.tex#L195)发现需把 153 词的七个轨道和[第 4 页无编号数组](visual/arrays/en-supplement-1.png)分开。第一列 $0,0,0,7,14$ 对应[词数日志](logs/gate3/layers.log#L34)中键 7，前三个字典没有此键。[β 重放](logs/descent/vbeta2)确认零基下标 8 对应高度 5，旧记法按主稿成立，补件改用高度。采纳关于两种移动集、轨道内交换、必须核实作者事实和分拆风险的建议。
+- 212 读[晨报初样记录](logs/delivery/brdo1)，对照[补件](../../paper/supplement.tex#L198)发现需把 153 词的七个轨道和[第 4 页无编号数组](visual/arrays/en-supplement-1.png)分开。第一列 $0,0,0,7,14$ 对应[词数日志](logs/gate3/layers.log#L34)中键 7，前三个字典没有此键。[β 重放](logs/descent/vbeta2)确认零基下标 8 对应高度 5，旧记法按主稿成立，补件改用高度。采纳关于两种移动集、轨道内交换、必须核实作者事实和分拆风险的建议。
 - 213 按 [38fd7bb](logs/gate3/) 对照[原清单程序](checks/inventory.py)与[交付核查](verify_delivery.py)。283 项由 README 1、Lean 146、检查 33、基线依赖 1、有限界 19、切口 12、分层 6、独立包 5、试排 19、稿件 8、脚本 19、投稿 14 项组成。22 份另存的 TeX 文件分为英文 6、中文 8、差异 6、投稿 2。识别整体退回旧报告、混用分日志及按前缀简单计数的风险。建议检查归档目录树、首次交付清单、档案与门禁的不同重放位置和完整的逐层摘要。提出分项突变。另核总日志与分项对照，最后一次单独重放只见 [fresh.log](logs/gate3/extras/fresh.log)。
 - 214 于 2026-12-20 14:37–14:40 UTC 复核 [Vernitski 注 2.4](https://arxiv.org/pdf/2610.01596#page=4)、[Lee 与 Lee 定义 3.8](https://arxiv.org/pdf/2310.19486#page=7)、[Dynnikov 命题 2](https://arxiv.org/pdf/math/0208153#page=9)、[Hass 与 Lagarias §2](https://arxiv.org/pdf/math/9807012#page=5)和 [Even-Zohar 命题 4](https://2018.permutationpatterns.com/docs/pp2018-program.pdf#page=76)。两支分别为 $k+(k-1)+2$ 和 $k+k+1$ 个交叉。图的等价在投影球面上，空间延拓固定外侧。S3 弦替换已完成 PL 步骤，后面的曲弧同痕是另一个连续嵌入同痕，不要求二次曲线仍为折线。§4 的任意目标由显式路径恢复，不依赖额外连通和假设。
 
 ## /root/precision215
 
-- 215 复看[修订印样的记录](logs/delivery/brdo2)、数组和两套编号。核对[主文](../../paper/main.tex#L726)与[补件](../../paper/supplement.tex#L84)的五步前缀，按位置交换参数为 $(2,4,7),(8,3,6)$，按高度为 $(6,4,7),(5,3,6)$。指出第一步可以是对称移动，所以改成“离开对称轨道须先插入”。确认定理页 3、图 2 页 9、声明页 19、表 S1 页 3、分层数组页 4。最后这次措辞修改另有[重排记录](logs/delivery/brdo3)与[定稿图](brief/morning.png)。
+- 215 复看[修订印样的记录](logs/delivery/brdo2)、数组和两套编号。核对[主文起词](../../paper/main.tex#L726)、[补件](../../paper/supplement.tex#L84)的五步前缀和[另一份重放](logs/descent/vbeta2#L6)，按位置交换参数为 $(2,4,7),(8,3,6)$，按高度为 $(6,4,7),(5,3,6)$。指出第一步可以是对称移动，所以改成“离开对称轨道须先插入”。确认定理页 3、图 2 页 9、声明页 19、表 S1 页 3、分层数组页 4。这次措辞修改另有[重排记录](logs/delivery/brdo3)。此后 219 核实稿外另有历史见证，已在[第四版](logs/delivery/brdo4)及[定稿图](brief/morning.png)分开说明。
+
+## /root/tripwire216、/root/records217、/root/snapp218、/root/finite219
+
+- 216 核 [75da0a0 的交付检查](test_delivery.py)、归档树号、16 次临时提交和十次证明记录变异的拒绝点，另读[第三版晨报](logs/delivery/brdo3)及[分组](logs/delivery/receipts3a#L11)。指出单目录统计不能排除未重名的普通定理改名，以及 Git 环境变量能重定向仓库。已清理子进程中的 Git 定位、索引、全局配置和替换引用，关闭可选锁。再增加每模块名称和公理行的[分类摘要](logs/delivery/receipts3b)与普通名称的单项变异。首次试验与加固后试验分开列。
+- 217 于 2026-12-20 UTC 补核 47 的书目记录。[Dynnikov 刊版](https://www.impan.pl/shop/en/publication/transaction/download/product/89288)署 I. A.，[作者登记](https://arxiv.org/abs/math/0208153)给名 Ivan。[Hass 原刊](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Hass.pdf#page=1)保留 Jeffrey C. Lagarias。[2016](https://link.springer.com/article/10.1007/s00454-016-9798-y)与 [2018](https://msp.org/agt/2018/18-6/agt-v18-n6-p13-s.pdf)的 Linial 分别署 Nati 与 Nathan。[Tauraso 卷目](https://math.colgate.edu/~integers/vol6.html)已列 Zenodo DOI，[正文](https://math.colgate.edu/~integers/g11/g11.pdf)刊年为 2006。[Lee 与 Lee](https://arxiv.org/abs/2310.19486)刊年 2024、编号 2350099。[Hsueh 与 Kegel](https://arxiv.org/abs/2612.09626)提交日期、题名页日期和 DOI 登记时刻含义不同。217 的检索端未能重取 17 份 API 原件，未以其确认登记时刻。按其原文定位拆开 Adams、Lee 与 Lee、Kauffman 的跨页引用。另核 [PP2018 程序第 76 页](https://2018.permutationpatterns.com/docs/pp2018-program.pdf#page=76)。
+- 218 于 2026-12-20 14:46–14:50 UTC 补核 48 的递交入口和文件路由。[Snapp](https://www.springernature.com/gp/snapp/submitting/how-to-submit)与[本刊参与名单](https://www.springernature.com/gp/authors/campaigns/in-review/journals)证实 In Review 选项。[问答](https://www.springernature.com/gp/authors/campaigns/in-review/faqs)与[退出说明](https://support.springernature.com/en/support/solutions/articles/6000271849-can-i-opt-out-of-in-review-through-my-research-square-account-)区分另发预印本、共同作者同意和选择 No。[期刊的出版模式](https://link.springer.com/journal/9/how-to-publish-with-us)录用后另选。检查带标签补件与普通源包、图件替代文字和[换版](https://info.arxiv.org/help/replace.html)。补件是否另计及能否同送外审仍需确认。见 [A8](../BLOCKERS_FOR_HUMAN.md) 与[递交流程](../05_MEDJM_ACCEPTANCE_STRATEGY.md)。
+- 219 核实 [L7](../../lean/HardPetal/LinearFamily.lean#L206)、[L9](../../lean/HardPetal/LinearFamily.lean#L317)、[L11](../../lean/HardPetal/LinearFamily.lean#L221)和[档案的其余九例](logs/archive2)，另比对[原解释器输出](logs/older29)。主稿与档案重复 $L_{13},L_{15}$，合并后正好十二个起点。十三瓣到九瓣的两条路径在第六步不同。区分 S1 的 19 步与读位和跨缝展开后的 61 条指令。指正引文落点到末边递推、等势分组、三阶表、S1 表及其下一页数组。
