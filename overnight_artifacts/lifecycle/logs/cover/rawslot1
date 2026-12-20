@@ -1,0 +1,13 @@
+Sun Dec 20 12:09:20 UTC 2026
+2577 multisets of interval components checked before cancellation.
+112 additional orbits covering the entire circle checked.
+Exact agreement for all 766 keys with 4 indices.
+Exact agreement for all 11838 keys with 7 indices.
+Two changed inputs distinguished for balanced change at eleven
+Two changed inputs distinguished for opposite signs at seventeen
+[OK] All ordinary and marked slot rows by union size and sign.
+
+real	0m13.528s
+user	0m13.517s
+sys	0m0.008s
+Sun Dec 20 12:09:34 UTC 2026

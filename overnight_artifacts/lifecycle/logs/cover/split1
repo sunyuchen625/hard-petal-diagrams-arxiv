@@ -1,0 +1,10 @@
+Sun Dec 20 12:19:47 UTC 2026
+625 exact grid points with U, V, L and cover all separate.
+Zero-matching parameter coefficients: 1 5/2 1/4
+Scaled positive mass: 13/6 at 2, 3, 4.
+[OK] Split corrections and Poisson comparison.
+
+real	0m3.426s
+user	0m3.422s
+sys	0m0.004s
+Sun Dec 20 12:19:50 UTC 2026
