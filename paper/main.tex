@@ -913,8 +913,8 @@ orders, with internal word \(p\). Thus in fixed cuts we replace \(v\)
 by \(v+p\) and raise the old heights above \(v\) by \(|p|-1\).
 With \(v\) last and highest this is the direct sum construction
 for connected sums, with the orientations given by the readings~\cite[Proposition~4]{EvenZohar2018Permutations}.
-Connected sums with hard unknot diagrams also give hard ordinary
-diagrams~\cite{BarbensiCeloria2020,Jablonowski2025}. Here we must
+Suitable connected sums with hard unknot diagrams can also give hard
+ordinary diagrams~\cite{BarbensiCeloria2020,Jablonowski2025}. Here we must
 control exchanges across the block boundary.
 
 \begin{lemma}\label{lem:block}
@@ -964,8 +964,7 @@ description. Induction excludes any first deletion before an insertion.
 
 \begin{proof}[Proof of Theorem~\ref{thm:all-knots}]
 Put \(M=N-|p|+1\ge9\) and use \(q=\Omega_M\).
-For \(|p|=1\) the result is Theorem~\ref{thm:unknot-spectrum}.
-Otherwise choose the strand \(v\) surviving the following reduction.
+Choose the strand \(v\) surviving the following reduction.
 Insert \((6,7)\) after height \(2\). In the notation of Section~S1,
 with the first subscript of \(X\) denoting the basepoint height, use
 \(X_{6,4,7},D_3,X_{5,3,6},D_4,D_2,D_1,D_1\).
@@ -979,16 +978,18 @@ The surviving original heights are \(0,10,12,10\) in these four cases.
 The order of deletion matters here, as the alternative reduction
 of \(\Omega_9\) in Section~S1 retains a transposed strand.
 
-Substitute \(p\) at \(v\). Every insertion and deletion lifts by
-keeping the block intact. In each exchange, if \(v\) has a partner,
-match it to the adjacent end of the block and pair the remaining
-even list internally. If \(v\) is the basepoint, use the first entry
-of the block instead and pair the rest. All block entries are on
-the same side of the exchange, so the test still holds. A height
-rotation carrying \(v\) past the cut lifts to \(|p|\) successive rotations.
-Restore the final height cut by rotations. The path ends at \(p\),
-which also identifies the knot.
-It uses one insertion, and Lemma~\ref{lem:block} gives the lower bound.
+We can even use \(\Mzero\) by choosing the initial height cut just
+before \(v\). Keep this cut throughout, omitting the rotations. No
+deleted pair straddles the cut, since none contains \(v\). The insertion
+gap and the two exchange intervals, including their bounding pairs,
+avoid \(v\). Replace \(v\), now at height zero, by \(p\). Insertions
+and deletions lift without changing any label of \(p\). In each
+exchange the basepoint is outside the block. Match the partner of
+\(v\) to the adjacent end of the block and pair the remaining even list
+internally. The block lies on one side of the exchange, so the test
+still holds. The path uses one insertion and ends at \(p\), which
+identifies the knot. The lower bound follows from Lemma~\ref{lem:block}
+if \(|p|>1\) and from rigidity otherwise.
 \end{proof}
 
 \section{The cost of a first decrease in the Petaluma model}\label{sec:prob}
@@ -1236,6 +1237,7 @@ paths, tables and geometric details. The project repository is
 Lean~4 covers the peak bounds and constructions in the word model of Theorems~\ref{thm:obstruction}--\ref{thm:all-knots},
 Lemmas~\ref{lem:arc}--\ref{lem:chord}, the larger-step peak bound,
 the layers and residues in Sections~S1--S2, and the small rigidity counts.
+The verified path in Theorem~\ref{thm:all-knots} allows height rotations.
 It also covers the relative PL moves of Lemma~\ref{lem:return-disks},
 the chord replacement and rounding in Section~S3, and the signed visits,
 cyclic orders, triangle side pairings, face cycles and square-coordinate

@@ -144,6 +144,51 @@ def lift(n, p, path, heights):
     assert y == cut(p) and peak == n+r+2
 
 
+def lift_fixed_cut(n,p,path,heights):
+    """Re-cut every intermediate word at its surviving strand.
+    The lifted word y uses only insertions, exchanges and deletions.
+    The old word q also tracks the rotations of the printed reduction.
+    """
+    q=omega(n)
+    r=len(p)-1
+    def target(v):
+        return cut(inflate(tuple((a-v)%len(q) for a in q),0,p))
+    y=target(heights[0])
+    peak=len(y)
+    trace=[]
+    for v,u,op in zip(heights,heights[1:],path):
+        def label(x):
+            assert x!=v
+            return (x-v)%len(q)+r
+        if op.startswith('I+'):
+            assert v==0 or v>=10
+            lower=label(6)
+            assert lower==label(5)+1
+            actual=f'I+{y.index(label(2))+1},{lower}'
+        elif op.startswith('X'):
+            h,a,b=map(int,op[1:].split(','))
+            assert [label(x) for x in range(a,b+2)]==list(range(label(a),label(a)+5))
+            actual=f'X{label(h)},{label(a)},{label(b)}'
+        elif op.startswith('D'):
+            a=int(op[1:])
+            assert label(a+1)==label(a)+1
+            actual=f'D{label(a)}'
+        else:
+            assert op=='R'
+            actual=None
+        if actual:
+            assert actual[0] in 'IXD'
+            y=move(y,actual)
+            trace.append(actual)
+            peak=max(peak,len(y))
+        q=move(q,op)
+        assert y==target(u)
+        assert cut(y,p[0])[:len(p)]==p
+    assert Counter(op[0] for op in trace)=={'I':1,'X':2,'D':(n+1)//2}
+    assert y==cut(p) and peak==n+r+2
+    return trace
+
+
 def lifting():
     rng = Random(70134)
     patterns = [(0,), (0,2,4,1,3), (0,2,4,1,6,3,5), (0,4,8,1,5,7,2,6,3)]
@@ -155,8 +200,13 @@ def lifting():
             assert heights[0] == {9:0,11:10,13:12,15:10}[n]
         for p in patterns + [tuple(rng.sample(range(m),m)) for m in (5,9,13,23)]:
             lift(n,p,path,heights)
+            no_rot=lift_fixed_cut(n,p,path,heights)
+            if n<=19 and p==patterns[1]:
+                print('M0 cut before survivor',n,p,no_rot)
             count += 1
+    assert count==776
     print('One-insertion lifts to prescribed endpoints', count)
+    print('Matching lifts with fixed block labels using only I X D',count)
 
 
 def after_insertion():
