@@ -201,6 +201,9 @@ def lifting():
         for p in patterns + [tuple(rng.sample(range(m),m)) for m in (5,9,13,23)]:
             lift(n,p,path,heights)
             no_rot=lift_fixed_cut(n,p,path,heights)
+            # Compress the initial I X D to one size-preserving move.
+            assert ''.join(op[0] for op in no_rot[:3])=='IXD'
+            assert all(op[0] in 'XD' for op in no_rot[3:])
             if n<=19 and p==patterns[1]:
                 print('M0 cut before survivor',n,p,no_rot)
             count += 1

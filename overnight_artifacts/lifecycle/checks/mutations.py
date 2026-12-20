@@ -73,6 +73,26 @@ cases = [
 ]
 
 
+block_cases = [
+    ('last block insertion direction', S, 'I^{-}_{11,15}', 'I^{+}_{11,15}',
+     module('shields')+"u['records']()", 'different printed block data'),
+    ('third block height', 'paper/zh/supplement.tex', 'X_{12,7,14}', 'X_{12,7,15}',
+     module('shields')+"u['records']()", 'different printed block data'),
+    ('wrong sign in ambient path', S, 'I^{-}_{11,15}', 'I^{+}_{11,15}',
+     module('shields')+"u['restore']((0,),0,*u['read_tex']('paper/supplement.tex')[15],15)",
+     'assert {(m,v+1),(m+1,v)}<=pairs'),
+    ('wrong height in ambient path', 'paper/zh/supplement.tex', 'X_{12,7,14}', 'X_{12,7,13}',
+     module('shields')+"u['restore']((0,),0,*u['read_tex']('paper/zh/supplement.tex')[13],13)",
+     'assert {(m,v+1),(m+1,v)}<=pairs'),
+    ('recut first block', S, 'G_{9}=(4,8,3,7,0,2,5,1,6)', 'G_{9}=(0,2,5,1,6,4,8,3,7)',
+     module('shields')+"u['restore']((0,),0,*u['read_tex']('paper/supplement.tex')[9],9)",
+     'exchange splits the exterior'),
+    ('lost repeated block', 'scripts/verify_overnight_shields.py',
+     'extra=(0,)*(slack//8)', 'extra=()',
+     module('shields')+"u['construct']((0,),(0,),8,u['records'](),True)", 'assert len(q)==N'),
+]
+
+
 def execute(work, source, old, new, cmd, reason, name, env=None):
     f = work/source
     before = f.read_text()
@@ -100,11 +120,12 @@ def execute(work, source, old, new, cmd, reason, name, env=None):
 if __name__ == '__main__':
     with TemporaryDirectory(prefix='petal-negative-') as tmp:
         root = Path(tmp)
-        for f in [Path(surface),Path(M),Path(S),Path('paper/zh/main.tex'),Path('paper/zh/supplement.tex'),
+        for f in [Path(surface),Path(M),Path(S),Path('lean/HardPetalProofs/ShieldCertificates.lean'),
+                  Path('lean/HardPetalProofs/TriplePaths.lean'),Path('paper/zh/main.tex'),Path('paper/zh/supplement.tex'),
                   *Path('scripts').glob('verify*.py')]:
             (root/f).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f,root/f)
-        for label,filename,old,new,body,needle in cases:
+        for label,filename,old,new,body,needle in cases+block_cases:
             execute(root,filename,old,new,[sys.executable,'-I','-c',load+body],needle,label)
         scratch = Path(sys.argv[1]).resolve(strict=True)
         lib = Path('lean/.lake/build/lib/lean').resolve(strict=True)
@@ -123,5 +144,14 @@ if __name__ == '__main__':
         execute(root,lean,'if M=15 then 10 else (M+13)/2','if M=15 then 10 else (M+11)/2',
                 ['lean','-j1',lean], 'rewrite',
                 'survivor off by one', env=env)
+        lean = 'ShieldCertificates.lean'
+        shutil.copyfile(Path('lean/HardPetalProofs')/lean,root/lean)
+        execute(root,lean,'.I 13 16 true','.I 13 16 false',
+                ['lean','-j1',lean], 'decide', 'reversed block insertion', env=env)
+        lean = 'TriplePaths.lean'
+        shutil.copyfile(Path('lean/HardPetalProofs')/lean,root/lean)
+        execute(root,lean,'.I 11 15 true','.I 11 15 false',
+                ['lean','-j1',lean], 'decide', 'bad shortened insertion', env=env)
         assert len(cases)==23
-        print(f'[OK] Rejected {len(cases)+3} targeted changes with positive controls.')
+        assert len(block_cases)==6
+        print(f'[OK] Rejected {len(cases)+len(block_cases)+5} targeted changes with positive controls.')

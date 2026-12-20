@@ -4,7 +4,9 @@ Yuchen Sun and Cheng Chen
 
 [Article](paper/main.pdf) · [Online Resource 1](paper/supplement.pdf) · [中文正文](paper/zh/main.pdf) · [中文补充](paper/zh/supplement.pdf)
 
-How far must a petal diagram grow before it can be shortened? Start with **any** minimal petal word of length $p(K)$. At every odd size $N\ge p(K)+8$ we construct a diagram of the same knot that requires an insertion before any decrease. One insertion suffices to recover the prescribed word at peak $N+2$. The construction replaces a surviving strand of a rigid unknot diagram. Until an insertion, every exchange stays inside the replacement block. The offset eight is optimal uniformly over knots by the unknot case.
+How far must a petal diagram grow before it can be shortened? Start with **any** minimal petal word of length $p(K)$. At every odd size $N\ge p(K)+8$ we construct a diagram of the same knot that requires an insertion before any decrease. One insertion suffices to recover the prescribed word at peak $N+2$. The construction replaces a surviving strand of a rigid unknot diagram. Until an insertion, every exchange stays inside the replacement block. Eight is the smallest even offset that works uniformly over knots, by the unknot case.
+
+There is also a construction for **any prescribed word** of length $n$, whether minimal or not. At every odd size $N\ge 5n+4$ a rigid word needs a peak of at least $N+4$ even to get shorter. The same peak suffices to return to the prescribed word. Replacing just $h>0$ strands meeting all traversal edges with one odd run gives the sharper sufficient threshold $n+8h$. For minimal targets the two constructions give exact excesses two and four. For the unknot both occur at every odd size from nine on. Counting an insertion, one exchange and a deletion as a single move lowers the least peak to the given target by exactly two for each construction.
 
 For the doubling word $L_N(j)=2j\bmod N$, the least peak **to a first decrease** is $N+4$ for $N=4k+1$, $k\ge2$, and $N+2$ for $N=4k+3$, $k\ge1$. Seven and four moves, respectively, attain those peaks. The excess **to a minimal diagram** is four for $L_9,L_{13}$ and two for $L_7,L_{11},L_{15}$. Its general value is open. Section S1 also gives a thirteen-petal figure-eight diagram of excess zero from which no nonincreasing path reaches a minimal diagram.
 
@@ -17,7 +19,8 @@ In the Petaluma model, the probability that every chord meets another in every m
 | Definitions, proofs and two TikZ figures | [Main TeX](paper/main.tex), [references](paper/references.bib), [diagram check](scripts/verify_overnight_figures.py) |
 | Explicit reductions, insertion layers, edge tables, geometry and probability estimates | [Supplement TeX](paper/supplement.tex), [transcript and table reader](scripts/verify_overnight_manuscript.py), [independent layers](scripts/verify_small_n.py) |
 | Word obstruction, orbit bounds and finite examples | [Core Lean](lean/HardPetal), [formalization map](lean/HardPetalProofs/README.md) |
-| General construction in the word model | [`theorem14`](lean/HardPetalProofs/BlockTheorem.lean), [independent substitution test](scripts/verify_overnight_inflation.py) |
+| Theorem 1.4, one insertion | [`theorem14`](lean/HardPetalProofs/BlockTheorem.lean), [independent substitution test](scripts/verify_overnight_inflation.py) |
+| Theorem 1.5, exact four-petal peak | [`theorem15`](lean/HardPetalProofs/ShieldTheorem.lean), [printed certificates](lean/HardPetalProofs/TriplePaths.lean), [independent paths](lean/HardPetalProofs/ShieldCertificates.lean), [`composite15`](lean/HardPetalProofs/TripleTheorem.lean), [both editions and ambient paths](scripts/verify_overnight_shields.py) |
 | Matchings, doubling paths and obstructions to local recursions | [Chords](scripts/verify_overnight_chords.py), [paths](scripts/verify_overnight_peaks.py), [doubling](scripts/verify_overnight_doubling.py), [local tests](scripts/verify_overnight_local.py) |
 | Cyclic probabilities and counts | [Contraction bounds](scripts/verify_overnight_petaluma.py), [switching](scripts/verify_overnight_frequency.py), [exits](scripts/verify_overnight_escape.py), [marked exchanges](scripts/verify_overnight_marked.py), [two C++ counts](scripts/verify_overnight_census.py) |
 
@@ -25,11 +28,12 @@ The topological interpretation uses written arguments and external knot results.
 
 ## Reproduction
 
-Run from the repository root. The verification environment uses Linux, Lean 4.36.0, a built Mathlib checkout at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, Python 3.10 and a C++ compiler. Keep Python assertions enabled. For a short check of the two constructions, run
+Run from the repository root. The verification environment uses Linux, Lean 4.36.0, a built Mathlib checkout at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, Python 3.10 and a C++ compiler. Keep Python assertions enabled. For a short check of the doubling paths and both constructions, run
 
 ```sh
 python3 -I scripts/verify_overnight_peaks.py
 python3 -I scripts/verify_overnight_inflation.py
+python3 -I scripts/verify_overnight_shields.py
 ```
 
 For the core and extension proofs, set `MATHLIB4_DIR` to that checkout and run
