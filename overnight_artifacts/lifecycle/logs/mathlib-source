@@ -1,0 +1,19 @@
+Cloning into 'mathlib4'...
+Note: switching to 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Updating files:  92% (8769/9498)Updating files:  93% (8834/9498)Updating files:  94% (8929/9498)Updating files:  95% (9024/9498)Updating files:  96% (9119/9498)Updating files:  97% (9214/9498)Updating files:  98% (9309/9498)Updating files:  99% (9404/9498)Updating files: 100% (9498/9498)Updating files: 100% (9498/9498), done.

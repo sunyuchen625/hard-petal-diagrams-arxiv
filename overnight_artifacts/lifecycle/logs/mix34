@@ -1,0 +1,42 @@
+Sun Dec 20 08:12:45 UTC 2026
+/root/autodl-tmp/knot-audit/toolset/2021/tl/bin/x86_64-linux/pdflatex pdfTeX 3.141592653-2.6-1.40.23 (TeX Live 2021)
+Verified distribution and format roots /root/autodl-tmp/knot-audit/toolset/2021/tl/texmf-dist /root/autodl-tmp/knot-audit/toolset/2021/tl/texmf-var /root/autodl-tmp/knot-audit/toolset/2021/tl
+f1c514e6ffd5461b97d60e11aa7e5db3e393b9b3280b3118ead2d8082376fb34 submission/packages/medjm-main.zip ['main.tex']
+medjm-main main final log []
+Bookmarks checked at target coordinates paper/main.tex 15
+medjm-main main 20 pages 21 labels cross-version check
+8f04ebcbe7b0ecf67d7887ed4185930b11c68c6de42279eed50d84a98fb02a98 submission/packages/medjm-supplement.zip ['supplement.tex']
+medjm-supplement supplement final log []
+Bookmarks checked at target coordinates paper/supplement.tex 24
+medjm-supplement supplement 20 pages 6 labels cross-version check
+668fa4070e79adaf7182c00628ca3e59fb52a9b6ed09fc763453779e77213208 submission/packages/arxiv-sources.zip ['main.tex', 'main.bbl', 'supplement.tex', 'supplement.bbl', 'references.bib']
+arxiv-sources main final log []
+Bookmarks checked at target coordinates paper/main.tex 15
+arxiv-sources main 20 pages 21 labels cross-version check
+arxiv-sources supplement final log []
+Bookmarks checked at target coordinates paper/supplement.tex 24
+arxiv-sources supplement 20 pages 6 labels cross-version check
+[OK] Three source archives. Two independent single-entry jobs and two top-level jobs in article order.
+en 40 pages 39 bookmarks 133 targets {'Goto': 105, 'URI': 10} SHA256 5497fe5b5095629f12fb774c8a544761bc2a41653d6cc54b95f421a856f6b4df
+[OK] No collisions. Named destinations, links, bookmarks, text and 144 dpi page rasters preserved.
+/root/autodl-tmp/knot-audit/toolset/2025/tl/bin/x86_64-linux/pdflatex pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025)
+Verified distribution and format roots /root/autodl-tmp/knot-audit/toolset/2025/tl/texmf-dist /root/autodl-tmp/knot-audit/toolset/2025/tl/texmf-var /root/autodl-tmp/knot-audit/toolset/2025/tl
+f1c514e6ffd5461b97d60e11aa7e5db3e393b9b3280b3118ead2d8082376fb34 submission/packages/medjm-main.zip ['main.tex']
+medjm-main main final log []
+Bookmarks checked at target coordinates paper/main.tex 15
+medjm-main main 20 pages 21 labels cross-version check
+8f04ebcbe7b0ecf67d7887ed4185930b11c68c6de42279eed50d84a98fb02a98 submission/packages/medjm-supplement.zip ['supplement.tex']
+medjm-supplement supplement final log []
+Bookmarks checked at target coordinates paper/supplement.tex 24
+medjm-supplement supplement 20 pages 6 labels cross-version check
+668fa4070e79adaf7182c00628ca3e59fb52a9b6ed09fc763453779e77213208 submission/packages/arxiv-sources.zip ['main.tex', 'main.bbl', 'supplement.tex', 'supplement.bbl', 'references.bib']
+arxiv-sources main final log []
+Bookmarks checked at target coordinates paper/main.tex 15
+arxiv-sources main 20 pages 21 labels cross-version check
+arxiv-sources supplement final log []
+Bookmarks checked at target coordinates paper/supplement.tex 24
+arxiv-sources supplement 20 pages 6 labels cross-version check
+[OK] Three source archives. Two independent single-entry jobs and two top-level jobs in article order.
+en 40 pages 39 bookmarks 133 targets {'Goto': 105, 'URI': 10} SHA256 8dba5489ea97f3083c2d284e9a55f2f474616c49b8cdde1c556c8cfb864a7342
+[OK] No collisions. Named destinations, links, bookmarks, text and 144 dpi page rasters preserved.
+Sun Dec 20 08:13:06 UTC 2026

@@ -1,0 +1,79 @@
+Sun Dec 20 08:59:51 UTC 2026
+paper
+paper/main.log:Output written on main.pdf (20 pages, 572576 bytes).
+paper/supplement.log:Output written on supplement.pdf (20 pages, 526543 bytes).
+paper/zh
+paper/zh/main.log:Output written on main.xdv (15 pages, 369024 bytes).
+paper/zh/supplement.log:Output written on supplement.xdv (15 pages, 277784 bytes).
+submission
+submission/initial-cover-letter.log:Output written on initial-cover-letter.pdf (1 page, 90422 bytes).
+submission/title-page-and-declarations.log:Output written on title-page-and-declarations.pdf (1 page, 126593 bytes).
+Adobe-GB1-UCS2 01ba1aadce97dd9ce49e087aaf2f729e344ee5051f030be888cb5c4fd3827f6c
+paper/zh/main.pdf input SHA-256 add802d74d8f6463da1f1ae49ae16f54dfc78e1647c487b04895e9224503ad39
+paper/zh/main.pdf output SHA-256 32a9d145d978adb51c5238f7a6ab92f5644cbee89c3d700cd4623dab0e240275
+paper/zh/main.pdf 3 Fandol fonts, identical page streams, links and 180 dpi pixels on 15 pages, combined page digest 9f1de6e171ec897b8859452feedbe6d46571f953d661e01fb25adb094f9669b8
+paper/zh/supplement.pdf input SHA-256 33ae2aafe476df580e260fe13520aeba421dfbcf340153ba27ea49cd32fbb033
+paper/zh/supplement.pdf output SHA-256 527ff2b045aefca320d45c00d147249c0e24db63755df26d04969976d306f54c
+paper/zh/supplement.pdf 3 Fandol fonts, identical page streams, links and 180 dpi pixels on 15 pages, combined page digest 8cb236d03f7da71554e0a68a845a78ca7b5e36d79dcdc76bf94972f64aa30d3e
+[OK] Cross-language labels, numbering, keys, citation and reference counts, author fields, declarations, portal and arXiv abstract. ORCID check digits only.
+[OK] Six PDFs. All named jump counts and used CMEX/CMSY slots agree between editions.
+/root/autodl-tmp/knot-audit/tl/bin/x86_64-linux/pdflatex pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)
+Verified distribution and format roots /root/autodl-tmp/knot-audit/tl/texmf-dist /root/autodl-tmp/knot-audit/tl/texmf-var /root/autodl-tmp/knot-audit/tl
+f0fdb21cf68351c08000ff96c7f84ccade25ede5a6a9bc43bc4bfc38a7003b97 submission/packages/medjm-main.zip ['main.tex']
+medjm-main main final log []
+Bookmarks checked at target coordinates paper/main.tex 15
+medjm-main main 20 pages 21 labels 144 dpi rendering and text matched
+8f04ebcbe7b0ecf67d7887ed4185930b11c68c6de42279eed50d84a98fb02a98 submission/packages/medjm-supplement.zip ['supplement.tex']
+medjm-supplement supplement final log []
+Bookmarks checked at target coordinates paper/supplement.tex 24
+medjm-supplement supplement 20 pages 6 labels 144 dpi rendering and text matched
+f9627f73e4df6f729774aab850b6adcde4eee6c8fa6d0e592da1d09224fe0cbf submission/packages/arxiv-sources.zip ['main.tex', 'main.bbl', 'supplement.tex', 'supplement.bbl', 'references.bib']
+arxiv-sources main final log []
+Bookmarks checked at target coordinates paper/main.tex 15
+arxiv-sources main 20 pages 21 labels 144 dpi rendering and text matched
+arxiv-sources supplement final log []
+Bookmarks checked at target coordinates paper/supplement.tex 24
+arxiv-sources supplement 20 pages 6 labels 144 dpi rendering and text matched
+[OK] Three source archives. Two independent single-entry jobs and two top-level jobs in article order.
+en 40 pages 39 bookmarks 135 targets {'Goto': 108, 'URI': 12} SHA256 4d29eddab5a4a8950b206ee755d3f455ee6506054258e48df31a498c8ab70ef6
+zh 30 pages 39 bookmarks 125 targets {'Goto': 108, 'URI': 11} SHA256 dc3f9b66a8baea6af9fc5549dabae554861257cbac171b17f96825746d579964
+[OK] No collisions. Named destinations, links, bookmarks, text and 144 dpi page rasters preserved.
+
+real	0m5.506s
+user	0m5.284s
+sys	0m0.214s
+Bookmarks checked at target coordinates ../../paper/main.tex 15
+[OK] main 29 pages, current labels [('thm:obstruction', '1.1'), ('thm:linear-family', '1.2'), ('thm:unknot-spectrum', '1.3'), ('thm:all-knots', '1.4'), ('thm:four', '1.5'), ('sec:moves', '2'), ('lem:arc', '2.1'), ('lem:insert-delete', '2.2'), ('fig:orders', '1'), ('lem:chord', '2.3'), ('sec:torus', '3'), ('lem:return-disks', '3.1'), ('fig:returns', '2'), ('lem:closed-braid', '3.2'), ('sec:unknot', '4'), ('eq:omega', '1'), ('lem:omega-candidates', '4.1'), ('tab:blockers', '1'), ('lem:block', '4.2'), ('sec:prob', '5'), ('thm:petaluma', '5.1')]
+Bookmarks checked at target coordinates ../../paper/supplement.tex 24
+[OK] supplement 21 pages, current labels [('sec:finite', 'S1'), ('eq:insertion-peak', '1'), ('tab:nonincreasing', 'S1'), ('tab:omega-plus-edges', 'S2'), ('tab:omega-minus-edges', 'S3'), ('tab:frequency', 'S4')]
+birkjour.cls e257a57fe0b91434c54fe99304ef8c7fa8abef30b36c08f98d5df74a649b9e46 base 39faee44fa77212e5dad9484d391022c863cf753
+baseline amsart 19 -1 415.15 0 0 0 
+release amsart 20 0 540.18 0 0 0 
+A amsart 20 0 658.84 0 0 0 A3
+B amsart 21 1 299.58 0 1 0 B17 Underfull \vbox (badness 3612) has occurred while \output is active []
+C amsart 21 1 299.58 0 1 0 C14 Underfull \vbox (badness 2452) has occurred while \output is active []
+summary amsart 20 0 658.34 0 0 0 
+runs amsart 20 0 562.10 0 1 0  Underfull \vbox (badness 2393) has occurred while \output is active []
+disclosure amsart 20 0 540.18 0 0 0 
+ABC amsart 21 1 658.84 0 0 0 A3,C14,B17
+without-strides amsart 19 -1 581.63 0 0 0 
+omit-refinement amsart 20 0 540.18 0 0 0 
+full-exchange amsart 21 1 211.42 0 0 0 
+baseline birkjour 19 -1 522.71 1 1 0  Underfull \vbox (badness 1776) has occurred while \output is active [] Overfull \hbox (2.80319pt too wide) in paragraph at lines 916--931
+release birkjour 20 0 604.81 0 0 0 
+A birkjour 21 1 192.98 0 0 0 A4
+B birkjour 21 1 370.78 0 0 0 B17
+C birkjour 21 1 370.78 0 1 0 C14 Underfull \vbox (badness 3386) has occurred while \output is active []
+summary birkjour 21 1 132.43 0 1 0  Underfull \vbox (badness 2961) has occurred while \output is active []
+runs birkjour 21 1 93.80 0 0 0 
+disclosure birkjour 20 0 604.81 0 0 0 
+ABC birkjour 22 2 192.98 0 0 0 A4,C14,B18
+without-strides birkjour 19 -1 606.95 0 0 0 
+omit-refinement birkjour 20 0 535.22 0 0 0 
+full-exchange birkjour 21 1 287.82 0 0 0 
+[OK] Measured 24 isolated layouts. Deltas relative to the 20-page working budget.
+
+real	1m8.413s
+user	1m4.074s
+sys	0m3.874s
+Sun Dec 20 09:01:53 UTC 2026

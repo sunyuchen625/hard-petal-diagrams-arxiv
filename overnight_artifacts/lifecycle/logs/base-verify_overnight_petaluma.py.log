@@ -1,0 +1,9 @@
+[OK] Exact rational bounds for odd N=9..1005 (including <= 9/N). Tail constant 8 attained at m=6.
+  5 /      24  A,R,R0,loss = 2 2 2 0  short=0 long=0 N*loss/A=0.000000
+  7 /     720  A,R,R0,loss = 46 46 58 0  short=0 long=0 N*loss/A=0.000000
+  9 /   40320  A,R,R0,loss = 3106 2530 3208 576  short=576 long=0 N*loss/A=1.669028
+[OK] Exact counts for N=5,7,9 and gap-free probability and loss-bound estimates for N=85,105,201,501 checked. exp(-2)=0.1353353.
+
+real	0m17.635s
+user	0m17.623s
+sys	0m0.012s

@@ -1,0 +1,29 @@
+Sat Dec 19 20:59:08 UTC 2026
+source coverage 31 core + umbrella + 94 extensions
+native_decide locations ['lean/HardPetal/FigureEightLayers.lean:115', 'lean/HardPetal/FigureEightLayers.lean:159', 'lean/HardPetal/FigureEightLayers.lean:176']
+binder hygiene PetalSmall.enumerates baf55e420453aedd5bbee5b4d95227e3f2e01b71ae6a91f72b97105ccc4ad298 -> e6a3c6f8f0e36dd6a383b9510437665010e8cb1f9ad7e606d2f760387c905af8
+binder hygiene PetalSmall.words.eq_1 ed62b917d2090d030bb50c0557a1df6fd13508ad5b69911935231ec14df7fbed -> 88f3a83034439058a8988fb0cbf9847a79e54b599ed1cc000666e6822380eac7
+binder hygiene PetalSmall.gapFree.match_1 20f564fab503906ca577a3913fc4d69c981ae263828f58289bf628e11c1fa279 -> 9249e90f5a36ac79c290f1afb756b3e20bdf97ef60d0d8e2a40881eca0a506c2
+binder hygiene PetalSmall.gapFree dfc220b2461cc506b714e7fe9d304c355bff6384dcb4827fa27a10892b1c3e9d -> 5736f0c76e273c01778880b63f0f55f9c23ddeb6e97252be6d27fbf945a51b8a
+binder hygiene PetalSmall.words 26bfd8cff8a3871529d72a96681ce244f57f9facb014648ef40fc20cd86006df -> ea40a6587bf326c1ca99cac4a595819951cb199eef8ed92745dea3fac750e742
+HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1 4
+HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1 7
+_private.HardPetal.FigureEightLayers.0.HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1 17
+loaded 126 theorem entries incl. auxiliaries 13697 native union 21
+standard axioms {'Classical.choice': 4160, 'Quot.sound': 11854, 'propext': 13067}
+signature digests Counter({'TYPE': 1788, 'BODY': 1267, 'PRIVATE': 626, 'CTOR': 196, 'IND': 48})
+native dependency pairs before/after 34 28
+deleted pairs ['HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1\tHardPetal.FigureEight.fourth_reaches_new_rep', 'HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1\tHardPetal.FigureEight.fourth_reaches_new_rep', 'PetalSmall.counts5._native.native_decide.ax_1_1\tPetalSmall.counts5', 'PetalSmall.counts7and9._native.native_decide.ax_1_1\tPetalSmall.counts7and9', 'PetalSmall.rigidSmall._native.native_decide.ax_1_1\tPetalSmall.rigidSmall', '_private.HardPetal.FigureEightLayers.0.HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1\tHardPetal.FigureEight.fourth_reaches_new_rep']
+made public with original type _private.DescentPath.0.PetalDescent.deleteCyclic
+made public with original type _private.DescentPath.0.PetalDescent.fixed
+made public with original type _private.FourBounded.0.PetalDescent.boundedDel
+made public with original type _private.FourMoves.0.PetalDescent.inBlock
+made public with original type _private.FourMoves.0.PetalDescent.linBlocks
+unchanged base signatures including multiplicities 3110
+module relocations 9 PetalSmall.gapFree PetalSmall.gapFree.match_1 PetalSmall.noExchange PetalSmall.tally PetalSmall.words PetalSmall.counts5 PetalSmall.counts7and9 PetalSmall.enumerates PetalSmall.words.eq_1
+unchanged intermediate 110 modules 3691 b60b2daf3c172bb004db723cdf9ac4e840120b8857a0f841f7906ce0f6e60ac8
+unchanged intermediate 106 modules 3407 a447e063fcdbe52167fc909a97f547c0bc7964349d402b020d1ba10f818fc706
+unchanged intermediate 99 modules 3270 1be6037180e96ae93bc2cbb50b9895fc98a1623084ce193951b616814a05e42f
+declarations.tsv a99f170a307951ea6e90c88e8c652b0b9034de0c78080993527e7c418c9013c4
+[OK] No forbidden dependencies or undeclared project axioms
+Sat Dec 19 20:59:09 UTC 2026

@@ -1,0 +1,11 @@
+LayerProbe.lean:113:28: error: Tactic `decide` failed to reduce
+  @decide (Std.HashSet.size s₀ = 9) (instDecidableEqNat (Std.HashSet.size s₀) 9)
+to `true` or `false`.
+
+Reduction got stuck at
+  (Std.HashSet.size s₀).beq 9
+
+real	0m0.647s
+user	0m0.484s
+sys	0m0.163s
+exit=1

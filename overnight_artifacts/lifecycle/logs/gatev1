@@ -1,0 +1,103 @@
+Sun Dec 20 08:14:26 UTC 2026
+Full verification at Sun Dec 20 08:14:26 UTC 2026 in 630b70d894082e66f0dcb495e940b3c1a8f3c5f6
+Output folder /root/autodl-tmp/knot-audit/logs/gateoutv1
+/usr/bin/git
+/root/autodl-tmp/knot-audit/lean/bin/lean
+/root/autodl-tmp/knot-audit/lean/bin/lake
+/root/autodl-tmp/knot-audit/lean/bin/leanchecker
+/root/autodl-tmp/knot-audit/venv/bin/python3
+/usr/bin/g++
+/root/autodl-tmp/knot-audit/tl/bin/x86_64-linux/pdflatex
+/root/autodl-tmp/knot-audit/tl/bin/x86_64-linux/xelatex
+/root/autodl-tmp/knot-audit/tl/bin/x86_64-linux/lualatex
+/root/autodl-tmp/knot-audit/toolset/zulu/bin/java
+/root/autodl-tmp/knot-audit/tl/bin/x86_64-linux/bibtex
+/root/autodl-tmp/knot-audit/tl/bin/x86_64-linux/kpsewhich
+/root/autodl-tmp/knot-audit/tl/bin/x86_64-linux/latexmk
+/root/autodl-tmp/knot-audit/bin/pdfinfo
+/root/autodl-tmp/knot-audit/bin/pdftotext
+/root/autodl-tmp/knot-audit/bin/pdffonts
+/root/autodl-tmp/knot-audit/bin/pdftoppm
+/root/autodl-tmp/knot-audit/tl/bin/x86_64-linux/latexdiff
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:-UsePerfData -Duser.home=/root/autodl-tmp/knot-audit/home -Djava.io.tmpdir=/root/autodl-tmp/knot-audit/tmp -Xmx2g -Djava.awt.headless=true
+veraPDF 1.30.4
+Built: Mon Nov 09 13:40:00 CST 2026
+Developed and released by the veraPDF Consortium.
+Funded by the PREFORMA project.
+Released under the GNU General Public License v3
+and the Mozilla Public License v2 or later.
+
+3.10.8 (main, Nov 24 2022, 14:13:03) [GCC 11.2.0]
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+[Gate 1] All project sources, toolchain and native-decision inventory
+Input SHA-256 entries 234 digest 3465b2be37b5f1c3c4ab18db00ef48bc34baa64b824daa7ec1a746c88497f995
+Adams2015Bounds 2015 10.1142/S0218216515500121 Crossref
+Adams2015Petal 2015 10.1142/S021821651550011X Crossref
+BarbensiCeloria2020 2020 10.2140/agt.2020.20.643 Crossref
+Jablonowski2025 2025 10.3390/ijt2040016 Crossref
+FlajoletNoy2000 2000 10.1007/978-3-662-04166-6_17 Crossref
+Colton2019Reidemeister 2019 10.1016/j.topol.2019.106896 Crossref
+Vernitski2026Hard 2026 10.48550/arXiv.2610.01596 findable
+Tauraso2006Dinner 2006 10.5281/zenodo.8273285 findable
+Dynnikov2006Arc 2006 10.4064/fm190-0-3 Crossref
+EvenZohar2016Invariants 2016 10.1007/s00454-016-9798-y Crossref
+EvenZohar2018Distribution 2018 10.2140/agt.2018.18.3647 Crossref
+KimNoYoo2022 2022 10.1142/S0218216522500961 Crossref
+LeeLee2024PetalGrid 2024 10.1142/S0218216523500992 Crossref
+HassLagarias2001 2001 10.1090/S0894-0347-01-00358-7 Crossref
+HsuehKegel2026 2026 10.48550/arXiv.2612.09626 findable
+EvenZohar2018Permutations program checked separately, pp. 75-81
+[OK] 12 Crossref, 3 DataCite and 1 conference program. Name variants for Dynnikov and Lagarias.
+source coverage 31 core + umbrella + 108 extensions
+native_decide locations ['lean/HardPetal/FigureEightLayers.lean:115', 'lean/HardPetal/FigureEightLayers.lean:159', 'lean/HardPetal/FigureEightLayers.lean:176']
+[PASS] Zero sorry/admit in Lean sources.
+[Gate 2] Lake, Main and replay from a fresh kernel Sun Dec 20 08:14:30 UTC 2026
+✔ [2/66] Built HardPetal.Basic (1.5s)
+✔ [4/66] Built HardPetal.OmegaTable (485ms)
+✔ [6/66] Built HardPetal.Moves (3.7s)
+✔ [8/66] Built HardPetal.OmegaWords (22s)
+✔ [10/66] Built HardPetal.Obstruction (17s)
+✔ [11/66] Built HardPetal.GammaData (78s)
+✔ [12/66] Built HardPetal.OmegaMatching (411ms)
+✔ [15/66] Built HardPetal.Nonincreasing (403ms)
+✔ [18/66] Built HardPetal.LinearFamily (51s)
+✔ [19/66] Built HardPetal.InsertionPeak (448ms)
+✔ [20/66] Built HardPetal.GammaSuperRigid (8.2s)
+✔ [21/66] Built HardPetal.OmegaPairing (4.2s)
+✔ [22/66] Built HardPetal.OmegaBlockers (5.5s)
+✔ [23/66] Built HardPetal.OmegaCandidates (48s)
+✔ [27/66] Built HardPetal.PathComposition (238ms)
+✔ [32/66] Built HardPetal.Mirror (12s)
+✔ [33/66] Built HardPetal.UnknotSpectrum (27s)
+✔ [34/66] Built HardPetal.OmegaOrbit (1.7s)
+✔ [35/66] Built HardPetal.OmegaReductionMoves (467ms)
+✔ [39/66] Built HardPetal.FigureEight (118s)
+✔ [42/66] Built HardPetal.OmegaRigidity (344ms)
+✔ [43/66] Built HardPetal.Lemma21 (13s)
+✔ [44/66] Built HardPetal.OmegaPeel (1.3s)
+✔ [45/66] Built HardPetal.OmegaLowDeletions (435ms)
+✔ [46/66] Built HardPetal.InsertionCounts (177s)
+✔ [50/66] Built HardPetal.FigureEightLayers (1264s)
+✔ [54/66] Built HardPetal.OmegaReductionShape (12s)
+✔ [55/66] Built HardPetal.OmegaReductionPrefix (1.6s)
+✔ [58/66] Built HardPetal.FigureEightCounts (1.0s)
+✔ [60/66] Built HardPetal.OmegaSpectrum (809ms)
+✖ [62/66] Building HardPetal.Main (350ms)
+trace: .> LEAN_PATH=/root/autodl-tmp/knot-audit/release/lean/.lake/build/lib/lean /root/autodl-tmp/knot-audit/lean/bin/lean /root/autodl-tmp/knot-audit/release/lean/HardPetal/Main.lean -o /root/autodl-tmp/knot-audit/release/lean/.lake/build/lib/lean/HardPetal/Main.olean -i /root/autodl-tmp/knot-audit/release/lean/.lake/build/lib/lean/HardPetal/Main.ilean -c /root/autodl-tmp/knot-audit/release/lean/.lake/build/ir/HardPetal/Main.c --setup /root/autodl-tmp/knot-audit/release/lean/.lake/build/ir/HardPetal/Main.setup.json --json
+info: stderr:
+libc++abi: terminating due to uncaught exception of type lean::exception: failed to create thread: Resource temporarily unavailable
+error: Lean exited with code 134
+Some required targets logged failures:
+- HardPetal.Main
+error: build failed
+
+real	31m20.098s
+user	30m43.716s
+sys	0m35.534s
+[FAIL] Gate line 64 at Sun Dec 20 08:45:50 UTC 2026, see /root/autodl-tmp/knot-audit/logs/gateoutv1
+
+real	31m24.309s
+user	30m47.303s
+sys	0m36.132s

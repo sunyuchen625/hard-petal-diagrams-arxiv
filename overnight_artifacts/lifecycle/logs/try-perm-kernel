@@ -1,0 +1,16 @@
+PermTest6
+'test' depends on axioms: [propext]
+
+real	0m14.655s
+user	0m12.932s
+sys	0m1.718s
+rc=0
+PermTest8
+libc++abi: terminating due to uncaught exception of type std::bad_alloc: std::bad_alloc
+timeout: the monitored command dumped core
+bash: line 3: 10916 Aborted                 timeout 160 lean -j1 PermTest$n.lean
+
+real	0m17.923s
+user	0m15.201s
+sys	0m2.600s
+rc=134

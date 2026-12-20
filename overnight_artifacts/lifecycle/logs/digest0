@@ -1,0 +1,15 @@
+Sat Dec 19 19:02:59 UTC 2026
+source coverage 31 core + umbrella + 60 extensions
+native_decide locations ['lean/HardPetal/FigureEightLayers.lean:115', 'lean/HardPetal/FigureEightLayers.lean:159', 'lean/HardPetal/FigureEightLayers.lean:176', 'lean/HardPetalProofs/Proofs.lean:364', 'lean/HardPetalProofs/Proofs.lean:365', 'lean/HardPetalProofs/RigidCounts.lean:63']
+HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1 5
+HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1 8
+PetalSmall.counts5._native.native_decide.ax_1_1 1
+PetalSmall.counts7and9._native.native_decide.ax_1_1 1
+PetalSmall.rigidSmall._native.native_decide.ax_1_1 1
+_private.HardPetal.FigureEightLayers.0.HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1 18
+loaded 92 theorem entries incl. auxiliaries 11865 native union 25
+standard axioms {'Classical.choice': 3727, 'Quot.sound': 10378, 'propext': 11338}
+noninternal Counter({'TYPE': 1339, 'BODY': 895})
+declarations.tsv 2ed647e71b1ea993254a59eb132668b8fdc26deedbeefa2961fdb63956eedf1b
+[OK] No forbidden dependencies or undeclared project axioms
+Sat Dec 19 19:04:53 UTC 2026

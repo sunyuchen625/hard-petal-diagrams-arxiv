@@ -1,0 +1,16 @@
+[OK] Fast X-move finder matches exact definition on 400 random words.
+[OK] Theorem 1.1: gamma has |S0|=18, |T+(S0)|=2916, |S1_tilde|=3168, 0 X-moves, T- -> S0 (exact shift formula checked on 1980 cases), and 10-move transcript -> e_M(gamma)=4.
+[OK] Doubling and related words: L_N has dihedral orbit size 1 and is M-rigid for all odd N in 5..31.
+[OK] Doubling and related words: Displaced-return projection (odd N=5..69): column order, closure, crossing heights, and signed Gauss code.
+[OK] Doubling and related words: Mod-4 super-rigidity dichotomy (k=1..6), L_{4k+3} peeling (k=1..15), and bounded paths to lengths 5, 7, 9 at N=7, 11, 15.
+[OK] Doubling and related words: L_9 11-petal BFS (177 canonical states, min length 9) and bounded paths to lengths 7, 9 at N=9, 13.
+[OK] Fox-coloring determinants (det(L_{4k+1})=det(L_{4k+3})=2k+1, 5-petal dets={1,3} vs det(L_9)=5) & Jones polynomials verified.
+[OK] Omega_N rigidity and prescribed one-insertion reductions to (0): odd N=9..61 and (63, 65, 67, 69, 73, 81, 101, 127, 151, 201).
+[OK] Omega_N exact exchange-edge census and forced pairs: odd N=9..61 and (63, 65, 67, 69, 73, 81, 101, 127, 151, 201).
+[OK] Enumeration and probability bounds: N=7 exact (46/720, 0/720, 66/720, 8/720), a=0 example, Omega_{4k-1} band gaps, even cutoff and size checks (odd N=9..31), inclusion-exclusion and pairing bounds verified.
+
+ALL CHECKS PASSED
+
+real	0m24.723s
+user	0m24.706s
+sys	0m0.016s

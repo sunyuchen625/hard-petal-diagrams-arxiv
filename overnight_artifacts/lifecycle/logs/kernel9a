@@ -1,0 +1,8 @@
+'PetalSmall.counts5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.counts7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.counts9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.counts7and9' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	25m37.838s
+user	23m46.460s
+sys	1m50.697s

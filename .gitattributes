@@ -1,0 +1,2 @@
+# Raw engine transcripts retain their original bytes.
+overnight_artifacts/lifecycle/logs/** -whitespace

@@ -1,0 +1,12 @@
+LayerProbe.lean:113:64: error: Tactic `decide` failed to reduce
+  @decide ((certificate && census) = true) (instDecidableEqBool (certificate && census) true)
+to `true` or `false`.
+
+Reduction got stuck at
+  Std.DHashMap.Internal.AssocList.contains (fromZero f)
+    s₀.inner.inner.1.buckets[(Std.DHashMap.Internal.mkIdx s₀.inner.inner.1.buckets.size ⋯ (hash (fromZero f))).val]
+
+real	0m0.643s
+user	0m0.517s
+sys	0m0.125s
+exit=1

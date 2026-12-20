@@ -1,0 +1,177 @@
+Sun Dec 20 09:32:20 UTC 2026
+Linux 5.15.0-94-generic x86_64
+nproc (pinned) 1
+online total 192
+quota and memory
+1500000 100000
+85899345920
+16628019200
+               total        used        free      shared  buff/cache   available
+Mem:           1.0Ti        80Gi       384Gi       4.5Gi       542Gi       916Gi
+Swap:             0B          0B          0B
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/md0       53687091200 27960676352 25726414848  53% /root/autodl-tmp
+8448993596	/root/autodl-tmp/knot-audit
+export CUDA_VISIBLE_DEVICES="" TMPDIR=/root/autodl-tmp/knot-audit/tmp
+export HOME="$KROOT/home" XDG_CACHE_HOME="$KROOT/home/.cache" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LEAN_NUM_THREADS=6 MKL_NUM_THREADS=1 TBB_NUM_THREADS=1
+export PATH="$KROOT/bin:$KROOT/lean/bin:$KROOT/tl/bin/x86_64-linux:$KROOT/deb/usr/bin:$KROOT/venv/bin:/root/miniconda3/bin:/usr/bin:/bin" MATHLIB4_DIR="$KROOT/mathlib4"
+export LD_LIBRARY_PATH="$KROOT/deb/usr/lib/x86_64-linux-gnu:$KROOT/deb/lib/x86_64-linux-gnu"
+export XDG_DATA_DIRS="$KROOT/deb/usr/share:/usr/share"
+export TEXMFVAR="$KROOT/home/texmf-var" TEXMFCONFIG="$KROOT/home/texmf-config" TEXMFHOME="$KROOT/home/texmf" 
+export PYTHONDONTWRITEBYTECODE=1
+taskset -pc 0-8 $$ >/dev/null
+umask 022
+export PERL5LIB="$KROOT/deb/usr/share/perl5"
+ulimit -c 0
+ulimit -s 65536
+#!/usr/bin/env bash
+export CUDA_VISIBLE_DEVICES=""
+set -euo pipefail
+source "$KROOT/env"
+taskset -pc 1 $$ >/dev/null
+export LEAN_NUM_THREADS=1
+ulimit -v 44040192
+cd "$KROOT"
+trap 'echo $? > "$KROOT/logs/gatev2.exit"' EXIT
+date -u
+export JAVA_HOME="$KROOT/toolset/zulu" PATH="$KROOT/toolset/zulu/bin:$PATH"
+export JAVA_TOOL_OPTIONS="-XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:-UsePerfData -Duser.home=$KROOT/home -Djava.io.tmpdir=$KROOT/tmp -Xmx2g -Djava.awt.headless=true"
+export VERAPDF="$KROOT/toolset/verapdf/verapdf"
+cd release; export GATE_LOG_DIR=$KROOT/logs/gateoutv2 BIRKJOUR_CLS=$KROOT/birk/birkjour.cls BASE_TAG=baseline-pre-medjm-20261220-0104; time bash scripts/verify_overnight_gate.sh
+date -u
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+b9c42c52bd84b330d7318e18c4cd18479e32b745 Pin citation locators across editions and reject six independent reference mutations
+64762ef1504257b35ff8b7e77aae6a3616e8e2e5dae1a378c2906a65cd4658c8  dist/birkjour.zip
+e257a57fe0b91434c54fe99304ef8c7fa8abef30b36c08f98d5df74a649b9e46  birk/birkjour.cls
+g++ (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0
+3.10.8 (main, Nov 24 2022, 14:13:03) [GCC 11.2.0]
+PyMuPDF 1.28.2
+pdfminer.six 20260107
+pypdf 7.4.1
+Pillow 12.3.0
+numpy 2.2.6
+sympy 1.14.0
+matplotlib 3.10.9
+fonttools 4.65.0
+pdfinfo version 26.12.0
+Copyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org
+Copyright 1996-2011, 2022 Glyph & Cog, LLC
+pdffonts version 26.12.0
+Copyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org
+Copyright 1996-2011, 2022 Glyph & Cog, LLC
+pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)
+kpathsea version 6.4.2
+Copyright 2026 Han The Thanh (pdfTeX) et al.
+There is NO warranty.  Redistribution of this software is
+covered by the terms of both the pdfTeX copyright and
+the Lesser GNU General Public License.
+For more information about these matters, see the file
+named COPYING and the pdfTeX source.
+Primary author of pdfTeX: Han The Thanh (pdfTeX) et al.
+Compiled with libpng 1.6.55; using libpng 1.6.55
+Compiled with zlib 1.3.2; using zlib 1.3.2
+Compiled with xpdf version 4.06
+XeTeX 3.141592653-2.6-0.999998 (TeX Live 2026)
+kpathsea version 6.4.2
+Copyright 2026 SIL International, Jonathan Kew and Khaled Hosny.
+There is NO warranty.  Redistribution of this software is
+covered by the terms of both the XeTeX copyright and
+the Lesser GNU General Public License.
+For more information about these matters, see the file
+named COPYING and the XeTeX source.
+Primary author of XeTeX: Jonathan Kew.
+Compiled with ICU version 78.2; using 78.2
+Compiled with zlib version 1.3.2; using 1.3.2
+Compiled with FreeType2 version 2.14.1; using 2.14.1
+Compiled with Graphite2 version 1.3.14; using 1.3.14
+Compiled with HarfBuzz version 12.3.2; using 12.3.2
+Compiled with libpng version 1.6.55; using 1.6.55
+Compiled with pplib version v2.2
+Compiled with fontconfig version 2.13.1; using 2.13.1
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)
+Development id: 7724
+
+Execute  'luahbtex --credits'  for credits and version details.
+
+There is NO warranty. Redistribution of this software is covered by
+the terms of the GNU General Public License, version 2 or (at your option)
+any later version. For more information about these matters, see the file
+named COPYING and the LuaTeX source.
+
+LuaTeX is Copyright 2025 Taco Hoekwater and the LuaTeX Team.
+
+Latexmk, John Collins, 25 November 2026. Version 4.90
+This is LATEXDIFF 1.4.0 (Algorithm::Diff 1.15 so, Perl v5.34.0)
+  (c) 2004-2024 F J Tilmann
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:-UsePerfData -Duser.home=/root/autodl-tmp/knot-audit/home -Djava.io.tmpdir=/root/autodl-tmp/knot-audit/tmp -Xmx2g -Djava.awt.headless=true
+openjdk version "17.0.21.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Zulu17.70+201-CA (build 17.0.21.1+2-LTS)
+OpenJDK 64-Bit Server VM Zulu17.70+201-CA (build 17.0.21.1+2-LTS, mixed mode, sharing)
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:-UsePerfData -Duser.home=/root/autodl-tmp/knot-audit/home -Djava.io.tmpdir=/root/autodl-tmp/knot-audit/tmp -Xmx2g -Djava.awt.headless=true
+veraPDF 1.30.4
+Built: Mon Nov 09 13:40:00 CST 2026
+Developed and released by the veraPDF Consortium.
+Funded by the PREFORMA project.
+Released under the GNU General Public License v3
+and the Mozilla Public License v2 or later.
+
+        raise SystemExit('Assertions required')
+    args.error('--write requires a saved --raw directory')
+    raise SystemExit("Assertions required")
+    raise SystemExit('Assertions required')
+from PIL import Image, ImageChops
+from PIL import Image, ImageOps
+from Section~S4. Beyond that size the left curve uses exact
+from collections import Counter
+from collections import Counter, defaultdict
+from collections import Counter,defaultdict
+from fractions import Fraction
+from fractions import Fraction as F
+from hashlib import sha256
+from importlib.metadata import version
+from io import BytesIO
+from itertools import groupby
+from itertools import permutations
+from itertools import permutations, groupby
+from itertools import product
+from math import comb, factorial
+from math import exp, factorial, log, log10
+from math import gcd
+from pathlib import Path
+from pdfminer.high_level import extract_text
+from pdfminer.pdfdevice import PDFDevice
+from pdfminer.pdfinterp import PDFResourceManager, PDFPageInterpreter
+from pdfminer.pdfpage import PDFPage
+from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
+from random import Random
+from runpy import run_path
+from shutil import copyfile
+from shutil import copyfile, which
+from shutil import copytree
+from subprocess import check_output
+from subprocess import check_output, run, STDOUT
+from subprocess import run, STDOUT
+from subprocess import run, check_output
+from subprocess import run,check_output,STDOUT
+from tempfile import TemporaryDirectory
+from urllib.parse import unquote, urlsplit
+from zipfile import ZipInfo, ZipFile, ZIP_DEFLATED
+import argparse
+import hashlib
+import html
+import json
+import lzma
+import os
+import os,re,sys,unicodedata
+import pymupdf as pdf
+import re
+import shutil
+import subprocess
+import subprocess as sp
+import sys
+import tempfile
+import unicodedata
+import xml.etree.ElementTree as xml

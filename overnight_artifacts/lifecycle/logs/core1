@@ -1,0 +1,343 @@
+✔ [2/66] Built HardPetal.OmegaTable (775ms)
+✔ [4/66] Built HardPetal.Basic (1.5s)
+✔ [6/66] Built HardPetal.Moves (3.7s)
+✔ [8/66] Built HardPetal.Nonincreasing (613ms)
+✔ [10/66] Built HardPetal.OmegaMatching (692ms)
+✔ [12/66] Built HardPetal.PathComposition (427ms)
+✔ [14/66] Built HardPetal.OmegaPairing (6.9s)
+✔ [16/66] Built HardPetal.Obstruction (20s)
+✔ [18/66] Built HardPetal.InsertionPeak (687ms)
+✔ [20/66] Built HardPetal.OmegaWords (32s)
+✔ [22/66] Built HardPetal.LinearFamily (37s)
+✔ [24/66] Built HardPetal.OmegaBlockers (5.4s)
+✔ [26/66] Built HardPetal.GammaData (66s)
+✔ [28/66] Built HardPetal.GammaSuperRigid (7.4s)
+✔ [30/66] Built HardPetal.Mirror (11s)
+✔ [31/66] Built HardPetal.OmegaOrbit (2.2s)
+✔ [32/66] Built HardPetal.OmegaReductionMoves (517ms)
+✔ [36/66] Built HardPetal.OmegaCandidates (57s)
+✔ [37/66] Built HardPetal.OmegaPeel (1.6s)
+✔ [38/66] Built HardPetal.OmegaLowDeletions (451ms)
+✔ [42/66] Built HardPetal.OmegaRigidity (350ms)
+✔ [43/66] Built HardPetal.Lemma21 (13s)
+✔ [44/66] Built HardPetal.OmegaReductionPrefix (1.3s)
+✔ [48/66] Built HardPetal.UnknotSpectrum (20s)
+✔ [50/66] Built HardPetal.OmegaReductionShape (9.2s)
+✔ [52/66] Built HardPetal.OmegaSpectrum (938ms)
+✔ [54/66] Built HardPetal.FigureEight (115s)
+✔ [56/66] Built HardPetal.InsertionCounts (161s)
+✔ [58/66] Built HardPetal.FigureEightLayers (1168s)
+✔ [60/66] Built HardPetal.FigureEightCounts (953ms)
+ℹ [62/66] Built HardPetal.Main (391ms)
+info: HardPetal/Main.lean:13:0: 'HardPetal.closed_set_unreachable' depends on axioms: [propext]
+info: HardPetal/Main.lean:14:0: 'HardPetal.rigid_orbit_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:15:0: 'HardPetal.super_rigid_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:16:0: 'HardPetal.super_rigid_locks_auto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:17:0: 'HardPetal.rigid_orbit_locks_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:18:0: 'HardPetal.StepM.preserves_isPetalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:19:0: 'HardPetal.linearWord_isPetalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:20:0: 'HardPetal.linearWord_hard_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:21:0: 'HardPetal.trefoil_L7_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:22:0: 'HardPetal.L11_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:23:0: 'HardPetal.L15_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:24:0: 'HardPetal.L9_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:25:0: 'HardPetal.L9_super_rigid_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:26:0: 'HardPetal.L9_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:27:0: 'HardPetal.L13_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:28:0: 'HardPetal.L13_super_rigid_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:29:0: 'HardPetal.L13_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:30:0: 'HardPetal.omega9_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:31:0: 'HardPetal.omega9_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:32:0: 'HardPetal.omega11_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:33:0: 'HardPetal.omega11_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:34:0: 'HardPetal.adams11_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:35:0: 'HardPetal.omega13_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:36:0: 'HardPetal.omega15_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:37:0: 'HardPetal.omega15_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:38:0: 'HardPetal.Omega.plusWord_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:39:0: 'HardPetal.Omega.minusWord_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:40:0: 'HardPetal.Omega.plus_table_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:41:0: 'HardPetal.Omega.minus_table_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:42:0: 'HardPetal.Omega.plus_blocker' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:43:0: 'HardPetal.Omega.minus_blocker' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:44:0: 'HardPetal.Omega.plus_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:45:0: 'HardPetal.Omega.minus_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:46:0: 'HardPetal.Omega.Rigid.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:47:0: 'HardPetal.Omega.plus_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:48:0: 'HardPetal.Omega.minus_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:49:0: 'HardPetal.Omega.peak_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:50:0: 'HardPetal.Omega.excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:51:0: 'HardPetal.Omega.plus_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:52:0: 'HardPetal.Omega.minus_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:53:0: 'HardPetal.Omega.requires_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:54:0: 'HardPetal.Omega.min_insertions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:55:0: 'HardPetal.gamma_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:56:0: 'HardPetal.gamma13_nonincreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:57:0: 'HardPetal.gamma13_zero_insertions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:58:0: 'HardPetal.gamma_insertion_excess_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:59:0: 'HardPetal.gamma_min_insertions_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:60:0: 'HardPetal.gamma_insertion_peaks_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:62:0: 'HardPetal.FigureEight.bounded_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:63:0: 'HardPetal.FigureEight.tableS1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:64:0: 'HardPetal.FigureEight.tableS1_sizes' does not depend on any axioms
+info: HardPetal/Main.lean:65:0: 'HardPetal.FigureEight.row_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:66:0: 'HardPetal.FigureEight.nonincreasing_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:67:0: 'HardPetal.FigureEight.no_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:68:0: 'HardPetal.ReachableBounded.exists_insertion_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:69:0: 'HardPetal.FigureEight.seven_requires_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:70:0: 'HardPetal.FigureEight.one_insertion_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:71:0: 'HardPetal.FigureEight.f_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:72:0: 'HardPetal.FigureEight.f_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:73:0: 'HardPetal.FigureEight.f_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:74:0: 'HardPetal.Insertions.leastPeak' depends on axioms: [propext, Quot.sound]
+info: HardPetal/Main.lean:75:0: 'HardPetal.Insertions.excess' depends on axioms: [propext, Quot.sound]
+info: HardPetal/Main.lean:76:0: 'HardPetal.FigureEight.insertion_excess_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:77:0: 'HardPetal.FigureEight.layer_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:78:0: 'HardPetal.FigureEight.representative_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:79:0: 'HardPetal.FigureEight.Layers.census_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:80:0: 'HardPetal.FigureEight.census_other_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:81:0: 'HardPetal.FigureEight.Layers.third_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1]
+info: HardPetal/Main.lean:82:0: 'HardPetal.FigureEight.Layers.endpoint_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:83:0: 'HardPetal.FigureEight.third_other_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1]
+info: HardPetal/Main.lean:84:0: 'HardPetal.FigureEight.third_layer_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:85:0: 'HardPetal.FigureEight.third_seven_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:86:0: 'HardPetal.FigureEight.third_seven_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:87:0: 'HardPetal.FigureEight.Layers.fourth_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1]
+info: HardPetal/Main.lean:88:0: 'HardPetal.FigureEight.Layers.fourth_orbit_sizes' does not depend on any axioms
+info: HardPetal/Main.lean:89:0: 'HardPetal.FigureEight.fourth_other_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1]
+info: HardPetal/Main.lean:90:0: 'HardPetal.FigureEight.fourth_layer_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:91:0: 'HardPetal.FigureEight.fourth_seven_orbits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:92:0: 'HardPetal.FigureEight.fourth_reaches_new_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:93:0: 'HardPetal.FigureEight.target_to_new_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:94:0: 'HardPetal.FigureEight.f_requires_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:95:0: 'HardPetal.FigureEight.min_insertions_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+info: HardPetal/Main.lean:96:0: 'HardPetal.FigureEight.v_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:97:0: 'HardPetal.FigureEight.v_excess_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:98:0: 'HardPetal.FigureEight.L5_cyclic_cut_deletion' does not depend on any axioms
+info: HardPetal/Main.lean:99:0: 'HardPetal.InsertionCounts.f_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:100:0: 'HardPetal.InsertionCounts.gamma_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:101:0: 'HardPetal.compWord_reachableBounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:102:0: 'HardPetal.compWord_hasLeastPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:103:0: 'HardPetal.compWord_hasExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:104:0: 'HardPetal.mirror_linearWord_hard_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:105:0: 'HardPetal.Omega.orbit_admits_deletion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:106:0: 'HardPetal.Omega.onFullEvenArc_of_onEvenArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:107:0: 'HardPetal.Omega.paired_of_fullEvenArc' depends on axioms: [propext, Quot.sound]
+info: HardPetal/Main.lean:108:0: 'HardPetal.Omega.basepoint_not_on_fullEvenArc' depends on axioms: [propext, Quot.sound]
+info: HardPetal/Main.lean:109:0: 'HardPetal.Omega.lemma21_evenArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:110:0: 'HardPetal.FigureEight.tableS1_exact_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HardPetal/Main.lean:111:0: 'HardPetal.FigureEight.tableS1_reps_lex_min' depends on axioms: [propext, Quot.sound]
+info: HardPetal/Main.lean:112:0: 'HardPetal.FigureEight.sevenEndpoints_named_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [64/66] Built HardPetal (330ms)
+Build completed successfully (66 jobs).
+
+real	21m53.368s
+user	30m39.031s
+sys	0m35.247s
+'HardPetal.closed_set_unreachable' depends on axioms: [propext]
+'HardPetal.rigid_orbit_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.super_rigid_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.super_rigid_locks_auto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.rigid_orbit_locks_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.StepM.preserves_isPetalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.linearWord_isPetalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.linearWord_hard_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.trefoil_L7_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L11_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L15_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L9_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L9_super_rigid_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L9_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L13_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L13_super_rigid_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.L13_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.omega9_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.omega9_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.omega11_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.omega11_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.adams11_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.omega13_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.omega15_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.omega15_excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.plusWord_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.minusWord_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.plus_table_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.minus_table_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.plus_blocker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.minus_blocker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.plus_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.minus_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.Rigid.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.plus_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.minus_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.peak_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.excess_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.plus_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.minus_one_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.requires_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.min_insertions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.gamma_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.gamma13_nonincreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.gamma13_zero_insertions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.gamma_insertion_excess_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.gamma_min_insertions_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.gamma_insertion_peaks_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.bounded_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.tableS1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.tableS1_sizes' does not depend on any axioms
+'HardPetal.FigureEight.row_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.nonincreasing_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.no_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.ReachableBounded.exists_insertion_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.seven_requires_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.one_insertion_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.f_locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.f_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.f_excess_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Insertions.leastPeak' depends on axioms: [propext, Quot.sound]
+'HardPetal.Insertions.excess' depends on axioms: [propext, Quot.sound]
+'HardPetal.FigureEight.insertion_excess_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.layer_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.representative_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.Layers.census_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.census_other_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.Layers.third_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1]
+'HardPetal.FigureEight.Layers.endpoint_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.third_other_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1]
+'HardPetal.FigureEight.third_layer_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.third_seven_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.third_seven_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.Layers.fourth_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1]
+'HardPetal.FigureEight.Layers.fourth_orbit_sizes' does not depend on any axioms
+'HardPetal.FigureEight.fourth_other_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1]
+'HardPetal.FigureEight.fourth_layer_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.fourth_seven_orbits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.fourth_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.third_checked._native.native_decide.ax_1_1,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.fourth_reaches_new_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.target_to_new_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.f_requires_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.min_insertions_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HardPetal.FigureEight.Layers.verified._native.native_decide.ax_1_1✝]
+'HardPetal.FigureEight.v_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.v_excess_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.L5_cyclic_cut_deletion' does not depend on any axioms
+'HardPetal.InsertionCounts.f_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.InsertionCounts.gamma_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.compWord_reachableBounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.compWord_hasLeastPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.compWord_hasExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.mirror_linearWord_hard_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.orbit_admits_deletion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.onFullEvenArc_of_onEvenArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Omega.paired_of_fullEvenArc' depends on axioms: [propext, Quot.sound]
+'HardPetal.Omega.basepoint_not_on_fullEvenArc' depends on axioms: [propext, Quot.sound]
+'HardPetal.Omega.lemma21_evenArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.tableS1_exact_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.FigureEight.tableS1_reps_lex_min' depends on axioms: [propext, Quot.sound]
+'HardPetal.FigureEight.sevenEndpoints_named_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m0.901s
+user	0m0.542s
+sys	0m0.389s

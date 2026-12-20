@@ -1,0 +1,34 @@
+Sun Dec 20 09:00:36 UTC 2026
+en-fig1 main 5 Rect(75.0, 231.04953002929688, 537.0, 454.0027770996094) 1926 930
+en-fig2 main 9 Rect(75.0, 111.09036254882812, 537.0, 465.1462097167969) 1926 1477
+en-tab1 main 13 Rect(75.0, 191.31236267089844, 537.0, 388.0320129394531) 1926 820
+en-tabS1 supplement 3 Rect(75.0, 409.7493591308594, 537.0, 586.9190063476562) 1926 739
+en-tabS2 supplement 6 Rect(75.0, 332.2687683105469, 537.0, 654.02001953125) 1926 1342
+en-tabS3 supplement 7 Rect(75.0, 109.61372375488281, 537.0, 368.47100830078125) 1926 1080
+en-tabS4 supplement 19 Rect(75.0, 548.5503540039062, 537.0, 678.0280151367188) 1926 541
+zh-fig1 main 4 Rect(75.0, 113.45326232910156, 537.0, 308.4833068847656) 1926 814
+zh-fig2 main 7 Rect(75.0, 111.72528076171875, 537.0, 425.1418151855469) 1926 1307
+zh-tab1 main 10 Rect(75.0, 261.9922790527344, 537.0, 444.1730041503906) 1926 760
+zh-tabS1 supplement 3 Rect(75.0, 110.77326965332031, 537.0, 261.9440002441406) 1926 631
+zh-tabS2 supplement 5 Rect(75.0, 148.34825134277344, 537.0, 442.48699951171875) 1926 1226
+zh-tabS3 supplement 6 Rect(75.0, 110.73027038574219, 537.0, 357.0480041503906) 1926 1027
+zh-tabS4 supplement 15 Rect(75.0, 110.77326965332031, 537.0, 225.70399475097656) 1926 480
+TIFF 1 (2345, 1106) (600.0, 600.0) L 1
+TIFF 2 (2567, 1958) (600.0, 600.0) L 1
+/root/autodl-tmp/knot-audit/logs/arrays41/en-main-1.png paper/main.tex 629 9 verified glyph origins 67 Rect(159.7525634765625, 539.920166015625, 452.2474365234375, 582.144775390625)
+/root/autodl-tmp/knot-audit/logs/arrays41/en-supplement-1.png paper/supplement.tex 246 4 verified glyph origins 104 Rect(189.46612548828125, 322.9588317871094, 422.53387451171875, 405.1591796875)
+/root/autodl-tmp/knot-audit/logs/arrays41/en-supplement-2.png paper/supplement.tex 453 7 verified glyph origins 50 Rect(144.372802734375, 480.77117919921875, 467.627197265625, 510.0303039550781)
+/root/autodl-tmp/knot-audit/logs/arrays41/en-supplement-3.png paper/supplement.tex 527 8 verified glyph origins 137 Rect(207.9593505859375, 564.59619140625, 404.0406494140625, 645.6602783203125)
+/root/autodl-tmp/knot-audit/logs/arrays41/en-supplement-4.png paper/supplement.tex 573 9 verified glyph origins 214 Rect(130.52699279785156, 434.0326843261719, 481.47300720214844, 515.0967407226562)
+/root/autodl-tmp/knot-audit/logs/arrays41/en-supplement-5.png paper/supplement.tex 660 11 verified glyph origins 99 Rect(116.90411376953125, 154.2607879638672, 495.09588623046875, 184.25616455078125)
+/root/autodl-tmp/knot-audit/logs/arrays41/en-supplement-6.png paper/supplement.tex 749 12 verified glyph origins 145 Rect(144.91879272460938, 465.0701904296875, 467.0812072753906, 533.184326171875)
+/root/autodl-tmp/knot-audit/logs/arrays41/en-supplement-7.png paper/supplement.tex 778 13 verified glyph origins 58 Rect(177.72119140625, 145.23622131347656, 434.27880859375, 201.3922119140625)
+/root/autodl-tmp/knot-audit/logs/arrays41/zh-main-1.png paper/zh/main.tex 374 7 verified glyph origins 63 Rect(160.4530029296875, 462.2431945800781, 451.5469970703125, 504.4543151855469)
+/root/autodl-tmp/knot-audit/logs/arrays41/zh-supplement-1.png paper/zh/supplement.tex 147 3 verified glyph origins 104 Rect(189.5089874267578, 399.36370849609375, 422.4910125732422, 481.62420654296875)
+/root/autodl-tmp/knot-audit/logs/arrays41/zh-supplement-2.png paper/zh/supplement.tex 291 5 verified glyph origins 50 Rect(144.39700317382812, 525.3291625976562, 467.6029968261719, 554.5882568359375)
+/root/autodl-tmp/knot-audit/logs/arrays41/zh-supplement-3.png paper/zh/supplement.tex 313 7 verified glyph origins 137 Rect(207.9719696044922, 124.46519470214844, 404.0280303955078, 205.53030395507812)
+/root/autodl-tmp/knot-audit/logs/arrays41/zh-supplement-4.png paper/zh/supplement.tex 343 7 verified glyph origins 161 Rect(144.38693237304688, 456.17669677734375, 467.6130676269531, 537.4422607421875)
+/root/autodl-tmp/knot-audit/logs/arrays41/zh-supplement-5.png paper/zh/supplement.tex 382 8 verified glyph origins 99 Rect(116.87997436523438, 497.48974609375, 495.1200256347656, 527.5462036132812)
+/root/autodl-tmp/knot-audit/logs/arrays41/zh-supplement-6.png paper/zh/supplement.tex 415 9 verified glyph origins 143 Rect(144.94497680664062, 479.46771240234375, 467.0550231933594, 547.7822875976562)
+/root/autodl-tmp/knot-audit/logs/arrays41/zh-supplement-7.png paper/zh/supplement.tex 430 10 verified glyph origins 58 Rect(177.74200439453125, 130.09620666503906, 434.25799560546875, 186.25320434570312)
+Sun Dec 20 09:00:45 UTC 2026
