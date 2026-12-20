@@ -179,6 +179,16 @@ def estimate():
                 assert b+F(8,5*(r-1))<F(1,3)
         tail=sum((F(comb(m,t),comb(2*m,2*t))*((n-3)//2 if 2*t==m else n-3)
                   for t in range(2,m//2+1)),F(0))
+        if m>=4:
+            f2=F(comb(m,2),comb(r,4))
+            f3=F(comb(m,3),comb(r,6))
+            plain=sum((F(comb(m,t),comb(r,2*t)) for t in range(2,m//2+1)),F(0))
+            upper=f2+F(m-4,2)*f3
+            assert plain<=upper<=F(8,(r-1)*(r+2))
+            assert (upper==F(8,(r-1)*(r+2)))==(m in (6,7))
+            assert tail<=(r+2)*plain
+        else:
+            assert tail==0
         assert tail<=F(8,r-1)
         T=F(9,64)*W*tail
         assert H*b+T<F(1,3)

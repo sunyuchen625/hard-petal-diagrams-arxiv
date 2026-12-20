@@ -16,7 +16,7 @@ The [runner](review.py) executes the following checks.
 
 - [Algebra](algebra.py) manipulates formal series and rational identities, including the two recurrences, the recurrence for the normalized difference, the residual at order six, the two matching probabilities and the fourth-order estimate on three stretches.
 - [Integer and rational checks](exact.py) compare the circle counts with direct permutations through nine letters, inclusion–exclusion at selected larger sizes and a second recurrence through 1001. They enumerate conditional assignments and matchings for the counterexamples and use the [marked series](../marked_series.py) for another route to the short-exchange estimate.
-- The runner reconstructs the five rows by selecting subsets of edges. It compares them in order with the [source](finite-note.tex) and Poppler extraction and requires four damaged copies to fail. These comparisons concern the table. The rest of the argument needs mathematical review.
+- The runner reconstructs the five rows by selecting subsets of edges. It compares them in order with the [source](finite-note.tex) and Poppler extraction and requires six damaged copies to fail. These comparisons concern the table. The rest of the argument needs mathematical review.
 
 To rebuild in an empty directory with TeX Live, keeping the checked-in PDF unchanged, use
 
@@ -35,4 +35,4 @@ cp "$d/finite-note.tex" "$out/"
 pdftotext -layout "$d/finite-note.pdf" - | cmp - "$out/finite-note.txt"
 ~~~
 
-See the [mathematical checks](../../logs/dreview4), [layout run](../../logs/dprint5) and the linked sources on page 5. The PDF says “Author review copy”. No part of this note certifies authorship, journal approval or machine verification of its inequalities.
+See the [mathematical checks](../../logs/dreview5), [layout run](../../logs/dprint5) and the linked sources on page 5. The PDF says “Author review copy”. No part of this note certifies authorship, journal approval or machine verification of its inequalities.

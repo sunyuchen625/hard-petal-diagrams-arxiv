@@ -51,8 +51,12 @@ def check(tex, page, expected):
     literal = [[c.strip().strip('$') for c in row.split('&')]
                for row in table[:-2].split(r'\\')]
     assert literal == expected, literal
-    lines = [s.strip().replace('—','---').split() for s in page.splitlines()
-             if re.match(r'^\s*(?:9|11|13|15|17)\s+\S+\s+\d+/\d+\s+',s)]
+    assert page.count('lower bound on d') == 1
+    body = page.split('lower bound on d')[1].split('\n',1)[1].split('Thus N')[0]
+    lines = [s.strip().replace('—','---').split() for s in body.splitlines() if s.strip()]
+    # Check the whole page for an unexpected table row outside the block.
+    assert [s.strip().replace('—','---').split() for s in page.splitlines()
+            if re.match(r'^\s*\d+\s+\S+\s+\d+/\d+\s+',s)] == lines
     assert lines == expected, lines
 
 
@@ -80,7 +84,9 @@ def review():
         ('margin in source',a.replace('279/112112','278/112112'),b),
         ('central weight in extract',a,b.replace('3/7','6/7')),
         ('shape bound in source',a.replace('41/168','40/168'),b),
-        ('order in extract',a,'\n'.join(lines))):
+        ('order in extract',a,'\n'.join(lines)),
+        ('extra row in extract',a,b+'\n19 0 1/3 0 1/3\n'),
+        ('missing cell in extract',a,b.replace('55/252',''))):
         try:
             check(t,p,expected)
         except AssertionError:
