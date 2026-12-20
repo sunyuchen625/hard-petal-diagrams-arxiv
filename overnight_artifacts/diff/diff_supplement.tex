@@ -3,13 +3,16 @@
 %DIF DEL overnight_artifacts/diff/old_supplement.tex
 %DIF ADD paper/supplement.tex
 \pdfglyphtounicode{hatwide}{005E}
-%DIF 3a3-16
+%DIF 3a3-19
 \pdfglyphtounicode{openbullet}{2218} %DIF >
 \pdfglyphtounicode{mapsto}{007C} %DIF >
 \pdfglyphtounicode{parenleftbig}{0028} %DIF >
 \pdfglyphtounicode{parenrightbig}{0029} %DIF >
 \pdfglyphtounicode{parenleftBig}{0028} %DIF >
 \pdfglyphtounicode{parenrightBig}{0029} %DIF >
+\pdfglyphtounicode{parenleftbigg}{0028} %DIF >
+\pdfglyphtounicode{parenrightbigg}{0029} %DIF >
+\pdfglyphtounicode{slashBig}{002F} %DIF >
 \pdfglyphtounicode{vextendsingle}{23D0} %DIF >
 \pdfglyphtounicode{summationtext}{2211} %DIF >
 \pdfglyphtounicode{summationdisplay}{2211} %DIF >
@@ -22,7 +25,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,booktabs,microtype}
 \usepackage[hidelinks]{hyperref}
-%DIF 6a20-21
+%DIF 6a23-24
 % Keep supplemental links local when the two PDFs are concatenated. %DIF >
 \renewcommand*{\HyperDestNameFilter}[1]{supp-#1} %DIF >
 %DIF -------
@@ -45,7 +48,7 @@
 \author{Cheng Chen}
 \address{Ocean University of China, Qingdao, China}
 \email{chencheng5999@stu.ouc.edu.cn}
-%DIF 25a41
+%DIF 25a44
 \thanks{Online Resource 1. Yuchen Sun is the corresponding author.} %DIF >
 %DIF -------
 \date{}
@@ -89,7 +92,8 @@ Changes from \texttt{39faee4}\enspace
 \end{center}
 
 \section{Finite reductions}\label{sec:finite}
-Use the representative starting at height zero before each move.
+\DIFdelbegin \DIFdel{Use the representative starting }\DIFdelend \DIFaddbegin \DIFadd{Except in the final subsection on fixed cuts, start }\DIFaddend at height zero
+before each move.
 Write \(I^\pm_{j,m}\) for an insertion after the first \(j\) entries,
 with the lower height \(m\) placed first for \(+\) and second for \(-\).
 In \(X_{h,m,w}\) the basepoint is the unique position \(b\) with \(p_b=h\).
@@ -355,7 +359,75 @@ the word reads \((1,3,5,2,4,6,0)\). The inserted block is now
 The survivors \(3,5,2,4,6\) renumber to \((1,3,0,2,4)\), a cyclic
 shift of \(L_5\).
 
-\section{Edge sums for the unknot construction}
+\DIFaddbegin \subsection*{\DIFadd{Four blocks with fixed cuts}}
+\DIFadd{For Theorem~1.5 use local heights starting at zero and keep the two
+cuts of each displayed list. In particular, count the \(j\) entries
+before an insertion from the current left end of the block, even if
+the first height is nonzero. Each line reduces the block to \((0)\).
+The first block is \(\gamma\) read from height six with two subtracted
+modulo nine.
+}
+
+\medskip\noindent
+\DIFadd{\(G_{9}=(4,8,3,7,0,2,5,1,6)\).}\par
+\noindent \DIFadd{\(I^{+}_{6,4}\), \(I^{+}_{10,5}\), \(X_{3,1,4}\), \(D_{0}\),
+\(X_{6,4,7}\), \(D_{3}\), \(D_{6}\), \(D_{0}\), \(D_{0}\), \(D_{1}\).
+}
+
+\medskip\noindent
+\DIFadd{\(G_{11}=(3,9,4,8,10,7,0,2,5,1,6)\).}\par
+\noindent \DIFadd{\(I^{+}_{8,4}\), \(I^{+}_{12,5}\), \(X_{3,1,4}\), \(D_{0}\),
+\(X_{6,3,8}\), \(D_{4}\), \(D_{5}\), \(D_{2}\), \(X_{3,0,5}\),
+\(D_{4}\), \(D_{1}\), \(D_{1}\).
+}
+
+\medskip\noindent
+\DIFadd{\(G_{13}=(6,9,2,11,5,7,3,10,12,1,8,0,4)\).}\par
+\noindent \DIFadd{\(I^{+}_{7,5}\), \(I^{+}_{3,6}\), \(X_{12,7,14}\),
+\(D_{15}\), \(X_{4,1,6}\), \(D_{7}\), \(D_{5}\), \(D_{2}\),
+\(D_{5}\), \(D_{4}\), \(D_{3}\), \(D_{0}\).
+}
+
+\medskip\noindent
+\DIFadd{\(G_{15}=(5,8,4,9,6,12,14,2,13,3,1,11,0,7,10)\).}\par
+\noindent \DIFadd{\(I^{-}_{11,15}\), \(I^{+}_{7,16}\), \(X_{0,1,17}\),
+\(D_{2}\), \(X_{13,11,14}\), \(D_{10}\), \(D_{13}\), \(D_{11}\),
+\(D_{9}\), \(D_{0}\), \(D_{2}\), \(D_{1}\), \(D_{0}\).
+}
+
+\DIFadd{For each block the minimum odd-run count over its cyclic edges is
+three. Deleting just the first or just the last entry and marking the
+rest by comparison with that entry gives, respectively,
+\((6,4),(4,4),(8,6),(6,4)\) odd runs in the four cases.
+The successive basepoint positions, counted from zero in the current
+block, are \((2,0),(0,2,6),(14,14),(16,12)\).
+Thus in each exchange the two lists flanking the basepoint have
+even lengths. Any even exterior list pairs internally and its heights
+are outside the exchange interval. No deletion crosses a block boundary.
+Consequently each reduction still works after replacing any height
+\(z\) by \(z+G_d\) and raising larger heights by \(d-1\). Add \(z\)
+to the local heights throughout. The two initial insertions give a
+peak four above the starting length.
+}
+
+\DIFadd{If \(w\) is the resulting \(N\)-petal word, then even for a nonminimal
+target \(p\),
+\(H(w)=\max\{N+4,H(p)\}\).
+Indeed, \(H(w)\ge N+4\) by the first decrease. Prepending the path
+between \(w\) and \(p\) in either direction to an optimal reduction
+from its other end gives the equality.
+}
+
+\DIFadd{Allow \(\Tp\Xmv\Tm\), in that order, as one move. Combining the first
+three steps of the fixed-cut path in Theorem~1.4 gives a nonincreasing
+path to \(p\). In Theorem~1.5 the least peak to \(p\) drops to \(N+2\),
+with the lower bound from Section~4. Each of the four paths starts
+with two insertions, one exchange and a deletion, followed by no more
+insertions. Combine steps two through four only in the first block
+undone. Every later block starts at size at most \(N-8\).
+}
+
+\DIFaddend \section{Edge sums for the unknot construction}
 Number positions from zero in the word \(\Omega_N\) as displayed in
 the article. Tables~\ref{tab:omega-plus-edges} and
 \ref{tab:omega-minus-edges} give its cyclic edges \(E_i\) with their
@@ -531,7 +603,31 @@ from \(a+1\) to \(b\) in increasing height order, ruling out every
 candidate pair. Because none of the three exceptional words has a cyclic
 height gap of \(\pm1\bmod N\), all three are rigid.
 
-\section{The projection of the doubling grid}
+\DIFaddbegin \subsection*{\DIFadd{The last pairs in the reduction}}
+\DIFadd{For \(N\ge17\), the first six deletions of Section~4 leave
+\(P,Q\) and the part of \(R\) before its last entry, all shifted down
+by ten. Put \(M=N-10\), \(d=(M-5)/2\), and write
+\(U_t=(2t+1,M-2-2t)\), \(V_t=(M-1-2t,2t)\). Substitution of
+\(P,Q,R\) gives the following cyclic lists. For \(N=4k+1\) we obtain
+}\[
+ \DIFadd{(U_0,\ldots,U_{k-5},\,d,d+4,d+2,\,V_0,\ldots,V_{k-4},\,d+1,d+3)
+}\]
+\DIFadd{and for \(N=4k-1\) we obtain
+}\[
+ \DIFadd{(d+2,d+4,d,\,V_{k-5},\ldots,V_0,\,d+3,d+1,\,U_{k-5},\ldots,U_0).
+}\]
+\DIFadd{For \(4k+1\) the last pair and singleton of \(P-10\) give
+\(d,d+4,d+2\), leaving no \(U_t\) when \(k=4\). For \(4k-1\)
+the second entry of pair \(i\) in \(P-10\) and the following entry
+form \(V_{k-4-i}\) for \(1\le i\le k-4\), ending with the final
+zero. In \(R\), pair \(i\) gives \(U_{k-5-i}\) after subtraction
+for \(0\le i\le k-5\). The \(V_t\) and \(U_t\) correspond to
+\(s=2t\) and \(s=2t+1\), respectively.
+These account for every \(0\le s<d\), leaving the five
+heights \(d,\ldots,d+4\).
+}
+
+\DIFaddend \section{The projection of the doubling grid}
 \subsection*{The rectangles of Lemma 3.1}
 \DIFdelbegin \DIFdel{Write \(I_i=[a_i,b_i]\), }\DIFdelend \DIFaddbegin \DIFadd{Let \(I_1=[1,N-1]\), \(I_2=[0,N-2]\), \(I_i=[a_i,b_i]\)
 and }\DIFaddend \(J_i=[o_i,X_i]\) \DIFdelbegin \DIFdel{as in the article}\DIFdelend\space \DIFaddbegin \DIFadd{, with the columns of Lemma~3.1}\DIFaddend .
@@ -852,6 +948,46 @@ largest are single chords. The event \(C_N\) in Theorem~5.1 tests
 all \(N\) dependent matchings of the same word.
 }
 
+\subsection*{\DIFadd{A finite bound for exchanges}}
+\DIFadd{Use the notation of the proof of Theorem~5.1 with odd \(N\ge9\),
+\(m=(N-5)/2\) and \(f(t)=\binom mt/\binom{2m}{2t}\).
+We first estimate the sum over \(2\le t\le\lfloor m/2\rfloor\).
+The sum is empty for \(m=2,3\). For \(m\ge4\), the ratio
+\(f(t+1)/f(t)=(2t+1)/(2m-2t-1)\) gives
+}\[
+ \DIFadd{\begin{aligned}
+ \sum_{t=2}^{\lfloor m/2\rfloor} f(t)
+ &\le f(2)+\frac{m-4}{2}f(3)\\
+ &=\frac{3}{(2m-1)(2m-3)}
+   \left(1+\frac{5(m-4)}{2(2m-5)}\right)
+ \le\frac{8}{(2m-1)(2m+2)}.
+ \end{aligned}
+}\]
+\DIFadd{Indeed, the last inequality reduces to \(5(m-6)(m-7)\ge0\).
+This gives \(F_N\), of which the terms \(a\ge4\) contribute
+\(O(N^{-2})\).
+}
+
+\DIFadd{For a refinement, condition on the prescribed pairs, basepoint and
+division of slots between the two intervals, before imposing \(A_N\).
+For \(a=1\) or \(a\ge4\), one interval has even length \(r\ge4\)
+and contains no basepoint. Its matching is uniform, since each matching
+has \(2^{r/2}(r/2)!\) assignments. If \(Z\) counts matched neighbors
+in this interval, then
+}\[
+ \DIFadd{h_j=\mathbb E\binom Zj
+ =\binom{r-j}j\Big/\prod_{i=1}^j(r-2i+1)
+}\]
+\DIFadd{for \(2j\le r\), and zero otherwise, by choosing disjoint path edges.
+On \(A_N\), \(Z=0\). The fourth Bonferroni bound is
+}\[
+ \DIFadd{\Prob(Z=0)\le 1-h_1+h_2-h_3+h_4
+ =\frac{1}{3}+\frac{(r-4)(r-6)}{24(r-1)(r-3)}<\frac{3}{8}.
+}\]
+\DIFadd{This includes \(r=4,6\) and gives the claimed factor throughout the
+sum, since \(a=3\) was covered by \(a=1\).
+}
+
 \subsection*{\DIFadd{Exchanges that lead to a deletion}}
 \DIFadd{We prove the second-order terms of Theorem~5.1.
 Take \(N\) sufficiently large and write \(N=2n+1\). Work on
@@ -921,6 +1057,11 @@ probability \(2/M\), and two specified joins both are with probability
 \(O(N^{-2})\), even if adjacent. Given the endpoints of one unit join,
 the other edges avoid unit gaps with probability \(e^{-2}+O(N^{-1})\)
 by the deletion comparison in Section~5, deleting these endpoints too.
+Indeed, once the exposed heights and positions are fixed, the remaining
+bijection is uniform. Closing the gaps in both orders changes only a
+bounded number of tests on free entries, each with hit probability
+of order at most \(1/N\). The dinner-table estimate applies to either
+parity.
 }
 
 \DIFadd{In the two experiments \(\mathbb E j\) is \(5+O(N^{-1})\) and

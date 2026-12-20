@@ -36,7 +36,8 @@
 {\centering\small Online Resource 1. Yuchen Sun is the corresponding author.\par}
 
 \section{Finite reductions}\label{sec:finite}
-Use the representative starting at height zero before each move.
+Except in the final subsection on fixed cuts, start at height zero
+before each move.
 Write \(I^\pm_{j,m}\) for an insertion after the first \(j\) entries,
 with the lower height \(m\) placed first for \(+\) and second for \(-\).
 In \(X_{h,m,w}\) the basepoint is the unique position \(b\) with \(p_b=h\).
@@ -299,6 +300,67 @@ the word reads \((1,3,5,2,4,6,0)\). The inserted block is now
 The survivors \(3,5,2,4,6\) renumber to \((1,3,0,2,4)\), a cyclic
 shift of \(L_5\).
 
+\subsection*{Four blocks with fixed cuts}
+\ESMbookmark[2]{Four blocks with fixed cuts}{sub5}
+For Theorem~1.5 use local heights starting at zero and keep the two
+cuts of each displayed list. In particular, count the \(j\) entries
+before an insertion from the current left end of the block, even if
+the first height is nonzero. Each line reduces the block to \((0)\).
+The first block is \(\gamma\) read from height six with two subtracted
+modulo nine.
+
+\medskip\noindent
+\(G_{9}=(4,8,3,7,0,2,5,1,6)\).\par
+\noindent \(I^{+}_{6,4}\), \(I^{+}_{10,5}\), \(X_{3,1,4}\), \(D_{0}\),
+\(X_{6,4,7}\), \(D_{3}\), \(D_{6}\), \(D_{0}\), \(D_{0}\), \(D_{1}\).
+
+\medskip\noindent
+\(G_{11}=(3,9,4,8,10,7,0,2,5,1,6)\).\par
+\noindent \(I^{+}_{8,4}\), \(I^{+}_{12,5}\), \(X_{3,1,4}\), \(D_{0}\),
+\(X_{6,3,8}\), \(D_{4}\), \(D_{5}\), \(D_{2}\), \(X_{3,0,5}\),
+\(D_{4}\), \(D_{1}\), \(D_{1}\).
+
+\medskip\noindent
+\(G_{13}=(6,9,2,11,5,7,3,10,12,1,8,0,4)\).\par
+\noindent \(I^{+}_{7,5}\), \(I^{+}_{3,6}\), \(X_{12,7,14}\),
+\(D_{15}\), \(X_{4,1,6}\), \(D_{7}\), \(D_{5}\), \(D_{2}\),
+\(D_{5}\), \(D_{4}\), \(D_{3}\), \(D_{0}\).
+
+\medskip\noindent
+\(G_{15}=(5,8,4,9,6,12,14,2,13,3,1,11,0,7,10)\).\par
+\noindent \(I^{-}_{11,15}\), \(I^{+}_{7,16}\), \(X_{0,1,17}\),
+\(D_{2}\), \(X_{13,11,14}\), \(D_{10}\), \(D_{13}\), \(D_{11}\),
+\(D_{9}\), \(D_{0}\), \(D_{2}\), \(D_{1}\), \(D_{0}\).
+
+For each block the minimum odd-run count over its cyclic edges is
+three. Deleting just the first or just the last entry and marking the
+rest by comparison with that entry gives, respectively,
+\((6,4),(4,4),(8,6),(6,4)\) odd runs in the four cases.
+The successive basepoint positions, counted from zero in the current
+block, are \((2,0),(0,2,6),(14,14),(16,12)\).
+Thus in each exchange the two lists flanking the basepoint have
+even lengths. Any even exterior list pairs internally and its heights
+are outside the exchange interval. No deletion crosses a block boundary.
+Consequently each reduction still works after replacing any height
+\(z\) by \(z+G_d\) and raising larger heights by \(d-1\). Add \(z\)
+to the local heights throughout. The two initial insertions give a
+peak four above the starting length.
+
+If \(w\) is the resulting \(N\)-petal word, then even for a nonminimal
+target \(p\),
+\(H(w)=\max\{N+4,H(p)\}\).
+Indeed, \(H(w)\ge N+4\) by the first decrease. Prepending the path
+between \(w\) and \(p\) in either direction to an optimal reduction
+from its other end gives the equality.
+
+Allow \(\Tp\Xmv\Tm\), in that order, as one move. Combining the first
+three steps of the fixed-cut path in Theorem~1.4 gives a nonincreasing
+path to \(p\). In Theorem~1.5 the least peak to \(p\) drops to \(N+2\),
+with the lower bound from Section~4. Each of the four paths starts
+with two insertions, one exchange and a deletion, followed by no more
+insertions. Combine steps two through four only in the first block
+undone. Every later block starts at size at most \(N-8\).
+
 \section{Edge sums for the unknot construction}
 Number positions from zero in the word \(\Omega_N\) as displayed in
 the article. Tables~\ref{tab:omega-plus-edges} and
@@ -373,7 +435,7 @@ $2k+7+2i$ & $(2k+7+2i,2k-1-2i)$ & $7$ & $0\le i\le k-5$\\
 \end{table}
 
 \subsection*{Candidates with the same height sum}
-\ESMbookmark[2]{Candidates with the same height sum}{sub5}
+\ESMbookmark[2]{Candidates with the same height sum}{sub6}
 The two opposite unit shifts of the endpoints preserve their sum modulo
 \(N\). We use Tables~\ref{tab:omega-plus-edges}
 and~\ref{tab:omega-minus-edges} to compare the edges within each residue.
@@ -452,7 +514,7 @@ exhaust the group. For \(k=5\) the prefix indices correspond to
 of the matches in the two lists gives the asserted rows.
 
 \subsection*{The three exceptional words}
-\ESMbookmark[2]{The three exceptional words}{sub6}
+\ESMbookmark[2]{The three exceptional words}{sub7}
 
 For the exceptional words the only repeated sums are \(2,8\) at nine
 petals, \(0,8,10\) at eleven and \(7,8,9,11\) at fifteen. Testing
@@ -475,9 +537,33 @@ from \(a+1\) to \(b\) in increasing height order, ruling out every
 candidate pair. Because none of the three exceptional words has a cyclic
 height gap of \(\pm1\bmod N\), all three are rigid.
 
+\subsection*{The last pairs in the reduction}
+\ESMbookmark[2]{The last pairs in the reduction}{sub8}
+For \(N\ge17\), the first six deletions of Section~4 leave
+\(P,Q\) and the part of \(R\) before its last entry, all shifted down
+by ten. Put \(M=N-10\), \(d=(M-5)/2\), and write
+\(U_t=(2t+1,M-2-2t)\), \(V_t=(M-1-2t,2t)\). Substitution of
+\(P,Q,R\) gives the following cyclic lists. For \(N=4k+1\) we obtain
+\[
+ (U_0,\ldots,U_{k-5},\,d,d+4,d+2,\,V_0,\ldots,V_{k-4},\,d+1,d+3)
+\]
+and for \(N=4k-1\) we obtain
+\[
+ (d+2,d+4,d,\,V_{k-5},\ldots,V_0,\,d+3,d+1,\,U_{k-5},\ldots,U_0).
+\]
+For \(4k+1\) the last pair and singleton of \(P-10\) give
+\(d,d+4,d+2\), leaving no \(U_t\) when \(k=4\). For \(4k-1\)
+the second entry of pair \(i\) in \(P-10\) and the following entry
+form \(V_{k-4-i}\) for \(1\le i\le k-4\), ending with the final
+zero. In \(R\), pair \(i\) gives \(U_{k-5-i}\) after subtraction
+for \(0\le i\le k-5\). The \(V_t\) and \(U_t\) correspond to
+\(s=2t\) and \(s=2t+1\), respectively.
+These account for every \(0\le s<d\), leaving the five
+heights \(d,\ldots,d+4\).
+
 \section{The projection of the doubling grid}
 \subsection*{The rectangles of Lemma 3.1}
-\ESMbookmark[2]{The rectangles of Lemma 3.1}{sub7}
+\ESMbookmark[2]{The rectangles of Lemma 3.1}{sub9}
 Let \(I_1=[1,N-1]\), \(I_2=[0,N-2]\), \(I_i=[a_i,b_i]\)
 and \(J_i=[o_i,X_i]\), with the columns of Lemma~3.1.
 Put \(u_1=1\), \(u_2=N-2\), and let \(K_i\) join \(u_i\) to its
@@ -563,7 +649,7 @@ rightward from \(k\) through \(3k+2\) to \(X_1\) and already have
 disjoint projected interiors.
 
 \subsection*{Rounding the projected joins}
-\ESMbookmark[2]{Rounding the projected joins}{sub8}
+\ESMbookmark[2]{Rounding the projected joins}{sub10}
 After the two returns have been displaced, a connector at a projected
 vertex may still have positive length in the height direction.
 
@@ -654,7 +740,7 @@ crossing of the straight edges occurs at a lattice point outside all
 \(\delta\)-squares, its two heights and crossing sign remain unchanged.
 
 \subsection*{Columns at a crossing}
-\ESMbookmark[2]{Columns at a crossing}{sub9}
+\ESMbookmark[2]{Columns at a crossing}{sub11}
 Return to the original row coordinate \(y=Y/4\). For each grid row let $(L,V,R)$ denote the column at the start of the horizontal,
 the column of the opposite vertical, and the column at the end of the horizontal.
 The test is $\min(L,R)<V<\max(L,R)$. On row $2s+1$ the triple is
@@ -687,7 +773,7 @@ negative branch. The positive-branch return pairs are
 \(-(2k+1)\), respectively.
 
 \subsection*{The five crossings for nine petals}
-\ESMbookmark[2]{The five crossings for nine petals}{sub10}
+\ESMbookmark[2]{The five crossings for nine petals}{sub12}
 For \(L_9=(0,2,4,6,8,1,3,5,7)\) the columns are \(0,5,1,6,2,7,3,8,4\).
 Move the return in column \(4\) to column \(11\) at height \(2\),
 then the return in column \(2\) to column \(10\) at height \(3\).
@@ -705,7 +791,7 @@ The last two lie on the shifted arm of \(D_2\), over \(A\) and under
 to \(3,4,5\). All signs are positive, giving the closure of \(\sigma_1^5\).
 
 \subsection*{From signed visits to the ambient isotopy}
-\ESMbookmark[2]{From signed visits to the ambient isotopy}{sub11}
+\ESMbookmark[2]{From signed visits to the ambient isotopy}{sub13}
 Use the polygonal chord representative, cutting the two passages
 at the midpoints of the chords replacing the joins at \((0,0)\)
 and \((o_1,1)\) in unscaled grid coordinates. The two passages in
@@ -788,8 +874,47 @@ Indeed, with probability tending to one all components except the
 largest are single chords. The event \(C_N\) in Theorem~5.1 tests
 all \(N\) dependent matchings of the same word.
 
+\subsection*{A finite bound for exchanges}
+\ESMbookmark[2]{A finite bound for exchanges}{sub14}
+Use the notation of the proof of Theorem~5.1 with odd \(N\ge9\),
+\(m=(N-5)/2\) and \(f(t)=\binom mt/\binom{2m}{2t}\).
+We first estimate the sum over \(2\le t\le\lfloor m/2\rfloor\).
+The sum is empty for \(m=2,3\). For \(m\ge4\), the ratio
+\(f(t+1)/f(t)=(2t+1)/(2m-2t-1)\) gives
+\[
+ \begin{aligned}
+ \sum_{t=2}^{\lfloor m/2\rfloor} f(t)
+ &\le f(2)+\frac{m-4}{2}f(3)\\
+ &=\frac{3}{(2m-1)(2m-3)}
+   \left(1+\frac{5(m-4)}{2(2m-5)}\right)
+ \le\frac{8}{(2m-1)(2m+2)}.
+ \end{aligned}
+\]
+Indeed, the last inequality reduces to \(5(m-6)(m-7)\ge0\).
+This gives \(F_N\), of which the terms \(a\ge4\) contribute
+\(O(N^{-2})\).
+
+For a refinement, condition on the prescribed pairs, basepoint and
+division of slots between the two intervals, before imposing \(A_N\).
+For \(a=1\) or \(a\ge4\), one interval has even length \(r\ge4\)
+and contains no basepoint. Its matching is uniform, since each matching
+has \(2^{r/2}(r/2)!\) assignments. If \(Z\) counts matched neighbors
+in this interval, then
+\[
+ h_j=\mathbb E\binom Zj
+ =\binom{r-j}j\Big/\prod_{i=1}^j(r-2i+1)
+\]
+for \(2j\le r\), and zero otherwise, by choosing disjoint path edges.
+On \(A_N\), \(Z=0\). The fourth Bonferroni bound is
+\[
+ \Prob(Z=0)\le 1-h_1+h_2-h_3+h_4
+ =\frac13+\frac{(r-4)(r-6)}{24(r-1)(r-3)}<\frac38.
+\]
+This includes \(r=4,6\) and gives the claimed factor throughout the
+sum, since \(a=3\) was covered by \(a=1\).
+
 \subsection*{Exchanges that lead to a deletion}
-\ESMbookmark[2]{Exchanges that lead to a deletion}{sub12}
+\ESMbookmark[2]{Exchanges that lead to a deletion}{sub15}
 We prove the second-order terms of Theorem~5.1.
 Take \(N\) sufficiently large and write \(N=2n+1\). Work on
 labelled cyclic words, allowing all height cuts when testing for
@@ -855,6 +980,11 @@ probability \(2/M\), and two specified joins both are with probability
 \(O(N^{-2})\), even if adjacent. Given the endpoints of one unit join,
 the other edges avoid unit gaps with probability \(e^{-2}+O(N^{-1})\)
 by the deletion comparison in Section~5, deleting these endpoints too.
+Indeed, once the exposed heights and positions are fixed, the remaining
+bijection is uniform. Closing the gaps in both orders changes only a
+bounded number of tests on free entries, each with hit probability
+of order at most \(1/N\). The dinner-table estimate applies to either
+parity.
 
 In the two experiments \(\mathbb E j\) is \(5+O(N^{-1})\) and
 \(3+O(N^{-1})\), respectively. The five exposed heights form five
@@ -928,7 +1058,7 @@ length. Neither exchange alone creates a unit edge. In the indicated
 order they bring 3 next to 2.
 
 \subsection*{The switching estimate in Theorem 5.1}
-\ESMbookmark[2]{The switching estimate in Theorem 5.1}{sub13}
+\ESMbookmark[2]{The switching estimate in Theorem 5.1}{sub16}
 Write \(U_i\) for adjacency of heights \(i,i+1\bmod N\) on a
 uniform cyclic word, where \(N\ge9\) is odd. Use
 \(A_N,R_N,B_N,C_N,D_N\) as in the article.
@@ -971,7 +1101,7 @@ Using \(e^{-2}-e^{-\lambda}\le2/(7(N-1))\) yields
 \]
 
 \subsection*{A second estimate by inclusion and exclusion}
-\ESMbookmark[2]{A second estimate by inclusion and exclusion}{sub14}
+\ESMbookmark[2]{A second estimate by inclusion and exclusion}{sub17}
 We record a proof using only signed adjacencies. This gives the
 bounds verified on cyclic words in \texttt{PetalumaBridge.lean},
 without the matching refinement or the coupling above.
@@ -1063,7 +1193,7 @@ gives \(\Prob(A_N\cap B_N)\le 9/N\). Since
 gives \(|\Prob(R_N)-e^{-2}|\le 75/N+9/N=84/N\).
 
 \subsection*{Exact counts for small words}
-\ESMbookmark[2]{Exact counts for small words}{sub15}
+\ESMbookmark[2]{Exact counts for small words}{sub18}
 For Table~\ref{tab:frequency} fix the initial height at zero.
 Discard words with a common edge of the two circles.
 \begin{table}[htbp]
