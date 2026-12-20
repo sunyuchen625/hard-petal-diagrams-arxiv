@@ -1,0 +1,337 @@
+Sun Dec 20 13:39:35 UTC 2026
+lean/lean-toolchain: OK
+lean/lakefile.lean: OK
+lean/HardPetal/Basic.lean: OK
+lean/HardPetal/FigureEight.lean: OK
+lean/HardPetal/FigureEightCounts.lean: OK
+lean/HardPetal/FigureEightLayers.lean: OK
+lean/HardPetal/GammaData.lean: OK
+lean/HardPetal/GammaSuperRigid.lean: OK
+lean/HardPetal/InsertionCounts.lean: OK
+lean/HardPetal/InsertionPeak.lean: OK
+lean/HardPetal/Lemma21.lean: OK
+lean/HardPetal/LinearFamily.lean: OK
+lean/HardPetal/Main.lean: OK
+lean/HardPetal/Mirror.lean: OK
+lean/HardPetal/Moves.lean: OK
+lean/HardPetal/Nonincreasing.lean: OK
+lean/HardPetal/Obstruction.lean: OK
+lean/HardPetal/OmegaBlockers.lean: OK
+lean/HardPetal/OmegaCandidates.lean: OK
+lean/HardPetal/OmegaLowDeletions.lean: OK
+lean/HardPetal/OmegaMatching.lean: OK
+lean/HardPetal/OmegaOrbit.lean: OK
+lean/HardPetal/OmegaPairing.lean: OK
+lean/HardPetal/OmegaPeel.lean: OK
+lean/HardPetal/OmegaReductionMoves.lean: OK
+lean/HardPetal/OmegaReductionPrefix.lean: OK
+lean/HardPetal/OmegaReductionShape.lean: OK
+lean/HardPetal/OmegaRigidity.lean: OK
+lean/HardPetal/OmegaSpectrum.lean: OK
+lean/HardPetal/OmegaTable.lean: OK
+lean/HardPetal/OmegaWords.lean: OK
+lean/HardPetal/PathComposition.lean: OK
+lean/HardPetal/UnknotSpectrum.lean: OK
+overnight_artifacts/lifecycle/research/descent/proofs.py: OK
+overnight_artifacts/lifecycle/research/descent/read_proofs.py: OK
+overnight_artifacts/lifecycle/research/descent/maximal.py: OK
+overnight_artifacts/lifecycle/research/descent/cases.tsv: OK
+overnight_artifacts/lifecycle/research/descent/cases.sha256: OK
+overnight_artifacts/lifecycle/research/descent/DistanceKernel.lean: OK
+overnight_artifacts/lifecycle/research/descent/Boundary.lean.in: OK
+overnight_artifacts/lifecycle/research/descent/check-distance.sh: OK
+overnight_artifacts/lifecycle/logs/descent/distance2/words.tsv: OK
+Proofs generated: 132 covering 2706 words.
+[OK] Reconstructed all 2706 roots from 132 Lean sources, rejected five edits.
+cases/AllMinima.lean: OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+info: HardPetal: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [1/9] Built HardPetal.Basic (2.1s)
+✔ [4/15] Built HardPetal.Moves (3.0s)
+✔ [6/15] Built HardPetal.Obstruction (17s)
+✔ [8/15] Built HardPetal.Nonincreasing (395ms)
+✔ [10/15] Built HardPetal.InsertionPeak (468ms)
+✔ [12/15] Built HardPetal.PathComposition (230ms)
+✔ [14/15] Built HardPetal.FigureEight (115s)
+Build completed successfully (15 jobs).
+'HardPetal.Distance.finite_iff_shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Distance.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Distance.relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Distance.Boundary.seams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Distance.Boundary.wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Distance.Boundary.undo_redo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Distance.Boundary.idle_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:41:58 UTC 2026
+'Case001.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:41:59 UTC 2026
+'Case002.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:41:59 UTC 2026
+'Case003.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:00 UTC 2026
+'Case004.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:00 UTC 2026
+'Case005.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:01 UTC 2026
+'Case006.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:01 UTC 2026
+'Case007.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:02 UTC 2026
+'Case008.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:02 UTC 2026
+'Case009.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:03 UTC 2026
+'Case010.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:04 UTC 2026
+'Case011.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:04 UTC 2026
+'Case012.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:05 UTC 2026
+'Case013.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:05 UTC 2026
+'Case014.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:06 UTC 2026
+'Case015.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:06 UTC 2026
+'Case016.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:07 UTC 2026
+'Case017.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:08 UTC 2026
+'Case018.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:09 UTC 2026
+'Case019.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:09 UTC 2026
+'Case020.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:10 UTC 2026
+'Case021.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:11 UTC 2026
+'Case022.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:11 UTC 2026
+'Case023.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:12 UTC 2026
+'Case024.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:12 UTC 2026
+'Case025.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:13 UTC 2026
+'Case026.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:13 UTC 2026
+'Case027.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:14 UTC 2026
+'Case028.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:15 UTC 2026
+'Case029.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:18 UTC 2026
+'Case030.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:21 UTC 2026
+'Case031.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:24 UTC 2026
+'Case032.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:27 UTC 2026
+'Case033.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:30 UTC 2026
+'Case034.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:34 UTC 2026
+'Case035.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:37 UTC 2026
+'Case036.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:40 UTC 2026
+'Case037.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:43 UTC 2026
+'Case038.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:46 UTC 2026
+'Case039.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:49 UTC 2026
+'Case040.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:53 UTC 2026
+'Case041.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:56 UTC 2026
+'Case042.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:42:59 UTC 2026
+'Case043.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:02 UTC 2026
+'Case044.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:06 UTC 2026
+'Case045.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:09 UTC 2026
+'Case046.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:12 UTC 2026
+'Case047.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:13 UTC 2026
+'Case048.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:15 UTC 2026
+'Case049.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:18 UTC 2026
+'Case050.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:20 UTC 2026
+'Case051.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:23 UTC 2026
+'Case052.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:26 UTC 2026
+'Case053.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:30 UTC 2026
+'Case054.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:33 UTC 2026
+'Case055.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:36 UTC 2026
+'Case056.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:39 UTC 2026
+'Case057.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:42 UTC 2026
+'Case058.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:46 UTC 2026
+'Case059.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:49 UTC 2026
+'Case060.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:52 UTC 2026
+'Case061.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:56 UTC 2026
+'Case062.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:43:59 UTC 2026
+'Case063.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:02 UTC 2026
+'Case064.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:06 UTC 2026
+'Case065.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:09 UTC 2026
+'Case066.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:12 UTC 2026
+'Case067.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:15 UTC 2026
+'Case068.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:18 UTC 2026
+'Case069.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:21 UTC 2026
+'Case070.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:25 UTC 2026
+'Case071.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:28 UTC 2026
+'Case072.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:31 UTC 2026
+'Case073.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:34 UTC 2026
+'Case074.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:38 UTC 2026
+'Case075.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:41 UTC 2026
+'Case076.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:44 UTC 2026
+'Case077.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:47 UTC 2026
+'Case078.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:50 UTC 2026
+'Case079.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:53 UTC 2026
+'Case080.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:44:57 UTC 2026
+'Case081.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:00 UTC 2026
+'Case082.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:03 UTC 2026
+'Case083.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:06 UTC 2026
+'Case084.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:09 UTC 2026
+'Case085.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:13 UTC 2026
+'Case086.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:16 UTC 2026
+'Case087.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:19 UTC 2026
+'Case088.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:22 UTC 2026
+'Case089.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:25 UTC 2026
+'Case090.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:28 UTC 2026
+'Case091.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:32 UTC 2026
+'Case092.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:35 UTC 2026
+'Case093.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:37 UTC 2026
+'Case094.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:41 UTC 2026
+'Case095.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:44 UTC 2026
+'Case096.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:47 UTC 2026
+'Case097.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:50 UTC 2026
+'Case098.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:53 UTC 2026
+'Case099.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:45:57 UTC 2026
+'Case100.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:00 UTC 2026
+'Case101.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:03 UTC 2026
+'Case102.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:06 UTC 2026
+'Case103.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:10 UTC 2026
+'Case104.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:13 UTC 2026
+'Case105.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:14 UTC 2026
+'Case106.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:18 UTC 2026
+'Case107.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:21 UTC 2026
+'Case108.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:24 UTC 2026
+'Case109.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:28 UTC 2026
+'Case110.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:31 UTC 2026
+'Case111.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:34 UTC 2026
+'Case112.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:36 UTC 2026
+'Case113.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:39 UTC 2026
+'Case114.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:42 UTC 2026
+'Case115.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:45 UTC 2026
+'Case116.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:46:46 UTC 2026
+'Case117.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:47:06 UTC 2026
+'Case118.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:47:16 UTC 2026
+'Case119.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:47:27 UTC 2026
+'Case120.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:47:37 UTC 2026
+'Case121.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:47:48 UTC 2026
+'Case122.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:47:58 UTC 2026
+'Case123.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:48:09 UTC 2026
+'Case124.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:48:20 UTC 2026
+'Case125.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:48:38 UTC 2026
+'Case126.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:48:48 UTC 2026
+'Case127.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:49:19 UTC 2026
+'Case128.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:50:19 UTC 2026
+'Case129.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:51:06 UTC 2026
+'Case130.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:51:36 UTC 2026
+'Case131.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:52:36 UTC 2026
+'Case132.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 13:53:23 UTC 2026
+replaying AllMinima with --fresh
+157f216dd2be9386a10f473db4b425ea792d3e35de89f0f4a1ce9d8da53c7055  checker.log
+[OK] Fresh joint distance replay, 132 groups, 2706 labelled starts and 14 boundary examples.
+
+real	26m26.230s
+user	24m43.805s
+sys	1m41.901s
+Sun Dec 20 14:06:01 UTC 2026
