@@ -1,0 +1,51 @@
+(0, 4, 8, 1, 5, 7, 2, 6, 3) orbit 9 ordinary 1458 extra 126 closed 1584
+(0, 2, 4, 7, 3, 8, 6, 1, 5) orbit 18 ordinary 2916 extra 252 closed 3168
+Rigid orbits of the three exceptions and a OK
+N=5: gap-free=2, rigid=2, loss=0
+N=7: gap-free=46, rigid=46, loss=0
+N=9: gap-free=3106, rigid=2530, loss=576
+S_0 at 7,9,11,13: [0, 9, 0, 0]
+S_1 at 7,9,11,13: [0, 9, 1584, 0]
+S_2 at 7,9,11,13: [0, 9, 1628, 240786]
+S_3 at 7,9,11,13: [7, 171, 2002, 252902]
+S_4 at 7,9,11,13: [14, 1503, 45375, 388492]
+paper
+\gamma 10 moves, peak 13 endpoint (0,)
+f 13 moves, peak 13 endpoint (0, 2, 4, 1, 6, 3, 5)
+L_{7} 4 moves, peak 9 endpoint (0, 3, 1, 4, 2)
+L_{9} 7 moves, peak 13 endpoint (0, 2, 5, 1, 4, 6, 3)
+L_{11} 10 moves, peak 13 endpoint (0, 3, 1, 5, 2, 6, 4)
+L_{13} 19 moves, peak 17 endpoint (0, 2, 7, 3, 5, 1, 6, 8, 4)
+L_{15} 14 moves, peak 17 endpoint (0, 4, 8, 6, 1, 5, 3, 7, 2)
+\Omega_{9} 8 moves, peak 11 endpoint (0,)
+\Omega_{11} 9 moves, peak 13 endpoint (0,)
+\Omega_{13} 10 moves, peak 15 endpoint (0,)
+\Omega_{15} 11 moves, peak 17 endpoint (0,)
+a 12 moves, peak 13 endpoint (0,)
+S1 exact destinations, orbit sizes, printed S0..S4 matrix OK
+Omega 13 edges 13 candidate indices [(1, 6), (3, 9)]
+Omega 17 edges 17 candidate indices [(1, 8), (3, 10), (5, 13), (8, 16)]
+Omega 19 edges 19 candidate indices [(2, 16), (4, 16), (4, 18), (7, 13)]
+Omega 21 edges 21 candidate indices [(1, 10), (1, 12), (3, 12), (5, 14), (7, 17), (10, 20)]
+Omega 23 edges 23 candidate indices [(2, 18), (4, 18), (4, 20), (6, 20), (6, 22), (9, 15)]
+Tables 1, S2, S3, exceptional pairs and all reductions through N=201 OK
+paper/zh
+\gamma 10 moves, peak 13 endpoint (0,)
+f 13 moves, peak 13 endpoint (0, 2, 4, 1, 6, 3, 5)
+L_{7} 4 moves, peak 9 endpoint (0, 3, 1, 4, 2)
+L_{9} 7 moves, peak 13 endpoint (0, 2, 5, 1, 4, 6, 3)
+L_{11} 10 moves, peak 13 endpoint (0, 3, 1, 5, 2, 6, 4)
+L_{13} 19 moves, peak 17 endpoint (0, 2, 7, 3, 5, 1, 6, 8, 4)
+L_{15} 14 moves, peak 17 endpoint (0, 4, 8, 6, 1, 5, 3, 7, 2)
+\Omega_{9} 8 moves, peak 11 endpoint (0,)
+\Omega_{11} 9 moves, peak 13 endpoint (0,)
+\Omega_{13} 10 moves, peak 15 endpoint (0,)
+\Omega_{15} 11 moves, peak 17 endpoint (0,)
+a 12 moves, peak 13 endpoint (0,)
+S1 exact destinations, orbit sizes, printed S0..S4 matrix OK
+Omega 13 edges 13 candidate indices [(1, 6), (3, 9)]
+Omega 17 edges 17 candidate indices [(1, 8), (3, 10), (5, 13), (8, 16)]
+Omega 19 edges 19 candidate indices [(2, 16), (4, 16), (4, 18), (7, 13)]
+Omega 21 edges 21 candidate indices [(1, 10), (1, 12), (3, 12), (5, 14), (7, 17), (10, 20)]
+Omega 23 edges 23 candidate indices [(2, 18), (4, 18), (4, 20), (6, 20), (6, 22), (9, 15)]
+Tables 1, S2, S3, exceptional pairs and all reductions through N=201 OK

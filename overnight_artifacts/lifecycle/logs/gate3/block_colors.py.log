@@ -1,0 +1,7 @@
+An exchange broken by an intervening block (0, 6, 1, 5, 2, 4, 7, 9, 3, 10, 8) (4, 7, 9, 3, 10, 8, 0, 6, 1, 5, 2, 12, 14, 11, 13) {(0, 3): 256, (1, 1): 256} {}
+Gap-free alone fails to propagate (0, 4, 1, 3, 5, 7, 2, 8, 6, 10, 12, 9, 11) (1, 3, 0, 4, 5, 7, 2, 8, 6, 10, 12, 9, 11)
+[OK] Wrapping, invalid induction, failed converse, merged-side and basepoint controls
+5 {'words': 24, 'exchanges': 40, 'bases': 40} direct, masks, runs and exact counts per key agree
+7 {'words': 720, 'exchanges': 1008, 'bases': 1344} direct, masks, runs and exact counts per key agree
+9 {'words': 40320, 'exchanges': 44064, 'bases': 72576} direct, masks, runs and exact counts per key agree
+[OK] All cyclic words through nine petals, all height-block pairs, exact sets of allowed basepoints.

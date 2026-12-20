@@ -1,0 +1,49 @@
+source coverage 31 core + umbrella + 108 extensions
+native_decide locations ['lean/HardPetal/FigureEightLayers.lean:115', 'lean/HardPetal/FigureEightLayers.lean:159', 'lean/HardPetal/FigureEightLayers.lean:176']
+Additional RigidTransfer
+Additional Opening
+Additional Gap
+Additional Prefix
+Additional Anchored
+Additional HighBands
+Additional Peel
+Additional Ends
+Additional AllSizes
+Additional Trace
+Additional Contracted
+Additional Partners
+Additional Moments
+Additional Bonferroni
+Additional SlotMatch
+Additional FreeLabels
+Additional EvenSide
+Additional CyclicLoss
+Additional SteinSeries
+Additional SteinGradient
+Additional ArcFlip
+Additional EdgeCount
+Additional SplitSlot
+Additional SizeBias
+Additional Exposure
+Additional ChangedPairs
+Additional ErrorSum
+Additional ErrorProbability
+Additional FiniteTheorem
+Additional modules 29 theorems incl. auxiliaries 546 declarations 316 3825be7eb57ae7f5aeb2798816234d938e44c858cb470eaa23554cf4bc88fecf
+All transitive axiom dependencies {'Classical.choice': 204, 'Quot.sound': 473, 'propext': 523}
+Additional modules 29 theorems incl. auxiliaries 546 declarations 316 efd4b64680799923e27ca4467f5f55bd37ad16db31ab3e340bc1c26d8596aa8f
+All transitive axiom dependencies {'Classical.choice': 204, 'Quot.sound': 473, 'propext': 523}
+[REJECTED] theorem14_fixed added premise. Contract and declaration checks.
+Additional modules 29 theorems incl. auxiliaries 546 declarations 316 f28ebfb82ebc9763a062608da6490655bd240b16774ed6fe6824a219ed18e540
+All transitive axiom dependencies {'Classical.choice': 204, 'Quot.sound': 473, 'propext': 523}
+[REJECTED] theorem51_finite added premise. Contract and declaration checks.
+[REJECTED] exchanges Lean elaboration.
+[REJECTED] loss Lean elaboration.
+[REJECTED] boundary Lean elaboration.
+[REJECTED] interval Lean elaboration.
+[REJECTED] drop import manifest.
+[REJECTED] substitute import manifest.
+[REJECTED] duplicate import manifest.
+[REJECTED] order import manifest.
+[OK] Contract calls before and after 2 premise, 4 proof and 4 import controls.
+[OK] All 140+29 proof imports and additional declarations checked.

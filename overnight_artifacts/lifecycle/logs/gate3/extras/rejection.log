@@ -1,0 +1,139 @@
+HYPOTHESIS Contracted theorem14_fixed
+'HardPetal.Fixed.Opening.contract' depends on axioms: [propext, Quot.sound]
+'HardPetal.Fixed.ordinary_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Fixed.theorem14_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Contracts.lean:29:28: error: Application type mismatch: The argument
+  h
+has type
+  List.length p + 8 ≤ N
+but is expected to have type
+  Rigid p
+in the application
+  theorem14_fixed hp safe h
+
+TYPE	HardPetal.Fixed.theorem14_fixed	de31fe4fcdaa87babe3cbd7203234ed10934da682b1d12cc709e94e38fd8ed6b	Contracted
+TYPE	HardPetal.Fixed.theorem14_fixed	27ebb44fff8363fec597c8225df8a78f43c31e5c5476dd89c3a42de1932425da	Contracted
+HYPOTHESIS FiniteTheorem theorem51_finite
+'PetalProbability.theorem51_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Contracts.lean:58:2: error: Type mismatch
+  theorem51_finite hm
+has type
+  m ≠ 2 →
+    have N := 2 * ↑m + 5;
+    have A := ↑(#{q | gapFree ↑q}) / ↑(Fintype.card (CyclicCycle m));
+    have R := ↑(#{q | Rigid (toWord ↑q)}) / ↑(Fintype.card (CyclicCycle m));
+    have L := ↑(#{q | gapFree ↑q ∧ ¬Rigid (toWord ↑q)}) / ↑(Fintype.card (CyclicCycle m));
+    L = A - R ∧
+      L ≤ 3 / 8 * (N * (N + 2) / ((N - 2) * (N - 4) * (N - 6))) ∧
+        |A - Real.exp (-2)| ≤ 61 / 28 / N ∧ |A - Real.exp (-2)| ≤ 9 / (4 * N) ∧ |R - Real.exp (-2)| ≤ 3 / N
+but is expected to have type
+  ↑(#{q | gapFree ↑q ∧ ¬Rigid (toWord ↑q)}) / ↑(Fintype.card (CyclicCycle m)) = A - R ∧
+    ↑(#{q | gapFree ↑q ∧ ¬Rigid (toWord ↑q)}) / ↑(Fintype.card (CyclicCycle m)) ≤
+        3 / 8 * (N * (N + 2) / ((N - 2) * (N - 4) * (N - 6))) ∧
+      |A - Real.exp (-2)| ≤ 61 / 28 / N ∧ |A - Real.exp (-2)| ≤ 9 / (4 * N) ∧ |R - Real.exp (-2)| ≤ 3 / N
+
+TYPE	PetalProbability.theorem51_finite	b5fba17c92c317b8151f57a554116f47907a17c7d5f353d604dd2eb2183c6715	FiniteTheorem
+TYPE	PetalProbability.theorem51_finite	8f54cab4440b47614e2a75888b265c3246917673020cd7d9e5f112258ade375a	FiniteTheorem
+PROOF Contracted exchanges
+Contracted.lean:98:14: error: Type mismatch
+  Opening.counts op
+has type
+  Counts w p 1 2 ((w.length + 2 - List.length p) / 2)
+but is expected to have type
+  Counts w p 1 1 ((w.length + 2 - List.length p) / 2)
+'HardPetal.Fixed.Opening.contract' depends on axioms: [propext, Quot.sound]
+'HardPetal.Fixed.ordinary_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Fixed.theorem14_fixed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+PROOF FiniteTheorem loss
+FiniteTheorem.lean:39:12: error: Application type mismatch: The argument
+  loss
+has type
+  have N := 2 * ↑m + 5;
+  ↑(#{q | gapFree ↑q ∧ ¬Rigid (toWord ↑q)}) / ↑(Fintype.card (CyclicCycle m)) ≤
+    3 / 8 * (N * (N + 2) / ((N - 2) * (N - 4) * (N - 6)))
+but is expected to have type
+  L ≤ 3 / 80 * (N * (N + 2) / ((N - 2) * (N - 4) * (N - 6)))
+in the application
+  And.intro loss
+'PetalProbability.theorem51_finite' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+PROOF Peel boundary
+Peel.lean:53:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  List.length p + List.length (raised 2 A ++ [N + 3, 0] ++ raised 2 C ++ [1, N + 2]) - 1 - (z + 2)
+in the target expression
+  Down
+    (List.map
+      (origin (z + 2)
+        (List.length p + List.length (raised 2 A ++ [N + 3, 0] ++ raised 2 C ++ [N + 2, 1]) - 1 - (z + 2)))
+      (inflate (z + 2) p (raised 2 A ++ [N + 3, 0] ++ raised 2 C ++ [N + 2, 1])))
+    (List.map (origin z (List.length p + List.length (A ++ C) - 1 - z)) (inflate z p (A ++ C)))
+
+A C p : Word
+z N : ℕ
+hp : IsPetalWord p
+hq : IsPetalWord (A ++ C)
+hl : List.length (A ++ C) = N
+hz : z < N
+hi : z < List.length (A ++ C)
+h : ℕ := List.length p + N - 1 - z
+lt : ∀ (x : ℕ), x ∈ inflate z p A ++ inflate z p C → x < z + h
+l : z + h = List.length p + N - 1
+a : List.map (origin (z + 2) (h + 2)) (raised 2 (inflate z p A)) = band h 4 (List.map (origin z h) (inflate z p A))
+c : List.map (origin (z + 2) (h + 2)) (raised 2 (inflate z p C)) = band h 4 (List.map (origin z h) (inflate z p C))
+lo : inflate (z + 2) p [N + 3, 0] = [List.length p + N - 1 + 3, 0]
+hi' : inflate (z + 2) p [1, N + 2] = [1, List.length p + N - 1 + 2]
+len : List.length p + List.length (raised 2 A ++ [N + 3, 0] ++ raised 2 C ++ [1, N + 2]) - 1 - (z + 2) = h + 2
+f : origin (z + 2) (h + 2) (List.length p + N - 1 + 3) = h + 1
+g : origin (z + 2) (h + 2) (List.length p + N - 1 + 2) = h
+f0 : origin (z + 2) (h + 2) 0 = h + 2
+f1 : origin (z + 2) (h + 2) 1 = h + 3
+⊢ Down
+    (List.map
+      (origin (z + 2)
+        (List.length p + List.length (raised 2 A ++ [N + 3, 0] ++ raised 2 C ++ [N + 2, 1]) - 1 - (z + 2)))
+      (inflate (z + 2) p (raised 2 A ++ [N + 3, 0] ++ raised 2 C ++ [N + 2, 1])))
+    (List.map (origin z (List.length p + List.length (A ++ C) - 1 - z)) (inflate z p (A ++ C)))
+'HardPetal.Fixed.peel' depends on axioms: [propext, sorryAx, Quot.sound]
+
+PROOF EvenSide interval
+EvenSide.lean:23:40: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ c ≤ 2
+  b ≥ 0
+  a ≥ 2
+  0 ≤ a - 2*b ≤ 1
+  a ≥ 0
+where
+ a := ↑m
+ b := ↑m / 2
+ c := ↑y
+EvenSide.lean:25:48: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ c ≤ 2
+  b ≥ 0
+  a ≥ 2
+  0 ≤ a - 2*b ≤ 1
+  a ≥ 0
+  a ≥ 0
+  a ≥ 0
+where
+ a := ↑m
+ b := ↑m / 2
+ c := ↑y
+EvenSide.lean:27:25: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 2
+  0 ≤ b ≤ 2
+  a ≥ 0
+  -1 ≤ 2*a - c ≤ 0
+where
+ a := ↑m / 2
+ b := ↑y
+ c := ↑(2 * m + 5 - (2 * t + 4)) / 2
+'PetalProbability.Match.region_exists' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PetalProbability.Match.layer_fraction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PetalProbability.Match.admissible_fraction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+

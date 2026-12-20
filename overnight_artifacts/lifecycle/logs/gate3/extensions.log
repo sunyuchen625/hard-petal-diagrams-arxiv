@@ -1,0 +1,309 @@
+Build completed successfully (53 jobs).
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Geometry/ReturnGrid
+Geometry/OriginalGrid
+Geometry/Scene
+Geometry/Endpoints
+Geometry/ReturnReal
+Geometry/AmbientTriangle
+Geometry/LinearSeparation
+Geometry/RelativeTriangle
+Geometry/GridEmbedding
+Geometry/RealScene
+Geometry/Boundary
+Geometry/ChartMove
+Geometry/SideChart
+Geometry/FloorChart
+Geometry/CapChart
+Geometry/Frames
+Geometry/Rectangles
+Geometry/NormalizedDisk
+Geometry/Compose
+Geometry/DiskMoves
+Geometry/PaperCoordinates
+Geometry/ManuscriptRows
+Geometry/Polyhedral
+Geometry/Checked
+'ReturnGrid.checkedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.checkedLemma31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.paperColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.paperRows' depends on axioms: [propext, Quot.sound]
+'ReturnGrid.finalEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.finalSpines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.manuscriptLemma31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.rowEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnGrid.manuscriptStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.firstDescentFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.firstDescentPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeGeometry.collarClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeGeometry.straightJoinClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeGeometry.upperArm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolygonEdges
+Adjacent
+PairFacts
+TerminalEdges
+CrossingLabels
+LocalBoxes
+ParallelEdges
+Directions
+CrossingSigns
+TerminalCarrier
+RoundedJoin
+JoinIsotopy
+EdgePorts
+JoinImage
+LocalSupport
+TerminalJoins
+Regularized
+PolygonalChord
+'PetalProjection.triangleMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.terminal_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.polygonalChordReplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.manuscriptChordReplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.globalPolygonalChordReplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.manuscriptGlobalChordReplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.chordToRounding_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.chordToRounding_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.chordToRounding_inside_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.chordToRoundingAmbient' depends on axioms: [propext, Classical.choice, Quot.sound]
+RealCrossings
+VisitOrder
+GlobalTrack
+PairProbability
+ProbabilityBound
+SharpProbability
+'_private.SharpProbability.0.PetalProbability.fromThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.sharpTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.sharpFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangeCount
+'PetalProbability.occupied_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.baseChoices_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.baseCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.onePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.ExchangeCount.0.PetalProbability.fibreBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.assigned_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.layer_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.admissible_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.admissible_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Petaluma
+'PetalProbability.positions_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Petaluma.0.PetalProbability.succ_val' depends on axioms: [propext, Quot.sound]
+'PetalProbability.readAt_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.paired.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Petaluma.0.PetalProbability.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Petaluma.0.PetalProbability.rotate_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Petaluma.0.PetalProbability.offBlocks' depends on axioms: [propext, Quot.sound]
+'_private.Petaluma.0.PetalProbability.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.eliminateOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.loss_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Petaluma.0.PetalProbability.prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.exchangeLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+CircularGap
+'CircularGap.bonf_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularGap.bonf_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularGap.gapFree_prob_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularGap.rigid_prob_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+PetalumaBridge
+'PetalumaBridge.toWord_isPetalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalumaBridge.rigid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalumaBridge.card_cyclicCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalumaBridge.cyclic_exchangeLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalumaBridge.cyclic_gapFree_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalumaBridge.cyclic_rigid_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShortExchange
+'PetalProbability.shortAt_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.shortAt.hasExchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.cyclic_shortAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteEstimates
+'PetalProbability.second_moment_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.exp_two_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.cubic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.matching_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.switch_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.large_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.combine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourMoves
+DescentPath
+FourBounded
+'PetalDescent.fourFirstDecreaseIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SevenMoves
+'PetalDescent.Seven.sevenMoves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalDescent.Seven.firstDecreaseIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChordRuns
+'HardPetal.Chords.run_contribution' depends on axioms: [propext, Quot.sound]
+'HardPetal.Chords.oneHole_iff' depends on axioms: [propext, Quot.sound]
+'HardPetal.Chords.tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.example_counts' depends on axioms: [propext]
+'HardPetal.Chords.neither_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChordPair
+'HardPetal.Chords.two_of_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.recut_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChordContract
+'HardPetal.Chords.matching_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.after_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChordInsertion
+'HardPetal.Chords.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.closure_to_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.chord_to_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.isolated_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChordLock
+'HardPetal.Chords.first_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.both_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChordOrbit
+'HardPetal.Chords.closure_iff_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.two_insertions' depends on axioms: [propext, Classical.choice, Quot.sound]
+GapReturn
+'HardPetal.Chords.orbit_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.no_gaps_of_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.return_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockMarks
+'HardPetal.Block.possible.drop_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Block.fromX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Block.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockSymmetry
+BlockTransport
+'HardPetal.Block.recut_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockPath
+'HardPetal.Block.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Block.Safe.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Block.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockAdj
+'HardPetal.Block.traversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Block.Safe.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockBoundary
+'HardPetal.Block.Setup.no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockCases
+'HardPetal.Block.Setup.which' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockProject
+'HardPetal.Block.Setup.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockLock
+'HardPetal.Block.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Block.lemma42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Block.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChordStride
+'HardPetal.Chords.stride_no_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.stride_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.torus_stride_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Residues
+'HardPetal.Omega.plus_edge_sum' depends on axioms: [propext, Quot.sound]
+'HardPetal.Omega.minus_edge_sum' depends on axioms: [propext, Quot.sound]
+'HardPetal.Omega.closing_minus' depends on axioms: [propext, Quot.sound]
+'HardPetal.Omega.small_residues' does not depend on any axioms
+Exceptional
+'HardPetal.Omega.exceptional_sums' depends on axioms: [propext]
+'HardPetal.Omega.exceptional_candidates' depends on axioms: [propext]
+'HardPetal.Omega.exceptional_blockers' depends on axioms: [propext]
+SmallCensus
+'PetalSmall.counts5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.counts7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.counts9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.counts7and9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proofs
+'PetalProjection.terminalPatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.regularPorts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.noBoxDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.doubleIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.signedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.visitOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.pointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.geometricCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.twoHeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.manuscriptCrossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.manuscriptSigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.regularizesTerminalKnot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.sameReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalDescent.fourMoves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalDescent.firstDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.probability_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.sumBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.finalFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProbability.equiprobablePositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.counts5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.counts7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.counts9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.counts7and9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.noExchange_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RigidCounts
+'PetalSmall.orbitBlocked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.filters_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.rigid_eq_tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.rigidSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalSmall.all_hosts_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockInflate
+'HardPetal.Block.at_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockPrefix
+BlockPeel
+BlockEnds
+'HardPetal.Block.plus_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Block.minus_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockEight
+'HardPetal.Block.shortCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockShort
+BlockTheorem
+'HardPetal.Block.carrier_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Block.carrier_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Block.theorem14' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShieldRuns
+'HardPetal.Shield.uniform_odd' depends on axioms: [propext, Quot.sound]
+'HardPetal.Shield.uniform_even' depends on axioms: [propext, Quot.sound]
+ShieldBlock
+ShieldEdges
+ShieldCover
+ShieldPlain
+ShieldMinus
+'HardPetal.Shield.lift_minus' depends on axioms: [propext, Quot.sound]
+ShieldExchange
+'HardPetal.Shield.lift_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShieldCode
+'HardPetal.Shield.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShieldCertificates
+'HardPetal.Shield.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShieldIterate
+'HardPetal.Shield.from_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Shield.alt_cover' depends on axioms: [propext]
+ShieldTheorem
+'HardPetal.Shield.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Shield.theorem15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Shield.both_unknot' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleMove
+'HardPetal.Shield.triple_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Shield.Enlarged.expand' depends on axioms: [propext, Quot.sound]
+TriplePaths
+'HardPetal.Shield.choose_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Shield.short_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleTheorem
+'HardPetal.Shield.composite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Shield.composite15' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ribbon
+'PetalProjection.mateTwice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.rotationAndFaceWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+RibbonCells
+'PetalProjection.Ribbon.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.Ribbon.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.Ribbon.nondegenerate' depends on axioms: [propext, Quot.sound]
+'PetalProjection.Ribbon.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.Ribbon.identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+RibbonFaces
+'PetalProjection.Ribbon.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.Ribbon.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.Ribbon.polygon_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConePieces
+'AmbientTriangle.Polyhedral.cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmbientTriangle.Disk.cone_polyhedral' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConeIsotopy
+'AmbientTriangle.Disk.jointly_PL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmbientTriangle.Disk.top_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmbientTriangle.Disk.side_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmbientTriangle.Disk.seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+CircleDomain
+'ReturnGrid.polygonCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.manuscriptCircleIsotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PetalProjection.manuscriptJoinDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+/root/autodl-tmp/knot-audit/tmp/hard-petal-verify.1DbKYSZz
+
+real	37m9.065s
+user	34m14.652s
+sys	2m52.216s

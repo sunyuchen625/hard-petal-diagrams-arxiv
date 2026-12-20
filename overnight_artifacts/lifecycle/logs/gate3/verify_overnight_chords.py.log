@@ -1,0 +1,6 @@
+Both printed odd-run lists agree with cyclic intervals and the direct test.
+5 {'all': 24, 'certified': 2, 'constructions': 160} literal dihedral orbits checked 8
+7 {'all': 720, 'certified': 16, 'constructions': 7056} literal dihedral orbits checked 78
+9 {'all': 40320, 'certified': 964, 'constructions': 497664} literal dihedral orbits checked 84
+Monochromatic braid cases 880 coprime stride cases 307
+[OK] Isolated chords, odd runs, ordinary exchange witnesses and grid sweeps.

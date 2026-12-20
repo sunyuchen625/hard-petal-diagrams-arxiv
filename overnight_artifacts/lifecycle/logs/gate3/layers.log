@@ -1,0 +1,66 @@
+/root/autodl-tmp/knot-audit/tmp/members.8Me8BwiZ
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+3.10.8 (main, Nov 24 2022, 14:13:03) [GCC 11.2.0]
+6e8de49d7e997754b4d3020999e3c7d52d90c37dcbe66a702c6fad7ed053f2e9  /root/autodl-tmp/knot-audit/augmented/overnight_artifacts/lifecycle/research/layers/run.sh
+d9d935bbd0c7c55146ad023fa1fcb88b8995ed3b3e3115d0572b053b52d37873  /root/autodl-tmp/knot-audit/augmented/overnight_artifacts/lifecycle/research/layers/LayerDump.lean
+46a6dc5e03dd73dacdf951af45b98d5a768ab2e166a71ef46b5d641a9416c561  /root/autodl-tmp/knot-audit/augmented/overnight_artifacts/lifecycle/research/layers/read_python.py
+78730980ce4f845d847db2873348449edfa2931f6940897d849f46768a38bb23  /root/autodl-tmp/knot-audit/augmented/overnight_artifacts/lifecycle/research/layers/orbit.cpp
+d93f7955095ddd42a03c27bfe623d18273315d8a7f4945274bafbc28dc1e2b10  /root/autodl-tmp/knot-audit/augmented/overnight_artifacts/lifecycle/research/layers/compare.py
+1c139a011cb98cbc2be6b8c144984dba09083ec222fbe61ebabe13977dc95cbc  scripts/verify_all.py
+73d0dfdad5e0e964207830058a1b15413d7a70fb6f435fe7d4cc206348125c9e  scripts/verify_small_n.py
+bbae6a864cfbc2a4d7e17d9b8be0b374cc9329fb2d675d6c2523f30431152904  lean/HardPetal/FigureEightLayers.lean
+6e752f22df2573eaa74d19ea1944e4397cb5a926d574ecd4f01cf499e390d0c5  lean/.lake/build/lib/lean/HardPetal/FigureEightLayers.olean
+
+real	0m1.384s
+user	0m1.309s
+sys	0m0.074s
+self-loop, seam, inner arc, mirror and deletion controls passed
+i orbits words literal-D literal-X eligible-literal-I
+0 1 9 0 0 1620
+1 75 1593 1620 0 419796
+2 9388 242423 419916 112464 431412
+3 9881 255082 432380 114668 560092
+4 17158 435384 731280 436882 12251108
+ordinary multiplicities, inverse witnesses, orbit periods, totals and endpoints passed
+
+real	0m8.123s
+user	0m8.070s
+sys	0m0.044s
+Python 0 9
+Python 1 1593
+Python 2 242423
+Python 3 255082
+Python 4 435384
+Python row counts and endpoint checks passed [{9: 9}, {11: 1584, 9: 9}, {13: 240786, 11: 1628, 9: 9}, {13: 252902, 11: 2002, 9: 171, 7: 7}, {13: 388492, 9: 1503, 11: 45375, 7: 14}]
+
+real	1m56.699s
+user	1m56.487s
+sys	0m0.116s
+Lean layer 0: 9
+Lean layer 1: 1593
+Lean layer 2: 242423
+Lean layer 3: 255082
+Lean layer 4: 435384
+Lean total: 934491
+
+real	7m33.239s
+user	7m32.725s
+sys	0m0.564s
+cpp 934491 33ee8af4b64f97fa71acdc1e6885bc3ad310d3c28dc270de6c8b9de5dc63d0e8
+Six rejection controls including a valid equal-count substitution passed
+layer 0 9 5b8ffc8a2810be1f19bad7cdf527fc8c8aeed3cfda05d30dde105ccc2f8b6521
+layer 1 1593 37c5698a1d52531bf9b04edfaacbb4f24cf1bad80a648846bbe8e368629857b7
+layer 2 242423 295c24a859783cf628c5d9d8c12a04b19fc416088239632717b2613f4fed1f47
+layer 3 255082 e0bc6b1872deac54457927012a055fd00ed1dd267652b08bd4223980b76563fb
+layer 4 435384 a72b76d164bf6e3a8ae97d9959d89585e21188f397ba9632f94334475c0ffbb0
+python 934491 33ee8af4b64f97fa71acdc1e6885bc3ad310d3c28dc270de6c8b9de5dc63d0e8
+lean 934491 33ee8af4b64f97fa71acdc1e6885bc3ad310d3c28dc270de6c8b9de5dc63d0e8
+[OK] 934491 records, five layers, three exact sorted sequences agree.
+
+real	0m7.284s
+user	0m6.967s
+sys	0m0.316s
+
+real	9m46.838s
+user	9m45.643s
+sys	0m1.138s

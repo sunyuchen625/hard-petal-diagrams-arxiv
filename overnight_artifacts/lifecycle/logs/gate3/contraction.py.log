@@ -1,0 +1,5 @@
+5 {'words': 24, 'gap_swaps': 60, 'insertions': 1440}
+7 {'words': 744, 'gap_swaps': 1740, 'insertions': 82080}
+A non-maximizing insertion (0, 1, 4, 2, 6, 3, 5) 3 (0, 3, 4, 1, 6, 2, 8, 5, 7) 1
+[OK] One-insertion maximum, direct ordinary cut, gap converse, fixed-output counterexample {'words': 864, 'gap_swaps': 1997, 'insertions': 127680}
+[OK] Stride formula for odd N up to 401, all edge cuts up to 41. 16182 coprime cases.

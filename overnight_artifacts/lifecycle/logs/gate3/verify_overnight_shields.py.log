@@ -1,0 +1,16 @@
+block 9 end tests (6, 4) cyclic tests (5, 3, 3, 3, 3, 3, 5, 3, 3) moves 10
+block 11 end tests (4, 4) cyclic tests (5, 7, 5, 3, 3, 3, 3, 3, 5, 3, 5) moves 12
+block 13 end tests (8, 6) cyclic tests (3, 5, 3, 5, 3, 3, 3, 3, 3, 5, 5, 5, 3) moves 12
+block 15 end tests (6, 4) cyclic tests (3, 5, 3, 3, 7, 3, 3, 5, 3, 3, 5, 3, 9, 5, 3) moves 13
+block 9 end tests (6, 4) cyclic tests (5, 3, 3, 3, 3, 3, 5, 3, 3) moves 10
+block 11 end tests (4, 4) cyclic tests (5, 7, 5, 3, 3, 3, 3, 3, 5, 3, 5) moves 12
+block 13 end tests (8, 6) cyclic tests (3, 5, 3, 5, 3, 3, 3, 3, 3, 5, 5, 5, 3) moves 13
+block 15 end tests (6, 4) cyclic tests (3, 5, 3, 3, 7, 3, 3, 5, 3, 3, 5, 3, 9, 5, 3) moves 14
+Negative examples: even heights, wrong inside cut, translated figure-eight.
+all cyclic inputs 1 minimum positive cover histogram {1: 1} restored blocks 8
+all cyclic inputs 3 minimum positive cover histogram {2: 2} restored blocks 32
+all cyclic inputs 5 minimum positive cover histogram {3: 12, 2: 10, 1: 2} restored blocks 520
+all cyclic inputs 7 minimum positive cover histogram {4: 116, 3: 462, 1: 128, 2: 14} restored blocks 19544
+small-word total 20104
+all 21 odd lengths through 41, 16 offsets each, restored blocks 4200
+[OK] Four fixed-cut paths in both editions agree with Lean and ambient replay.

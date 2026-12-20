@@ -1,0 +1,12 @@
+N A AxB R D C noV sumV short sumShort pairsShort longX noShortX multiple triggers shortExit oneExit delayed
+N 5 classes 1, sum of weights 2
+5 2 0 2 2 2 2 0 0 0 0 0 0 0 0 0 0 0
+N 7 classes 5, sum of weights 46
+7 46 0 46 46 16 16 70 0 0 0 0 0 0 0 0 0 0
+N 9 classes 175, sum of weights 3106
+9 3106 576 2530 2710 964 964 3708 576 720 144 0 0 144 792 396 396 0
+N 11 classes 14361, sum of weights 315862
+11 315862 45232 270630 284336 89920 94760 369930 45232 50424 5302 9768 0 5104 39248 28820 29656 1870
+N 13 classes 1735869, sum of weights 45132474
+13 45132474 5748418 39384056 41876858 12942342 13810976 51857104 5255978 5606640 363974 1318876 492440 337870 3470896 2756598 3017326 238290
+[OK] Both implementations, every printed row and the stored reference agree.

@@ -1,0 +1,1233 @@
+Rc files read (in order):
+  NONE
+Latexmk: This is Latexmk, John Collins, 25 November 2026. Version 4.90.
+No existing .aux file, so I'll make a simple one, and require run of *latex.
+Force everything to be remade.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Category 'other':
+  Rerun of 'pdflatex' forced or previously required:
+    Reason or flag: 'go_mode'
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder  "main.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amstext.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/base/fontenc.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/amssymb.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/microtype.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics/keyval.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/microtype-pdftex
+.def)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/utilities/pgfutil-co
+mmon.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/utilities/pgfutil-la
+tex.def)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/utilities/pgfrcs.cod
+e.tex
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/pgf.revision.tex)))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics/graphicx.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics/graphics.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics/trig.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.c
+ode.tex
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/utilities/pgfkeys.co
+de.tex
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/utilities/pgfkeyslib
+raryfiltered.code.tex))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg)
+
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-p
+dftex.def
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-c
+ommon-pdf.def)))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/systemlayer/pgfsysso
+ftpath.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/systemlayer/pgfsyspr
+otocol.code.tex))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.c
+ode.tex
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmath.code.te
+x
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathutil.cod
+e.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathparser.c
+ode.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.basic.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.trigonometric.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.random.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.comparison.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.base.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.round.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.misc.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.integerarithmetics.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathcalc.cod
+e.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfloat.co
+de.tex))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfint.code.tex
+)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepo
+ints.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepa
+thconstruct.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepa
+thusage.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoresc
+opes.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregr
+aphicstate.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretr
+ansformations.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequ
+ick.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreob
+jects.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepa
+thprocessing.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorear
+rows.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoresh
+ade.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreim
+age.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreex
+ternal.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorela
+yers.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretr
+ansparency.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepa
+tterns.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerd
+f.code.tex)))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/modules/pgfmodulesha
+pes.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/modules/pgfmoduleplo
+t.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-
+version-0-65.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-
+version-1-18.sty))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/utilities/pgfkeys.co
+de.tex))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmath.code.te
+x))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/utilities/pgffor.cod
+e.tex))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/frontendlayer/tikz/t
+ikz.code.tex
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/libraries/pgflibrary
+plothandlers.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/modules/pgfmodulemat
+rix.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/frontendlayer/tikz/l
+ibraries/tikzlibrarytopaths.code.tex)))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/iftex/iftex.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/kvdefinekeys/kvdefinekey
+s.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.st
+y
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+)) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/nameref/nameref.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/refcount/refcount.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/gettitlestring/gettitles
+tring.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+ (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/stringenc/stringenc.sty
+) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/puenc.def)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/url/url.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/bitset/bitset.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/bigintcalc/bigintcalc.st
+y))) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/rerunfilecheck/rerunfilech
+eck.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/uniquecounter/uniquecoun
+ter.sty))) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/xurl/xurl.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.
+def) (./main.aux)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base
+.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/latexconfig/epstopdf-sys.c
+fg))
+
+LaTeX Warning: Citation `Dynnikov2006Arc' on page 1 undefined on input line 81.
+
+
+
+LaTeX Warning: Citation `HsuehKegel2026' on page 1 undefined on input line 83.
+
+
+LaTeX Warning: Citation `Vernitski2026Hard' on page 1 undefined on input line 8
+6.
+
+
+LaTeX Warning: Citation `Vernitski2026Hard' on page 1 undefined on input line 8
+8.
+
+
+LaTeX Warning: Reference `thm:all-knots' on page 1 undefined on input line 90.
+
+
+LaTeX Warning: Reference `thm:four' on page 1 undefined on input line 90.
+
+
+LaTeX Warning: Citation `Adams2015Petal' on page 1 undefined on input line 95.
+
+
+LaTeX Warning: Citation `Vernitski2026Hard' on page 1 undefined on input line 9
+5.
+
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+
+LaTeX Warning: Citation `Colton2019Reidemeister' on page 1 undefined on input l
+ine 103.
+
+
+LaTeX Warning: Citation `Vernitski2026Hard' on page 1 undefined on input line 1
+05.
+
+[1{/root/autodl-tmp/knot-audit/tl/texmf-var/fonts/map/pdftex/updmap/pdftex.map}
+{/root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1
+.enc}]
+
+LaTeX Warning: Citation `Vernitski2026Hard' on page 2 undefined on input line 1
+32.
+
+
+LaTeX Warning: Reference `lem:chord' on page 2 undefined on input line 134.
+
+
+LaTeX Warning: Citation `LeeLee2024PetalGrid' on page 2 undefined on input line
+ 140.
+
+
+LaTeX Warning: Citation `Vernitski2026Hard' on page 2 undefined on input line 1
+65.
+
+[2]
+
+LaTeX Warning: Reference `sec:moves' on page 3 undefined on input line 188.
+
+
+LaTeX Warning: Reference `sec:prob' on page 3 undefined on input line 201.
+
+
+LaTeX Warning: Citation `Vernitski2026Hard' on page 3 undefined on input line 2
+11.
+
+
+LaTeX Warning: Citation `Colton2019Reidemeister' on page 3 undefined on input l
+ine 232.
+
+[3]
+
+LaTeX Warning: Citation `Colton2019Reidemeister' on page 4 undefined on input l
+ine 237.
+
+
+LaTeX Warning: Reference `fig:orders' on page 4 undefined on input line 291.
+
+[4]
+
+LaTeX Warning: Reference `fig:orders' on page 5 undefined on input line 350.
+
+[5]
+
+LaTeX Warning: Reference `thm:obstruction' on page 6 undefined on input line 39
+5.
+
+
+LaTeX Warning: Reference `lem:chord' on page 6 undefined on input line 397.
+
+
+LaTeX Warning: Reference `lem:arc' on page 6 undefined on input line 398.
+
+
+LaTeX Warning: Reference `lem:insert-delete' on page 6 undefined on input line 
+399.
+
+
+LaTeX Warning: Citation `Adams2015Petal' on page 6 undefined on input line 410.
+
+
+
+LaTeX Warning: Reference `lem:chord' on page 6 undefined on input line 416.
+
+
+LaTeX Warning: Reference `thm:obstruction' on page 6 undefined on input line 41
+7.
+
+
+LaTeX Warning: Citation `Vernitski2026Hard' on page 6 undefined on input line 4
+28.
+
+[6]
+
+LaTeX Warning: Reference `lem:chord' on page 7 undefined on input line 469.
+
+
+LaTeX Warning: Reference `thm:obstruction' on page 7 undefined on input line 46
+9.
+
+
+LaTeX Warning: Citation `Vernitski2026Hard' on page 7 undefined on input line 4
+98.
+
+
+LaTeX Warning: Citation `LeeLee2024PetalGrid' on page 7 undefined on input line
+ 499.
+
+[7]
+
+LaTeX Warning: Reference `fig:returns' on page 8 undefined on input line 537.
+
+
+LaTeX Warning: Citation `HassLagarias2001' on page 8 undefined on input line 53
+9.
+
+
+LaTeX Warning: Reference `fig:returns' on page 8 undefined on input line 553.
+
+[8]
+
+LaTeX Warning: Citation `LeeLee2024PetalGrid' on page 9 undefined on input line
+ 645.
+
+[9]
+
+LaTeX Warning: Citation `LeeLee2024PetalGrid' on page 10 undefined on input lin
+e 662.
+
+
+LaTeX Warning: Citation `Adams2015Petal' on page 10 undefined on input line 662
+.
+
+
+LaTeX Warning: Reference `thm:linear-family' on page 10 undefined on input line
+ 669.
+
+
+LaTeX Warning: Citation `Dynnikov2006Arc' on page 10 undefined on input line 68
+1.
+
+
+LaTeX Warning: Citation `LeeLee2024PetalGrid' on page 10 undefined on input lin
+e 698.
+
+
+LaTeX Warning: Citation `Adams2015Bounds' on page 10 undefined on input line 70
+2.
+
+
+LaTeX Warning: Citation `Adams2015Petal' on page 10 undefined on input line 703
+.
+
+
+LaTeX Warning: Reference `lem:chord' on page 10 undefined on input line 708.
+
+
+LaTeX Warning: Citation `KimNoYoo2022' on page 10 undefined on input line 711.
+
+
+LaTeX Warning: Citation `LeeLee2024PetalGrid' on page 10 undefined on input lin
+e 712.
+
+[10]
+
+LaTeX Warning: Citation `Vernitski2026Hard' on page 11 undefined on input line 
+731.
+
+
+LaTeX Warning: Reference `eq:omega' on page 11 undefined on input line 766.
+
+[11]
+
+LaTeX Warning: Reference `thm:obstruction' on page 12 undefined on input line 8
+02.
+
+
+LaTeX Warning: Reference `eq:omega' on page 12 undefined on input line 804.
+
+
+LaTeX Warning: Reference `tab:blockers' on page 12 undefined on input line 819.
+
+
+
+LaTeX Warning: Reference `tab:blockers' on page 12 undefined on input line 836.
+
+
+[12]
+
+LaTeX Warning: Reference `lem:omega-candidates' on page 13 undefined on input l
+ine 846.
+
+
+LaTeX Warning: Reference `lem:omega-candidates' on page 13 undefined on input l
+ine 865.
+
+
+LaTeX Warning: Reference `lem:arc' on page 13 undefined on input line 875.
+
+
+LaTeX Warning: Citation `Vernitski2026Hard' on page 13 undefined on input line 
+891.
+
+
+LaTeX Warning: Reference `thm:unknot-spectrum' on page 13 undefined on input li
+ne 892.
+
+
+LaTeX Warning: Citation `Adams2015Petal' on page 13 undefined on input line 893
+.
+
+
+LaTeX Warning: Citation `EvenZohar2018Permutations' on page 13 undefined on inp
+ut line 902.
+
+
+LaTeX Warning: Citation `Adams2015Petal' on page 13 undefined on input line 903
+.
+
+
+LaTeX Warning: Citation `BarbensiCeloria2020' on page 13 undefined on input lin
+e 904.
+
+
+LaTeX Warning: Citation `Jablonowski2025' on page 13 undefined on input line 90
+4.
+
+
+LaTeX Warning: Citation `Ozawa2026' on page 13 undefined on input line 906.
+
+[13]
+
+LaTeX Warning: Reference `lem:arc' on page 14 undefined on input line 916.
+
+
+LaTeX Warning: Reference `thm:all-knots' on page 14 undefined on input line 954
+.
+
+[14]
+
+LaTeX Warning: Reference `lem:block' on page 15 undefined on input line 980.
+
+
+LaTeX Warning: Reference `thm:four' on page 15 undefined on input line 984.
+
+
+LaTeX Warning: Reference `sec:moves' on page 15 undefined on input line 986.
+
+
+LaTeX Warning: Reference `lem:chord' on page 15 undefined on input line 1007.
+
+
+LaTeX Warning: Reference `thm:obstruction' on page 15 undefined on input line 1
+008.
+
+
+LaTeX Warning: Reference `thm:four' on page 15 undefined on input line 1019.
+
+
+LaTeX Warning: Citation `Vernitski2026Hard' on page 15 undefined on input line 
+1020.
+
+
+LaTeX Warning: Reference `thm:all-knots' on page 15 undefined on input line 102
+2.
+
+
+LaTeX Warning: Reference `thm:four' on page 15 undefined on input line 1022.
+
+[15]
+
+LaTeX Warning: Citation `LeeLee2024PetalGrid' on page 16 undefined on input lin
+e 1030.
+
+
+LaTeX Warning: Citation `Adams2015Petal' on page 16 undefined on input line 103
+6.
+
+
+LaTeX Warning: Citation `LeeLee2024PetalGrid' on page 16 undefined on input lin
+e 1036.
+
+
+LaTeX Warning: Citation `Nie2023' on page 16 undefined on input line 1036.
+
+
+LaTeX Warning: Citation `EvenZohar2016Invariants' on page 16 undefined on input
+ line 1040.
+
+
+LaTeX Warning: Citation `EvenZohar2018Distribution' on page 16 undefined on inp
+ut line 1040.
+
+
+LaTeX Warning: Citation `Tauraso2006Dinner' on page 16 undefined on input line 
+1065.
+
+
+LaTeX Warning: Reference `sec:moves' on page 16 undefined on input line 1083.
+
+[16] [17]
+
+LaTeX Warning: Reference `thm:four' on page 18 undefined on input line 1204.
+
+
+LaTeX Warning: Reference `lem:block' on page 18 undefined on input line 1209.
+
+[18]
+
+LaTeX Warning: Citation `Vernitski2026Hard' on page 19 undefined on input line 
+1216.
+
+
+LaTeX Warning: Reference `thm:four' on page 19 undefined on input line 1219.
+
+
+LaTeX Warning: Citation `Vernitski2026Hard' on page 19 undefined on input line 
+1219.
+
+
+LaTeX Warning: Reference `thm:obstruction' on page 19 undefined on input line 1
+234.
+
+
+LaTeX Warning: Reference `thm:four' on page 19 undefined on input line 1234.
+
+
+LaTeX Warning: Reference `lem:arc' on page 19 undefined on input line 1235.
+
+
+LaTeX Warning: Reference `lem:chord' on page 19 undefined on input line 1235.
+
+
+LaTeX Warning: Reference `thm:all-knots' on page 19 undefined on input line 123
+7.
+
+
+LaTeX Warning: Reference `lem:return-disks' on page 19 undefined on input line 
+1238.
+
+
+LaTeX Warning: Reference `lem:closed-braid' on page 19 undefined on input line 
+1241.
+
+
+LaTeX Warning: Reference `sec:prob' on page 19 undefined on input line 1242.
+
+
+LaTeX Warning: Reference `thm:petaluma' on page 19 undefined on input line 1243
+.
+
+(./main.bbl [19]) [20] (./main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )</root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmb
+x10.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmex10.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmmi10.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmmi6.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmmi8.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmmi9.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmr10.pfb></root/autodl-tmp/knot-audit/tl/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmr6.pfb></root/autodl-tmp/knot-audit/tl/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></root/autodl-tmp/knot-audit/tl
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></root/autodl-tmp/knot-audi
+t/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></root/autodl-tmp/knot-
+audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></root/autodl-tmp
+/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></root/auto
+dl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></root
+/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><
+/root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.
+pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/symb
+ols/msam10.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/am
+sfonts/symbols/msbm10.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type
+1/public/cm-super/sfbx0900.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts
+/type1/public/cm-super/sfbx1095.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/
+fonts/type1/public/cm-super/sfcc0900.pfb></root/autodl-tmp/knot-audit/tl/texmf-
+dist/fonts/type1/public/cm-super/sfcc1095.pfb></root/autodl-tmp/knot-audit/tl/t
+exmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb></root/autodl-tmp/knot-audit
+/tl/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></root/autodl-tmp/knot-
+audit/tl/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></root/autodl-tmp/
+knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></root/autodl
+-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sfti0900.pfb></root/a
+utodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sfti1095.pfb></r
+oot/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sftt0900.pf
+b></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sftt10
+95.pfb>
+Output written on main.pdf (20 pages, 567323 bytes).
+Transcript written on main.log.
+Latexmk: Getting log file 'main.log'
+Latexmk: Examining 'main.fls'
+Latexmk: Examining 'main.log'
+Latexmk: Found input bbl file 'main.bbl'
+Latexmk: References changed.
+Latexmk: References changed.
+Latexmk: Log file says output to 'main.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+  ===Source file 'main.bbl' for 'pdflatex'
+Latexmk: Creating rule bibtex main
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: applying rule 'bibtex main'...
+Rule 'bibtex main':  Reasons for rerun
+Category 'other':
+  Rerun of 'bibtex main' forced or previously required:
+    Reason or flag: 'Initial set up of rule'
+
+------------
+Run number 1 of rule 'bibtex main'
+------------
+------------
+Running 'bibtex  "main.aux"'
+------------
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: main.aux
+The style file: amsplain.bst
+Database file #1: references.bib
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  main.aux
+  main.out
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder  "main.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amstext.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/base/fontenc.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/amssymb.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/microtype.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics/keyval.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/microtype-pdftex
+.def)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/utilities/pgfutil-co
+mmon.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/utilities/pgfutil-la
+tex.def)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/utilities/pgfrcs.cod
+e.tex
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/pgf.revision.tex)))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics/graphicx.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics/graphics.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics/trig.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.c
+ode.tex
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/utilities/pgfkeys.co
+de.tex
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/utilities/pgfkeyslib
+raryfiltered.code.tex))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg)
+
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-p
+dftex.def
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-c
+ommon-pdf.def)))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/systemlayer/pgfsysso
+ftpath.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/systemlayer/pgfsyspr
+otocol.code.tex))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.c
+ode.tex
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmath.code.te
+x
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathutil.cod
+e.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathparser.c
+ode.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.basic.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.trigonometric.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.random.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.comparison.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.base.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.round.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.misc.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfunction
+s.integerarithmetics.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathcalc.cod
+e.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmathfloat.co
+de.tex))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfint.code.tex
+)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepo
+ints.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepa
+thconstruct.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepa
+thusage.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoresc
+opes.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregr
+aphicstate.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretr
+ansformations.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequ
+ick.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreob
+jects.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepa
+thprocessing.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorear
+rows.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoresh
+ade.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreim
+age.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreex
+ternal.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorela
+yers.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretr
+ansparency.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepa
+tterns.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerd
+f.code.tex)))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/modules/pgfmodulesha
+pes.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/modules/pgfmoduleplo
+t.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-
+version-0-65.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-
+version-1-18.sty))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/utilities/pgfkeys.co
+de.tex))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/math/pgfmath.code.te
+x))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/utilities/pgffor.cod
+e.tex))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/frontendlayer/tikz/t
+ikz.code.tex
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/libraries/pgflibrary
+plothandlers.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/modules/pgfmodulemat
+rix.code.tex)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pgf/frontendlayer/tikz/l
+ibraries/tikzlibrarytopaths.code.tex)))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/iftex/iftex.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/kvdefinekeys/kvdefinekey
+s.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.st
+y
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+)) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/nameref/nameref.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/refcount/refcount.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/gettitlestring/gettitles
+tring.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+ (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/stringenc/stringenc.sty
+) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/puenc.def)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/url/url.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/bitset/bitset.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/bigintcalc/bigintcalc.st
+y))) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/rerunfilecheck/rerunfilech
+eck.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/uniquecounter/uniquecoun
+ter.sty))) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/xurl/xurl.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.
+def) (./main.aux)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base
+.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/latexconfig/epstopdf-sys.c
+fg)) (./main.out) (./main.out)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+[1{/root/autodl-tmp/knot-audit/tl/texmf-var/fonts/map/pdftex/updmap/pdftex.map}
+{/root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1
+.enc}] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12] [13] [14] [15] [16]
+[17] [18] (./main.bbl [19]) [20] (./main.aux) )</root/autodl-tmp/knot-audit/tl/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></root/autodl-tmp/knot-aud
+it/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></root/autodl-tmp/kn
+ot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></root/autodl-
+tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></root/au
+todl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></ro
+ot/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb
+></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmr1
+0.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmr6.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmr7.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmr8.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmr9.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmss10.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmsy10.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmsy6.pfb></root/autodl-tmp/knot-audit/tl/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmsy8.pfb></root/autodl-tmp/knot-audit/tl/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></root/autodl-tmp/knot-audit/t
+l/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></root/autodl-tmp/k
+not-audit/tl/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></root/a
+utodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sfbx0900.pfb></r
+oot/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pf
+b></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sfcc09
+00.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/s
+fcc1095.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-su
+per/sfrm0800.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/
+cm-super/sfrm0900.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/pu
+blic/cm-super/sfrm1000.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/typ
+e1/public/cm-super/sfrm1095.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/font
+s/type1/public/cm-super/sfti0900.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist
+/fonts/type1/public/cm-super/sfti1095.pfb></root/autodl-tmp/knot-audit/tl/texmf
+-dist/fonts/type1/public/cm-super/sftt0900.pfb></root/autodl-tmp/knot-audit/tl/
+texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
+Output written on main.pdf (20 pages, 572483 bytes).
+Transcript written on main.log.
+Latexmk: Getting log file 'main.log'
+Latexmk: Examining 'main.fls'
+Latexmk: Examining 'main.log'
+Latexmk: Found input bbl file 'main.bbl'
+Latexmk: Log file says output to 'main.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+  ===Source file 'main.bbl' for 'pdflatex'
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: All targets (main.pdf) are up-to-date
+
+No existing .aux file, so I'll make a simple one, and require run of *latex.
+Force everything to be remade.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Category 'other':
+  Rerun of 'pdflatex' forced or previously required:
+    Reason or flag: 'go_mode'
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder  "supplement.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./supplement.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amstext.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/base/fontenc.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/amssymb.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/microtype.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics/keyval.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/microtype-pdftex
+.def)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/iftex/iftex.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/kvdefinekeys/kvdefinekey
+s.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.st
+y
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+)) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/nameref/nameref.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/refcount/refcount.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/gettitlestring/gettitles
+tring.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+ (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/stringenc/stringenc.sty
+) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/puenc.def)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/url/url.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/bitset/bitset.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/bigintcalc/bigintcalc.st
+y))) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/rerunfilecheck/rerunfilech
+eck.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/uniquecounter/uniquecoun
+ter.sty))) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/xurl/xurl.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.
+def) (./supplement.aux)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+
+LaTeX Warning: Citation `Vernitski2026Hard' on page 1 undefined on input line 6
+1.
+
+
+LaTeX Warning: Citation `Adams2015Petal' on page 1 undefined on input line 100.
+
+
+[1{/root/autodl-tmp/knot-audit/tl/texmf-var/fonts/map/pdftex/updmap/pdftex.map}
+{/root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1
+.enc}] [2]
+
+LaTeX Warning: Reference `eq:insertion-peak' on page 3 undefined on input line 
+179.
+
+
+LaTeX Warning: Reference `tab:nonincreasing' on page 3 undefined on input line 
+191.
+
+[3] [4] [5]
+
+LaTeX Warning: Reference `tab:omega-plus-edges' on page 6 undefined on input li
+ne 371.
+
+
+LaTeX Warning: Reference `tab:omega-minus-edges' on page 6 undefined on input l
+ine 372.
+
+
+LaTeX Warning: Reference `tab:omega-plus-edges' on page 6 undefined on input li
+ne 442.
+
+
+LaTeX Warning: Reference `tab:omega-minus-edges' on page 6 undefined on input l
+ine 443.
+
+[6] [7] [8]
+
+LaTeX Warning: Citation `HassLagarias2001' on page 9 undefined on input line 59
+6.
+
+[9] [10] [11] [12] [13]
+
+LaTeX Warning: Citation `FlajoletNoy2000' on page 14 undefined on input line 86
+7.
+
+[14] [15] [16]
+
+LaTeX Warning: Citation `Tauraso2006Dinner' on page 17 undefined on input line 
+1041.
+
+[17] [18]
+
+LaTeX Warning: Reference `tab:frequency' on page 19 undefined on input line 118
+7.
+
+[19] (./supplement.bbl) [20] (./supplement.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `supplement.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )</root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmb
+x10.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmex10.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmmi10.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmmi6.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmmi7.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmmi8.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmr10.pfb></root/autodl-tmp/knot-audit/tl/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmr6.pfb></root/autodl-tmp/knot-audit/tl/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></root/autodl-tmp/knot-audit/tl
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></root/autodl-tmp/knot-au
+dit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></root/autodl-tmp/k
+not-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></root/autodl-
+tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></r
+oot/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sfbi1095.pf
+b></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sfbx09
+00.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/s
+fbx1095.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-su
+per/sfcc0900.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/
+cm-super/sfcc1095.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/pu
+blic/cm-super/sfrm0800.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/typ
+e1/public/cm-super/sfrm0900.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/font
+s/type1/public/cm-super/sfrm1000.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist
+/fonts/type1/public/cm-super/sfrm1095.pfb></root/autodl-tmp/knot-audit/tl/texmf
+-dist/fonts/type1/public/cm-super/sfti0900.pfb></root/autodl-tmp/knot-audit/tl/
+texmf-dist/fonts/type1/public/cm-super/sfti1095.pfb></root/autodl-tmp/knot-audi
+t/tl/texmf-dist/fonts/type1/public/cm-super/sftt0900.pfb></root/autodl-tmp/knot
+-audit/tl/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
+Output written on supplement.pdf (20 pages, 523883 bytes).
+Transcript written on supplement.log.
+Latexmk: Getting log file 'supplement.log'
+Latexmk: Examining 'supplement.fls'
+Latexmk: Examining 'supplement.log'
+Latexmk: Found input bbl file 'supplement.bbl'
+Latexmk: References changed.
+Latexmk: References changed.
+Latexmk: Log file says output to 'supplement.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+  ===Source file 'supplement.bbl' for 'pdflatex'
+Latexmk: Creating rule bibtex supplement
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: applying rule 'bibtex supplement'...
+Rule 'bibtex supplement':  Reasons for rerun
+Category 'other':
+  Rerun of 'bibtex supplement' forced or previously required:
+    Reason or flag: 'Initial set up of rule'
+
+------------
+Run number 1 of rule 'bibtex supplement'
+------------
+------------
+Running 'bibtex  "supplement.aux"'
+------------
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: supplement.aux
+The style file: amsplain.bst
+Database file #1: references.bib
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  supplement.aux
+  supplement.out
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder  "supplement.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./supplement.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amstext.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/base/fontenc.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/amssymb.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/microtype.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/graphics/keyval.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/microtype-pdftex
+.def)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/iftex/iftex.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/kvdefinekeys/kvdefinekey
+s.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.st
+y
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+)) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/nameref/nameref.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/refcount/refcount.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/gettitlestring/gettitles
+tring.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+ (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/stringenc/stringenc.sty
+) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/puenc.def)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/url/url.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/bitset/bitset.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/bigintcalc/bigintcalc.st
+y))) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/rerunfilecheck/rerunfilech
+eck.sty
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/generic/uniquecounter/uniquecoun
+ter.sty))) (/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/xurl/xurl.sty)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.
+def) (./supplement.aux)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(./supplement.out) (./supplement.out)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/root/autodl-tmp/knot-audit/tl/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+[1{/root/autodl-tmp/knot-audit/tl/texmf-var/fonts/map/pdftex/updmap/pdftex.map}
+{/root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1
+.enc}] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12] [13] [14] [15] [16]
+[17] [18] [19] (./supplement.bbl) [20] (./supplement.aux) )</root/autodl-tmp/kn
+ot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></root/autodl-
+tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></root/a
+utodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></
+root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.p
+fb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+mi7.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmmi8.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmr10.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmr6.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmr8.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmss10.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/font
+s/type1/public/amsfonts/cm/cmsy10.pfb></root/autodl-tmp/knot-audit/tl/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmsy8.pfb></root/autodl-tmp/knot-audit/tl/texm
+f-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></root/autodl-tmp/knot-au
+dit/tl/texmf-dist/fonts/type1/public/cm-super/sfbi1095.pfb></root/autodl-tmp/kn
+ot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sfbx0900.pfb></root/autodl-t
+mp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></root/aut
+odl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sfcc0900.pfb></roo
+t/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sfcc1095.pfb>
+</root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sfrm0800
+.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-super/sfr
+m0900.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm-supe
+r/sfrm1000.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/public/cm
+-super/sfrm1095.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1/publ
+ic/cm-super/sfti0900.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/type1
+/public/cm-super/sfti1095.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/fonts/
+type1/public/cm-super/sftt0900.pfb></root/autodl-tmp/knot-audit/tl/texmf-dist/f
+onts/type1/public/cm-super/sftt1095.pfb>
+Output written on supplement.pdf (20 pages, 526543 bytes).
+Transcript written on supplement.log.
+Latexmk: Getting log file 'supplement.log'
+Latexmk: Examining 'supplement.fls'
+Latexmk: Examining 'supplement.log'
+Latexmk: Found input bbl file 'supplement.bbl'
+Latexmk: Log file says output to 'supplement.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+  ===Source file 'supplement.bbl' for 'pdflatex'
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: All targets (supplement.pdf) are up-to-date
+
