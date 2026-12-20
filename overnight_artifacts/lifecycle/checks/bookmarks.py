@@ -42,7 +42,7 @@ def check(doc,r,source,tagged=False):
                 prefix=f'{main}.{sub}. '
         headings.append((level,title if tagged else prefix+title))
     headings.append((1,'参考文献' if 'zh' in src.parts else 'References'))
-    assert len(headings)==(21 if supp else 15)
+    assert len(headings)==(24 if supp else 15)
     rows=doc.get_toc(False)
     assert [(l,t) for l,t,_,_ in rows]==headings
     assert [i for _,_,i,_ in rows]==sorted(i for _,_,i,_ in rows)

@@ -65,6 +65,7 @@ Word of length \(N\)& First decrease & Minimum\\
 \(L_{4k+3}\), \(k\ge1\) & \(N+2\) & \(N+2\) if \(k=1,2,3\)\\
 \(\Omega_N\), \(N\ge9\) & \(N+2\) & \(N+2\)\\
 Theorem~\ref{thm:all-knots} & \(N+2\) & \(N+2\)\\
+Theorem~\ref{thm:four}, minimal target & \(N+4\) & \(N+4\)\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -105,6 +106,10 @@ def variant(name):
 using a fourth-order Bonferroni estimate on an even interval.
 
 """+s[b:]
+    if name=='full-exchange':
+        a=s.index('The sum is at most')
+        b=s.index(r'\emph{Exchanges and first decreases.}',a)
+        return s[:a]+supp[supp.index('The sum is empty for'):supp.index(r'\subsection*{Exchanges that lead')]+s[b:]
     if name=='release':
         return s
     for f in name:
@@ -159,7 +164,7 @@ def build(name,mode,tex,bibliography):
 print('birkjour.cls',sha(cls.read_bytes()),'base',base)
 for mode in ('amsart','birkjour'):
     build('baseline',mode,old('main.tex').decode(),old('references.bib'))
-    names=['release','A','B','C','summary','runs','disclosure','ABC','without-strides','omit-refinement']
+    names=['release','A','B','C','summary','runs','disclosure','ABC','without-strides','omit-refinement','full-exchange']
     for variant_name in names:
         build(variant_name,mode,variant(variant_name),bib)
 (out/'budget.tsv').write_text('\n'.join('\t'.join(map(str,row)) for row in [headers]+results)+'\n')

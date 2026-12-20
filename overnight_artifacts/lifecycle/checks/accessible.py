@@ -54,12 +54,12 @@ for i,m in enumerate(re.findall(r'\\subsection\*\{([^}]+)\}',s)):
  line=r'\subsection*{'+m+'}'
  s=s.replace(line,line+'\n'+r'\ESMbookmark[2]{'+m+'}{sub'+str(i)+'}')
 s=s.replace(r'\bibliographystyle',r'\ESMbookmark[1]{References}{bib}'+'\n'+r'\bibliographystyle')
-assert s.count(r'\ESMbookmark[2]')==16 and s.count('table/header-rows=1')==4
+assert s.count(r'\ESMbookmark[2]')==19 and s.count('table/header-rows=1')==4
 assert s.count(r'\left')>=11 and not re.search(r'\\[bB]ig[lr]',s)
 assert all(s.count(r'\text{'+word+'}')==1 for word in ('layer','crossing'))
 header=[(1 if a=='section' else 2,b) for a,b in re.findall(
     r'\\(section|subsection)\*?\{([^}]+)\}',s)]+[(1,'References')]
-assert len(header)==21
+assert len(header)==24
 expected={'supplement.tex':(s+'\n').encode(),'supplement.bbl':(p/'supplement.bbl').read_bytes()}
 for name,contents in expected.items():
     if refresh:
@@ -127,7 +127,7 @@ def audit_structure(rd):
     for c in children(tree):
         visit(c)
     assert len(byrole['/Document'])==1
-    assert len(byrole['/section'])==5 and len(byrole['/subsection'])==16
+    assert len(byrole['/section'])==5 and len(byrole['/subsection'])==19
     assert len(byrole['/Caption'])==len(byrole['/Table'])==len(byrole['/float'])==4
     assert len(byrole['/Link'])==13
     shapes=[]
@@ -171,7 +171,7 @@ def audit_structure(rd):
         assert parent in byrole['/section']
     print('Table rows, columns and empty range cells',shapes,'TH=67 TD=161')
     formulas=byrole['/Formula']
-    assert len(formulas)==len(byrole['/math'])==1082
+    assert len(formulas)==len(byrole['/math'])==1212, (len(formulas),len(byrole['/math']))
     mm='{http://www.w3.org/1998/Math/MathML}'
     def identity(a):
         assert a.tag.startswith(mm)
@@ -213,9 +213,11 @@ def audit_structure(rd):
     assert cells[7]==[['(𝑐𝑗,8𝑗)⟶(𝑐𝑗,8𝑗+8),','(𝑐𝑗,8𝑗+8)⟶(𝑐𝑗+1,8𝑗+8),'],
                       ['(𝑐𝑛+𝑗,8𝑗+4)⟶(𝑐𝑛+𝑗+1,8𝑗+4),','(𝑐𝑛+𝑗+1,8𝑗+4)⟶(𝑐𝑛+𝑗+1,8𝑗+12).']],cells[7]
     print('S3 directed edges',cells[7])
-    assert len(arrays)==11 and len(byrole['/mtable'])==11
+    assert len(arrays)==12 and len(byrole['/mtable'])==12 and arrays[10:]==[[3,3],[3,3]], arrays
     assert [[len(children(r)) for r in children(t)] for t in byrole['/mtable']]==arrays
     assert all(txt) and txt.count('∅')==6 and '𝑔∘(𝑔−1ℎ)' in txt
+    assert all(key in txt for key in ('𝐼11,15−','𝐼7,16+','(2,0),(0,2,6),(14,14),(16,12)',
+                                      '𝐻(𝑤)=max{𝑁+4,𝐻(𝑝)}','T+XT−'))
     symbols=''.join(txt)
     assert set('⌊⌋ℤℙ∫↦∘⋂≤𝔼≠')<=set(symbols)
     assert 'layer|𝑢|=7' in symbols and 'crossing12345' in symbols
@@ -249,9 +251,9 @@ def audit(path,stem):
     structure=audit_structure(rd)
     print(stem,'MathML digest',structure)
     anchors=rd.named_destinations
-    assert len(anchors)==71 and all(k.startswith('supp-') for k in anchors)
+    assert len(anchors)==79 and all(k.startswith('supp-') for k in anchors),len(anchors)
     with pdf.open(path) as doc:
-        assert len(doc)==18
+        assert len(doc)==20,len(doc)
         landmarks=bookmarks['check'](doc,rd,p/'supplement.tex',tagged=True)
         toks=[normalized(p.get_text()) for p in doc]
         toc=doc.get_toc(False)
@@ -289,7 +291,7 @@ def audit(path,stem):
         assert refs['supp-equation.1']==1
         print(len(anchors),'anchors',refs)
         digests=[pg.get_pixmap(dpi=144).digest.hex() for pg in doc]
-        print(stem,'18 page pixel digest',sha256(''.join(digests).encode()).hexdigest())
+        print(stem,'20 page pixel digest',sha256(''.join(digests).encode()).hexdigest())
     report=out/(stem+'-ua2.xml')
     with report.open('wb') as w:
         run([os.environ['VERAPDF'],'--flavour','ua2','--format','xml',path],

@@ -39,7 +39,7 @@ def resolved(page,offset):
 def boxes(page):
     return [(tuple(x['from']),str(x.get('to')),x.get('zoom')) for x in page.get_links()]
 
-for key,d,n,expected in [('en',Path('paper'),38,127),('zh',Path('paper/zh'),29,118)]:
+for key,d,n,expected in [('en',Path('paper'),40,133),('zh',Path('paper/zh'),30,123)]:
     paths=[d/'main.pdf',d/'supplement.pdf']
     if len(sys.argv)>2:
         assert len(sys.argv)==3

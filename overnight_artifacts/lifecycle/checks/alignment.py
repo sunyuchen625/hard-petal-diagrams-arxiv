@@ -98,14 +98,15 @@ sup,bib2=paired('supplement')
 keys=re.findall(r'^@\w+\{(.*?),',read('paper/references.bib'),re.M)
 assert len(keys)==len(set(keys))==16 and set(keys)==bib1|bib2, (keys,bib1|bib2)
 assert Counter(re.findall(r'\\begin\{(theorem|lemma|table|figure)\}',main))==Counter(
-    theorem=5,lemma=7,table=1,figure=2)
+    theorem=6,lemma=7,table=1,figure=2)
+assert len(labels)==21 and labels['thm:four']=='1.5' and len(sup)==6
 assert read('paper/supplement.tex').count(r'\begin{table}')==4
 assert raw.isascii()
 meta=dict(line.split(': ',1) for line in raw.splitlines())
 assert meta['Title']==title and meta['Authors']==' and '.join(names)
 assert meta['Primary category']=='math.GT'
 assert re.findall(r'\d{2}[A-Z]\d{2}',meta['MSC-class'])==['57K10']+msc[1:]
-assert meta['Comments']=='20 pages, 2 figures, 1 table, plus an 18-page supplement with 4 tables'
+assert meta['Comments']=='20 pages, 2 figures, 1 table, plus a 20-page supplement with 4 tables'
 abstract=tex_plain(main.split(r'\begin{abstract}')[1].split(r'\end{abstract}')[0])
 assert abstract==meta['Abstract'] and len(abstract)<1920
 print('abstract',len(abstract),'ASCII characters,',len(abstract.split()),'space-delimited tokens')

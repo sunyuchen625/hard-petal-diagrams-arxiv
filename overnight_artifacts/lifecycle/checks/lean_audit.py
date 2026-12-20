@@ -7,6 +7,7 @@ Only --baseline writes the reference digests, never within the release gate.
 from collections import Counter, defaultdict
 from hashlib import sha256
 from pathlib import Path
+import lzma
 import os
 import re
 import subprocess as sp
@@ -38,6 +39,7 @@ block_modules=set(('BlockMarks BlockSymmetry BlockTransport BlockPath BlockAdj B
                    'BlockInflate BlockPrefix BlockPeel BlockEnds BlockEight BlockShort BlockTheorem').split())
 shield_modules=set(('ShieldRuns ShieldBlock ShieldEdges ShieldCover ShieldPlain ShieldMinus '
                     'ShieldExchange ShieldCode ShieldCertificates ShieldIterate ShieldTheorem').split())
+triple_modules={'TripleMove','TriplePaths','TripleTheorem'}
 geo_modules = {'ConePieces','ConeIsotopy','RibbonCells','RibbonFaces'}
 mathlib = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
 
@@ -83,11 +85,13 @@ def sources(old):
     if old:
         assert len(files)==92
     else:
-        assert set(mods) >= chord_modules | geo_modules | block_modules | shield_modules
-        assert len(set(mods)-shield_modules)==126 and len(shield_modules)==11
-        assert len(set(mods)-shield_modules-block_modules)==110 and len(block_modules)==16
-        assert len(set(mods)-shield_modules-block_modules-geo_modules)==106
-        assert len(set(mods)-shield_modules-block_modules-chord_modules-geo_modules)==99
+        assert set(mods) >= chord_modules | geo_modules | block_modules | shield_modules | triple_modules
+        mods137 = set(mods)-triple_modules
+        assert len(mods137)==137 and len(mods)==140
+        assert len(mods137-shield_modules)==126 and len(shield_modules)==11
+        assert len(mods137-shield_modules-block_modules)==110 and len(block_modules)==16
+        assert len(mods137-shield_modules-block_modules-geo_modules)==106
+        assert len(mods137-shield_modules-block_modules-chord_modules-geo_modules)==99
         assert {'SevenMoves','SmallCensus','ShortExchange','Exceptional','FiniteEstimates',
                 'ChordRuns','Residues'} <= set(mods)
     return mods
@@ -235,17 +239,34 @@ def record(scratch, target, modules, old):
         print('unchanged base signatures including multiplicities',len(ref))
         print('module relocations',len(report),*[item.split('\t')[1] for item in report])
         assert all(x.split('\t')[1].startswith('PetalSmall.') for x in report)
-        before_shield = [s for s in manifest if s.split('\t')[-1] not in shield_modules]
-        subtotal=sum(k for mod,k in thms.items() if mod not in shield_modules)
+        trace_keys={'HardPetal.Shield.lift_minus_trace','HardPetal.Shield.lift_exchange_trace'}
+        pre137=[s for s in manifest if s.split('\t')[-1] not in triple_modules
+                and s.split('\t')[1] not in trace_keys]
+        old137=sha256(('\n'.join(sorted(pre137))+'\n').encode()).hexdigest()
+        assert old137=='a94377b0cb4a34d56ac4c60bb6f72a335cd0ce3dc5f28223e9e28c2fa0952185',old137
+        print('unchanged intermediate 137 modules',len(pre137),old137)
+        before_shield = [s for s in pre137 if s.split('\t')[-1] not in shield_modules]
+        subtotal=sum(k for mod,k in thms.items() if mod not in shield_modules|triple_modules)
         assert subtotal==13697 and len(before_shield)==3925
         previous = sha256(('\n'.join(sorted(before_shield))+'\n').encode()).hexdigest()
         assert previous=='a99f170a307951ea6e90c88e8c652b0b9034de0c78080993527e7c418c9013c4', previous
         print('unchanged intermediate 126 modules',len(before_shield),previous)
-        assert n==13913 and Counter(s.split('\t')[0] for s in manifest)=={
+        # Two proofs were factored through stronger trace lemmas. Lean's
+        # private auxiliary proof counts change with this refactoring.
+        # Retain the original snapshot independently of the new totals.
+        prev=lzma.decompress((here/'shield-axioms.log.xz').read_bytes())
+        assert sha256(prev).hexdigest()=='527832308b47deb3d67260f62116e5d76dcb512ecce909a7bb496c7582d813d5'
+        proof_lines=[s.split(' #[')[1] for s in prev.decode().splitlines() if s.startswith('THM ')]
+        assert len(proof_lines)==13913 and Counter(s.split('\t')[0] for s in pre137)=={
             'TYPE':1874,'BODY':1328,'PRIVATE':630,'CTOR':207,'IND':52}
-        assert {k:len(used[k]) for k in standard}=={
+        assert {k:sum(k in s for s in proof_lines) for k in standard}=={
             'Classical.choice':4218,'Quot.sound':12030,'propext':13263}
-        print('new theorem entries',n-subtotal,{m:thms[m] for m in sorted(shield_modules)})
+        assert n==13988 and Counter(s.split('\t')[0] for s in manifest)=={
+            'TYPE':1899,'BODY':1344,'PRIVATE':632,'CTOR':211,'IND':54}
+        assert {k:len(used[k]) for k in standard}=={
+            'Classical.choice':4238,'Quot.sound':12095,'propext':13338}
+        assert sha256((target/'native.tsv').read_bytes()).hexdigest()=='79d0364880f0f38b7a355dc52293cc94085dbb4460d441bce367bae75923d08d'
+        print('new theorem entries',n-subtotal,{m:thms[m] for m in sorted(shield_modules|triple_modules)})
         before_block = [s for s in before_shield if s.split('\t')[-1] not in block_modules]
         check = sha256(('\n'.join(sorted(before_block))+'\n').encode()).hexdigest()
         assert subtotal==13697 and len(before_block)==3691
@@ -264,7 +285,7 @@ def record(scratch, target, modules, old):
     manifest_hash=sha256(names.read_bytes()).hexdigest()
     print('declarations.tsv',manifest_hash)
     assert manifest_hash==('2dcb3fbdc7cb44b57ca5f86b574634af35c68393664c9a28e9cd275d4aa42b30' if old else
-                           'a94377b0cb4a34d56ac4c60bb6f72a335cd0ce3dc5f28223e9e28c2fa0952185')
+                           'f97fa5e609a5ca14c1861ec2a1a2e9b26e200f537ab4fc111b4ee53a5f77d858')
     print('[OK] No forbidden dependencies or undeclared project axioms')
 
 

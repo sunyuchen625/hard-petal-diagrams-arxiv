@@ -79,7 +79,7 @@ for key in ('main','supplement'):
     def labels(path):
         return re.findall(r'\\newlabel\{([^{}]+)\}\{\{([^{}]*)\}',Path(path+'.aux').read_text())
     expected=labels('../../paper/'+key)
-    assert len(expected)==(20 if key=='main' else 6) and labels(stem)==expected
+    assert len(expected)==(21 if key=='main' else 6) and labels(stem)==expected
     body=Path(stem+'.tex').read_text()
     assert r'\section{\DIFdel{Rigidity of a random word}}' not in body
     blg=Path(stem+'.blg').read_text()

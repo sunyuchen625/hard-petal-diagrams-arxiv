@@ -1,6 +1,7 @@
 """Check immutable inputs, the two legacy reports and publication outputs.
 The dossier may be updated after recording the run. In this case repeat the
-finish check on the same checkout with its original input list.
+finish check on the same checkout with its original input and generated lists.
+Only seal creates the generated list. A missing seal must fail at review.
 """
 from hashlib import sha256
 from pathlib import Path
@@ -59,7 +60,9 @@ def inputs():
     assert d/'logs/base-decls/native.tsv' in result
     assert d/'checks/base-declarations.tsv' in result
     lean={f for f in result if f.suffix=='.lean' and f.name!='lakefile.lean'}
-    assert len(lean)==137 and len([f for f in lean if not f.stem.startswith('Shield')])==126
+    older={f for f in lean if f.stem not in ('TripleMove','TriplePaths','TripleTheorem')}
+    assert len(lean)==140
+    assert len(older)==137 and len([f for f in older if not f.stem.startswith('Shield')])==126
     assert {Path('submission/ESM_1.pdf'),Path('submission/accessible/supplement.bbl'),
             Path('submission/accessible/supplement.tex'),Path('submission/figure-alt-text.md')} <= result
     assert {Path('scripts/verify_overnight_gate.sh'),Path('lean/HardPetalProofs/units.txt')} <= result
@@ -94,6 +97,7 @@ def inspect():
     for name in ('MORNING_REPORT','03_VERIFICATION_LOG'):
         text=(art/(name+'.md')).read_text()
         assert '39faee4' in text and 'lifecycle/' in text and '126' in text and '137' in text,name
+        assert all(str(n) in text for n in (140,16,38)), name
     for n in ('main','supplement'):
         assert (art/'diff'/f'old_{n}.tex').read_bytes()==git('show',base+':paper/'+n+'.tex')
     assert (art/'diff/references.bib').read_bytes()==Path('paper/references.bib').read_bytes()
@@ -120,7 +124,7 @@ def inspect():
 
 if __name__=='__main__':
     action,out=sys.argv[1],Path(sys.argv[2])
-    assert action in ('start','finish') and out.is_dir()
+    assert action in ('start','seal','finish') and out.is_dir()
     group=inputs()
     data=manifest(group)
     if action=='start':
@@ -132,11 +136,11 @@ if __name__=='__main__':
         inspect()
         path=out/'generated.sha256'
         current=manifest(generated)
-        if path.exists():
-            assert path.read_text()==current,'Previously verified output changed'
-        else:
+        if action=='seal':
             with path.open('x') as stream:
                 stream.write(current)
+        assert path.is_file() and not path.is_symlink(), 'Missing original seal'
+        assert path.read_text()==current,'Previously verified output changed'
         (out/'files.sha256').write_text(manifest(group|generated|docs))
         (out/'reports.sha256').write_text(manifest(docs))
     print('Input SHA-256 entries',len(group),'digest',sha256(data.encode()).hexdigest())
