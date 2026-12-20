@@ -19,8 +19,8 @@ bookmarks=run_path(str(Path(__file__).with_name("bookmarks.py")))
 
 if not __debug__:
     raise SystemExit("Run without optimization")
-PAGES = {'paper/main': 20, 'paper/supplement': 18, 'paper/zh/main': 15,
-         'paper/zh/supplement': 14, 'submission/initial-cover-letter': 1,
+PAGES = {'paper/main': 20, 'paper/supplement': 20, 'paper/zh/main': 15,
+         'paper/zh/supplement': 15, 'submission/initial-cover-letter': 1,
          'submission/title-page-and-declarations': 1}
 TITLE = 'Obstructions to simplifying petal diagrams of knots'
 AUTHORS = 'Yuchen Sun and Cheng Chen'
@@ -132,6 +132,8 @@ def glyphs(path):
         if path.stem=='main':
             assert cm['CMEX10'][0x2e]=='/' and cm['CMSY10'][7]=='∓'
             assert cm['CMSY10'][0x12]=='⊆'
+            assert cm['CMEX10'][0x14]=='[' and cm['CMEX10'][0x15]==']'
+            assert cm['CMSY10'][0x31]=='∞'
             assert cm['CMSY9'][0x37]=='|' and cm['CMSY9'][0x21]=='→'
         else:
             assert cm['CMEX10'][0x52]==cm['CMEX10'][0x5a]=='∫'
@@ -187,7 +189,7 @@ def check(path, count):
         assert normalize(GB if zh else TITLE) in normalize(txt)
         for term in ('Yuchen Sun', 'Cheng Chen'):
             assert normalize(term) in normalize(txt)
-        symbols = {'main':'≥≤⊆∓⌊⌋∑∏⨁∩→', 'supplement':'≥≤⌊⌋⌈⌉∑∏∫⋂∩→∘'}.get(name, '')
+        symbols = {'main':'≥≤⊆∓⌊⌋∑∏⨁∩→[]∞', 'supplement':'≥≤⌊⌋⌈⌉∑∏∫⋂∩→∘'}.get(name, '')
         assert all(c in txt for c in symbols), (engine, set(symbols) - set(txt))
         if name=='supplement':
             assert txt.count('∘')==1 and '◦' not in txt, (engine, name)

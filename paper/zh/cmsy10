@@ -8,7 +8,7 @@ begincmap
 1 begincodespacerange
 <00> <FF>
 endcodespacerange
-25 beginbfchar
+26 beginbfchar
 <00> <2212>
 <01> <00B7>
 <02> <00D7>
@@ -20,6 +20,7 @@ endcodespacerange
 <14> <2264>
 <15> <2265>
 <21> <2192>
+<31> <221E>
 <32> <2208>
 <36> <0338>
 <37> <007C>

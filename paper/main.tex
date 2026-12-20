@@ -8,6 +8,8 @@
 \pdfglyphtounicode{parenrightBig}{0029}
 \pdfglyphtounicode{parenleftbigg}{0028}
 \pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
 \pdfglyphtounicode{braceleftBigg}{007B}
 \pdfglyphtounicode{parenlefttp}{239B}
 \pdfglyphtounicode{parenrighttp}{239E}
@@ -492,11 +494,7 @@ of length \(N-2\). Thus the minimum number of insertions before a
 first decrease is two for \(4k+1\) and one for \(4k+3\).
 
 \subsection{The two-strand torus knots}
-To pass from first-decrease bounds to hardness we identify the knot type
-and minimum petal number of \(L_N\). In its grid diagram all vertical
-edges point upward except two; moving those two descending edges to the
-right of the grid reveals a closed two-strand braid.
-
+To prove hardness we determine the knot type of \(L_N\).
 Use the grid of~\cite[Remark~2.4]{Vernitski2026Hard}
 (see also~\cite[Lemmas~2.2--2.3]{LeeLee2024PetalGrid}). Here
 the vertical segment \(V_j\) at \(c_j=j(n+1)\bmod N\) joins row
@@ -647,26 +645,17 @@ The displaced diagram is the closure of \(\sigma_1^{\,\varepsilon(2k+1)}\)
 in the convention of \cite[Fig.~3(a)]{LeeLee2024PetalGrid}.
 \end{lemma}
 \begin{proof}
-Label the crossings \(1,\ldots,2k+1\) along \(A D_1\). Along \(B D_2\)
-the labels occur in the same order. On each passage over and under
-alternate, with opposite roles on the two visits to each label.
-In the standard two-strand braid read left to right, the descending
-strand passes over for \(\sigma_1\), giving positive determinant,
-and under for \(\sigma_1^{-1}\). A strand switches lanes at
-every crossing. Since \(2k+1\) is odd, the closure continues along
-the other strand. Starting on the strand with the prescribed first
-overpass or underpass thus gives the same cyclic list of visits,
-roles and signs. At \(k=1\) the first passages are \(O_1U_2O_3\)
+Both passages \(AD_1,BD_2\) visit the crossings in order, with
+alternating roles opposite on corresponding visits. This also holds
+in the two-strand braid since each crossing switches lanes and their
+odd number joins the passages. Read left to right, the descending
+strand passes over for \(\sigma_1\) and under for \(\sigma_1^{-1}\),
+giving the required signs. Match the first overpass or underpass. At \(k=1\) the first passages are \(O_1U_2O_3\)
 for \(L_5\) and \(U_1O_2U_3\) for \(L_7\).
 
-This signed list determines the oriented cyclic order at each
-vertex. Match the polygonal vertex disks and edge bands accordingly,
-then extend over the complementary disks on the sphere. The resulting
-orientation-preserving PL homeomorphism is isotopic to the identity.
-Extend the isotopy to a thickened sphere and match the lifts by
-triangle moves, preserving the order of heights at each crossing.
-Section~S3 gives the details, including the passage from connectors
-to a regular polygonal projection.
+The signed visits identify the oriented vertex disks and edge bands.
+Section~S3 extends the identification across the complementary disks,
+constructs the ambient isotopy and matches the lifts.
 \end{proof}
 
 Thus \(L_5\) represents the trefoil with the chirality shown
@@ -915,13 +904,13 @@ diagrams to block moves gives hard diagrams of every knot~\cite{BarbensiCeloria2
 Here we must control exchanges across the block boundary.
 
 \begin{lemma}\label{lem:block}
-Let \(q\) be rigid of length at least five and let \(p\) be a minimal
-word of length greater than one. In the resulting word no path to
-a shorter word can avoid insertion.
+Let \(q\) be rigid of length at least five, with \(|p|>1\).
+If \(p\) is minimal, every path from the resulting word to a shorter
+one uses an insertion. If \(p\) is rigid, so is the resulting word.
 \end{lemma}
 \begin{proof}
 There is no common edge of the two circles in \(q\) or in \(p\),
-by Lemma~\ref{lem:arc} and minimality in the latter case. This remains
+by Lemma~\ref{lem:arc} or minimality. This remains
 true after substitution. Indeed, any common edge meeting the outside
 of \(B\) would survive contraction of \(B\) to \(v\).
 
@@ -953,9 +942,9 @@ leave the inside endpoint of that pair unmatched, respectively. With
 two, keep the inside basepoint and pair the two ends of \(B\) across
 its new cyclic seam. These ends lie on the same side of the height
 blocks, since both were paired to the complementary block. We obtain
-an exchange on \(p\) after choosing the height cut. It preserves the
-block and replaces its internal word by another minimal word of the
-same knot. Changing cuts or reversing both circles preserves this
+an exchange on \(p\) after choosing the height cut. This is impossible
+if \(p\) is rigid. If \(p\) is minimal, the exchange preserves the
+block and replaces \(p\) by another minimal word. Changing cuts or reversing both circles preserves this
 description. Induction excludes any first deletion before an insertion.
 \end{proof}
 
@@ -1029,6 +1018,20 @@ The words of Theorem~\ref{thm:four} thus remain hard
 Adjoining \(\Tp\Xmv\Tm\) as a single move lowers the least peak
 to \(p\) by exactly two in Theorems~\ref{thm:all-knots} and~\ref{thm:four} (Section~S1).
 
+For coprime \(2\le s<t\) put \(u=2t-2\lfloor t/s\rfloor+1=2d+1\).
+Read Lee and Lee's representative of \(T(s,t)\) backwards, starting
+at one. It is \(1,b_1,2,b_2,\ldots,d,b_d,d+1\), with \(b_1=d+2\)
+the least high entry. This holds initially for \(T(s,s+1)\).
+Each stabilization at \(k\ge2\) inserts a new maximum before the
+last high entry in the original order
+\cite[Remark~4.4, Lemma~4.7 and Corollary~4.11]{LeeLee2024PetalGrid}.
+With a low basepoint all pairs join low to high, so \(b_1\) pairs
+with the least remaining low entry. Its chord crosses all others.
+With a high basepoint \(\{1,d+1\}\) does so. No edge is bad, so \(h=1\) works.
+Both constructions give rigid words for this knot and its mirror
+at all odd \(N\ge u+8\), of excesses two and four when \(u\) is
+minimal, as for \(s=2\) or \(t<2s\)~\cite{Adams2015Petal,LeeLee2024PetalGrid}.
+
 \section{The cost of a first decrease in the Petaluma model}\label{sec:prob}
 For odd \(N\ge5\), choose a cyclic word uniformly among the \((N-1)!\) possibilities, as in the Petaluma
 model~\cite{EvenZohar2016Invariants,EvenZohar2018Distribution}.
@@ -1068,24 +1071,18 @@ adjacency. This accounts for the second-order term for \(D_N\).
 
 \begin{proof}
 \emph{Counting exchanges.}
-Choose a uniform linear permutation. Each cyclic word has exactly \(N\)
-linear representatives, so the induced cyclic word is uniform.
-Fix a basepoint position \(b\) and an ordered choice of two distinct
-members of \(P_b\). If their heights match an exchange,
-the two open height intervals have total size \(N-4\). Name the
-shorter interval
-\(J\) and put \(a=|J|\), so \(0\le a\le m=(N-5)/2\). With a suitable
-ordering of the two pairs their heights are
+Work with uniform linear representatives, \(N\) per word.
+An exchange in \(P_b\) cuts off two open intervals of total length
+\(N-4\). Call the shorter \(J\), with \(a=|J|\le m=(N-5)/2\).
+The distinguished pairs are
 \[
  \{x,x+a+3\},\quad \{x+1,x+a+2\},\qquad
  J=\{x+2,\ldots,x+a+1\}\pmod N .
 \]
-Indeed, for exchange parameters \(m_0,w_0\), start at \(x=m_0\) if
-the ordinary interior interval is shorter. If the complementary interval
-is shorter, start at \(x=w_0\) and interchange the two distinguished
-pairs. The two lengths sum to the odd number \(N-4\), so there is no tie.
-Rotation just changes \(x\) modulo \(N\), and reflection was accounted
-for in Section~\ref{sec:moves}.
+Start at the first height transposition or, if the complementary
+interval is shorter, at the second, interchanging the two pairs.
+Rotation translates \(x\), and reflection was handled in
+Section~\ref{sec:moves}.
 
 Apart from the basepoint, \(J\) must consist of whole pairs.
 On \(A_N\), \(a=0\) is impossible since the inner pair has unit gap.
@@ -1138,22 +1135,16 @@ disjoint edges. Mark \(x\) if \(E_x\) occurs. Two marks prescribe four
 distinct edges for large \(N\), so \(L=\sum_x\mathbf1_{E_x}\) satisfies
 \(\mathbb E[L(L-1)]=O(N^{-2})\).
 
-Given \(E_x\), start at \(x+2\), place the two prescribed pairs
-uniformly in distinct slots in either order and fill the other
-positions uniformly. On deleting the five heights from \(x\) to
-\(x+4\) the remaining cyclic order is uniform, just as without
-conditioning. In each experiment the absence of original unit gaps
-in this smaller cycle differs from \(A_N\) with probability
-\(O(N^{-1})\). Indeed, at most five new joins are formed, each
-between uniform remaining entries, and only a bounded number of unit
-edges touch the five heights. Each such edge costs \(O(N^{-1})\)
-even conditionally, by the three-edge bound divided by \(\Prob(E_x)\).
-Thus \(\Prob(A_N\mid E_x)=\Prob(A_N)+O(N^{-1})\).
-This gives the leading exchange probability \(e^{-2}/N\). Section~S4
-shows that the conditional error is in fact \(O(N^{-2})\) and that
-double marks subtract \(e^{-2}/(2N^2)+O(N^{-3})\) from the sum over
-starts. Since \(\Prob(E_x)=1/((N-2)(N-4))\), this gives the first
-two expansions.
+Given \(E_x\), place the prescribed pairs uniformly in distinct slots
+after \(x+2\), in either orientation, and fill the rest uniformly.
+Deleting the five prescribed heights leaves a uniform cycle.
+The gap test in the original labels changes with probability
+\(O(N^{-1})\), since at most five uniform joins are new and each unit edge touching the five labels
+costs \(O(N^{-1})\) by the three-edge bound divided by \(\Prob(E_x)\).
+This gives the leading term \(e^{-2}/N\). Section~S4 sharpens the
+comparison to \(\Prob(A_N\mid E_x)=\Prob(A_N)+O(N^{-2})\).
+Double marks subtract \(e^{-2}/(2N^2)+O(N^{-3})\) from the sum over
+starts, giving the first two expansions.
 
 It remains to distinguish an exchange from a decrease.
 Put \(x=0\) by translation. On \(A_N\cap E_0\) the exchange
@@ -1170,44 +1161,46 @@ only \(O(N^{-3})\), and gives
 \]
 Together with the circular expansion this proves the formula for \(D_N\).
 
-\emph{Isolated chords.}
-Write \(U_i\) for the adjacency of \(i,i+1\) and \(V_i\) for the
-pair \(\{i,i+2\}\) in the matching based at height \(i+1\).
-Each gives an isolated chord. Conversely, let \(a\) be the number
-of heights on the shorter open side of an isolated chord. Values
-\(0,1\) give \(U_i,V_i\). On \(A_N\), \(a=2\) is impossible and
-\(a=3\) forces the middle height to be the basepoint, giving a
-\(V_i\) on the three interior heights.
-For \(a\ge4\) repeat the slot count with one distinguished pair:
-the \(Nn\) choices of basepoint and slot times \(2/(N(N-1))\) give
-one for each start and length. Now \(m=(N-3)/2\), and the two possible
-lengths \(2t,2t+1\) allow at most \(N-1\) choices for the basepoint
-height in total. The bound is
+\emph{Isolated chords and the construction.}
+Let \(X\) count adjacencies \(U_i\) of \(i,i+1\), and \(Y\) count
+pairs \(V_i=\{i,i+2\}\) in the matching based at height \(i+1\).
+These are exactly the bad edges with \(a=0,1\) heights on their
+shorter open side. For \(a=2,3\) isolation requires a further
+adjacency inside, costing \(O(N^{-2})\) per start by contraction.
+For \(a\ge4\) use the slot count with one specified pair. For each
+start and length the \(Nn\) choices of basepoint and slot cancel
+the factor \(2/(N(N-1))\). Now \(m=(N-3)/2\) and lengths \(2j,2j+1\)
+together allow at most \(N-1\) basepoint heights, giving
 \[
- \frac{N(N-1)}{N-2}\sum_{t=2}^{\lfloor m/2\rfloor}
- \binom mt\Big/\binom{2m}{2t}=O(N^{-1}).
+ \frac{N(N-1)}{N-2}\sum_{j=2}^{\lfloor m/2\rfloor}
+ \binom mj\Big/\binom{2m}{2j}=O(N^{-1}).
 \]
+Two short edges sharing an endpoint also cost \(O(N^{-1})\)
+in total by contraction. Thus except with probability \(O(N^{-1})\)
+the bad edges form a matching of size \(X+Y\).
 
-For \(k=r+j\le\log N+1\) consider ordered choices of \(r\) distinct
-\(U\)'s and \(j\) distinct \(V\)'s. Including midpoints, disjoint
-supports give \(N^k(1+O(k^2/N))\) choices: each earlier support
-excludes only boundedly many starts. Their \(k\) adjacencies cost
-\(2^k/(N-1)_k\). Fix the positions of these doubletons. The unused
-labels occupy the remaining positions uniformly. From each midpoint the forward distance to the first
-entry of its doubleton must be odd. There are \(N/2+O(k)\) eligible positions among \(N+O(k)\),
-uniformly in previous placements,
-so the additional factor is \(2^{-j}(1+O(k^2/N))\).
-The \(O(k^2N^{k-1})\) overlapping choices obey the contraction bound
-as their edges are still distinct. Dividing by \(r!j!\) and summing,
-the \(k\)-th inclusion-exclusion sum is
+For \(k=r+j\le\log N+1\), choose \(r\) ordered distinct \(U\)'s
+and \(j\) ordered distinct \(V\)'s. Disjoint supports, including
+midpoints, give \(N^k(1+O(k^2/N))\) choices and their adjacencies
+cost \(2^k/(N-1)_k\). Fix the positions of these doubletons.
+Each midpoint must precede its doubleton by an odd cyclic distance,
+with \(N/2+O(k)\) eligible positions among \(N+O(k)\) remaining.
+The \(O(k^2N^{k-1})\) overlapping choices still obey the contraction
+bound. Hence
 \[
- 3^k/k!+O\bigl(k^2 4^k/(N k!)\bigr).
+ \mathbb E\left[\binom Xr\binom Yj\right]
+ =\frac{2^r}{r!j!}+O\left(\frac{k^2 2^k}{N r!j!}\right).
 \]
-The errors sum to \(O(N^{-1})\). Bonferroni truncation at the two
-successive orders starting at \(\lfloor\log N\rfloor\) gives \(e^{-3}\)
-with this error, since the exponential tails are \(o(N^{-1})\).
-Avoiding all \(U_i,V_i\) differs from \(C_N\) by at most the
-long-chord bound above.
+This gives independent Poisson laws of means \(2,1\) up to
+\(O(N^{-1})\) in total variation. Indeed, expand
+\(\mathbb E[(1+t(z-1))^X(1+t(w-1))^Y]\) in \(t\) from zero to one
+through degree \(\lfloor\log N\rfloor\). In the sum of absolute
+coefficients in \(z,w\), both linear factors have norm one on this
+interval. Thus the \(k\)-th derivative divided by \(k!\) has norm at
+most \(2^k\mathbb E\binom{X+Y}k\), and likewise for the Poisson pair.
+The two Taylor remainders are \(o(N^{-1})\), while coefficient errors
+sum to \(O(N^{-1})\) since \(\sum k^2 8^k/k!<\infty\).
+The event \(X=Y=0\) differs from \(C_N\) only on the exceptional set.
 
 \emph{Finite bounds.}
 A switch that brings heights \(0,1\) together gives
@@ -1218,20 +1211,23 @@ exchange bound costs at most \(3/(4N)\). For \(9\le N\le21\)
 use \(0\le\Prob(R_N)\le\Prob(A_N)\) and \(e^{-2}<3/N\).
 \end{proof}
 
-At five, seven and nine petals there are \(2,46,2530\) rigid words,
-respectively. At nine petals \(A_9\) contains \(3106\) words and
-\(\Prob(A_9\cap B_9)=576/8!=1/70\). Section~S4 gives further counts and
-a second bound for \(\Prob(A_N)\) by inclusion and exclusion.
+Let \(h\) be the least positive cover size in the proof of
+Theorem~\ref{thm:four}. Thus \(h=\max(1,X+Y)\) outside the same
+exceptional set. On \(A_N\), \(h=1\) rules out an exchange, which
+would need two disjoint bad edges. Hence
+\(\Prob(h=1\mid D_N)=\Prob(A_N,\ h=1)/\Prob(D_N)=2/e+O(N^{-1})\),
+by taking \(X=0,\ Y\le1\).
+For each target in \(D_N\) with \(h=1\), Lemma~\ref{lem:block} and Section~4
+give rigid words at every odd size \(M\ge N+8\) with least peaks
+\(M+2,M+4\) to the target.
 
 Hardness and \(D_N\) are incomparable. The minimal word \(L_5\)
 lies even in \(C_5\), while the hard word \(\gamma_1\) of Section~S1
 allows a deletion. The frequency of hard words, in particular among
 unknot words, remains open~\cite[Question~7.3]{Vernitski2026Hard}.
-For the doubling words it is unknown whether the optimal first peak
-always suffices to reach a minimum. By Theorem~\ref{thm:four} the maximum
-excess among unknot diagrams of any odd size \(N\ge9\) is at least
-four. Its growth with \(N\) remains
-open~\cite[Question~7.1]{Vernitski2026Hard}.
+Whether the optimal first peak for \(L_N\) suffices to reach a minimum
+is open. The maximum unknot excess at odd \(N\ge9\) is at least four
+by Theorem~\ref{thm:four}. Its growth remains open~\cite[Question~7.1]{Vernitski2026Hard}.
 
 \section*{Statements and Declarations}
 
