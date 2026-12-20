@@ -1,0 +1,23 @@
+Sun Dec 20 12:35:34 UTC 2026
+Rejected coefficient prefix
+Rejected exit order
+Rejected reflection
+Rejected extracted denominator
+Rejected missing cell
+Rejected adjacent values
+Rejected weight
+Rejected shorten shape row
+Rejected wrong total
+Rejected one extra row
+Pages 11 font entries 19 distinct link targets 8
+1675fae5a9ce42191901acd7d18798f4d78d125c077adb77bea130b76f968947 verify-distribution.py
+df7df64ec6acd831fae25a85ffc968ab007de3747307829e6ca3460f4ef3c186 distribution.tex
+d47d33fda681877dea74653649dd912769237e6c521153cd34056981ccc57806 distribution.pdf
+fd222dd61edf8b0e8e097ec7afcdf69c874e6cf7c2b00958a0946d4cfb4683ed covercheck2
+51b15300c27d9565573428c91ad16195d1ca9febaf33c4f26124abb4768edff7 distribution.txt
+[OK] Table rows, conditional coefficients and counts in the 11-page note.
+
+real	0m0.550s
+user	0m0.499s
+sys	0m0.052s
+Sun Dec 20 12:35:34 UTC 2026

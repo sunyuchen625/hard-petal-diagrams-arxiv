@@ -1,0 +1,420 @@
+Sun Dec 20 12:27:59 UTC 2026
+overnight_artifacts/lifecycle/research/cover/audit.py: OK
+overnight_artifacts/lifecycle/research/cover/corrections.py: OK
+overnight_artifacts/lifecycle/research/cover/cross.py: OK
+overnight_artifacts/lifecycle/research/cover/moments.py: OK
+overnight_artifacts/lifecycle/research/cover/raw.py: OK
+overnight_artifacts/lifecycle/research/cover/spectrum.py: OK
+overnight_artifacts/lifecycle/research/cover/split.py: OK
+overnight_artifacts/lifecycle/research/cover/transfer.py: OK
+overnight_artifacts/lifecycle/research/cover/families.cpp: OK
+overnight_artifacts/lifecycle/research/cover/inverse.cpp: OK
+overnight_artifacts/lifecycle/research/cover/placements.cpp: OK
+overnight_artifacts/lifecycle/research/cover/spectrum.cpp: OK
+overnight_artifacts/lifecycle/research/cover/incidence.hpp: OK
+overnight_artifacts/lifecycle/research/cover/verify.sh: OK
+overnight_artifacts/lifecycle/logs/cover/fam3.tbl: OK
+overnight_artifacts/lifecycle/logs/cover/pos2.tbl: OK
+overnight_artifacts/lifecycle/logs/cover/inverse1-11.tsv: OK
+overnight_artifacts/lifecycle/logs/cover/inverse1-13.tsv: OK
+overnight_artifacts/lifecycle/logs/cover/inverse1-15.tsv: OK
+overnight_artifacts/lifecycle/logs/cover/inverse1-5.tsv: OK
+overnight_artifacts/lifecycle/logs/cover/inverse1-7.tsv: OK
+overnight_artifacts/lifecycle/logs/cover/inverse1-9.tsv: OK
+overnight_artifacts/lifecycle/logs/cover/spectrum1-11.tsv: OK
+overnight_artifacts/lifecycle/logs/cover/spectrum1-13.tsv: OK
+overnight_artifacts/lifecycle/logs/cover/spectrum1-15.tsv: OK
+overnight_artifacts/lifecycle/logs/cover/spectrum1-5.tsv: OK
+overnight_artifacts/lifecycle/logs/cover/spectrum1-7.tsv: OK
+overnight_artifacts/lifecycle/logs/cover/spectrum1-9.tsv: OK
+overnight_artifacts/lifecycle/logs/census2: OK
+overnight_artifacts/lifecycle/research/exchanges/exchange.py: OK
+scripts/verify_overnight_frequency.py: OK
+scripts/verify_overnight_marked.py: OK
+scripts/verify_overnight_manuscript.py: OK
+scripts/verify_overnight_chords.py: OK
+scripts/verify_overnight_petaluma.py: OK
+Python 3.10.8
+g++ (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Compiling placements.cpp
+Compiling families.cpp
+Compiling spectrum.cpp
+Compiling inverse.cpp
+N 5 subsets 385 signatures 194
+N 7 subsets 1470 signatures 498
+N 9 subsets 4047 signatures 668
+N 11 subsets 9108 signatures 693
+N 13 subsets 17901 signatures 694
+N 15 subsets 31930 signatures 694
+N 17 subsets 52955 signatures 694
+N 19 subsets 82992 signatures 694
+N 21 subsets 124313 signatures 694
+N 23 subsets 179446 signatures 694
+N 25 subsets 251175 signatures 694
+N 27 subsets 342540 signatures 694
+N 29 subsets 456837 signatures 694
+N 31 subsets 597618 signatures 694
+
+real	0m0.845s
+user	0m0.845s
+sys	0m0.000s
+N 9 signatures 6704 nonzero sums 423
+N 11 signatures 8995 nonzero sums 562
+N 13 signatures 9823 nonzero sums 643
+N 15 signatures 9932 nonzero sums 676
+N 17 signatures 9934 nonzero sums 681
+N 19 signatures 9934 nonzero sums 681
+N 21 signatures 9934 nonzero sums 681
+N 23 signatures 9934 nonzero sums 681
+N 25 signatures 9934 nonzero sums 681
+N 27 signatures 9934 nonzero sums 681
+N 29 signatures 9934 nonzero sums 681
+N 31 signatures 9934 nonzero sums 681
+N 33 signatures 9934 nonzero sums 681
+N 35 signatures 9934 nonzero sums 681
+N 37 signatures 9934 nonzero sums 681
+N 39 signatures 9934 nonzero sums 681
+N 41 signatures 9934 nonzero sums 681
+N 43 signatures 9934 nonzero sums 681
+
+real	1m23.686s
+user	1m17.548s
+sys	0m0.180s
+5 d<=2 terminal 1 classes 1 A 2
+
+real	0m0.002s
+user	0m0.001s
+sys	0m0.000s
+5 min_delta_at_most 2 necklaces 1 with_moves 0 weight 1
+5 min_delta_at_most 3 necklaces 2 with_moves 0 weight 2
+
+real	0m0.001s
+user	0m0.001s
+sys	0m0.000s
+7 d<=2 terminal 11 classes 4 A 44
+7 d<=3 terminal 12 classes 5 A 46
+
+real	0m0.001s
+user	0m0.000s
+sys	0m0.001s
+7 min_delta_at_most 2 necklaces 6 with_moves 0 weight 36
+7 min_delta_at_most 3 necklaces 8 with_moves 0 weight 44
+7 min_delta_at_most 4 necklaces 9 with_moves 0 weight 45
+7 min_delta_at_most 5 necklaces 10 with_moves 0 weight 46
+
+real	0m0.001s
+user	0m0.001s
+sys	0m0.000s
+9 d<=2 terminal 505 classes 168 A 2996
+9 d<=3 terminal 530 classes 174 A 3104
+9 d<=4 terminal 531 classes 175 A 3106
+
+real	0m0.001s
+user	0m0.001s
+sys	0m0.000s
+9 min_delta_at_most 2 necklaces 264 with_moves 44 weight 2362
+9 min_delta_at_most 3 necklaces 333 with_moves 61 weight 2983
+9 min_delta_at_most 4 necklaces 345 with_moves 64 weight 3077
+9 min_delta_at_most 5 necklaces 349 with_moves 64 weight 3105
+9 min_delta_at_most 6 necklaces 349 with_moves 64 weight 3105
+9 min_delta_at_most 7 necklaces 350 with_moves 64 weight 3106
+
+real	0m0.001s
+user	0m0.000s
+sys	0m0.001s
+11 d<=2 terminal 38935 classes 13684 A 301028
+11 d<=3 terminal 41294 classes 14346 A 315572
+11 d<=4 terminal 41364 classes 14360 A 315860
+11 d<=5 terminal 41365 classes 14361 A 315862
+
+real	0m0.005s
+user	0m0.005s
+sys	0m0.000s
+11 min_delta_at_most 2 necklaces 21222 with_moves 2768 weight 233432
+11 min_delta_at_most 3 necklaces 27087 with_moves 3853 weight 297937
+11 min_delta_at_most 4 necklaces 28424 with_moves 4101 weight 312634
+11 min_delta_at_most 5 necklaces 28667 with_moves 4112 weight 315297
+11 min_delta_at_most 6 necklaces 28713 with_moves 4112 weight 315793
+11 min_delta_at_most 7 necklaces 28720 with_moves 4112 weight 315860
+11 min_delta_at_most 8 necklaces 28721 with_moves 4112 weight 315861
+11 min_delta_at_most 9 necklaces 28722 with_moves 4112 weight 315862
+
+real	0m0.012s
+user	0m0.011s
+sys	0m0.000s
+13 d<=2 terminal 4472357 classes 1635259 A 42516710
+13 d<=3 terminal 4790266 classes 1732920 A 45055872
+13 d<=4 terminal 4802279 classes 1735840 A 45131768
+13 d<=5 terminal 4802448 classes 1735868 A 45132472
+13 d<=6 terminal 4802449 classes 1735869 A 45132474
+
+real	0m0.418s
+user	0m0.418s
+sys	0m0.000s
+13 min_delta_at_most 2 necklaces 2507056 with_moves 293369 weight 32591716
+13 min_delta_at_most 3 necklaces 3238202 with_moves 406275 weight 42096602
+13 min_delta_at_most 4 necklaces 3423608 with_moves 435965 weight 44506868
+13 min_delta_at_most 5 necklaces 3463304 with_moves 441592 weight 45022904
+13 min_delta_at_most 6 necklaces 3470203 with_moves 442178 weight 45112579
+13 min_delta_at_most 7 necklaces 3471617 with_moves 442186 weight 45130949
+13 min_delta_at_most 8 necklaces 3471722 with_moves 442186 weight 45132302
+13 min_delta_at_most 9 necklaces 3471736 with_moves 442186 weight 45132472
+13 min_delta_at_most 10 necklaces 3471737 with_moves 442186 weight 45132473
+13 min_delta_at_most 11 necklaces 3471738 with_moves 442186 weight 45132474
+
+real	0m1.379s
+user	0m1.375s
+sys	0m0.004s
+15 d<=2 terminal 718791427 classes 269976746 A 8099300036
+15 d<=3 terminal 775929980 classes 288606636 A 8658195976
+15 d<=4 terminal 778665099 classes 289351626 A 8680545308
+15 d<=5 terminal 778730221 classes 289365323 A 8680956170
+15 d<=6 terminal 778730633 classes 289365382 A 8680957900
+15 d<=7 terminal 778730634 classes 289365383 A 8680957902
+
+real	1m9.783s
+user	1m9.376s
+sys	0m0.000s
+15 min_delta_at_most 2 necklaces 410754484 with_moves 40591900 weight 6161315948
+15 min_delta_at_most 3 necklaces 535090101 with_moves 55974691 weight 8026349273
+15 min_delta_at_most 4 necklaces 568644934 with_moves 60411141 weight 8529671164
+15 min_delta_at_most 5 necklaces 576732642 with_moves 61381084 weight 8650986712
+15 min_delta_at_most 6 necklaces 578380293 with_moves 61535070 weight 8675701197
+15 min_delta_at_most 7 necklaces 578671593 with_moves 61545595 weight 8680070515
+15 min_delta_at_most 8 necklaces 578724609 with_moves 61545748 weight 8680865629
+15 min_delta_at_most 9 necklaces 578730390 with_moves 61545748 weight 8680952314
+15 min_delta_at_most 10 necklaces 578730733 with_moves 61545748 weight 8680957435
+15 min_delta_at_most 11 necklaces 578730765 with_moves 61545748 weight 8680957901
+15 min_delta_at_most 12 necklaces 578730765 with_moves 61545748 weight 8680957901
+15 min_delta_at_most 13 necklaces 578730766 with_moves 61545748 weight 8680957902
+
+real	3m49.904s
+user	3m49.851s
+sys	0m0.000s
+[OK] Every rebuilt table is byte-identical to the archive.
+k 1 {'multisets': 2, 'nonzero': 2}
+k 2 {'multisets': 10, 'nonzero': 10}
+k 3 {'multisets': 43, 'nonzero': 36}
+k 4 {'multisets': 193, 'nonzero': 139}
+(0, 0) 1  0  0
+(1, 0) 1  1  1
+(0, 1) 1  2  4
+(2, 0) 1  1  1
+(1, 1) 1  3  7
+(0, 2) 1  3  6
+(3, 0) 1  0  -3/2
+(2, 1) 1  3  11/2
+(1, 2) 1  4  15/2
+(0, 3) 1  3  9/2
+(4, 0) 1  -2  -5
+(3, 1) 1  2  -2
+(2, 2) 1  4  2
+(1, 3) 1  4  1
+(0, 4) 1  2  1
+PGF 0 [((0, 0), '1')]
+at zero counts 1
+PGF 1 [((0, 1), '2'), ((0, 2), '-1/2'), ((1, 0), '2'), ((2, 0), '-2')]
+at zero counts -13/2
+PGF 2 [((0, 1), '4'), ((0, 2), '-1'), ((0, 3), '-1/4'), ((0, 4), '1/8'), ((1, 0), '2'), ((1, 1), '4'), ((1, 2), '-7/2'), ((2, 0), '-2'), ((2, 1), '-7'), ((2, 2), '1'), ((3, 0), '-2'), ((4, 0), '2')]
+at zero counts 87/8
+N 13 normalized moment (0,4) 5447/4620
+N 15 normalized moment (0,4) 96485/84084
+N 21 normalized moment (0,4) 461769/419900
+N 101 normalized moment (0,4) 424004442083/415728274500
+
+real	0m0.752s
+user	0m0.747s
+sys	0m0.004s
+k 1 {'total': 3, 'admissible': 3, 'through_second': 3}
+k 2 {'total': 30, 'admissible': 30, 'through_second': 26}
+k 3 {'total': 272, 'admissible': 212, 'through_second': 87}
+k 4 {'total': 2272, 'admissible': 1355, 'through_second': 184}
+d,k,w 0 0 0 coefficient 1
+d,k,w 1 1 0 coefficient -5
+d,k,w 1 1 1 coefficient 3
+d,k,w 1 2 0 coefficient -3/2
+d,k,w 1 2 1 coefficient -1/2
+d,k,w 2 1 0 coefficient -12
+d,k,w 2 1 1 coefficient 10
+d,k,w 2 2 0 coefficient 21/2
+d,k,w 2 2 1 coefficient -14
+d,k,w 2 2 2 coefficient 3/2
+d,k,w 2 3 0 coefficient 45/4
+d,k,w 2 3 1 coefficient -55/4
+d,k,w 2 3 2 coefficient 17/2
+d,k,w 2 3 3 coefficient -4
+d,k,w 2 4 0 coefficient 9/8
+d,k,w 2 4 1 coefficient 3/4
+d,k,w 2 4 2 coefficient 1/8
+on A, short cover 0 ['1', '0', '0', '0', '0']
+on A, short cover 1 ['-13/2', '5/2', '0', '0', '0']
+on A, short cover 2 ['87/8', '-17', '81/8', '-4', '0']
+on A, full cover 2 ['55/8', '-18', '97/8', '-1', '0']
+condition A 0 w-1 ['1', '0', '0', '0', '0'] exp(1) times Pr(h=1) 2
+condition A 1 w-1 ['0', '5/2', '0', '0', '0'] exp(1) times Pr(h=1) -5/2
+condition A 2 w-1 ['0', '53/4', '73/8', '-1', '0'] exp(1) times Pr(h=1) -57/4
+condition D 0 w-1 ['1', '0', '0', '0', '0'] exp(1) times Pr(h=1) 2
+condition D 1 w-1 ['0', '5/2', '0', '0', '0'] exp(1) times Pr(h=1) -5/2
+condition D 2 w-1 ['0', '5/4', '25/8', '-1', '0'] exp(1) times Pr(h=1) -9/4
+
+real	0m10.194s
+user	0m10.194s
+sys	0m0.000s
+Direct cyclic enumeration agrees at 5,7,9.
+r j 0 0 numerator in ascending powers 1
+r j 0 1 numerator in ascending powers 0 -1 1
+r j 1 0 numerator in ascending powers 0 1
+r j 0 2 numerator in ascending powers 0 3 11 -7 1
+r j 1 1 numerator in ascending powers 0 0 -3 1
+r j 2 0 numerator in ascending powers 0 -2 1
+r j 0 3 numerator in ascending powers 0 385/2 413/2 -613/2 233/2 -18 1
+r j 1 2 numerator in ascending powers 0 -195/2 7 65/2 -11 1
+r j 2 1 numerator in ascending powers 0 11/2 21/2 -7 1
+r j 3 0 numerator in ascending powers 0 19/2 -6 1
+r j 0 4 numerator in ascending powers 0 6720 19081 -27860 13875 -3474 475 -34 1
+r j 1 3 numerator in ascending powers 0 -6930 4511 190 -743 211 -24 1
+r j 2 2 numerator in ascending powers 0 1235 -547 -105 93 -17 1
+r j 3 1 numerator in ascending powers 0 -60 -53 53 -13 1
+r j 4 0 numerator in ascending powers 0 -72 50 -12 1
+coefficient of N^(-0) for no short edges, scaled by exp(3) 1
+coefficient of N^(-1) for no short edges, scaled by exp(3) -13/2
+coefficient of N^(-2) for no short edges, scaled by exp(3) 87/8
+k 1 {'multisets': 2, 'nonzero': 2}
+k 2 {'multisets': 10, 'nonzero': 10}
+k 3 {'multisets': 43, 'nonzero': 36}
+k 4 {'multisets': 193, 'nonzero': 139}
+(0, 0) 1  0  0
+(1, 0) 1  1  1
+(0, 1) 1  2  4
+(2, 0) 1  1  1
+(1, 1) 1  3  7
+(0, 2) 1  3  6
+(3, 0) 1  0  -3/2
+(2, 1) 1  3  11/2
+(1, 2) 1  4  15/2
+(0, 3) 1  3  9/2
+(4, 0) 1  -2  -5
+(3, 1) 1  2  -2
+(2, 2) 1  4  2
+(1, 3) 1  4  1
+(0, 4) 1  2  1
+All 150 rational moments agree, including values held out of interpolation.
+PGF 0 [((0, 0), '1')]
+at zero counts 1
+PGF 1 [((0, 1), '2'), ((0, 2), '-1/2'), ((1, 0), '2'), ((2, 0), '-2')]
+at zero counts -13/2
+PGF 2 [((0, 1), '4'), ((0, 2), '-1'), ((0, 3), '-1/4'), ((0, 4), '1/8'), ((1, 0), '2'), ((1, 1), '4'), ((1, 2), '-7/2'), ((2, 0), '-2'), ((2, 1), '-7'), ((2, 2), '1'), ((3, 0), '-2'), ((4, 0), '2')]
+at zero counts 87/8
+[OK] Full second-order polynomial and circular marginal.
+
+real	0m1.518s
+user	0m1.518s
+sys	0m0.000s
+2577 multisets of interval components checked before cancellation.
+112 additional orbits covering the entire circle checked.
+Rejected added zero for 4 indices.
+Rejected missing positive for 4 indices.
+Rejected missing zero for 4 indices.
+Exact agreement for all 766 keys with 4 indices.
+Rejected added zero for 7 indices.
+Rejected missing positive for 7 indices.
+Exact agreement for all 11838 keys with 7 indices.
+Rejected both changed inputs for balanced change at eleven
+Rejected both changed inputs for opposite signs at seventeen
+[OK] All ordinary and marked slot rows by union size and sign.
+
+real	0m11.580s
+user	0m11.568s
+sys	0m0.012s
+w=1 cancellations at 18 odd sizes and w=0,L=0 mixed moments across 9..31 agree.
+All 40320 cyclic words at 9 agree under arbitrary thinning through degree four.
+k 1 {'total': 3, 'admissible': 3, 'through_second': 3}
+k 2 {'total': 30, 'admissible': 30, 'through_second': 26}
+k 3 {'total': 272, 'admissible': 212, 'through_second': 87}
+k 4 {'total': 2272, 'admissible': 1355, 'through_second': 184}
+14 odd sizes, 17..43. Every weight by family size, U count, L count and cover degree agrees.
+h=1 given A 2 -5/2 -57/4
+h=1 given D 2 -5/2 -9/4
+C has normalized coefficients 1 -13/2 55/8.
+d,k,w 0 0 0 coefficient 1
+d,k,w 1 1 0 coefficient -5
+d,k,w 1 1 1 coefficient 3
+d,k,w 1 2 0 coefficient -3/2
+d,k,w 1 2 1 coefficient -1/2
+d,k,w 2 1 0 coefficient -12
+d,k,w 2 1 1 coefficient 10
+d,k,w 2 2 0 coefficient 21/2
+d,k,w 2 2 1 coefficient -14
+d,k,w 2 2 2 coefficient 3/2
+d,k,w 2 3 0 coefficient 45/4
+d,k,w 2 3 1 coefficient -55/4
+d,k,w 2 3 2 coefficient 17/2
+d,k,w 2 3 3 coefficient -4
+d,k,w 2 4 0 coefficient 9/8
+d,k,w 2 4 1 coefficient 3/4
+d,k,w 2 4 2 coefficient 1/8
+on A, short cover 0 ['1', '0', '0', '0', '0']
+on A, short cover 1 ['-13/2', '5/2', '0', '0', '0']
+on A, short cover 2 ['87/8', '-17', '81/8', '-4', '0']
+on A, full cover 2 ['55/8', '-18', '97/8', '-1', '0']
+condition A 0 w-1 ['1', '0', '0', '0', '0'] exp(1) times Pr(h=1) 2
+condition A 1 w-1 ['0', '5/2', '0', '0', '0'] exp(1) times Pr(h=1) -5/2
+condition A 2 w-1 ['0', '53/4', '73/8', '-1', '0'] exp(1) times Pr(h=1) -57/4
+condition D 0 w-1 ['1', '0', '0', '0', '0'] exp(1) times Pr(h=1) 2
+condition D 1 w-1 ['0', '5/2', '0', '0', '0'] exp(1) times Pr(h=1) -5/2
+condition D 2 w-1 ['0', '5/4', '25/8', '-1', '0'] exp(1) times Pr(h=1) -9/4
+[OK] Exact slot interpolation agrees with interval and parity enumeration.
+
+real	0m14.754s
+user	0m14.751s
+sys	0m0.004s
+625 exact grid points with U, V, L and cover all separate.
+Zero-matching parameter coefficients: 1 5/2 1/4
+Scaled positive mass: 13/6 at 2, 3, 4.
+[OK] Split corrections and Poisson comparison.
+
+real	0m2.409s
+user	0m2.404s
+sys	0m0.004s
+The two distinct internal edges of L_0 and L_2 share vertex 3.
+short side 4 base None internal matching ((1, 3), (2, 4)) total 6
+short side 5 base 1 internal matching ((2, 4), (3, 5)) total 1
+short side 5 base 2 internal matching ((1, 4), (3, 5)) total 1
+short side 5 base 3 internal matching ((1, 4), (2, 5)) total 1
+short side 5 base 3 internal matching ((1, 5), (2, 4)) total 1
+short side 5 base 4 internal matching ((1, 3), (2, 5)) total 1
+short side 5 base 5 internal matching ((1, 3), (2, 4)) total 1
+Long-edge coefficients by cover before adding the edge Counter({1: Fraction(5, 1), 0: Fraction(4, 1), 2: Fraction(3, 1)})
+Exit coefficients at degree two 2 2 1 1
+[OK] Local weights recomputed from base matchings and vertex covers.
+
+real	0m0.269s
+user	0m0.261s
+sys	0m0.008s
+N cells A AB R D C noV sumV short sumShort pairsShort noShortX oneExit delayed h=1 tau>tau0 Pr(h=1|D)
+5 1 2 0 2 2 2 2 0 0 0 0 0 0 0 2 0 1
+7 4 46 0 46 46 16 16 70 0 0 0 0 0 0 30 0 15/23
+9 20 3106 576 2530 2710 964 964 3708 576 720 144 0 396 0 1936 0 968/1355
+11 135 315862 45232 270630 284336 89920 94760 369930 45232 50424 5302 0 29656 1870 193430 33748 96715/142168
+13 754 45132474 5748418 39384056 41876858 12942342 13810976 51857104 5255978 5606640 363974 492440 3017326 238290 27994834 5171868 13997417/20938429
+15 2236 8680957902 923185980 7757771922 8232278412 2547619802 2709946472 9819345390 832558200 876711000 45453330 90627780 415350600 33328890 5493481382 911803610 2746740691/4116139206
+Rejected: swap weights while preserving all printed marginals
+Rejected: duplicate a cell
+Rejected: remove a cell
+Rejected: change order without changing cells
+No short marks, yet a bad edge. Base and endpoints: [(3, 0, 6), (4, 0, 6), (5, 0, 6), (6, 0, 5), (7, 0, 5), (8, 0, 5)]
+[OK] All 3150 positive cells and their reference marginals agree.
+
+real	0m0.109s
+user	0m0.097s
+sys	0m0.012s
+[OK] Distribution note (all).
+
+real	7m12.724s
+user	7m5.685s
+sys	0m0.616s
+Sun Dec 20 12:35:11 UTC 2026
