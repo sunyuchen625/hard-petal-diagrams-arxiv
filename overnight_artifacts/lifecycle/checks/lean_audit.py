@@ -65,7 +65,7 @@ def sources(old):
     # certificate implementation. The latter has its own kernel audit.
     lanes = sorted(Path('lean/HardPetal/Lanes').glob('*.lean'))
     expected_lanes = set(('Action Arithmetic Book Census Controls Cover Digits Edges Grow Leaf '
-                          'Level0 Level1 Level2 Level3 Level4 Moves Parents Read Route Rows Tables Worklist').split())
+                          'Level0 Level1 Level2 Level3 Level4 Moves Nine Orbit Parents Read Route Rows Tables Worklist').split())
     assert {p.stem for p in lanes} == (set() if old else expected_lanes)
     files = core + geometry + units + [umbrella] + lanes
     assert set(files) == set(Path('lean/HardPetal').rglob('*.lean')) | set(p.rglob('*.lean')) | {umbrella}
@@ -217,11 +217,17 @@ def record(scratch, target, modules, old):
         assert not delta, ('Lost/modified pre-kernel declarations', list(delta)[:10])
         assert not native and not axioms and not cone and not deps
         assert not (target/'native.tsv').read_bytes()
-        assert n == 14065 and Counter(s.split('\t')[0] for s in manifest) == {
-            'TYPE':1908,'BODY':1344,'PRIVATE':653,'CTOR':211,'IND':54}
+        assert n == 14066 and Counter(s.split('\t')[0] for s in manifest) == {
+            'TYPE':1909,'BODY':1344,'PRIVATE':653,'CTOR':211,'IND':54}
         assert {k:len(used[k]) for k in standard} == {
-            'Classical.choice':4279,'Quot.sound':12149,'propext':13407}
-        assert sha256(names.read_bytes()).hexdigest() == 'aeb3cb253564ad37fbd4058cd33e1e922901caa199e4f74d990ab1f652b3e8ce'
+            'Classical.choice':4279,'Quot.sound':12149,'propext':13408}
+        # Using the defining equation of noExchange in the lane proof
+        # adds this generated theorem to the first kernel-only manifest.
+        extra = 'TYPE\tPetalSmall.noExchange.eq_1\t78fd71e244240a2590cd9740197595e01f6f2f587575295edc90c201ca2ff506\tSmallCensus'
+        assert manifest.count(extra) == 1
+        prior = '\n'.join(sorted(row for row in manifest if row != extra))+'\n'
+        assert sha256(prior.encode()).hexdigest() == 'aeb3cb253564ad37fbd4058cd33e1e922901caa199e4f74d990ab1f652b3e8ce'
+        assert sha256(names.read_bytes()).hexdigest() == '3ece6d72a26b0ccb9d11e9904b2131382382db9bae5ed3197774f5bc94d9cd08'
         print('unchanged 140-module signatures including multiplicities',len(previous_records))
         print('release manifest',sha256(names.read_bytes()).hexdigest())
         print('release axioms',sha256((target/'axioms.log').read_bytes()).hexdigest())

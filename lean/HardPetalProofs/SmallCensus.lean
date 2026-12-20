@@ -1,4 +1,5 @@
 import HardPetal.Moves
+import HardPetal.Lanes.Nine
 import Mathlib.Data.List.Permutation
 import Mathlib.Tactic.FinCases
 import Mathlib.Data.Fintype.Basic
@@ -109,6 +110,18 @@ private theorem combine
 set_option maxHeartbeats 0 in
 private theorem checked (i : Fin 120) :
     scores (bucket seeds[i.val]!) = expected[i.val]! := by
+  -- The offset table is untrusted. Each bucket is computed here from
+  -- the same seed and every gap-free word must match a decoded row.
+  suffices h : (bucket seeds[i.val]!).length = expected[i.val]!.1 ∧
+      ((bucket seeds[i.val]!).filter gapFree).length = expected[i.val]!.2.1 ∧
+      Lanes.Nine.check ((bucket seeds[i.val]!).filter gapFree) Lanes.Nine.offsets[i.val]! =
+        some expected[i.val]!.2.2 by
+    have same : noExchange = Lanes.Orbit.passes := by
+      funext p
+      simp only [noExchange,Lanes.Orbit.passes,Lanes.Orbit.everyCut,List.length_map]
+    unfold scores
+    rw [same]
+    exact Prod.ext h.1 (Prod.ext h.2.1 (Lanes.Nine.count h.2.2))
   fin_cases i <;> (as_aux_lemma => decide +kernel)
 
 theorem counts9 : tally 8=(40320,3106,2530) := combine checked
