@@ -1,0 +1,413 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[textwidth=157mm,top=23mm,bottom=23mm,headsep=8mm]{geometry}
+\usepackage[hidelinks,pdftitle={Isolated chords and exchange certificates}]{hyperref}
+\pagestyle{myheadings}
+\markright{\normalfont\small Isolated chords and exchange certificates\hfill Author review copy\qquad}
+\raggedbottom
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.3em}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ff}[2]{(#1)_{#2}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries #1}\par\nobreak\smallskip}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Poi}{\operatorname{Poi}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Isolated chords and exchange certificates}\\[7pt]
+{\small Technical note for the authors of \emph{Obstructions to simplifying petal diagrams of knots}}\\[2pt]
+{\small A companion to Sections 2 and 5, separate from the submission and the Lean statements}
+\end{center}
+
+\noindent
+Two prescribed chords may be isolated in different matchings. For an
+exchange it is essential that they occur together. In the configuration
+required by the move there is a common basepoint whenever each chord
+separately admits one. This gives a test for rigidity in $O(N\log N)$ time,
+short certificates, and exact probabilities without counting a move several
+times.
+
+\head{1. A common basepoint}
+Put $N=2n+1\ge5$. A word $p$ lists the residues modulo $N$ once around
+an oriented circle. At base position $b$, the matching $P_b$ pairs
+the entries in positions $b+1,b+2$, then $b+3,b+4$, and so on. A matched
+pair is isolated if no pair crosses it on the height circle. Call a traversal
+edge \emph{bad} if it is isolated for some $b$, and let $I(e)$ be the set of
+all such positions. Color the two open sides of the chord differently.
+In the list obtained by removing the edge and starting just after it,
+exactly one run must have odd length. This condition suffices, and the
+possible bases are the first, third, and subsequent odd places of that run.
+Indeed all pairs lie within runs, and removing a base must split its run into
+two even parts.
+
+Each edge has a unique centre $h$ and radius $r$ with heights
+$\{h-r,h+r\}$, $1\le r\le n$, since two is invertible. At a fixed
+centre write $e_r$ for this pair when it occurs as a traversal edge.
+The two distinguished pairs in the exchange rule of
+\href{https://arxiv.org/abs/1812.08930}{Colton et al.}, in the conventions
+of Section 2, are $e_r,e_{r+1}$. Conversely, cut the heights at
+$h-r-1$ to get the ordinary outer and inner pairs. The move is allowed
+if the two pairs are simultaneously isolated in one matching. This
+test includes all height rotations. Simultaneously reversing the two
+cyclic orders preserves the test.
+
+\paragraph{Interval lemma.}
+Suppose $e_a,\ldots,e_d$ all occur. If $e_a,e_d$ are bad, every base
+in $I(e_a)$ makes the entire interval of pairs simultaneously isolated.
+In particular,
+\[
+  \varnothing\ne I(e_a)\subseteq I(e_{a+1})\subseteq\cdots\subseteq I(e_d).
+\]
+\emph{Proof.}
+The $2a-1$ heights on the side of $e_a$ containing $h$ have just one odd run, since
+the other side has even size. All runs of the $2(n-d)$ heights strictly
+outside $e_d$ are even. These runs in the original cycle are unchanged
+when the specified pairs are set aside as separate two-letter blocks.
+Pair within each run, leaving the prescribed base free in the unique odd
+one. Together with the blocks this is the unique consecutive matching
+omitting that base. All the specified pairs are isolated. Reapply the
+argument to subintervals. Empty exterior arcs and either direction of
+each block are allowed. \hfill$\square$
+
+\newpage
+\head{2. Which actions are counted?}
+At each centre, within each maximal consecutive interval of present radii,
+the bad ones form an interval, possibly empty. Every two consecutive bad
+radii $r,r+1$ give an exchange, and its set of bases is exactly $I(e_r)$.
+It has size at most $r$, since the odd run is on the side of size $2r-1$.
+The count concerns distinct permutations of the original height labels
+after transporting the move back from a suitable cut. In the fixed cut $0,\ldots,N-1$, exclude just those actions
+that transpose $N-1$ and zero. Every other action has two ordinary
+unit transpositions. Ordering the smaller endpoints as $m<w$ gives
+$w\ge m+2$ in the exchange rule. The four labels sum to $4h$ modulo $N$, so they determine $h$ and the two radii.
+Two permutations can give the same successor cyclic word. On
+$(0,3,2,1,4)$, the actions $(0\,1)(2\,3)$ and $(1\,2)(3\,4)$ give
+$(1,2,3,0,4)$ and $(0,4,1,2,3)$.
+
+\paragraph{One centre at a time.}
+On a bad interval of length $c$, the permitted moves act as adjacent
+transpositions of the radii, permuting the two sides in parallel. Every
+block still occupies two consecutive positions. The common basepoints
+from the interval lemma persist, since the matching still consists of the
+same blocks and the same pairs outside them. Pairs of other radii at this
+centre retain their positions and their inside and outside tests. Thus the
+group obtained using this centre is the direct product of the symmetric
+groups of the nonempty bad intervals. It acts freely on labelled cyclic
+words, since the fixed height $h$ forbids a nontrivial cyclic shift.
+
+For different centres, actions of disjoint support preserve one another's
+bases. A transposition of consecutive heights off the four given labels
+cannot cross any of them. Overlap requires care, even for commuting
+permutations. In
+\[
+ p=(0,8,5,1,10,7,4,2,9,6,3)
+\]
+the choices $(1\,2)(9\,10)$ and $(1\,2)(4\,5)$ occur at base heights
+$0$ and $3$, respectively. Each destroys the other choice. For example
+the first gives $(0,8,5,2,9,7,4,1,10,6,3)$, which has lost both
+$\{1,5\}$ and $\{2,4\}$. All three words avoid unit gaps.
+
+\paragraph{Sharp bound.}
+A nonempty interval of $c$ bad radii contributes $c-1$ choices. Every
+occupied centre loses at least one from its total number of traversal
+edges, and $N$ edges require at least three centres. The number of
+actions therefore never exceeds $N-3$. The word
+\[
+   (0,-1,1,-2,2,\ldots,-n,n)
+\]
+attains the bound. Centres $0$ and $n$ each have all $n$ radii in
+the matching based at the centre itself, with no crossings. The
+remaining closing edge contributes no action. For either centre the
+inner $2r-1$ heights form a single run, so the actions have
+$n(n-1)$ basepoint incidences in total.
+
+\paragraph{Two kinds of compression.}
+A list of actions can be linear even when listing every base would be
+quadratic. One can give all the bases for each action by specifying just
+its first position and the number of positions in the list of
+step size two, including its first position. The next section obtains all these
+descriptions without visiting all the matchings.
+
+\newpage
+\head{3. A sweep in traversal order}
+Order the $N$ edges by $f_t=\{p_{2t},p_{2t+1}\}$, taking all indices modulo
+$N$. The matching $P_{2s-1}$ is the window of $n$ edges starting at $s$.
+From $f_t$ let $d_t^+$ and $d_t^-$ be the first strictly positive
+distances to a crossing edge in the two directions, truncated at $n$.
+Take $n$ also if there is no crossing. If a window contains $f_t$, write
+$\ell=t-s$ with $0\le\ell<n$. It avoids all its crossings exactly when
+\[
+       n-d_t^+\le \ell\le d_t^--1.
+\]
+Consequently $|I(f_t)|=(d_t^++d_t^--n)_+$. In order of increasing $s$
+the first base, if any, is $2(t+1-d_t^-)-1$ modulo $N$.
+
+\paragraph{Computing all distances.}
+Scan $f_0,\ldots,f_{N-1}$ twice. At the first visit to a chord, insert it
+after processing all its crossings with waiting chords. On the second pass
+do only the crossing searches. Each waiting chord is deleted on its first
+crossing, recording the difference of the two scan times, truncated at
+$n$. A chord still waiting at the end has no crossing anywhere on the
+circle. Reverse the order for the other distances.
+
+Represent a chord by its ordered heights $l<r$. For the arriving chord
+$(a,b)$, $a<b$, the crossing tests are
+\[
+    a<l<b<r,\qquad l<a<r<b.
+\]
+A segment tree indexed by $l$ returns a largest waiting $r$ with
+$a<l<b$. A second tree indexed by $r$ returns a smallest waiting $l$
+with $a<r<b$. Delete a crossing from both trees and query again until
+neither test succeeds. Strict inequalities exclude common endpoints.
+Keep both incidents and their identifiers if a leaf contains two entries.
+Every range query or update visits $O(\log N)$ nodes, and there are at
+most $N$ deletions and $2N$ unsuccessful search rounds per direction.
+Time is $O(N\log N)$ and space $O(N)$ on words of $O(\log N)$ bits.
+
+For each bad edge of radius $r<n$ look up both endpoints of the next radius in the inverse
+permutation and test adjacency and badness. This adds $O(N)$ time.
+A minimum cover of the bad edges is obtained by starting after a missing
+edge and taking alternate vertices of each path, beginning with its second
+vertex. A path with $k$ edges requires $\lceil k/2\rceil$ vertices by
+disjoint edges. The full cycle takes $n+1$, the empty graph zero.
+For the construction in Section 4 of the article take a single vertex
+when this minimum is zero.
+
+\paragraph{Linear checks for the two obstructions.}
+A nonbad edge has crossing witnesses at positive backward and forward
+distances $u,v$ with $u+v\le n$. These two witnesses alone meet every
+window containing the edge. To certify $C_N$ give such a pair for every
+edge. To certify rigidity, check that all unit gaps are absent and that
+every candidate has at least one edge so certified. The interval lemma
+proves completeness. The verifier needs only the inverse permutation
+and the two strict crossing tests, so takes $O(N)$ time and space.
+
+\newpage
+\head{4. How large is the expanded output?}
+Let $W(p)$ count pairs consisting of an exchange permutation and a
+base position. A bad interval of size $m$ contributes at most
+\[
+    \sum_{r=n-m+1}^{n-1}r
+    =\frac{(m-1)(2n-m)}2
+    =m\left(n+\tfrac12-\frac m2-\frac nm\right).
+\]
+Summing over disjoint intervals, each edge counted at most once, gives
+\[
+      W(p)\le U_N=\tfrac12N^2-N\sqrt{N-1}.
+\]
+The loss from the leading quadratic term is sharp to within $O(N)$.
+
+\paragraph{Construction.}
+Write $n=m_1+\cdots+m_b$ with positive parts. Divide the integer interval
+$[0,2n]$ into successive intervals of lengths $2m_j$ with just an endpoint
+in common at each join. On an interval starting at $x$ of length $2m$ put
+\[
+ p_{x+k}=x+
+ \begin{cases}
+   k & \text{for even } k,\\
+   2m-k & \text{for odd } k
+ \end{cases}
+ \qquad(0\le k\le2m).
+\]
+This is a permutation, since the endpoints are fixed, the even offsets
+are unchanged and the odd ones reversed. The $m$ edges with even starting
+offset have height sum $2x+2m-1$, and those with odd starting offset have
+sum $2x+2m+1$. These odd sums increase strictly across the blocks in
+$[1,4n-1]$, so are distinct modulo the odd number $2n+1$. None is the
+closing sum $2n$ modulo $N$.
+
+In either family the ordinary height differences are the odd numbers
+$1,3,\ldots,2m-1$ once each. The edge at offset $k$ has difference
+$|2m-2k-1|=2s+1$, hence radius $n-s$. Its open ordinary height interval
+occupies precisely the consecutive offsets
+$k+2,\ldots,2m-k-1$ if $k<m$, or $2m-k,\ldots,k-1$ if $k\ge m$.
+Empty intervals are allowed. These $2s$ entries lie immediately to one
+side of the edge. The other side therefore has one run of size
+$2(n-s)-1$, giving exactly $n-s$ bases. Both families occupy the
+top $m$ radii at their respective centres, with all edges bad. Thus
+\[
+       W(p)=\sum_{j=1}^b(m_j-1)(2n-m_j).
+\]
+Take $b$ a nearest integer to $a=\sqrt{n/2}$ and balance the parts,
+so that $l=n\bmod b$ parts are one larger than the others. Then
+\[
+ U_N-W(p)=\frac N2-\sqrt{2n}
+      +\frac{2n(b-a)^2}{b}+\frac{l(b-l)}b
+      =\frac N2+O(\sqrt N).
+\]
+The examples here allow unit gaps. The bound on the number of
+permutations and this lower construction concern all words.
+
+\newpage
+\head{5. Exact law for simultaneous isolation}
+Sample uniformly from the $(N-1)!$ oriented cyclic words. Fix $c\ge1$
+consecutive radii at a fixed centre. Put $N=2m+2c+1$. The heights outside
+the largest radius form an interval of length $2q$, and those inside the
+smallest form one of length $2(m-q)+1$. Write $K$ for the number of
+bases at which all $c$ chords occur and are isolated, with $K=0$ if
+any chord is absent. Define
+\[
+ g_{m,q}=\binom mq\Big/\binom{2m+1}{2q},\qquad
+ D_c=\prod_{i=1}^{c-1}(N-2i).
+\]
+Then, for $1\le k\le m-q+1$,
+\[
+ \begin{aligned}
+  \PP(K>0)&=\frac{2(q+c)g_{m,q}}{(N-1)D_c},\\
+  \PP(K\ge k\mid K>0)&=
+    \binom{m+c-k}{q+c-1}\Big/\binom{m+c-1}{q+c-1},\\
+  \EE(K\mid K>0)&=\frac{m+c}{q+c}.
+ \end{aligned}
+\]
+In particular the mean number of witnesses can differ from the probability
+of an exchange by a factor growing linearly with $N$.
+
+\paragraph{Proof by runs.}
+Read from the beginning of one designated block of two heights, in either
+direction within that block. The $c-1$ remaining labelled blocks and $q$
+indistinguishable pairs of exterior entries serve as separators. In a
+successful word the even exterior runs split uniquely into these pairs.
+There are $(m+c-1)!/((m-q)!\,q!)$ ways to arrange the separators and
+to distribute the $m-q$ interior pairs into the $q+c$ gaps. Indeed there
+are $(q+c-1)!/q!$ orders, and the distribution is a weak composition.
+Choose one gap to have an extra interior entry. This specifies the unique
+odd run. If that gap receives $s$ pairs it has $s+1$ possible basepoints.
+Each choice of run lengths has
+\[
+        2^c(2q)!\,(2m-2q+1)!
+\]
+labellings and orientations. Dividing the count by $(N-1)!$ gives the
+first formula. Requiring at least $k-1$ pairs in the distinguished gap
+gives the second, and symmetry of the gaps gives the third. This includes
+$q=0$, $q=m$ and $m=0$. \hfill$\square$
+
+\paragraph{Slot check.}
+For each of the $2m-2q+1$ possible base heights the chance of the
+$c$ prescribed pairs is $\prod_{i=1}^c(N-2i)^{-1}$. The exterior
+heights must fill $q$ of the $m$ remaining pairs. Multiplication by
+$\binom mq/\binom{2m}{2q}$ gives, on summing over bases,
+$\EE K=g_{m,q}/D_c$, as above. For example, in
+\[
+ (0,7,2,4,1,6,3,5,8,10,12,9,11)
+\]
+there is no unit gap, but the exchange of $\{0,7\}$ with $\{1,6\}$
+has three bases, of heights $8,12,11$.
+
+\newpage
+\head{6. Two expectations and a tail}
+Let $Z_c$ be the number of successful intervals of length $c$, counted
+once at each centre and starting radius. Put
+$H_m=\sum_{j=1}^{m}g_{m,j}$. For $1\le j\le m$,
+$g_{m,j}=g_{m,m+1-j}$. For $m\ge1$ this gives
+\[
+ \begin{aligned}
+ (2m+1)H_m&=1+(m+1)H_{m-1},\qquad H_0=0,\\
+ \EE Z_c&=\frac{N}{(N-1)D_c}\big[2c+(m+1+2c)H_m\big].
+ \end{aligned}
+\]
+Indeed the last term of $H_m$ is $1/(2m+1)$, and for $j<m$ multiply
+$g_{m-1,j}$ by $(2m-2j+1)/(2m+1)$. Average the multiplier at $j$
+and $m-j$ to prove the recurrence. For the expectation sum the
+probability of success over $q$ and the $N$ centres. It holds also at $m=0$.
+
+The ratio $g_{m,j+1}/g_{m,j}=(2j+1)/(2m-2j+1)$ increases with $j$.
+For fixed $d\ge1$ we thus have
+\[
+ H_m=2\sum_{j=1}^d g_{m,j}+O_d(m^{-d-1}).
+\]
+The next two ends contribute $O_d(m^{-d-1})$ and every term between
+them is $O_d(m^{-d-2})$. For fixed $c$ take $d=3$ and use
+$g_{m,j}=\prod_{i=1}^j\frac{2i-1}{2m-2i+3}$. This yields the expected numbers of bad edges and of actions,
+\[
+ \begin{aligned}
+ \EE Z_1&=3+11/N+63/N^2+O(N^{-3}),\\
+ \EE Z_2&=5/N+27/N^2+167/N^3+O(N^{-4}).
+ \end{aligned}
+\]
+
+\paragraph{Long exchanges.}
+Take $c=2$, $m=(N-5)/2$. Call a choice long when the shorter remaining
+height interval has length at least four, equivalently $2\le q\le m-2$.
+For $m\ge4$ its expected count is
+\[
+ \frac{N}{(N-1)(N-2)}
+   \big[8g_{m,2}+(m+5)(H_m-2g_{m,1}-2g_{m,2})\big].
+\]
+This also applies at $m=4$ when the sum consists of one term. For
+large $m$ the two ends $q=2,m-2$ contribute $24/N^3$ and $15/N^3$
+up to $O(N^{-4})$, by $g_{m,m-2}=g_{m,3}$. The remaining terms
+cost $O(N^{-4})$ in total. Every fixed successful placement leaves the
+two sets of free heights independently permuted. The corresponding even
+and odd runs give a uniform perfect and a uniform near-perfect matching.
+Thus for either end one may check internal unit gaps by sampling these
+matchings, with no preference for configurations having many basepoints.
+
+As a finite check, there are $1\,008$ actions on the $720$ oriented
+cycles on seven labels. Counting each base separately gives $1\,344$.
+For nine labels the totals are $44\,064$ and $72\,576$. In fact
+$\EE W=N(1+H_{n-2})/(N-2)$ by the slot check. Thus
+$\EE W/\EE Z_2\sim N/5$. The weighting is uniform over (word, action)
+pairs. In the long range the sum of the expected witness counts is
+$3/N^2+O(N^{-3})$, one order larger than the expected action count.
+
+\newpage
+\head{7. Long exchanges in the absence of unit gaps}
+Write $A$ for no unit gaps, $G$ for at least one long exchange, and
+$M$ for at least one short mark of Section 5 of the article. A short
+mark consists of $\{x,x+4\},\{x+1,x+3\}$ in the matching based at
+height $x+2$. We obtain
+\[
+ \begin{aligned}
+     \PP(G)&=39/N^3+O(N^{-4}),\\
+     \PP(A\cap G)&=14\ee^{-2}/N^3+O(N^{-4}),\\
+     \PP(A\cap G\cap M^c)&=13\ee^{-2}/N^3+O(N^{-4}).
+ \end{aligned}
+\]
+Only shorter intervals of length $a=4,5$ matter to this precision.
+Translate the start to zero, so the two prescribed edges are
+$\{0,a+3\},\{1,a+2\}$ and the short interval is $2,\ldots,a+1$.
+Use the first possible base in the unique odd run. This depends on the
+run pattern alone. Hence the matching inside the short interval is
+uniform, including its unmatched label when $a=5$. The two special
+pairs and the two internal pairs prescribe four edges.
+
+\paragraph{Multiplicity.}
+For any fixed $k$ the probability of $k$ prescribed distinct traversal
+edges is $O_k(N^{-k})$ by contracting paths. Two different choices with
+$a=4,5$ have different four-edge sets, since their longest edge
+determines the start and $a$ for large $N$. Two starts within ten
+heights therefore require at least five edges, and more distant starts
+require eight. With $O(N)$ close pairs and $O(N^2)$ distant pairs the
+total overcount is $O(N^{-4})$. This proves the first formula and permits
+the same addition in the other two.
+
+\paragraph{Unit gaps.}
+Of the three matchings for $a=4$ just one avoids internal unit pairs.
+For $a=5$ the corresponding count is $15-4\cdot3+3=6$ out of fifteen.
+Fix an admissible short matching and the marked start, an event of
+probability $\Theta(N^{-4})$. Every further unit adjacency involving
+one of the specified $a+4$ heights costs $O(N^{-1})$ conditionally, by
+the five-edge bound. The remaining heights stay uniformly ordered.
+Closing their gaps in traversal and height order changes only a bounded
+number of adjacency tests, at cost $O(N^{-1})$ by uniformity. Thus
+the circular dinner-table estimate of
+\href{https://math.colgate.edu/~integers/g11/g11.pdf\#page=4}{Tauraso,
+Proposition 1} gives a factor $\ee^{-2}+O(N^{-1})$. The leading weight
+is $24/3+15\cdot6/15=14$.
+
+\paragraph{Short marks.}
+Of these configurations only one forces a short mark without further
+adjacencies. It has $a=5$, internal pairs $\{2,6\},\{3,5\}$ and
+base height $4$. Indeed the prescribed edges of lengths four and two
+must both occur. Any other short mark costs at least a fifth edge nearby,
+or two extra edges far away, contributing $O(N^{-4})$ after summation.
+Subtracting one unit of weight proves the last formula. These are
+contributions to the third order. The short marks have their own
+third-order terms.
+
+\end{document}
