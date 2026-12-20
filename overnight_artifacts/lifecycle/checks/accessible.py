@@ -171,7 +171,7 @@ def audit_structure(rd):
         assert parent in byrole['/section']
     print('Table rows, columns and empty range cells',shapes,'TH=67 TD=161')
     formulas=byrole['/Formula']
-    assert len(formulas)==len(byrole['/math'])==1081
+    assert len(formulas)==len(byrole['/math'])==1082
     mm='{http://www.w3.org/1998/Math/MathML}'
     def identity(a):
         assert a.tag.startswith(mm)

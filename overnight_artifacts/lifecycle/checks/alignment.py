@@ -64,6 +64,8 @@ def paired(part):
         assert re.findall(r'\\label\{(.*?)\}',s)==list(a)
         assert 'pdfauthor={Yuchen Sun and Cheng Chen}' in s
         if part=='main':
+            thanks=re.search(r'\\thanks\{(.*)\}',s)[1]
+            assert address in thanks and r'\href{mailto:'+mails[0]+r'}{\texttt{'+mails[0]+'}}' in thanks
             assert re.findall(r'\\href\{https://orcid.org/([^}]+)\}\{([^}]+)\} \(([^)]+)\)',s)==[
                 (orcid[0],orcid[0],'Y. Sun'),(orcid[1],orcid[1],'C. Chen')]
             assert all('https://orcid.org/'+n+'}{'+n+'}' in s for n in orcid)

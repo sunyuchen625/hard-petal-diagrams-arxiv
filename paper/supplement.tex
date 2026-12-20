@@ -848,6 +848,11 @@ probability \(2/M\), and two specified joins both are with probability
 \(O(N^{-2})\), even if adjacent. Given the endpoints of one unit join,
 the other edges avoid unit gaps with probability \(e^{-2}+O(N^{-1})\)
 by the deletion comparison in Section~5, deleting these endpoints too.
+Indeed, once the exposed heights and positions are fixed, the remaining
+bijection is uniform. Closing the gaps in both orders changes only a
+bounded number of tests on free entries, each with hit probability
+of order at most \(1/N\). The dinner-table estimate applies to either
+parity.
 
 In the two experiments \(\mathbb E j\) is \(5+O(N^{-1})\) and
 \(3+O(N^{-1})\), respectively. The five exposed heights form five

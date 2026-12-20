@@ -28,7 +28,8 @@ GB = '纽结花瓣图的化简障碍'
 REPO = 'https://github.com/sunyuchen625/hard-petal-diagrams-arxiv'
 ORCIDS = {'https://orcid.org/' + x for x in ['0009-0000-5839-061X', '0009-0006-0696-5948']}
 VERN = 'https://arxiv.org/abs/2610.01596'
-MAIN_LINKS = ORCIDS | {REPO, VERN, 'https://arxiv.org/abs/2612.09626',
+MAIL = 'mailto:yuchensun@stu.ouc.edu.cn'
+MAIN_LINKS = ORCIDS | {MAIL, REPO, VERN, 'https://arxiv.org/abs/2612.09626',
                       'https://2018.permutationpatterns.com/docs/pp2018-program.pdf'}
 FAIL = re.compile(r'Overfull|Underfull|Undefined control sequence|Reference .* undefined|'
                   r'Citation .* undefined|[Mm]ultiply[- ]defined|There were undefined references|'
@@ -76,6 +77,12 @@ def links(doc, reader, path):
     if name in ('main', 'supplement'):
         assert targets and doc.get_toc()
         bookmarks['check'](doc,reader,path.with_suffix('.tex'))
+        if name=='main':
+            first=normalize(doc[0].get_text())
+            addr='中国海洋大学，中国青岛' if 'zh' in path.parts else 'Ocean University of China, Qingdao, China'
+            assert normalize(addr) in first and MAIL.split(':')[1] in first
+            first_uris={a.get('uri') for a in doc[0].get_links()}
+            assert {MAIL} | ORCIDS <= first_uris and all(a.rsplit('/',1)[1] in ''.join(doc[0].get_text().split()) for a in ORCIDS)
         assert all(1 <= i <= len(doc) for level, title, i in doc.get_toc())
         assert uris == (MAIN_LINKS if name == 'main' else {VERN}), uris
     elif name == 'initial-cover-letter':
