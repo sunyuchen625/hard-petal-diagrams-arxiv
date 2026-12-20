@@ -1,121 +1,148 @@
 #!/usr/bin/env bash
+# Run in a disposable checkout. Rebuilds PDFs and the review diff.
+# MATHLIB4_DIR, BIRKJOUR_CLS and VERAPDF point to the pinned dependencies.
 set -euo pipefail
-export PATH="$HOME/.elan/bin:/opt/homebrew/bin:/Library/TeX/texbin:$PATH"
-
-# 用法: BASE_TAG=baseline-pre-astra-... MATHLIB4_DIR=/path/to/mathlib4 bash scripts/verify_overnight_gate.sh
-REPO_ROOT="$(git rev-parse --show-toplevel)"
-cd "$REPO_ROOT"
-
-FAIL=0
-echo "=========================================="
-echo "  OVER-NIGHT HARD VERIFICATION GATE"
-echo "=========================================="
-
-# 1. 严禁在 Lean 代码中留下 sorry / admit（忽略纯行注释）
-echo "[Gate 1] Checking Lean sources for sorry/admit..."
-if grep -rnE '^\s*[^-].*\b(sorry|admit)\b|\b(sorry|admit)\b' lean/HardPetal lean/HardPetalProofs --include='*.lean' \
-  | grep -vE ':\s*--' ; then
-  echo "[FAIL] Found sorry/admit in Lean files!"
-  FAIL=1
-else
-  echo "[PASS] Zero sorry/admit in Lean sources."
-fi
-
-# 2. 编译并验证基础 Lean 工程
-echo "[Gate 2] Building lean/HardPetal..."
-if (cd lean && lake build && lake env lean HardPetal/Main.lean); then
-  echo "[PASS] lean/HardPetal verified."
-else
-  echo "[FAIL] lean/HardPetal build/check failed!"
-  FAIL=1
-fi
-
-# 3. 验证几何 Lean 证明（若提供 MATHLIB4_DIR）
-echo "[Gate 3] Verifying lean/HardPetalProofs..."
-if [[ -n "${MATHLIB4_DIR:-}" && -d "${MATHLIB4_DIR}" ]]; then
-  if ./lean/HardPetalProofs/verify.sh "$MATHLIB4_DIR"; then
-    echo "[PASS] lean/HardPetalProofs verified."
-  else
-    echo "[FAIL] lean/HardPetalProofs failed!"
-    FAIL=1
-  fi
-else
-  echo "[WARN] MATHLIB4_DIR not set; skipped HardPetalProofs. Must be flagged in MORNING_REPORT.md."
-fi
-
-# 4. 运行原有及新增的 Python 独立核验脚本（强制开启断言，禁用 -O）
-echo "[Gate 4] Running Python verification scripts..."
-for py in scripts/verify_all.py scripts/verify_small_n.py scripts/verify_overnight_*.py; do
-  [[ -e "$py" ]] || continue
-  echo "  -> python3 -I $py"
-  if ! python3 -I "$py"; then
-    echo "[FAIL] Script failed: $py"
-    FAIL=1
-  fi
-done
-
-# 5. 编译英文主文与补充材料，并扫描致命 LaTeX 日志警告
-echo "[Gate 5] Compiling paper/main.tex & paper/supplement.tex..."
-if (cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex supplement.tex >/dev/null); then
-  for logf in paper/main.log paper/supplement.log; do
-    if grep -nE 'Undefined control sequence|Reference .* undefined|Citation .* undefined|[Mm]ultiply[- ]defined|There were undefined references' "$logf"; then
-      echo "[FAIL] Unresolved LaTeX warnings/errors in $logf"
-      FAIL=1
-    fi
-  done
-else
-  echo "[FAIL] English LaTeX compilation failed!"
-  FAIL=1
-fi
-
-# 6. 编译中文版（如修改过 paper/zh）与投稿包（如修改过 submission）
-echo "[Gate 6] Compiling Chinese edition & submission package..."
-if (cd paper/zh && latexmk -g -xelatex -interaction=nonstopmode -halt-on-error main.tex supplement.tex >/dev/null); then
-  echo "[PASS] paper/zh compiled cleanly."
-else
-  echo "[FAIL] paper/zh compilation failed!"
-  FAIL=1
-fi
-
-if (cd submission && latexmk -pdf -interaction=nonstopmode -halt-on-error initial-cover-letter.tex title-page-and-declarations.tex >/dev/null); then
-  echo "[PASS] submission package compiled cleanly."
-else
-  echo "[FAIL] submission package compilation failed!"
-  FAIL=1
-fi
-
-# 7. 自动生成 latexdiff 供晨起人工验收（若提供 BASE_TAG 且装有 latexdiff）
-if [[ -n "${BASE_TAG:-}" ]] && command -v latexdiff >/dev/null 2>&1; then
-  echo "[Gate 7] Generating latexdiff PDFs against $BASE_TAG..."
-  mkdir -p overnight_artifacts/diff
-  git show "${BASE_TAG}:paper/main.tex" > overnight_artifacts/diff/old_main.tex
-  git show "${BASE_TAG}:paper/supplement.tex" > overnight_artifacts/diff/old_supplement.tex
-  latexdiff overnight_artifacts/diff/old_main.tex paper/main.tex > overnight_artifacts/diff/diff_main.tex || true
-  latexdiff overnight_artifacts/diff/old_supplement.tex paper/supplement.tex > overnight_artifacts/diff/diff_supplement.tex || true
-  cp paper/references.bib overnight_artifacts/diff/
-  (cd overnight_artifacts/diff && latexmk -pdf -interaction=nonstopmode diff_main.tex diff_supplement.tex >/dev/null) || true
-  echo "[INFO] Diff PDFs generated in overnight_artifacts/diff/ (if latexdiff succeeded)."
-fi
-
-# 8. 检查必备交付文档是否生成
-echo "[Gate 8] Checking required deliverables..."
-for doc in overnight_artifacts/01_AUDIT_REPORT.md \
-           overnight_artifacts/02_VERIFICATION_LOG.md \
-           overnight_artifacts/REJECTED_PROPOSALS.md \
-           overnight_artifacts/MORNING_REPORT.md; do
-  if [[ ! -s "$doc" ]]; then
-    echo "[FAIL] Missing or empty required report: $doc"
-    FAIL=1
-  fi
-done
-
-if [[ "$FAIL" -ne 0 ]]; then
-  echo "=========================================="
-  echo "  GATE FAILED: DO NOT STOP YET! FIX ISSUES."
-  echo "=========================================="
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
+export PATH="$HOME/.elan/bin:$PATH:/opt/homebrew/bin:/Library/TeX/texbin"
+export PYTHONDONTWRITEBYTECODE=1
+unset LEAN_PATH LEAN_SRC_PATH
+cd "$(git rev-parse --show-toplevel)"
+checks=overnight_artifacts/lifecycle/checks
+out=${GATE_LOG_DIR:-$(mktemp -d "${TMPDIR:-/tmp}/hard-petal-gate.XXXXXXXX")}
+mkdir -p "$out"
+out=$(cd "$out" && pwd)
+if [[ -e lean/.lake/build || -L lean/.lake/build ]]; then
+  echo '[FAIL] Run the gate in a disposable checkout without a previous project build.' >&2
   exit 1
 fi
+test ! -e "$out/inputs.sha256"
+export BASE_TAG="${BASE_TAG:-39faee44fa77212e5dad9484d391022c863cf753}"
+test "$(git rev-parse "$BASE_TAG^{commit}")" = 39faee44fa77212e5dad9484d391022c863cf753
+test -d "${MATHLIB4_DIR:?Supply the built mathlib4 v4.36.0 checkout}"
+test -s "${BIRKJOUR_CLS:?Supply birkjour.cls from the Springer journal package}"
+test -x "${VERAPDF:?Supply the veraPDF command line executable}"
+export MATHLIB4_DIR="$(cd "$MATHLIB4_DIR" && pwd)"
+trap 'echo "[FAIL] Gate line $LINENO at $(date -u), see $out" >&2' ERR
+lean_prefix=$(cd lean && lean --print-prefix)
+test -x "$lean_prefix/bin/leanchecker"
+export PATH="$lean_prefix/bin:$PATH"
+echo "Full verification at $(date -u) in $(git rev-parse HEAD)"
+echo "Output folder $out"
+for command in git lean lake leanchecker python3 g++ pdflatex xelatex lualatex java bibtex kpsewhich latexmk \
+               pdfinfo pdftotext pdffonts pdftoppm latexdiff; do
+  command -v "$command"
+done
+"$VERAPDF" --version
+python3 -I -c 'import pymupdf, PIL, pdfminer, pypdf, sys; assert __debug__; print(sys.version)'
+(cd lean && lean --version && lake --version)
+git -C "$MATHLIB4_DIR" rev-parse HEAD
+pys=(scripts/verify_all.py scripts/verify_small_n.py scripts/verify_overnight_*.py)
+for unit in all small_n overnight_{census,chords,doubling,escape,figures,frequency,inflation,local,manuscript,marked,peaks,petaluma}; do
+  test -s "scripts/verify_$unit.py"
+done
+test "${#pys[@]}" -ge 14
 
-echo "=========================================="
-echo "  ALL VERIFICATION GATES PASSED!"
-echo "=========================================="
+echo '[Gate 1] All project sources, toolchain and native-decision inventory'
+python3 -I "$checks/inventory.py" start "$out"
+python3 -I "$checks/registry.py" | tee "$out/registry.log"
+python3 -I "$checks/lean_audit.py" lean "$out/decls" --sources-only
+if grep -rnE '^\s*[^-].*\b(sorry|admit)\b|\b(sorry|admit)\b' lean/HardPetal lean/HardPetalProofs --include='*.lean' >"$out/tokens.log"; then
+  cat "$out/tokens.log"
+else
+  test "$?" -eq 1
+fi
+if grep -vE ':\s*--' "$out/tokens.log"; then
+  echo "[FAIL] Found sorry/admit in Lean files!"
+  exit 1
+else
+  test "$?" -eq 1
+fi
+echo '[PASS] Zero sorry/admit in Lean sources.'
+
+echo "[Gate 2] Lake, Main and replay from a fresh kernel $(date -u)"
+(time (cd lean && lake build && lake env lean HardPetal/Main.lean)) 2>&1 | tee "$out/core.log"
+(time (cd lean && lake env leanchecker --fresh --verbose HardPetal)) 2>&1 | tee "$out/checker.log"
+grep -Fq 'replaying HardPetal with --fresh' "$out/checker.log"
+
+echo "[Gate 3] All extension modules in a fresh scratch directory $(date -u)"
+(time ./lean/HardPetalProofs/verify.sh "$MATHLIB4_DIR") 2>&1 | tee "$out/extensions.log"
+scratch=$(grep -E '^/.*/hard-petal-verify\.[[:alnum:]]+$' "$out/extensions.log" | tail -n1)
+test -d "$scratch"
+test -s "$scratch/BlockTheorem.olean"
+test -s "$scratch/RibbonFaces.olean"
+test -s "$scratch/ConeIsotopy.olean"
+time python3 -I "$checks/lean_audit.py" "$scratch" "$out/decls" | tee "$out/declarations.log"
+if grep -nE 'sorryAx|ofReduceBool|trustCompiler' "$out/decls/axioms.log"; then exit 1; else test "$?" -eq 1; fi
+# Replay all imported modules together. Exclude the command that printed
+# the audit inventory. Keeping only imports makes the replay independent
+# of the metaprogram used for transitive axiom reporting.
+(
+  project="$PWD/lean/.lake/build/lib/lean"
+  math=$(cd "$MATHLIB4_DIR" && lake env printenv LEAN_PATH)
+  export LEAN_PATH="$scratch:$project:$math"
+  cd "$scratch"
+  grep '^import ' AllDeclarations.lean > KnotAudit.lean
+  test "$(wc -l <KnotAudit.lean)" -eq 127
+  time lean -j1 -o KnotAudit.olean KnotAudit.lean
+  time leanchecker --fresh --verbose KnotAudit
+) 2>&1 | tee "$out/combined-checker.log"
+grep -Fq 'replaying KnotAudit with --fresh' "$out/combined-checker.log"
+cp "$scratch/KnotAudit.lean" "$out/"
+echo "[PASS] Source, declarations, axiom inventories and combined replay verified."
+
+echo "[Gate 4] All original checks, both C++ enumerations and the new tests $(date -u)"
+for py in "${pys[@]}" "$checks/contraction.py" "$checks/extension.py" "$checks/block_colors.py"; do
+  echo "python3 -I $py"
+  test -s "$py"
+  time python3 -I "$py" | tee "$out/${py##*/}.log"
+done
+time python3 -I "$checks/mutations.py" "$scratch" | tee "$out/mutations.log"
+grep -Fq '[OK] Rejected 26 targeted changes with positive controls.' "$out/mutations.log"
+
+echo "[Gate 5] Rebuild both English documents $(date -u)"
+(cd paper && latexmk -g -pdf -interaction=nonstopmode -halt-on-error main.tex supplement.tex) \
+  >"$out/en.log" 2>&1
+for logf in paper/main.log paper/supplement.log; do
+  test -s "$logf"
+  if grep -nE 'Undefined control sequence|Reference .* undefined|Citation .* undefined|[Mm]ultiply[- ]defined|There were undefined references' "$logf"; then
+    echo "[FAIL] Unresolved LaTeX warnings/errors in $logf"
+    exit 1
+  else
+    test "$?" -eq 1
+  fi
+done
+
+echo "[Gate 6] Chinese edition, intake files, extraction, captions, images and page budget $(date -u)"
+(cd paper/zh && latexmk -g -xelatex -interaction=nonstopmode -halt-on-error main.tex supplement.tex) \
+  >"$out/zh.log" 2>&1
+python3 -I scripts/embed_gb1.py | tee "$out/gb1.log"
+(cd submission && latexmk -g -pdf -interaction=nonstopmode -halt-on-error initial-cover-letter.tex title-page-and-declarations.tex) \
+  >"$out/intake.log" 2>&1
+python3 -I "$checks/alignment.py" | tee "$out/alignment.log"
+python3 -I "$checks/pdf_qa.py" | tee "$out/pdf.log"
+python3 -I "$checks/print_art.py" "$out/art" | tee "$out/print.log"
+python3 -I "$checks/packages.py" "$out/packages" --same-engine | tee "$out/packages.log"
+python3 -I "$checks/merge.py" "$out/merge" | tee "$out/merge.log"
+cp "$out/merge/"{en,zh}-combined.pdf overnight_artifacts/lifecycle/visual/
+time python3 -I "$checks/accessible.py" "$out/accessible" | tee "$out/accessible.log"
+python3 -I "$checks/budget.py" "$BIRKJOUR_CLS" overnight_artifacts/lifecycle/visual/options \
+  "$out/budget" | tee "$out/budget.log"
+
+echo "[Gate 7] latexdiff against $BASE_TAG $(date -u)"
+bash "$checks/diff.sh" >"$out/diff.log" 2>&1
+for key in main supplement; do
+  test -s "overnight_artifacts/diff/diff_$key.pdf"
+  pdfinfo "overnight_artifacts/diff/diff_$key.pdf" | grep Pages
+done
+
+echo "[Gate 8] Preserve the two historical reports and check all eight current reports"
+for doc in 01_AUDIT_REPORT 02_VERIFICATION_LOG 01_LIFECYCLE_AUDIT \
+           02_INNOVATION_AND_OPEN_PROBLEMS 03_VERIFICATION_LOG 04_VISUAL_AND_PROSE_PLAN \
+           05_MEDJM_ACCEPTANCE_STRATEGY REJECTED_PROPOSALS BLOCKERS_FOR_HUMAN MORNING_REPORT; do
+  test -s "overnight_artifacts/$doc.md"
+done
+test -s overnight_artifacts/lifecycle/REVIEW_LEDGER.md
+python3 -I "$checks/inventory.py" finish "$out"
+echo "Finished at $(date -u)"
+echo "ALL VERIFICATION GATES PASSED!"
