@@ -1882,20 +1882,20 @@ The \texttt{lean/HardPetalProofs} library checks the general
 first-decrease bounds for the doubling words, the relative PL isotopy }\DIFdelend \DIFaddbegin \DIFadd{covers the peak bounds and constructions in the word model of Theorems~\ref{thm:obstruction}--\ref{thm:four},
 Lemmas~\ref{lem:arc}--\ref{lem:chord}, the larger-step peak bound,
 the layers and residues in Sections~S1--S2, and the small rigidity counts.
-The verified path in Theorem~\ref{thm:all-knots} allows height rotations.
+For Theorem~\ref{thm:all-knots} this includes a path with a fixed height cut.
 Lean also covers the relative PL moves }\DIFaddend of Lemma~\ref{lem:return-disks},
 the \DIFdelbegin \DIFdel{global polygonal chord replacement ,
 boundary-relative planar chord-to-rounding isotopy and spatial rounding isotopy of }\DIFdelend \DIFaddbegin \DIFadd{chord replacement and rounding in }\DIFaddend Section~S3, \DIFdelbegin \DIFdel{the signed crossing data and cyclic orders}\DIFdelend\space \DIFaddbegin \DIFadd{and the signed visits,
 cyclic orders, triangle side pairings, face cycles and square-coordinate
-cone and collar formulas }\DIFaddend of Lemma~\ref{lem:closed-braid}\DIFdelbegin \DIFdel{, the small-size rigidity counts, and Theorem~\ref{thm:petaluma} on cyclic words. The standard two- and
+cone and collar formulas }\DIFaddend of Lemma~\ref{lem:closed-braid}\DIFdelbegin \DIFdel{, the small-size rigidity counts, and }\DIFdelend \DIFaddbegin \DIFadd{.
+For Section~\ref{sec:prob} it gives the probability of \(E_x\) and the three
+finite bounds in }\DIFaddend Theorem~\ref{thm:petaluma} \DIFdelbegin \DIFdel{on cyclic words. The standard two- and
 three-dimensional PL sphere extension
 in Lemma~\ref{lem:closed-braid}, the cited external knot-theoretic results, and expository intermediate
 tables or inequalities whose conclusions are proved directly in Lean
-(the modular-sum columns of Section~S2 and two auxiliary prose estimates in Section~\ref{sec:prob}) are not formalized in Lean}\DIFdelend\space \DIFaddbegin \DIFadd{.
-For Section~\ref{sec:prob} it gives the probability of \(E_x\) and the weaker
-bounds \(F_N,75/N,84/N\) of Section~S4. The global sphere extension
+(the modular-sum columns of Section~S2 and two auxiliary prose estimates in Section~\ref{sec:prob}) are not formalized in Lean}\DIFdelend\space \DIFaddbegin \DIFadd{. The global sphere extension
 and matching of lifts, external results, larger-step braid computation
-and the new finite and asymptotic probability estimates use written proofs}\DIFaddend .
+and asymptotic probability estimates use written proofs}\DIFaddend .
 
 \paragraph{Use of artificial intelligence.} The authors used Codex
 (GPT~6.3 Astra) during preparation and revision to assist with proof
