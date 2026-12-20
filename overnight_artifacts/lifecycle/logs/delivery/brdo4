@@ -1,0 +1,63 @@
+Sun Dec 20 14:49:34 UTC 2026
+[OK] One-page log, boxes, glyphs, references.
+Adobe-GB1-UCS2 01ba1aadce97dd9ce49e087aaf2f729e344ee5051f030be888cb5c4fd3827f6c
+/root/autodl-tmp/knot-audit/brdo4/MORNING_REPORT.pdf input SHA-256 42c438286681261c05256faf972098d9bebe920e58623f4a81686626fc898b21
+/root/autodl-tmp/knot-audit/brdo4/MORNING_REPORT.pdf output SHA-256 11c45a8e48f2168cfec6b7d01fa2d528474493b31aa47a6471ef43f0ff656292
+/root/autodl-tmp/knot-audit/brdo4/MORNING_REPORT.pdf 3 Fandol fonts, identical page streams, links and 180 dpi pixels on 1 pages, combined page digest d96bb7585e2f2784a8e9b1ad71db6164358d55b843263dcebdccf05c7a6cb4c0
+Title:           花瓣图的化简障碍：投稿前晨报
+Author:          Codex
+Creator:         LaTeX with hyperref
+Producer:        xdvipdfmx (20260317)
+CreationDate:    Sun Dec 20 18:00:00 2026 CST
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           1
+Encrypted:       no
+Page size:       595.28 x 841.89 pts (A4)
+Page rot:        0
+File size:       287497 bytes
+Optimized:       no
+PDF version:     1.7
+
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+AYGAFP+LMSans10-Bold-Identity-H      CID Type 0C       Identity-H       yes yes yes      4  0
+EOMCKB+LMSans9-Regular-Identity-H    CID Type 0C       Identity-H       yes yes yes      6  0
+SDHYOH+FandolHei-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes      8  0
+FZAGHW+LMMono9-Regular-Identity-H    CID Type 0C       Identity-H       yes yes yes     10  0
+PXXXQK+FandolHei-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes     12  0
+TUACSU+FandolSong-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes     14  0
+YFWDJY+LMRoman12-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes     16  0
+DVSLBK+CMMI10                        Type 1C           Builtin          yes yes yes     18  0
+USLFUD+CMMIB10                       Type 1C           Builtin          yes yes yes     19  0
+EVUGJB+CMBX12                        Type 1C           Builtin          yes yes yes     20  0
+OLUXFF+CMSY10                        Type 1C           Builtin          yes yes yes     21  0
+PTEFQN+CMR10                         Type 1C           Builtin          yes yes yes     22  0
+EGXFBS+LMRoman10-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes     23  0
+GHCWOJ+CMR7                          Type 1C           Builtin          yes yes yes     25  0
+QUEDKK+CMSY7                         Type 1C           Builtin          yes yes yes     26  0
+HCXDOU+LMRoman12-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes     27  0
+WJZLKH+LMRoman10-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes     29  0
+NJXIQL+CMMI7                         Type 1C           Builtin          yes yes yes     31  0
+
+Live URI annotation Rect(49.60599899291992, 793.2269897460938, 125.81800079345703, 806.4390258789062) https://arxiv.org/pdf/2610.01596#page=11
+Live URI annotation Rect(139.44400024414062, 795.7020263671875, 175.44400024414062, 804.7020263671875) https://link.springer.com/journal/9/aims-and-scope
+Live URI annotation Rect(189.07000732421875, 795.7020263671875, 225.07000732421875, 804.7020263671875) https://link.springer.com/journal/9/submission-guidelines
+Live URI annotation Rect(238.6959991455078, 795.7020263671875, 274.6960144042969, 804.7020263671875) https://www.springernature.com/gp/policies/editorial-policies/using-ai-in-research
+[OK] A4, four separate footer destinations, all words in page.
+[OK] Poppler sentinels 1384 normalized nonspace characters
+[OK] PyMuPDF sentinels 1384 normalized nonspace characters
+[OK] pdfminer.six sentinels 1384 normalized nonspace characters
+[OK] pypdf sentinels 1384 normalized nonspace characters
+11c45a8e48f2168cfec6b7d01fa2d528474493b31aa47a6471ef43f0ff656292  MORNING_REPORT.pdf
+e4bfc1ba0a552808d241c1bc74795f7289ed863ebe0b14d63bc02aa9769c7861  morning.png
+
+real	0m4.466s
+user	0m4.158s
+sys	0m0.305s
+Sun Dec 20 14:49:38 UTC 2026

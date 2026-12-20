@@ -6,7 +6,7 @@
 
 |状态|关键结果与边界|
 |---|---|
-|绿　数学|倍增族两支首降峰精确。$L_{13}$ 有七步路径到 11 瓣，S1 另给同峰 17 的十九步路径到最小的 9 瓣。全族超额尚未闭合。$\Pr(A_N\cap B_N)$ 首项为 $e^{-2}/N$，刚性偏差界从 $84/N$ 收紧为 $3/N$。[逐项重证](01_LIFECYCLE_AUDIT.md) · [优先权与取舍](02_INNOVATION_AND_OPEN_PROBLEMS.md)|
+|绿　数学|倍增族两支首降峰精确。主稿列五例精确超额，连同[档案复算](lifecycle/logs/archive2)覆盖 7–29 的十二个奇数。$L_{13}$ 有七步路径到 11 瓣，S1 另给同峰 17 的十九步路径到最小的 9 瓣。全族超额尚未闭合。$\Pr(A_N\cap B_N)$ 首项为 $e^{-2}/N$，刚性偏差界从 $84/N$ 收紧为 $3/N$。[逐项重证](01_LIFECYCLE_AUDIT.md) · [优先权与取舍](02_INNOVATION_AND_OPEN_PROBLEMS.md)|
 |绿　复算|`60f547d` [完整门禁](lifecycle/logs/gatev3)耗时 185 分 47 秒，[退出 0](lifecycle/logs/gatev3.exit)。Lean 由 92 到 126、137、140，另加 29，共 169 个项目模块。16 套 Python，38 次基础突变。三路逐条比对 934,491 条带层号的词。[原始记录和重放入口](03_VERIFICATION_LOG.md)|
 |绿　版面|英文各 20 页，中文各 15 页，信和标题页各一页。官方类主文 20 页，三张候选图各自加入均到 21 页。[图表与文风](04_VISUAL_AND_PROSE_PLAN.md)|
 |黄　证明|原生求值由 6 处降到 3 处，影响 21 个定理名。空间延拓、提升匹配、外引、大步长的辫词和渐近估计仍须读书证。刚性还须非最小才能推出难图。|
@@ -21,4 +21,4 @@
 - **0–3 分**　在仓库运行 `git diff 39faee4 HEAD -- paper/main.tex submission/initial-cover-letter.tex`，核 `thm:all-knots`、`thm:four` 的量词。分支 `codex/medjm-lifecycle-20261220`。
 - **3–6 分**　看[反证簿 R86](REJECTED_PROPOSALS.md#L109)和 [Vernitski 第 11 页](https://arxiv.org/pdf/2610.01596#page=11)。离开 $025381746$ 的对称轨道须先插入。核[中间词](lifecycle/logs/descent/vbeta2) $024681735$ 的第 8 号位置（从 0 计）高度为 5。按[补件记法](../paper/supplement.tex#L55)，做 $X_{5,3,6}$ 后可删 2、3。
 - **6–10 分**　对照[原生依赖表](lifecycle/logs/gate3/decls/native.tsv)和[公理日志](lifecycle/logs/gate3/decls/axioms.log)，查 `third_checked`。从[逐词对照](lifecycle/logs/gate3/layers.log#L34)读出[补件第 4 页](../paper/supplement.pdf#page=4)的[五层数组](lifecycle/visual/arrays/en-supplement-1.png)七瓣列 $0,0,0,7,14$，缺键按零计。
-- **10–15 分**　看[图 2](lifecycle/visual/plates1/en-fig2.png)的过欠关系与[表 S1](lifecycle/visual/plates1/en-tabS1.png)的七个轨道。将 [A2](BLOCKERS_FOR_HUMAN.md#L19)、[主稿第 19 页](../paper/main.pdf#page=19)与[研究政策](https://www.springernature.com/gp/policies/editorial-policies/using-ai-in-research)对照。另核[期刊范围](https://link.springer.com/journal/9/aims-and-scope)和[投稿指南](https://link.springer.com/journal/9/submission-guidelines)。
+- **10–15 分**　看[图 2](lifecycle/visual/plates1/en-fig2.png)的过欠关系与[表 S1](lifecycle/visual/plates1/en-tabS1.png)的七个轨道。将 [A2](BLOCKERS_FOR_HUMAN.md#L21)、[主稿第 19 页](../paper/main.pdf#page=19)与[研究政策](https://www.springernature.com/gp/policies/editorial-policies/using-ai-in-research)对照。另核[期刊范围](https://link.springer.com/journal/9/aims-and-scope)和[投稿指南](https://link.springer.com/journal/9/submission-guidelines)。
