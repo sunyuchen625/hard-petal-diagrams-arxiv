@@ -1,0 +1,654 @@
+Sun Dec 20 14:06:45 UTC 2026
+Sun Dec 20 14:06:45 UTC 2026
+Two examples needing two moves confirmed.
+Rejected three changes preserving the old status counts.
+Rejected a row swap, an extra root and equal-count replacements by a distance-six word and a blocked word.
+N A short-with-multiplicity any-short-exit other-immediate exactly-two >=three max-finite-or-zero
+5 2 0 0 0 0 0 0
+7 46 0 0 0 0 0 0
+9 3106 540 396 0 0 0 1
+11 315862 31504 28820 836 1870 0 2
+13 45132474 2926300 2756598 260728 225680 12610 4
+15 8680957902 391721520 374322570 41028030 31010340 2318550 7
+Farthest on the finite part 9 1 396
+Farthest on the finite part 11 2 1870
+Farthest on the finite part 13 4 260
+Farthest on the finite part 15 7 180
+[OK] Exact exchange distances, mode check
+9 1 [1, 1] (0, 2, 4, 1, 5, 8, 6, 3, 7)
+11 2 [1, 2, 2] (0, 2, 4, 9, 7, 10, 6, 1, 3, 8, 5)
+13 4 [1, 1, 3, 4, 4] (0, 2, 5, 9, 11, 7, 12, 3, 6, 10, 1, 4, 8)
+15 7 [1, 1, 1, 1, 1, 1, 1, 1] (0, 2, 4, 11, 9, 14, 6, 1, 3, 7, 12, 8, 10, 13, 5)
+All farthest words checked directly: {(9, 1): 396, (11, 2): 1870, (13, 4): 260, (15, 7): 180}
+[OK] Direct minimality at all four positive maxima.
+Conditional ((0, 4, 2), (1, 3, 2)) leading 1 next 6 incident 1,1,2,2,1,1 A relative -4
+Pair distance 1 gap counts {1: 2} leading 1 next 10
+Pair distance 2 gap counts {0: 2, 2: 2} leading 1/2 next 11/2
+Pair distance 3 gap counts {1: 12, 3: 4} leading 1/3 next 23/6
+Pair distance 4 gap counts {0: 40, 2: 128, 4: 24} leading 1/2 next 19/3
+Pair distance 5 gap counts {1: 2432, 3: 1280, 5: 128} leading 1 next 16
+Pair distance 6 gap counts {1: 2432, 3: 1280, 5: 128} leading 1 next 16
+Pair distance 7 gap counts {1: 2432, 3: 1280, 5: 128} leading 1 next 16
+Conditional ((0, 4, 2), (1, 3, 2), (7, 11, 9), (8, 10, 9)) leading 1 next 16 incident 1,1,2,2,1,1,1,1,2,2,1,1 A relative -4
+Marked pair corrections 23/6
+Conditional ((0, 4, 2), (1, 3, 2), (0, 2, None)) leading 2 next 14 incident 0,0,1,1,1,1 A relative -2
+Conditional ((0, 4, 2), (1, 3, 2), (2, 4, None)) leading 2 next 14 incident 1,1,1,1,0,0 A relative -2
+Conditional ((0, 4, 2), (1, 3, 2), (-1, 1, None)) leading 1 next 7 incident 1,0,0,0,2,1,1 A relative -1
+Conditional ((0, 4, 2), (1, 3, 2), (3, 5, None)) leading 1 next 7 incident 1,1,2,0,0,0,1 A relative -1
+Double trigger 0 1 weight 0
+Double trigger 0 2 weight 2
+Double trigger 0 3 weight 2
+Double trigger 1 2 weight 2
+Double trigger 1 3 weight 2
+Double trigger 2 3 weight 1
+Extra exits (1, 2) [(-4, -1), (1, 4)] weights 1,1
+Extra exits (2,) [(-4, -2), (2, 4)] weights 1,1
+Extra exits (2, 1) [(-3, 0), (0, 3)] weights 2,2
+On the four specified edges only: offsets 1,2 exit on either move; 3,4 return on either arm.
+Two near-pair failures caused by base parity reproduced.
+At 15 a=4 and 5 agree by all bases. For 5, words/marks = 5/7
+At 17 a=4 and 5 agree by all bases. For 5, words/marks = 3/4
+At 19 a=4 and 5 agree by all bases. For 5, words/marks = 7/9
+At 21 a=4 and 5 agree by all bases. For 5, words/marks = 4/5
+At 23 a=4 and 5 agree by all bases. For 5, words/marks = 9/11
+At 25 a=4 and 5 agree by all bases. For 5, words/marks = 5/6
+Long range 4 {'unit': 2, 'new': 1}
+Long range 5 {'unit': 9, 'new': 5, 'old': 1}
+Matched 86 patterns and 774 literal slot counts at N=17..33.
+Combined cubic coefficients in units of exp(-2).
+AB 25/3 R -5/3 short exit 43/2 one move 47/2 delayed 6 eventual exit 59/2 D -137/6
+[OK] Local patterns, overlaps and exits.
+Expansion by total degree 3*t**2*x**2 + 4*t*x**2 + 2*t*x + 1
+Single after normalization -d**2/2 - 3*d/2 d**4/8 + d**3/2 + 7*d**2/8 + 3*d/2 joint -x**2 + 2*x + 1 given E -5*x**2 - 4*x + 1
+Circular coefficients [1, -4, 0, 20/3]
+N 51 scaled remainder (rounded) -1.675471992156799
+N 101 scaled remainder (rounded) -1.31993766219797
+N 201 scaled remainder (rounded) -1.1557455407306736
+N 501 scaled remainder (rounded) -1.0613124823588123
+N 1001 scaled remainder (rounded) -1.0304942256146754
+[OK] Principal parts, falling-factorial and integer checks.
+UVUWZWT 026AC37B158E9D4 0269D37B158EAC4 0268E37B159DAC4 0268E37B15AC9D4 E368027B15AC9D4 D468027B15AC9E3 D468E37B15AC902 D378E46B15AC902
+VUVWZWT 026AC37B158E9D4 026AC37B159D8E4 0269D37B15AC8E4 0268E37B15AC9D4 E368027B15AC9D4 D468027B15AC9E3 D468E37B15AC902 D378E46B15AC902
+UVUWZWT 0269D37B158EAC4 0268E37B159DAC4 0268E37B15AC9D4 E368027B15AC9D4 D468027B15AC9E3 D468E37B15AC902 D378E46B15AC902
+UVUZWZT 0269D37B158EAC4 0268E37B159DAC4 0268E37B15AC9D4 0268D47B15AC9E3 E368D47B15AC902 D468E37B15AC902 D378E46B15AC902
+UVWUZWT 0269D37B158EAC4 0268E37B159DAC4 E368027B159DAC4 E368027B15AC9D4 D468027B15AC9E3 D468E37B15AC902 D378E46B15AC902
+VUVWZWT 026AC37B159D8E4 0269D37B15AC8E4 0268E37B15AC9D4 E368027B15AC9D4 D468027B15AC9E3 D468E37B15AC902 D378E46B15AC902
+VUVZWZT 026AC37B159D8E4 0269D37B15AC8E4 0268E37B15AC9D4 0268D47B15AC9E3 E368D47B15AC902 D468E37B15AC902 D378E46B15AC902
+Second example, layer widths [1, 2, 2, 3, 3, 2, 1, 1] exactly 5 shortest word paths.
+9 1 1 252
+9 1 2 144
+11 2 1 1012
+11 2 2 792
+11 2 3 44
+11 2 4 22
+13 4 1 156
+13 4 2 52
+13 4 3 52
+15 7 1 60
+15 7 3 60
+15 7 5 60
+[OK] Two independent counts of shortest word sequences for every listed start.
+First example: 324 base sequences, 13 cuts per base, two with m=0.
+0 026AC37B158E9D4 . [(1, 'U'), (2, 'V')]
+1 0269D37B158EAC4 U [(0, 'U'), (3, 'V')]
+2 026AC37B159D8E4 V [(0, 'V'), (4, 'U')]
+3 0268E37B159DAC4 UV [(1, 'V'), (5, 'U'), (6, 'W'), (7, 'H')]
+4 0269D37B15AC8E4 VU [(2, 'U'), (5, 'V')]
+5 0268E37B15AC9D4 UVU [(3, 'U'), (4, 'V'), (8, 'W'), (9, 'Z')]
+6 E368027B159DAC4 UVW [(3, 'W'), (8, 'U'), (10, 'H')]
+7 0259E37B168DAC4 UVH [(3, 'H'), (10, 'W')]
+8 E368027B15AC9D4 UVUW [(5, 'W'), (6, 'U'), (11, 'Z')]
+9 0268D47B15AC9E3 UVUZ [(5, 'Z'), (12, 'W')]
+10 E359027B168DAC4 UVWH [(6, 'H'), (7, 'W')]
+11 D468027B15AC9E3 UVUWZ [(8, 'Z'), (13, 'W')]
+12 E368D47B15AC902 UVUZW [(9, 'W'), (13, 'Z')]
+13 D468E37B15AC902 UVUWZW [(11, 'W'), (12, 'Z'), (14, 'T')]
+Rejected 6 figure changes.
+Rejected a U/V substitution preserving the letter counts.
+Vector figure, words 33 embedded font resources 2
+TIFF (3473, 1657) grayscale 8 bit 600 dpi, uncompressed.
+66df14096ba0185273225a58ddf688f97718731382695a305379464371ff928a routes.tikz
+a90b07975974ab254b6d2be91a528c4b4a7c6111f64039546e24bebd1f9b8569 routes.tex
+54a89668c411c62e773bb9c5fdd54aca794c296e03ad752e55bac48f568ab296 routes.pdf
+600de2ba1c4a466a3566425dd6ec756833fb924f5edba45a1ecd900ebfce905a routes.tif
+567e28fa7f098596fa794d29dbcd899cd35a6213000a23795d62c597f5722174 routes.png
+[OK] All 18 edges of the stopped graph, five shortest routes.
+0 024B9E6137C8AD5 14 4 [9, 11, 13] [8]
+1 E24B905137C8AD6 6 4 [0, 2] [1, 8]
+2 E24B905136D8AC7 7 4 [5, 7, 9] [1]
+3 D24B905136E7AC8 14 4 [0, 11, 13] [1, 8]
+4 D24B9E613507AC8 0 4 [3, 5] [8]
+5 D24B9E703516AC8 7 4 [7, 9, 11] [1, 8]
+6 E24B9D803516AC7 9 1 [3] [1]
+7 E24BAC8035169D7 [(3, 10)]
+UVUWZWT 026AC37B158E9D4 0269D37B158EAC4 0268E37B159DAC4 0268E37B15AC9D4 E368027B15AC9D4 D468027B15AC9E3 D468E37B15AC902 D378E46B15AC902
+VUVWZWT 026AC37B158E9D4 026AC37B159D8E4 0269D37B15AC8E4 0268E37B15AC9D4 E368027B15AC9D4 D468027B15AC9E3 D468E37B15AC902 D378E46B15AC902
+Rejected 20 source changes including headers, operations and counts.
+Matched page 1 rows 7 cells 35
+Matched page 6 rows 1 cells 5
+Matched page 8 rows 5 cells 25
+Matched page 10 rows 4 cells 20
+Matched page 11 rows 3 cells 9
+Matched page 13 rows 6 cells 36
+Matched page 14 rows 8 cells 45
+Identical embedded and standalone drawing commands: 14516 bytes.
+Page count 15, fonts 20 target https://math.colgate.edu/~integers/g11/g11.pdf#page=4
+42ef481d58cb9a5be40a2d6e0a10b2f7d6aa51b4afa9df4011038b7afbd3a0e1 review.py
+75c800d87860a61fce173a0352af9107f8168e5b7ce7edb48ebcde7093aa9199 distance.tex
+743657e41b831c527918dc8b2b9fbce65c42259cfe1da455e7f4955a3c7c4e7c distance.pdf
+[OK] All seven source tables and PDF extracts agree with the distance checks.
+[OK] Archived PDF and all seven rendered tables.
+Output written on routes.pdf (1 page, 27693 bytes).
+Output written on distance.pdf (15 pages, 296708 bytes).
+First example: 324 base sequences, 13 cuts per base, two with m=0.
+0 026AC37B158E9D4 . [(1, 'U'), (2, 'V')]
+1 0269D37B158EAC4 U [(0, 'U'), (3, 'V')]
+2 026AC37B159D8E4 V [(0, 'V'), (4, 'U')]
+3 0268E37B159DAC4 UV [(1, 'V'), (5, 'U'), (6, 'W'), (7, 'H')]
+4 0269D37B15AC8E4 VU [(2, 'U'), (5, 'V')]
+5 0268E37B15AC9D4 UVU [(3, 'U'), (4, 'V'), (8, 'W'), (9, 'Z')]
+6 E368027B159DAC4 UVW [(3, 'W'), (8, 'U'), (10, 'H')]
+7 0259E37B168DAC4 UVH [(3, 'H'), (10, 'W')]
+8 E368027B15AC9D4 UVUW [(5, 'W'), (6, 'U'), (11, 'Z')]
+9 0268D47B15AC9E3 UVUZ [(5, 'Z'), (12, 'W')]
+10 E359027B168DAC4 UVWH [(6, 'H'), (7, 'W')]
+11 D468027B15AC9E3 UVUWZ [(8, 'Z'), (13, 'W')]
+12 E368D47B15AC902 UVUZW [(9, 'W'), (13, 'Z')]
+13 D468E37B15AC902 UVUWZW [(11, 'W'), (12, 'Z'), (14, 'T')]
+Rejected 6 figure changes.
+Rejected a U/V substitution preserving the letter counts.
+Vector figure, words 33 embedded font resources 2
+TIFF (3473, 1657) grayscale 8 bit 600 dpi, uncompressed.
+66df14096ba0185273225a58ddf688f97718731382695a305379464371ff928a routes.tikz
+a90b07975974ab254b6d2be91a528c4b4a7c6111f64039546e24bebd1f9b8569 routes.tex
+f85cf30a501646fb10c15fede3fa59dc4ae944477064f97c28cd60d715234d3f routes.pdf
+600de2ba1c4a466a3566425dd6ec756833fb924f5edba45a1ecd900ebfce905a routes.tif
+567e28fa7f098596fa794d29dbcd899cd35a6213000a23795d62c597f5722174 routes.png
+[OK] All 18 edges of the stopped graph, five shortest routes.
+0 024B9E6137C8AD5 14 4 [9, 11, 13] [8]
+1 E24B905137C8AD6 6 4 [0, 2] [1, 8]
+2 E24B905136D8AC7 7 4 [5, 7, 9] [1]
+3 D24B905136E7AC8 14 4 [0, 11, 13] [1, 8]
+4 D24B9E613507AC8 0 4 [3, 5] [8]
+5 D24B9E703516AC8 7 4 [7, 9, 11] [1, 8]
+6 E24B9D803516AC7 9 1 [3] [1]
+7 E24BAC8035169D7 [(3, 10)]
+UVUWZWT 026AC37B158E9D4 0269D37B158EAC4 0268E37B159DAC4 0268E37B15AC9D4 E368027B15AC9D4 D468027B15AC9E3 D468E37B15AC902 D378E46B15AC902
+VUVWZWT 026AC37B158E9D4 026AC37B159D8E4 0269D37B15AC8E4 0268E37B15AC9D4 E368027B15AC9D4 D468027B15AC9E3 D468E37B15AC902 D378E46B15AC902
+Rejected 20 source changes including headers, operations and counts.
+Matched page 1 rows 7 cells 35
+Matched page 6 rows 1 cells 5
+Matched page 8 rows 5 cells 25
+Matched page 10 rows 4 cells 20
+Matched page 11 rows 3 cells 9
+Matched page 13 rows 6 cells 36
+Matched page 14 rows 8 cells 45
+Identical embedded and standalone drawing commands: 14516 bytes.
+Page count 15, fonts 20 target https://math.colgate.edu/~integers/g11/g11.pdf#page=4
+42ef481d58cb9a5be40a2d6e0a10b2f7d6aa51b4afa9df4011038b7afbd3a0e1 review.py
+75c800d87860a61fce173a0352af9107f8168e5b7ce7edb48ebcde7093aa9199 distance.tex
+c82471c8c5e798cb5e8232e06834cf1f3a8fb7655bd39b7b5ce1cda280747fab distance.pdf
+[OK] All seven source tables and PDF extracts agree with the distance checks.
+[OK] Rebuilt TeX, 300/1200 dpi sheets and uncompressed TIFF.
+Sun Dec 20 14:07:40 UTC 2026
+Every odd size 49..4999 satisfies the parameter bound.
+t 3 N 37 all orders 6 BFS 2 seen at first hit 5
+t 4 N 45 all orders 24 BFS 3 seen at first hit 16
+t 5 N 53 all orders 120 BFS 4 seen at first hit 54
+t 6 N 55 all orders 720 BFS 5 seen at first hit 186
+t 7 N 63 all orders 5040 BFS 6 seen at first hit 660
+Total orders checked 5910
+Size 49 minimum exchanges 2
+Size 51 minimum exchanges 3
+Size 53 minimum exchanges 4
+Size 55 minimum exchanges 5
+Size 57 minimum exchanges 3
+Size 59 minimum exchanges 4
+Size 65 minimum exchanges 4
+Size 101 minimum exchanges 10
+Size 203 minimum exchanges 28
+Size 323 minimum exchanges 49
+Rejected five out-of-domain sizes and one change of a connector.
+[OK] All checks of the finite-distance family.
+
+real	1m41.843s
+user	1m41.765s
+sys	0m0.008s
+Two examples needing two moves confirmed.
+5 d<=2 terminal 1 classes 1 A 2
+spectrum 5 original census verified, added cells 1
+7 d<=2 terminal 11 classes 4 A 44
+7 d<=3 terminal 12 classes 5 A 46
+spectrum 7 original census verified, added cells 1
+9 d<=2 terminal 505 classes 168 A 2996
+9 d<=3 terminal 530 classes 174 A 3104
+9 d<=4 terminal 531 classes 175 A 3106
+spectrum 9 original census verified, added cells 4
+11 d<=2 terminal 38935 classes 13684 A 301028
+11 d<=3 terminal 41294 classes 14346 A 315572
+11 d<=4 terminal 41364 classes 14360 A 315860
+11 d<=5 terminal 41365 classes 14361 A 315862
+spectrum 11 original census verified, added cells 6
+13 d<=2 terminal 4472357 classes 1635259 A 42516710
+13 d<=3 terminal 4790266 classes 1732920 A 45055872
+13 d<=4 terminal 4802279 classes 1735840 A 45131768
+13 d<=5 terminal 4802448 classes 1735868 A 45132472
+13 d<=6 terminal 4802449 classes 1735869 A 45132474
+spectrum 13 original census verified, added cells 11
+15 d<=2 terminal 718791427 classes 269976746 A 8099300036
+15 d<=3 terminal 775929980 classes 288606636 A 8658195976
+15 d<=4 terminal 778665099 classes 289351626 A 8680545308
+15 d<=5 terminal 778730221 classes 289365323 A 8680956170
+15 d<=6 terminal 778730633 classes 289365382 A 8680957900
+15 d<=7 terminal 778730634 classes 289365383 A 8680957902
+spectrum 15 original census verified, added cells 15
+5 min_delta_at_most 2 necklaces 1 with_moves 0 weight 1
+5 min_delta_at_most 3 necklaces 2 with_moves 0 weight 2
+inverse 5 original census verified, added cells 1
+7 min_delta_at_most 2 necklaces 6 with_moves 0 weight 36
+7 min_delta_at_most 3 necklaces 8 with_moves 0 weight 44
+7 min_delta_at_most 4 necklaces 9 with_moves 0 weight 45
+7 min_delta_at_most 5 necklaces 10 with_moves 0 weight 46
+inverse 7 original census verified, added cells 1
+9 min_delta_at_most 2 necklaces 264 with_moves 44 weight 2362
+9 min_delta_at_most 3 necklaces 333 with_moves 61 weight 2983
+9 min_delta_at_most 4 necklaces 345 with_moves 64 weight 3077
+9 min_delta_at_most 5 necklaces 349 with_moves 64 weight 3105
+9 min_delta_at_most 6 necklaces 349 with_moves 64 weight 3105
+9 min_delta_at_most 7 necklaces 350 with_moves 64 weight 3106
+inverse 9 original census verified, added cells 4
+11 min_delta_at_most 2 necklaces 21222 with_moves 2768 weight 233432
+11 min_delta_at_most 3 necklaces 27087 with_moves 3853 weight 297937
+11 min_delta_at_most 4 necklaces 28424 with_moves 4101 weight 312634
+11 min_delta_at_most 5 necklaces 28667 with_moves 4112 weight 315297
+11 min_delta_at_most 6 necklaces 28713 with_moves 4112 weight 315793
+11 min_delta_at_most 7 necklaces 28720 with_moves 4112 weight 315860
+11 min_delta_at_most 8 necklaces 28721 with_moves 4112 weight 315861
+11 min_delta_at_most 9 necklaces 28722 with_moves 4112 weight 315862
+inverse 11 original census verified, added cells 6
+13 min_delta_at_most 2 necklaces 2507056 with_moves 293369 weight 32591716
+13 min_delta_at_most 3 necklaces 3238202 with_moves 406275 weight 42096602
+13 min_delta_at_most 4 necklaces 3423608 with_moves 435965 weight 44506868
+13 min_delta_at_most 5 necklaces 3463304 with_moves 441592 weight 45022904
+13 min_delta_at_most 6 necklaces 3470203 with_moves 442178 weight 45112579
+13 min_delta_at_most 7 necklaces 3471617 with_moves 442186 weight 45130949
+13 min_delta_at_most 8 necklaces 3471722 with_moves 442186 weight 45132302
+13 min_delta_at_most 9 necklaces 3471736 with_moves 442186 weight 45132472
+13 min_delta_at_most 10 necklaces 3471737 with_moves 442186 weight 45132473
+13 min_delta_at_most 11 necklaces 3471738 with_moves 442186 weight 45132474
+inverse 13 original census verified, added cells 11
+15 min_delta_at_most 2 necklaces 410754484 with_moves 40591900 weight 6161315948
+15 min_delta_at_most 3 necklaces 535090101 with_moves 55974691 weight 8026349273
+15 min_delta_at_most 4 necklaces 568644934 with_moves 60411141 weight 8529671164
+15 min_delta_at_most 5 necklaces 576732642 with_moves 61381084 weight 8650986712
+15 min_delta_at_most 6 necklaces 578380293 with_moves 61535070 weight 8675701197
+15 min_delta_at_most 7 necklaces 578671593 with_moves 61545595 weight 8680070515
+15 min_delta_at_most 8 necklaces 578724609 with_moves 61545748 weight 8680865629
+15 min_delta_at_most 9 necklaces 578730390 with_moves 61545748 weight 8680952314
+15 min_delta_at_most 10 necklaces 578730733 with_moves 61545748 weight 8680957435
+15 min_delta_at_most 11 necklaces 578730765 with_moves 61545748 weight 8680957901
+15 min_delta_at_most 12 necklaces 578730765 with_moves 61545748 weight 8680957901
+15 min_delta_at_most 13 necklaces 578730766 with_moves 61545748 weight 8680957902
+inverse 15 original census verified, added cells 15
+Rejected three changes preserving the old status counts.
+Rejected a row swap, an extra root and equal-count replacements by a distance-six word and a blocked word.
+N A short-with-multiplicity any-short-exit other-immediate exactly-two >=three max-finite-or-zero
+5 2 0 0 0 0 0 0
+7 46 0 0 0 0 0 0
+9 3106 540 396 0 0 0 1
+11 315862 31504 28820 836 1870 0 2
+13 45132474 2926300 2756598 260728 225680 12610 4
+15 8680957902 391721520 374322570 41028030 31010340 2318550 7
+Farthest on the finite part 9 1 396
+Farthest on the finite part 11 2 1870
+Farthest on the finite part 13 4 260
+Farthest on the finite part 15 7 180
+[OK] Exact exchange distances, mode build
+
+real	6m6.448s
+user	6m6.217s
+sys	0m0.183s
+[OK] Both original censuses and both extensions, full range N=5..15.
+lean/lean-toolchain: OK
+lean/lakefile.lean: OK
+lean/HardPetal/Basic.lean: OK
+lean/HardPetal/FigureEight.lean: OK
+lean/HardPetal/FigureEightCounts.lean: OK
+lean/HardPetal/FigureEightLayers.lean: OK
+lean/HardPetal/GammaData.lean: OK
+lean/HardPetal/GammaSuperRigid.lean: OK
+lean/HardPetal/InsertionCounts.lean: OK
+lean/HardPetal/InsertionPeak.lean: OK
+lean/HardPetal/Lemma21.lean: OK
+lean/HardPetal/LinearFamily.lean: OK
+lean/HardPetal/Main.lean: OK
+lean/HardPetal/Mirror.lean: OK
+lean/HardPetal/Moves.lean: OK
+lean/HardPetal/Nonincreasing.lean: OK
+lean/HardPetal/Obstruction.lean: OK
+lean/HardPetal/OmegaBlockers.lean: OK
+lean/HardPetal/OmegaCandidates.lean: OK
+lean/HardPetal/OmegaLowDeletions.lean: OK
+lean/HardPetal/OmegaMatching.lean: OK
+lean/HardPetal/OmegaOrbit.lean: OK
+lean/HardPetal/OmegaPairing.lean: OK
+lean/HardPetal/OmegaPeel.lean: OK
+lean/HardPetal/OmegaReductionMoves.lean: OK
+lean/HardPetal/OmegaReductionPrefix.lean: OK
+lean/HardPetal/OmegaReductionShape.lean: OK
+lean/HardPetal/OmegaRigidity.lean: OK
+lean/HardPetal/OmegaSpectrum.lean: OK
+lean/HardPetal/OmegaTable.lean: OK
+lean/HardPetal/OmegaWords.lean: OK
+lean/HardPetal/PathComposition.lean: OK
+lean/HardPetal/UnknotSpectrum.lean: OK
+overnight_artifacts/lifecycle/research/descent/proofs.py: OK
+overnight_artifacts/lifecycle/research/descent/read_proofs.py: OK
+overnight_artifacts/lifecycle/research/descent/maximal.py: OK
+overnight_artifacts/lifecycle/research/descent/cases.tsv: OK
+overnight_artifacts/lifecycle/research/descent/cases.sha256: OK
+overnight_artifacts/lifecycle/research/descent/DistanceKernel.lean: OK
+overnight_artifacts/lifecycle/research/descent/Boundary.lean.in: OK
+overnight_artifacts/lifecycle/research/descent/check-distance.sh: OK
+overnight_artifacts/lifecycle/logs/descent/distance2/words.tsv: OK
+Proofs generated: 132 covering 2706 words.
+[OK] Reconstructed all 2706 roots from 132 Lean sources, rejected five edits.
+cases/AllMinima.lean: OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+info: HardPetal: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [1/9] Built HardPetal.Basic (1.3s)
+✔ [4/15] Built HardPetal.Moves (3.5s)
+✔ [6/15] Built HardPetal.Obstruction (17s)
+✔ [8/15] Built HardPetal.Nonincreasing (363ms)
+✔ [10/15] Built HardPetal.InsertionPeak (438ms)
+✔ [12/15] Built HardPetal.PathComposition (214ms)
+✔ [14/15] Built HardPetal.FigureEight (106s)
+Build completed successfully (15 jobs).
+'HardPetal.Distance.finite_iff_shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Distance.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Distance.relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Distance.Boundary.seams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Distance.Boundary.wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Distance.Boundary.undo_redo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Distance.Boundary.idle_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rejected removal of b < p.length for [(16,1,3)]
+Rejected removal of c < p.length for [1,3,0,4,7,5,2,6,8] [(6,9,3)]
+Rejected removal of i < p.length for route 9 0 [0,2,4,1,5,8,6,3,7]
+Rejected removal of h < p.length for route 0 9 [0,2,4,1,5,8,6,3,7]
+Rejected removal of unitZero (mark p i h) for route 0 2 [0,2,4,1,5,8,6,3,7]
+Sun Dec 20 14:17:44 UTC 2026
+'Case001.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:45 UTC 2026
+'Case002.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:46 UTC 2026
+'Case003.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:46 UTC 2026
+'Case004.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:47 UTC 2026
+'Case005.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:47 UTC 2026
+'Case006.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:48 UTC 2026
+'Case007.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:48 UTC 2026
+'Case008.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:48 UTC 2026
+'Case009.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:49 UTC 2026
+'Case010.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:50 UTC 2026
+'Case011.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:51 UTC 2026
+'Case012.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:51 UTC 2026
+'Case013.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:51 UTC 2026
+'Case014.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:52 UTC 2026
+'Case015.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:53 UTC 2026
+'Case016.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:53 UTC 2026
+'Case017.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:54 UTC 2026
+'Case018.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:55 UTC 2026
+'Case019.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:55 UTC 2026
+'Case020.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:56 UTC 2026
+'Case021.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:57 UTC 2026
+'Case022.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:57 UTC 2026
+'Case023.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:58 UTC 2026
+'Case024.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:58 UTC 2026
+'Case025.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:59 UTC 2026
+'Case026.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:17:59 UTC 2026
+'Case027.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:00 UTC 2026
+'Case028.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:01 UTC 2026
+'Case029.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:04 UTC 2026
+'Case030.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:07 UTC 2026
+'Case031.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:10 UTC 2026
+'Case032.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:13 UTC 2026
+'Case033.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:16 UTC 2026
+'Case034.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:19 UTC 2026
+'Case035.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:23 UTC 2026
+'Case036.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:26 UTC 2026
+'Case037.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:29 UTC 2026
+'Case038.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:32 UTC 2026
+'Case039.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:35 UTC 2026
+'Case040.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:38 UTC 2026
+'Case041.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:42 UTC 2026
+'Case042.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:45 UTC 2026
+'Case043.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:48 UTC 2026
+'Case044.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:52 UTC 2026
+'Case045.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:55 UTC 2026
+'Case046.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:18:59 UTC 2026
+'Case047.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:00 UTC 2026
+'Case048.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:02 UTC 2026
+'Case049.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:06 UTC 2026
+'Case050.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:07 UTC 2026
+'Case051.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:10 UTC 2026
+'Case052.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:14 UTC 2026
+'Case053.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:17 UTC 2026
+'Case054.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:21 UTC 2026
+'Case055.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:24 UTC 2026
+'Case056.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:28 UTC 2026
+'Case057.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:31 UTC 2026
+'Case058.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:34 UTC 2026
+'Case059.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:38 UTC 2026
+'Case060.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:41 UTC 2026
+'Case061.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:45 UTC 2026
+'Case062.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:48 UTC 2026
+'Case063.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:51 UTC 2026
+'Case064.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:55 UTC 2026
+'Case065.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:19:58 UTC 2026
+'Case066.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:01 UTC 2026
+'Case067.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:04 UTC 2026
+'Case068.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:08 UTC 2026
+'Case069.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:11 UTC 2026
+'Case070.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:14 UTC 2026
+'Case071.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:18 UTC 2026
+'Case072.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:21 UTC 2026
+'Case073.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:24 UTC 2026
+'Case074.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:27 UTC 2026
+'Case075.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:30 UTC 2026
+'Case076.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:34 UTC 2026
+'Case077.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:37 UTC 2026
+'Case078.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:40 UTC 2026
+'Case079.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:44 UTC 2026
+'Case080.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:47 UTC 2026
+'Case081.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:50 UTC 2026
+'Case082.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:53 UTC 2026
+'Case083.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:56 UTC 2026
+'Case084.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:20:59 UTC 2026
+'Case085.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:02 UTC 2026
+'Case086.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:05 UTC 2026
+'Case087.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:09 UTC 2026
+'Case088.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:12 UTC 2026
+'Case089.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:15 UTC 2026
+'Case090.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:18 UTC 2026
+'Case091.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:21 UTC 2026
+'Case092.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:24 UTC 2026
+'Case093.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:27 UTC 2026
+'Case094.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:30 UTC 2026
+'Case095.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:33 UTC 2026
+'Case096.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:37 UTC 2026
+'Case097.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:40 UTC 2026
+'Case098.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:43 UTC 2026
+'Case099.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:46 UTC 2026
+'Case100.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:49 UTC 2026
+'Case101.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:52 UTC 2026
+'Case102.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:56 UTC 2026
+'Case103.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:21:59 UTC 2026
+'Case104.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:22:02 UTC 2026
+'Case105.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:22:04 UTC 2026
+'Case106.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:22:07 UTC 2026
+'Case107.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:22:10 UTC 2026
+'Case108.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:22:13 UTC 2026
+'Case109.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:22:17 UTC 2026
+'Case110.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:22:20 UTC 2026
+'Case111.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:22:23 UTC 2026
+'Case112.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:22:24 UTC 2026
+'Case113.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:22:28 UTC 2026
+'Case114.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:22:31 UTC 2026
+'Case115.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:22:34 UTC 2026
+'Case116.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:22:35 UTC 2026
+'Case117.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:22:53 UTC 2026
+'Case118.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:23:04 UTC 2026
+'Case119.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:23:14 UTC 2026
+'Case120.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:23:24 UTC 2026
+'Case121.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:23:34 UTC 2026
+'Case122.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:23:44 UTC 2026
+'Case123.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:23:54 UTC 2026
+'Case124.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:24:05 UTC 2026
+'Case125.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:24:23 UTC 2026
+'Case126.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:24:33 UTC 2026
+'Case127.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:25:04 UTC 2026
+'Case128.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:26:04 UTC 2026
+'Case129.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:26:50 UTC 2026
+'Case130.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:27:21 UTC 2026
+'Case131.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:28:21 UTC 2026
+'Case132.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 14:29:08 UTC 2026
+replaying AllMinima with --fresh
+157f216dd2be9386a10f473db4b425ea792d3e35de89f0f4a1ce9d8da53c7055  checker.log
+[OK] Fresh joint distance replay, 132 groups, 2706 labelled starts and 18 boundary examples.
+[OK] Descent note, all.
+Sun Dec 20 14:41:55 UTC 2026
+
+real	35m10.261s
+user	33m15.525s
+sys	1m54.282s
+Sun Dec 20 14:41:55 UTC 2026
