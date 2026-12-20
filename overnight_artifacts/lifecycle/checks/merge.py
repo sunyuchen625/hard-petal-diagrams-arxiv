@@ -50,6 +50,9 @@ for key,d,n,expected in [('en',Path('paper'),40,133),('zh',Path('paper/zh'),30,1
     a,b=[set(r.named_destinations) for r in sources]
     assert not a & b, sorted(a & b)
     assert b and all(x.startswith('supp-') for x in b)
+    added = {'cite.Ozawa2026','cite.Nie2023'}
+    assert added <= a and len((a | b) - added) == expected
+    expected += len(added)
     writer=PdfWriter()
     for r in sources:
         writer.append(r)

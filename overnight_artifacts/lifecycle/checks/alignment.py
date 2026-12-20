@@ -96,7 +96,9 @@ snippet=read('submission/declarations-snippet.tex')
 labels,bib1=paired('main')
 sup,bib2=paired('supplement')
 keys=re.findall(r'^@\w+\{(.*?),',read('paper/references.bib'),re.M)
-assert len(keys)==len(set(keys))==16 and set(keys)==bib1|bib2, (keys,bib1|bib2)
+additions={'Ozawa2026','Nie2023'}
+assert additions<=bib1 and len(set(keys)-additions)==16
+assert len(keys)==len(set(keys))==18 and set(keys)==bib1|bib2, (keys,bib1|bib2)
 assert Counter(re.findall(r'\\begin\{(theorem|lemma|table|figure)\}',main))==Counter(
     theorem=6,lemma=7,table=1,figure=2)
 assert len(labels)==21 and labels['thm:four']=='1.5' and len(sup)==6

@@ -30,6 +30,7 @@ ORCIDS = {'https://orcid.org/' + x for x in ['0009-0000-5839-061X', '0009-0006-0
 VERN = 'https://arxiv.org/abs/2610.01596'
 MAIL = 'mailto:yuchensun@stu.ouc.edu.cn'
 MAIN_LINKS = ORCIDS | {MAIL, REPO, VERN, 'https://arxiv.org/abs/2612.09626',
+                      'https://arxiv.org/abs/2310.09569', 'https://arxiv.org/abs/2605.25322v7',
                       'https://2018.permutationpatterns.com/docs/pp2018-program.pdf'}
 FAIL = re.compile(r'Overfull|Underfull|Undefined control sequence|Reference .* undefined|'
                   r'Citation .* undefined|[Mm]ultiply[- ]defined|There were undefined references|'

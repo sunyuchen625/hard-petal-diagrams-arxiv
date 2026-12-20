@@ -100,7 +100,7 @@ def variant(name):
     if name=='without-strides':
         return s[:s.index(r'\subsection{Larger steps}')]+s[s.index(r'\section{From the unknot'):]
     if name=='omit-refinement':
-        a=s.index('For a refinement, condition')
+        a=s.index('Given these slots the even interval')
         b=s.index(r'\emph{Exchanges and first decreases.}',a)
         return s[:a]+r"""The matching argument improves \(F_N\) by a factor \(3/8\)
 using a fourth-order Bonferroni estimate on an even interval.

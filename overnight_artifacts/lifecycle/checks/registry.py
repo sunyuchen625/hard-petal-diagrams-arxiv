@@ -57,7 +57,9 @@ def record(k,d):
 rows={} if raw else json.loads(snapshot.read_text())
 bib=Path('paper/references.bib').read_text()
 entries=re.findall(r'(?ms)^@\w+\{([^,\n]+),(.+?)\n\}',bib)
-assert len(entries)==len(set(k for k,_ in entries))==16
+added={'Nie2023':'10.48550/arXiv.2310.09569','Ozawa2026':'10.48550/arXiv.2605.25322'}
+assert set(added)<={k for k,_ in entries} and len({k for k,_ in entries}-set(added))==16
+assert len(entries)==len(set(k for k,_ in entries))==18
 for k,b in entries:
     fields=dict(re.findall(r'(?m)^\s+(\w+)\s*=\s*\{(.*)\},?\s*$',b))
     if 'doi' not in fields:
@@ -68,6 +70,8 @@ for k,b in entries:
         print(k,'program checked separately, pp. 75-81')
         continue
     doi=fields['doi']
+    if k in added:
+        assert doi==added[k]
     if raw:
         rows[k]=record(k,doi)
     row=rows[k]
@@ -97,7 +101,8 @@ for k,b in entries:
                 assert int(row[name])==int(fields[field])
     print(k,row['year'],doi,row.get('state','Crossref'))
 assert set(rows)=={k for k,_ in entries}-{'EvenZohar2018Permutations'}
-assert len(set(x['doi'].casefold() for x in rows.values()))==15
+assert len(set(rows[k]['doi'].casefold() for k in rows if k not in added))==15
+assert len(set(x['doi'].casefold() for x in rows.values()))==17
 if opts.write:
     snapshot.write_text(json.dumps(rows,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
-print('[OK] 12 Crossref, 3 DataCite and 1 conference program. Name variants for Dynnikov and Lagarias.')
+print('[OK] 12 Crossref, 5 DataCite and 1 conference program. Name variants for Dynnikov and Lagarias.')

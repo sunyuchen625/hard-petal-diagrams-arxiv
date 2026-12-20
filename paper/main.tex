@@ -84,9 +84,9 @@ knots~\cite[Corollary~1.4]{HsuehKegel2026}. For petal diagrams even
 the unknot has a different behavior. Vernitski found a nine-petal
 unknot diagram that must pass through thirteen petals on the way
 to one~\cite[Result~C]{Vernitski2026Hard}. He asked whether nontrivial
-knots also admit diagrams that must grow before they simplify
-\cite[Question~7.4]{Vernitski2026Hard}. We answer this question
-for every knot and every sufficiently large odd size
+knots admit diagrams that must grow on every path to minimum size
+\cite[Question~7.4]{Vernitski2026Hard}. We prove this even for the first
+decrease, for every knot and every sufficiently large odd size
 (Theorems~\ref{thm:all-knots} and~\ref{thm:four}).
 
 A petal projection has a single multiple crossing and no nested loops;
@@ -699,7 +699,8 @@ from the bottom, a downward pass gives
 a half-twist reverses generator indices, taking \(\delta^{-1}\) to the
 mirror of \(\delta\). This proves the claim.
 At \(m=1\) the nontrivial examples recover, up to mirror,
-the words of~\cite[Corollary~3.1]{Adams2015Bounds}.
+the words of~\cite[Corollary~3.1]{Adams2015Bounds}. For \(t=sm+1\),
+the construction in~\cite[Theorem~4.15]{Adams2015Petal} also uses \(2t-1\) petals.
 
 For \(s\ge3,\ m\ge2\), each traversal edge cuts off \(s-1\ge2\)
 consecutive heights, no two of which can be paired. Even allowing
@@ -707,7 +708,7 @@ one basepoint, no such chord is isolated. This excludes both deletions
 and exchanges, and Lemma~\ref{lem:chord} applies. Moreover, for \(t=sm\pm1\)
 the petal number is at most
 \(2t+1-2\lfloor t/s\rfloor=N-2(m-1)\)
-by Kim, No and Yoo~\cite{KimNoYoo2022}
+by Kim, No and Yoo~\cite[Theorem~3]{KimNoYoo2022}
 (see also~\cite[Corollary~4.11]{LeeLee2024PetalGrid}). Thus both words
 are hard, of excess at least four.
 
@@ -901,7 +902,9 @@ With \(v\) last and highest this gives the direct sum for connected
 sums oriented by the readings~\cite[Proposition~4]{EvenZohar2018Permutations}
 (see also~\cite{Adams2015Petal}). In ordinary diagrams, inserting unknot
 diagrams to block moves gives hard diagrams of every knot~\cite{BarbensiCeloria2020,Jablonowski2025}.
-Here we must control exchanges across the block boundary.
+Ozawa uses blocks to give every knot type a lattice polygon with
+no nonincreasing BFACF move~\cite[Theorem~11.11]{Ozawa2026}. Here we must control exchanges
+across the block boundary.
 
 \begin{lemma}\label{lem:block}
 Let \(q\) be rigid of length at least five, with \(|p|>1\).
@@ -1022,25 +1025,24 @@ For coprime \(2\le s<t\) put \(u=2t-2\lfloor t/s\rfloor+1=2d+1\).
 Read Lee and Lee's representative of \(T(s,t)\) backwards, starting
 at one. It is \(1,b_1,2,b_2,\ldots,d,b_d,d+1\), with \(b_1=d+2\)
 the least high entry. This holds initially for \(T(s,s+1)\).
-Each stabilization at \(k\ge2\) inserts a new maximum before the
-last high entry in the original order
+Each stabilization at \(k\ge2\) leaves at least one old high entry
+after the new maximum in the original order
 \cite[Remark~4.4, Lemma~4.7 and Corollary~4.11]{LeeLee2024PetalGrid}.
 With a low basepoint all pairs join low to high, so \(b_1\) pairs
 with the least remaining low entry. Its chord crosses all others.
 With a high basepoint \(\{1,d+1\}\) does so. No edge is bad, so \(h=1\) works.
-Both constructions give rigid words for this knot and its mirror
-at all odd \(N\ge u+8\), of excesses two and four when \(u\) is
-minimal, as for \(s=2\) or \(t<2s\)~\cite{Adams2015Petal,LeeLee2024PetalGrid}.
+For the knot and its mirror both words are rigid at odd \(N\ge u+8\),
+of excess two and four if \(u\) is minimal, e.g. for \(s=2\) or
+\(t<2s\)~\cite{Adams2015Petal,LeeLee2024PetalGrid,Nie2023}.
 
 \section{The cost of a first decrease in the Petaluma model}\label{sec:prob}
-For odd \(N\ge5\), choose a cyclic word uniformly among the \((N-1)!\) possibilities, as in the Petaluma
-model~\cite{EvenZohar2016Invariants,EvenZohar2018Distribution}.
-Write \(A_N\) for the absence of a common edge of the two circles,
-\(B_N\) for the existence of an exchange in the orbit and \(R_N=A_N\setminus
-B_N\) for rigidity. Let \(D_N\) mean that no shorter word is reachable
-under the cap \(N\), and \(C_N\) that no matching has an isolated chord.
-Then \(C_N\subseteq R_N\subseteq D_N\subseteq A_N\). On \(C_N\)
-even a peak of \(N+2\) does not suffice.
+Fix odd \(N\ge5\) and sample a uniform cyclic word
+from the \((N-1)!\) possibilities~\cite{EvenZohar2016Invariants,EvenZohar2018Distribution}.
+Let \(A_N\) mean no common edge, \(B_N\) an exchange in the orbit and
+\(R_N=A_N\setminus B_N\) rigidity. Let \(D_N\) mean no decrease under
+the cap \(N\), and \(C_N\) no isolated chord in any \(P_b\).
+Thus \(C_N\subseteq R_N\subseteq D_N\subseteq A_N\).
+On \(C_N\) even the cap \(N+2\) precludes a decrease.
 
 \begin{theorem}\label{thm:petaluma}
 As \(N\) tends to infinity through odd values,
@@ -1060,29 +1062,25 @@ For every odd \(N\ge9\), writing \(F_N=N(N+2)/((N-2)(N-4)(N-6))\),
 \]
 \end{theorem}
 
-The circular dinner-table expansion recorded by Aspvall and Liang
-and reproduced in~\cite[Proposition~1]{Tauraso2006Dinner} gives
-\(\Prob(A_N)=e^{-2}(1-4/N)+O(N^{-3})\).
-Short exchanges account for the extra term in the rigidity
-probability. Conditional on \(A_N\cap B_N\), with probability
-\(1-O(1/N)\) the only further exchange up to symmetry undoes the
-first. An exchange that opens the way to a deletion needs an extra
-adjacency. This accounts for the second-order term for \(D_N\).
+The circular dinner-table expansion~\cite[Proposition~1]{Tauraso2006Dinner}
+gives \(\Prob(A_N)=e^{-2}(1-4/N)+O(N^{-3})\). Short exchanges
+affect rigidity at order \(N^{-1}\). With conditional probability
+\(1-O(N^{-1})\) on \(A_N\cap B_N\), the only further exchange up to
+symmetry undoes the first. An immediate deletion needs an extra
+adjacency, explaining the term of order \(N^{-2}\) for \(D_N\).
 
 \begin{proof}
 \emph{Counting exchanges.}
-Work with uniform linear representatives, \(N\) per word.
-An exchange in \(P_b\) cuts off two open intervals of total length
-\(N-4\). Call the shorter \(J\), with \(a=|J|\le m=(N-5)/2\).
-The distinguished pairs are
+Use uniform linear representatives, \(N\) per word. An exchange cuts off
+open intervals of total length \(N-4\). For the shorter one \(J\),
+put \(a=|J|\le m=(N-5)/2\). The two pairs and \(J\) are
 \[
  \{x,x+a+3\},\quad \{x+1,x+a+2\},\qquad
  J=\{x+2,\ldots,x+a+1\}\pmod N .
 \]
-Start at the first height transposition or, if the complementary
-interval is shorter, at the second, interchanging the two pairs.
-Rotation translates \(x\), and reflection was handled in
-Section~\ref{sec:moves}.
+Start at the first transposition or, if the complementary interval
+is shorter, at the second with the pairs swapped. Rotations translate
+\(x\). For reflections see Section~\ref{sec:moves}.
 
 Apart from the basepoint, \(J\) must consist of whole pairs.
 On \(A_N\), \(a=0\) is impossible since the inner pair has unit gap.
@@ -1094,25 +1092,20 @@ For \(a=3\) only the middle height \(x+3\) can be the basepoint,
 since either end leaves a unit pair. Now \(\{x+1,x+5\}\) and
 \(\{x+2,x+4\}\) give \(E_{x+1}\).
 
-For fixed \(a,x\), summing the probability of the four prescribed
-heights over the \(Nn(n-1)\) choices of basepoint and ordered pairs,
-where \(n=(N-1)/2\), gives
+For fixed \(a,x\), count basepoints and ordered slots realizing
+the two pairs. With four orientations and \(n=(N-1)/2\), the mean is
 \[
  \frac{4Nn(n-1)}{N(N-1)(N-2)(N-3)}=\frac1{N-2}.
 \]
-The factor four counts the orders within the pairs. Each word in
-\(E_x\) determines the basepoint of height \(x+2\) and both slots
-uniquely. Prescribing this fifth height gives
-\(\Prob(E_x)=1/((N-2)(N-4))\).
+On \(E_x\) both slots and the basepoint are unique. Fixing its
+height \(x+2\) gives \(\Prob(E_x)=1/((N-2)(N-4))\).
 
-For \(a\ge4\) let \(2t\) be the number of heights in \(J\) other
-than the basepoint height. For \(a=2t\) the basepoint lies outside
-\(J\), and for \(a=2t+1\) it lies inside. Given the four heights,
-the respective numbers of choices for its height are \(N-4-2t\)
-and \(2t+1\), totaling at most \(N-3\) when restricted to \(a\le m\).
-After fixing this height the \(2t\) positions form a uniform subset
-of the \(2m\) remaining positions. The chance of filling whole pairs
-is \(f(t)=\binom mt/\binom{2m}{2t}\). Thus
+For \(a=2t,2t+1\) with \(t\ge2\) the basepoint lies outside,
+respectively inside, \(J\). Its height has \(N-4-2t\), respectively
+\(2t+1\), choices after fixing the four heights, at most \(N-3\) in all
+for \(a\le m\). The \(2t\) remaining heights of \(J\) occupy a uniform
+subset of the remaining \(2m\) positions, filling whole pairs with
+probability \(f(t)=\binom mt/\binom{2m}{2t}\). Thus
 \[
  \Prob(A_N\cap B_N)\le
  \frac{N}{(N-2)(N-4)}
@@ -1121,10 +1114,9 @@ is \(f(t)=\binom mt/\binom{2m}{2t}\). Thus
 The sum is at most \(8/((2m-1)(2m+2))\) for \(m\ge2\) by the
 ratio of consecutive terms (Section~S4). This gives \(F_N\),
 with contribution \(O(N^{-2})\) from \(a\ge4\).
-For a refinement, condition on the same slots. One even interval
-contains no basepoint and has a uniform matching. Avoiding matched
-neighbors there contributes a factor at most \(3/8\) by the fourth
-Bonferroni bound (Section~S4).
+Given these slots the even interval excludes the basepoint and
+has a uniform matching. Avoiding matched neighbors gives the
+factor at most \(3/8\) by the fourth Bonferroni bound (Section~S4).
 
 \emph{Exchanges and first decreases.}
 Any \(k\) prescribed distinct undirected adjacencies, \(1\le k<N-1\),
@@ -1135,18 +1127,16 @@ disjoint edges. Mark \(x\) if \(E_x\) occurs. Two marks prescribe four
 distinct edges for large \(N\), so \(L=\sum_x\mathbf1_{E_x}\) satisfies
 \(\mathbb E[L(L-1)]=O(N^{-2})\).
 
-Given \(E_x\), place the prescribed pairs uniformly in distinct slots
-after \(x+2\), in either orientation, and fill the rest uniformly.
-Deleting the five prescribed heights leaves a uniform cycle.
-The gap test in the original labels changes with probability
-\(O(N^{-1})\), since at most five uniform joins are new and each unit edge touching the five labels
-costs \(O(N^{-1})\) by the three-edge bound divided by \(\Prob(E_x)\).
-This gives the leading term \(e^{-2}/N\). Section~S4 sharpens the
-comparison to \(\Prob(A_N\mid E_x)=\Prob(A_N)+O(N^{-2})\).
-Double marks subtract \(e^{-2}/(2N^2)+O(N^{-3})\) from the sum over
-starts, giving the first two expansions.
+Given \(E_x\), the two pairs occupy uniform distinct slots after
+\(x+2\) with uniform orientations. Removing the five heights leaves
+a uniform cycle. The gap test in the original labels changes with
+probability \(O(N^{-1})\). There are at most five uniform new joins,
+and for incident unit edges we divide the three-edge bound by \(\Prob(E_x)\).
+Section~S4 improves this comparison to
+\(\Prob(A_N\mid E_x)=\Prob(A_N)+O(N^{-2})\). Summing over \(x\)
+and subtracting \(e^{-2}/(2N^2)+O(N^{-3})\) for double marks
+(Section~S4) gives the first two expansions.
 
-It remains to distinguish an exchange from a decrease.
 Put \(x=0\) by translation. On \(A_N\cap E_0\) the exchange
 \((0\ 1)(3\ 4)\) creates a common edge precisely when one of
 \[
@@ -1175,18 +1165,18 @@ together allow at most \(N-1\) basepoint heights, giving
  \frac{N(N-1)}{N-2}\sum_{j=2}^{\lfloor m/2\rfloor}
  \binom mj\Big/\binom{2m}{2j}=O(N^{-1}).
 \]
-Two short edges sharing an endpoint also cost \(O(N^{-1})\)
-in total by contraction. Thus except with probability \(O(N^{-1})\)
-the bad edges form a matching of size \(X+Y\).
+Short edges sharing an endpoint cost \(O(N^{-1})\) in all by
+contraction. Thus the bad edges form a matching of size \(X+Y\)
+except with probability \(O(N^{-1})\).
 
 For \(k=r+j\le\log N+1\), choose \(r\) ordered distinct \(U\)'s
-and \(j\) ordered distinct \(V\)'s. Disjoint supports, including
-midpoints, give \(N^k(1+O(k^2/N))\) choices and their adjacencies
-cost \(2^k/(N-1)_k\). Fix the positions of these doubletons.
-Each midpoint must precede its doubleton by an odd cyclic distance,
-with \(N/2+O(k)\) eligible positions among \(N+O(k)\) remaining.
-The \(O(k^2N^{k-1})\) overlapping choices still obey the contraction
-bound. Hence
+and \(j\) ordered distinct \(V\)'s. All choices obey the contraction
+bound, with equality for the adjacencies of the \(N^k(1+O(k^2/N))\)
+choices with disjoint supports, including midpoints. Fix the
+doubleton positions. Each midpoint must precede the first entry
+of its pair by an odd cyclic distance,
+with \(N/2+O(k)\) choices among \(N+O(k)\) free positions.
+The remaining \(O(k^2N^{k-1})\) choices of events give only an error, so
 \[
  \mathbb E\left[\binom Xr\binom Yj\right]
  =\frac{2^r}{r!j!}+O\left(\frac{k^2 2^k}{N r!j!}\right).
@@ -1203,9 +1193,8 @@ sum to \(O(N^{-1})\) since \(\sum k^2 8^k/k!<\infty\).
 The event \(X=Y=0\) differs from \(C_N\) only on the exceptional set.
 
 \emph{Finite bounds.}
-A switch that brings heights \(0,1\) together gives
-\(|\Prob(A_N)-e^{-2}|\le9/(4N)\). Section~S4 derives this estimate
-by comparing the unit-edge count before and after the switch.
+Comparing unit-edge counts before and after bringing \(0,1\)
+together gives \(|\Prob(A_N)-e^{-2}|\le9/(4N)\) (Section~S4).
 For \(N\ge23\), \(NF_N\) decreases and \(23F_{23}<2\). Thus the
 exchange bound costs at most \(3/(4N)\). For \(9\le N\le21\)
 use \(0\le\Prob(R_N)\le\Prob(A_N)\) and \(e^{-2}<3/N\).
@@ -1222,12 +1211,12 @@ give rigid words at every odd size \(M\ge N+8\) with least peaks
 \(M+2,M+4\) to the target.
 
 Hardness and \(D_N\) are incomparable. The minimal word \(L_5\)
-lies even in \(C_5\), while the hard word \(\gamma_1\) of Section~S1
-allows a deletion. The frequency of hard words, in particular among
-unknot words, remains open~\cite[Question~7.3]{Vernitski2026Hard}.
-Whether the optimal first peak for \(L_N\) suffices to reach a minimum
-is open. The maximum unknot excess at odd \(N\ge9\) is at least four
-by Theorem~\ref{thm:four}. Its growth remains open~\cite[Question~7.1]{Vernitski2026Hard}.
+lies in \(C_5\), while the hard word \(\gamma_1\) of Section~S1
+allows deletion. It remains open how frequent hard words
+are, even for unknots~\cite[Question~7.3]{Vernitski2026Hard},
+and whether the optimal first peak for \(L_N\) suffices to reach a minimum.
+The maximum unknot excess is at least four for odd \(N\ge9\)
+(Theorem~\ref{thm:four}). Its growth is open~\cite[Question~7.1]{Vernitski2026Hard}.
 
 \section*{Statements and Declarations}
 

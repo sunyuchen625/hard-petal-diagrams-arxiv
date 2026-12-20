@@ -211,6 +211,32 @@
     "volume": "33",
     "year": 2024
   },
+  "Nie2023": {
+    "authors": [
+      "Nie, Zipei"
+    ],
+    "doi": "10.48550/arxiv.2310.09569",
+    "raw_sha256": "9ac218727a6ef7ae6db481a445fe9633725e0f0d9bd08440763dc64b32bfcd4e",
+    "registered": "2023-10-17T02:17:12.000Z",
+    "source": "https://api.datacite.org/dois/10.48550/arXiv.2310.09569",
+    "state": "findable",
+    "title": "Petal diagram from simple braids",
+    "url": "https://arxiv.org/abs/2310.09569",
+    "year": 2023
+  },
+  "Ozawa2026": {
+    "authors": [
+      "Ozawa, Makoto"
+    ],
+    "doi": "10.48550/arxiv.2605.25322",
+    "raw_sha256": "2ef9e427008839de93964d0e1eee6079f8baf657764e4940bae9922055322c58",
+    "registered": "2026-05-26T03:36:01.000Z",
+    "source": "https://api.datacite.org/dois/10.48550/arXiv.2605.25322",
+    "state": "findable",
+    "title": "Merge Trees of Length-Filtered Lattice Knot Spaces",
+    "url": "https://arxiv.org/abs/2605.25322",
+    "year": 2026
+  },
   "Tauraso2006Dinner": {
     "authors": [
       "Tauraso, Roberto"
