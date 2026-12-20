@@ -1,4 +1,26 @@
 \documentclass[11pt]{amsart}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\pdfglyphtounicode{circleplustext}{2A01}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{intersectiondisplay}{22C2}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{mapsto}{007C}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage{microtype}
@@ -32,56 +54,63 @@
 \begin{document}
 
 \begin{abstract}
-We give a criterion for an \(N\)-petal diagram to require at least
-\(N+4\) petals on every path to a shorter diagram. For the doubling
-word \(L_N(j)=2j\bmod N\), the cost of shortening depends on \(N\bmod4\). If \(N=4k+1\) and \(k\ge2\), every path to a shorter word
-passes through at least \(N+4\) petals. If \(N=4k+3\) and \(k\ge1\),
-the least peak on a path to a shorter word is \(N+2\). The two words for the
-same \(k\) represent the torus knot \(T(2,2k+1)\) and its mirror.
-The lower bounds come from examining what a deletion can undo after a
-single insertion. For the unknot, every odd \(N\ge9\) admits an
-\(N\)-petal diagram that requires two extra petals to reach one petal
-and attains this bound with a single insertion. Finally, for a uniform
-cyclic word of odd length \(N\), the probability that its dihedral
-orbit admits neither a deletion nor a crossing exchange is
-\(e^{-2}+O(N^{-1})\).
+We give a criterion ensuring that every simplification path from an
+\(N\)-petal knot diagram to a shorter diagram passes through at least
+\(N+4\) petals. For the doubling word \(L_N(j)=2j\bmod N\), the cost of
+a first decrease depends on \(N\bmod 4\): when \(N=4k+1\) with \(k\ge2\),
+every path to a shorter word reaches at least \(N+4\) petals, whereas
+when \(N=4k+3\) with \(k\ge1\), the least peak is \(N+2\). For each
+\(k\ge1\), these two words represent the torus knot \(T(2,2k+1)\) and
+its mirror. Rigidity gives the \(N+2\) bound. For \(N=4k+1\), \(k\ge2\),
+one insertion allows no exchange and every deletion returns to the
+original orbit, giving the \(N+4\) bound. For the unknot, every
+odd \(N\ge9\) admits an \(N\)-petal diagram whose excess to one petal is
+two and whose optimal peak is attained using a single insertion.
+Finally, for a uniform cyclic word of odd length \(N\ge9\), the
+probability that its dihedral orbit admits neither a deletion nor a
+crossing exchange lies within \(84/N\) of \(e^{-2}\), while words whose
+orbit admits an exchange without a deletion occur with probability at
+most \(N(N+2)/((N-2)(N-4)(N-6))\).
 \end{abstract}
 \maketitle
 
 \section{Introduction}
-A grid diagram of the unknot can be simplified without increasing its
-size~\cite{Dynnikov2006Arc}. For petal diagrams the order of the pages
-in the associated arc presentation is prescribed. Vernitski found a
-nine-petal unknot diagram that must pass through thirteen petals on
-its way to the one-petal diagram~\cite[Result~C]{Vernitski2026Hard}.
-How large must a petal diagram become before it first drops below its
-initial size?
+A grid diagram of the unknot can always be simplified without increasing
+its size~\cite{Dynnikov2006Arc}, whereas in a petal diagram the order of
+the pages in the associated arc presentation is fixed. Vernitski
+exhibited a nine-petal unknot diagram that must pass through thirteen
+petals on any path to the one-petal
+diagram~\cite[Result~C]{Vernitski2026Hard}. Here we examine how many
+extra petals a diagram must accumulate before it can first drop below
+its initial size.
 
-A petal projection has a single multiple crossing and no nested loops.
-Reading the strand heights at the crossing in order along the knot
-gives a cyclic permutation, its \emph{petal word}~\cite{Adams2015Petal}.
-Write \(p(K)\) for the minimum number of petals in a diagram of \(K\).
-We work with unoriented tame knots in oriented \(S^3\), using polygonal
-representatives and PL ambient isotopy. The trivial unknot diagram
-has one petal.
+A petal projection has a single multiple crossing and no nested loops;
+reading the strand heights at that crossing along the knot yields a
+cyclic permutation called its \emph{petal word}~\cite{Adams2015Petal}.
+Write \(p(K)\) for the minimum number of petals in a diagram of a knot
+\(K\). Throughout we work with unoriented tame knots in oriented
+\(S^3\), represented by polygonal curves up to PL ambient isotopy, with
+the trivial unknot diagram having one petal.
 
-Petal addition \(\Tp\), deletion \(\Tm\) and crossing exchange \(\Xmv\)
-connect diagrams of the same oriented knot~\cite{Colton2019Reidemeister}.
-Write \(\Mzero=\{\Tp,\Tm,\Xmv\}\). Following Vernitski, we also allow
-height rotation and simultaneous reversal of the indices and heights.
-These two symmetries generate the dihedral orbit of a cyclic word.
-Write \(\Msys\) for the resulting move system~\cite{Vernitski2026Hard}.
-The \emph{peak} of a path is the largest number of petals on it.
-For a word \(p\) of length \(N\) representing \(K\), its \emph{excess}
-\(e_{\Msys}(p)\) is the least peak of a path to a \(p(K)\)-petal word,
-less \(N\). A diagram of positive excess is \emph{hard}. A path is
-\emph{nonincreasing} if each move preserves or decreases its length.
+Petal addition \(\Tp\), deletion \(\Tm\), and crossing exchange \(\Xmv\)
+generate all equivalences between diagrams of a given oriented
+knot~\cite{Colton2019Reidemeister}; set \(\Mzero=\{\Tp,\Tm,\Xmv\}\).
+Following Vernitski~\cite{Vernitski2026Hard}, we adjoin height rotation
+and simultaneous reversal of indices and heights, which generate the
+dihedral orbit of a cyclic word, and denote the resulting move system by
+\(\Msys\). The \emph{peak} of a path is the largest number of petals
+occurring along it. For a word \(p\) of length \(N\) representing \(K\),
+its \emph{excess} \(e_{\Msys}(p)\) is the least peak over all paths from
+\(p\) to a \(p(K)\)-petal word, minus \(N\). A diagram with positive
+excess is called \emph{hard}, and a path is \emph{nonincreasing} if no
+move increases the petal number.
 
-Call a word \emph{rigid} if its dihedral orbit admits neither a deletion
-nor an exchange. From a rigid word the first move that changes the
-orbit must be an insertion. The following criterion forces a path from \(N\) petals to pass
-through \(N+4\) before it can reach \(N-2\). For a set \(S\) of cyclic words,
-\(\Tp(S)\) denotes all words obtained by one insertion into a member of \(S\).
+We call a word \emph{rigid} if no word in its dihedral orbit admits a
+deletion or a crossing exchange, so that the first move leaving the
+orbit must be an insertion. For a set \(S\) of cyclic words, write
+\(\Tp(S)\) for the set of words obtained by a single insertion into a
+member of \(S\). The following criterion forces any path from \(N\)
+petals to \(N-2\) petals to reach at least \(N+4\) petals along the way.
 
 \begin{theorem}\label{thm:obstruction}
 Let \(p\) be rigid, let \(S\) be its dihedral orbit, and put \(N=|p|\).
@@ -90,15 +119,17 @@ If \(N\ge5\) and no word of \(\Tp(S)\) admits an exchange, then
 any such path reaches at least \(N+4\) petals.
 \end{theorem}
 
-The first bound follows from the first-deletion argument used by Vernitski for
-unknot words~\cite[Lemma~5.1]{Vernitski2026Hard}. The second bound uses the fact that
-a deletion after one insertion returns to the original orbit, even when it removes one new strand and one old strand.
-Section~\ref{sec:moves} proves this fact.
+The first bound is the first-deletion argument used by Vernitski for
+unknot words~\cite[Lemma~5.1]{Vernitski2026Hard}. The second relies on
+the fact, proved in Section~\ref{sec:moves}, that any deletion after a
+single insertion returns to the original orbit even when it deletes one
+new strand together with one old strand.
 
-The two bounds occur in a single family. The doubling permutation
-visits the even heights in increasing order and then the odd heights
-in increasing order. Its dihedral orbit consists of a single cyclic
-word. The behavior after one insertion depends on where the two lists end.
+Both bounds appear within a single family. The doubling permutation
+visits the even heights in increasing order and then the odd heights in
+increasing order; its dihedral orbit consists of a single cyclic word,
+and the effect of one insertion depends on where those two increasing
+runs terminate.
 
 \begin{theorem}\label{thm:linear-family}
 For odd \(N\ge5\) let \(L_N(j)=2j\bmod N\). These words are rigid.
@@ -114,16 +145,17 @@ reaches at least \(N+4\) petals.
 The excess equals four for \(L_9,L_{13}\) and two for \(L_7,L_{11},L_{15}\).
 \end{theorem}
 
-For \(L_{4k+3}\) the four moves reach \(4k+1\) petals. The minimum for
-its knot is \(2k+3\), so this first decrease reaches minimum size only
-when \(k=1\).
+For \(L_{4k+3}\) these four moves drop the size to \(4k+1\), whereas the
+minimum petal number of the knot is \(2k+3\); accordingly, this first
+decrease reaches a minimal diagram only for \(k=1\).
 
-For the unknot the target is always the same word, \((0)\). Vernitski
-showed that every unknot word with at most seven petals has a
-nonincreasing reduction, and found 108 hard words among the 24,992
-nine-petal unknot words. Up to symmetries and mirroring they give
-three examples, of excess two, two and four~\cite[Results~A--C]{Vernitski2026Hard}.
-The nine-petal threshold persists at every larger odd size.
+For the unknot the minimal target is always the one-petal word \((0)\).
+Vernitski proved that every unknot word of at most seven petals admits a
+nonincreasing reduction and found 108 hard words among the 24,992
+nine-petal unknot words, reducing modulo symmetry and mirroring to three
+examples of excesses two, two, and
+four~\cite[Results~A--C]{Vernitski2026Hard}. As the next theorem shows,
+the nine-petal threshold persists at every larger odd size.
 
 \begin{theorem}\label{thm:unknot-spectrum}
 A hard unknot diagram with an odd number \(N\) of petals exists if and
@@ -132,47 +164,51 @@ only if \(N\ge9\). At each such \(N\) there is a rigid unknot diagram
 insertion are attained by the same reduction to \((0)\).
 \end{theorem}
 
-The construction in Section~\ref{sec:unknot} makes the same insertion
-at every size. It permits two exchanges, after which the word comes
-apart by deletions and symmetries. In Section~\ref{sec:prob} we ask
-how often the obstruction to the first deletion or exchange occurs
-in a random word.
+The family \(\Omega_N\) constructed in Section~\ref{sec:unknot} admits a
+uniform single insertion that enables two exchanges, after which the
+word unravels by deletions and symmetries. Section~\ref{sec:prob} turns
+to random words and estimates how often rigidity occurs in the Petaluma
+model.
 
 \section{The obstruction after one insertion}\label{sec:moves}
 Write \(N=2n+1\) and \(p=(p_0,\ldots,p_{N-1})\), with heights in
-\(\{0,\ldots,N-1\}\) and indices in \(\Z/N\Z\). We read the word along
-the knot in the counterclockwise petal convention. A cyclic shift just
-chooses a new starting strand. A height rotation \(\Rmv\) adds one to each
-height modulo \(N\), and \((\Smv p)_i=N-1-p_{N-1-i}\). These operations
-preserve the unoriented knot type~\cite[Lemmas~3.2--3.3]{Vernitski2026Hard}.
-Complementing heights alone gives a mirror diagram. Complementation
-reverses the direction of height rotation, takes insertions and
-deletions to insertions and deletions, and reflects the two height
-intervals in an exchange. It therefore preserves excess.
+\(\{0,\ldots,N-1\}\) and indices in \(\Z/N\Z\), read along the knot in
+the counterclockwise petal convention. A cyclic shift merely changes the
+starting strand, while the height rotation \(\Rmv\) adds \(1\) to each
+height modulo \(N\) and the simultaneous reflection \(\Smv\) is given by
+\((\Smv p)_i=N-1-p_{N-1-i}\); both symmetries preserve the unoriented
+knot type~\cite[Lemmas~3.2--3.3]{Vernitski2026Hard}. Complementing
+heights alone produces a mirror diagram. Because height complementation
+reverses the direction of \(\Rmv\), sends insertions and deletions to
+insertions and deletions, and reflects the two height intervals of any
+exchange, it preserves excess.
 
-A deletion \(\Tm\) removes two consecutive entries of ordinary difference
-one and renumbers the surviving heights in increasing order. Its inverse
-\(\Tp_{j,m,\pm}\) raises each height at least \(m\) by two, then inserts
-\((m,m+1)\) or \((m+1,m)\) after the first \(j\) entries, where
-\(0\le j,m\le N\). The cuts \(j=0,N\) specify the same cyclic
-position gap. The height cuts \(m=0,N\) place the new block below
-or above all old heights, respectively. An exchange uses an index \(b\) and the pairs
+A deletion \(\Tm\) removes two consecutive entries of ordinary
+difference one and renumbers the surviving heights in increasing order.
+Its inverse \(\Tp_{j,m,\pm}\) raises every height at least \(m\) by two
+and inserts \((m,m+1)\) or \((m+1,m)\) after the first \(j\) entries,
+where \(0\le j,m\le N\). Here \(j=0\) and \(j=N\) mark the same cyclic
+position gap, while \(m=0\) and \(m=N\) place the new block below or
+above all old heights, respectively. An exchange uses a basepoint index
+\(b\) together with the pairing
 \[
  P_b=\bigl\{\{p_{b+1+2i},p_{b+2+2i}\}:0\le i<n\bigr\}.
 \]
-For \(0\le m,\ m+2\le w<N-1\), suppose \(\{m,w+1\}\) and
-\(\{m+1,w\}\) belong to \(P_b\). Every other pair must lie entirely
-inside or entirely outside \([m+2,w-1]\). Then \(\Xmv_{b,m,w}\)
-interchanges \(m\) with \(m+1\) and \(w\) with \(w+1\) throughout the
-word~\cite[Section~2]{Colton2019Reidemeister}. Reflection \(\Smv\) sends
-these parameters to \((N-1-b,N-2-w,N-2-m)\). Thus it suffices to test
-height rotations when checking an orbit for exchanges.
+For \(0\le m\) and \(m+2\le w<N-1\), if \(\{m,w+1\}\) and \(\{m+1,w\}\)
+belong to \(P_b\) and every remaining pair lies either entirely inside
+or entirely outside \([m+2,w-1]\), then \(\Xmv_{b,m,w}\) transposes
+\(m\) with \(m+1\) and \(w\) with \(w+1\) throughout the
+word~\cite[Section~2]{Colton2019Reidemeister}. Since \(\Smv\) sends
+these parameters to \((N-1-b,N-2-w,N-2-m)\), testing an orbit for
+exchanges reduces to testing height rotations alone.
 
-The Reidemeister theorem for petal diagrams gives a path to a minimal
-word~\cite[Theorem~1]{Colton2019Reidemeister}. If the chosen minimal
-word has the opposite orientation, apply \(\Smv\). The half-turn
-realizing \(\Smv\) reverses the direction in which the image is read. A path of length zero is allowed. Since
-each change of size is by two, excess is an even nonnegative integer.
+By the Reidemeister theorem for petal
+diagrams~\cite[Theorem~1]{Colton2019Reidemeister}, every petal word is
+connected to a minimal word, and applying \(\Smv\) reverses the reading
+orientation whenever the chosen minimal word has the opposite
+orientation. Paths of length zero are permitted, and because each length
+change alters the petal number by two, the excess is always an even
+nonnegative integer.
 
 \begin{lemma}\label{lem:arc}
 For \(N\ge3\) a dihedral orbit admits a deletion precisely when two
@@ -219,38 +255,86 @@ either cut, removes a pair consecutive on both circles. Two old entries
 with this property would already have been consecutive on both old
 circles, contrary to the gap hypothesis.
 
-Removing \(a,b\) restores both old circles. In the mixed case name the
-deleted entries \(a,c\), with \(c\) old. On each circle the two
-neighbors of \(a\) are exactly \(b,c\), in either order. Thus deleting
-\(a,c\) leaves \(b\) in the old position of \(c\). The bijection sending \(b\) to \(c\) and fixing the other old
-entries preserves both cyclic orders. Choosing a first position and a
-height zero changes only the two cyclic cuts.
-Only cyclic adjacencies entered the argument. It therefore applies
-at the cut in position and to the block \(\{N+1,0\}\) after a height rotation.
-Simultaneous reflection reverses both orders and gives the reflected
-old word in \(S\).
+Removing \(a,b\) restores both old circles. In the mixed case, name the
+deleted entries \(a,c\) with \(c\) old. On each circle the two neighbors
+of \(a\) are precisely \(b\) and \(c\) (in either order), so deleting
+\(a\) and \(c\) leaves \(b\) in the former position of \(c\). The
+bijection mapping \(b\) to \(c\) and fixing all other old entries
+therefore preserves both cyclic orders, and choosing a first position
+and zero height alters only the two cyclic cuts. Because the argument
+uses only cyclic adjacencies, it applies equally across the position cut
+and to the block \(\{N+1,0\}\) after a height rotation; simultaneous
+reflection reverses both orders and produces the reflected old word in
+\(S\).
 \end{proof}
+
+Figure~\ref{fig:orders} illustrates Lemmas~\ref{lem:arc}
+and~\ref{lem:insert-delete}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    loopline/.style={draw=black!55,line width=.45pt},
+    marked/.style={black,line width=2.1pt},
+    paired/.style={black!50,line width=1.45pt},
+    interval/.style={black!20,line width=6pt},
+    point/.style={circle,draw,fill=white,inner sep=0pt,minimum size=15pt,font=\small},
+    base/.style={point,fill=black,text=white}]
+  \begin{scope}
+    \draw[loopline] (0,0) circle (1.78);
+    \foreach \j/\kind in {1/marked,3/paired,5/marked,7/paired,10/paired}
+      \draw[\kind] ({90+(3-\j)*360/11}:1.78)
+        arc[start angle={90+(3-\j)*360/11},delta angle={-360/11},radius=1.78];
+    \foreach \j/\v/\kind in {0/0/point,1/2/point,2/6/point,3/5/point,4/4/point,5/1/point,
+                              6/7/point,7/10/point,8/8/point,9/3/base,10/9/point}
+      \node[\kind] at ({90+(3-\j)*360/11}:1.78) {$\v$};
+    \foreach \j/\name in {2/c,3/a,4/b}
+      \node at ({90+(3-\j)*360/11}:2.28) {$\name$};
+    \draw[-latex,semithick] (120:1.02) arc[start angle=120,end angle=60,radius=1.02];
+    \node at (0,0) {$P_9$};
+  \end{scope}
+  \begin{scope}[xshift=5.65cm]
+    \draw[loopline] (0,0) circle (1.78);
+    \foreach \j/\steps/\kind in {1/1/marked,6/1/marked,3/2/interval,8/3/interval}
+      \draw[\kind] ({90+(5-\j)*360/11}:1.78)
+        arc[start angle={90+(5-\j)*360/11},delta angle={-\steps*360/11},radius=1.78];
+    \foreach \j in {0,...,10}
+      \node[point] at ({90+(5-\j)*360/11}:1.78) {$\j$};
+    \foreach \j/\name in {4/b,5/a,6/c}
+      \node at ({90+(5-\j)*360/11}:2.28) {$\name$};
+    \draw[-latex,semithick] (120:1.02) arc[start angle=120,end angle=60,radius=1.02];
+    \node[font=\small] at (0,0) {$m=1,\ w=6$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Traversal and height orders for the insertion of \(5,4\)
+after the third entry of \((0,2,4,1,5,8,6,3,7)\). Read clockwise from
+\(0\). The basepoint has height \(3\). The two black edges of \(P_9\)
+force \((5,4)\) on the even arc. The black height blocks separate the
+shaded intervals. Deleting \(a,c\) leaves \(b\) in the old position of
+\(c\) on both circles.}
+\label{fig:orders}
+\end{figure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:obstruction}]
 Within \(N\) petals only the two symmetries can act on \(S\). For the
-second assertion let \(U\) be the dihedral closure of \(\Tp(S)\).
-By Lemmas~\ref{lem:arc} and~\ref{lem:insert-delete}, every deletion
-from \(U\) returns to \(S\).
+second assertion, let \(U\) be the dihedral closure of \(\Tp(S)\); by
+Lemmas~\ref{lem:arc} and~\ref{lem:insert-delete}, every deletion from
+\(U\) returns to \(S\).
 
 It remains to exclude an exchange on \(U\). Reflection preserves
-ordinary insertions. After a height rotation an inserted pair is
-still an ordinary insertion into a rotated old word unless it
-straddles the cut, with heights \(\{N+1,0\}\). In this last case the
-other entries are the heights of a word in \(S\), increased by one.
-If the exchange has \(m>0\), rotate all heights down by one. Its
-distinguished pairs and interior interval shift together, and the
-inserted pair becomes ordinary. If \(w<N\), rotation up by one does
-the same. Either case would give an exchange on \(\Tp(S)\). The
-remaining choice \(m=0,\ w=N\) requires adjacent old heights
-\(\{1,N\}\), which would have been a modular unit pair before the
-insertion. Thus \(U\) admits no exchange. Within \(N+2\) petals a
-path starting in \(S\) stays in \(S\cup U\), where the only lengths
-are \(N\) and \(N+2\).
+ordinary insertions, and after a height rotation an inserted pair
+remains an ordinary insertion into a rotated old word unless it
+straddles the cut with heights \(\{N+1,0\}\). In that exceptional case
+the remaining entries are the heights of a word in \(S\) shifted upward
+by one. If an exchange has \(m>0\), rotating all heights down by one
+shifts its distinguished pairs and interior interval together while
+turning the inserted pair into an ordinary insertion; if \(w<N\),
+rotating up by one has the same effect, so either case yields an
+exchange on \(\Tp(S)\). The remaining case \(m=0,\ w=N\) requires
+adjacent old heights \(\{1,N\}\), which would have been a modular unit
+pair before insertion. Hence \(U\) admits no exchange, and any path
+from \(S\) within \(N+2\) petals stays inside \(S\cup U\), where only
+lengths \(N\) and \(N+2\) occur.
 \end{proof}
 
 \subsection{Two nine-petal diagrams of the figure-eight knot}
@@ -258,59 +342,62 @@ Consider the words
 \[
  f=(0,4,8,1,5,7,2,6,3),\qquad v=(0,7,3,5,1,6,8,2,4).
 \]
-Both reduce to \(q=(0,2,4,1,6,3,5)\), the minimal seven-petal
-figure-eight diagram in \cite[Table~1]{Adams2015Petal} after numbering
-heights from zero. Their least peaks differ by four.
+Both reduce to \(q=(0,2,4,1,6,3,5)\), which is the minimal seven-petal
+figure-eight diagram of~\cite[Table~1]{Adams2015Petal} with heights
+numbered from zero, yet their least peaks differ by four.
 
-The orbit of \(f\) consists of nine rigid words. Its 1,458 distinct
-one-insertion words admit no exchange (Supplement, Section~S1).
-Theorem~\ref{thm:obstruction} therefore gives a lower bound of thirteen
-petals. The path to \(q\) attains this bound.
-For \(v\), take height \(8\) as basepoint. The pairs are
-\((2,4),(0,7),(3,5),(1,6)\). An exchange at \((m,w)=(0,6)\) gives
-\((0,7,8,2,4,1,6,3,5)\), and deleting \(7,8\) gives \(q\).
-Thus \(e_{\Msys}(f)=4\) and \(e_{\Msys}(v)=0\).
+The dihedral orbit \(S\) of \(f\) consists of nine rigid words, and none
+of the 1,458 words in \(\Tp(S)\) admits an exchange; their dihedral
+closure consists of the 1,584 eleven-petal words in \(S_1\) (Supplement,
+Section~S1). Theorem~\ref{thm:obstruction} therefore forces a peak of at
+least thirteen petals, which is attained by the path to \(q\). For
+\(v\), taking height \(8\) as basepoint gives the pairs
+\((2,4),(0,7),(3,5),(1,6)\); the exchange at \((m,w)=(0,6)\) yields
+\((0,7,8,2,4,1,6,3,5)\), and deleting \(7,8\) produces \(q\). Hence
+\(e_{\Msys}(f)=4\) and \(e_{\Msys}(v)=0\).
 
-Vernitski's nine-petal unknot word
-\(\gamma=(0,2,4,7,3,8,6,1,5)\) satisfies the same four-petal
-obstruction as \(f\). Its orbit has 18 words and its 2,916 distinct
-one-insertion words admit no exchange. Vernitski's reduction attains
-the peak of thirteen~\cite[Result~C]{Vernitski2026Hard}.
-Although the peaks agree, \(f\) requires at least three insertions
-to reach seven petals, while \(\gamma\) needs just two to reach \((0)\).
-Section~S1 of the supplement gives the paths and the insertion counts.
+Vernitski's nine-petal unknot word \(\gamma=(0,2,4,7,3,8,6,1,5)\)
+satisfies the same four-petal obstruction: its orbit has 18 words, none
+of the 2,916 words obtained by one ordinary insertion admits an
+exchange, and Vernitski's reduction attains the peak of
+thirteen~\cite[Result~C]{Vernitski2026Hard}. Although the least peaks
+coincide, \(f\) requires at least three insertions to reach seven petals
+whereas \(\gamma\) needs only two to reach \((0)\); the explicit paths
+and insertion counts are recorded in Section~S1 of the supplement.
 
 \section{The doubling words}\label{sec:torus}
-Write \(N=2n+1\). The doubling word has two increasing runs,
+Write \(N=2n+1\). The doubling word consists of two increasing runs,
 \[
  L_N=(0,2,\ldots,2n,1,3,\ldots,2n-1).
 \]
-Both \(\Rmv L_N\) and \(\Smv L_N\) have entry \(2j+1\bmod N\) at
-position \(j\), so both amount to shifting the starting position by
-\(n+1\). Its neighbors differ by two modulo \(N\). An exchange needs
-an outer edge of ordinary gap at least three. Only
-\(\{0,N-2\}\) and \(\{1,N-1\}\) qualify. The corresponding inner
-pairs \(\{1,N-3\}\) and \(\{2,N-2\}\) have gap \(N-4\), which is
-neither \(2\) nor \(-2\) modulo odd \(N\ge5\). Hence \(L_N\) is rigid.
+Both \(\Rmv L_N\) and \(\Smv L_N\) place \(2j+1\bmod N\) at position
+\(j\) and therefore coincide with shifting the starting position by
+\(n+1\). Cyclic neighbors differ by \(2\bmod N\). Because an exchange
+requires an outer edge of ordinary gap at least three, only
+\(\{0,N-2\}\) and \(\{1,N-1\}\) can serve as outer edges; their
+associated inner pairs \(\{1,N-3\}\) and \(\{2,N-2\}\) have gap
+\(N-4\), which is neither \(2\) nor \(-2\) modulo any odd \(N\ge5\).
+Hence \(L_N\) is rigid.
 
 \subsection{The first decrease}
-The two branches differ at the next move. In the \(4k+3\) branch a
-single insertion puts two pairs in position for an exchange.
+The two residue classes diverge at the next step: in the \(4k+3\)
+branch, a single insertion already aligns two pairs for an exchange.
 
-Let \(N=4k+3\). Insert \((1,0)\) after the first \(2k+2\) entries
-at cut \(m=0\). In the resulting word
+Let \(N=4k+3\), and insert \((1,0)\) after the first \(2k+2\) entries at
+height cut \(m=0\). In the resulting word
 \[
- (2,4,\ldots,4k+4,1,0,3,5,\ldots,4k+3)
+ (2,4,\ldots,4k+4,1,0,3,5,\ldots,4k+3),
 \]
-take height zero as basepoint. Its pairs include \((4k+3,2)\)
-and \((4k+4,1)\). All others lie in \([3,4k+2]\). Exchange at
-\((m,w)=(1,4k+3)\), delete \((4k+2,4k+3)\), then delete
-\((4k+1,4k+2)\). This gives the \((4k+1)\)-petal word
+taking height zero as basepoint pairs \((4k+3,2)\) and \((4k+4,1)\) with
+all other pairs inside \([3,4k+2]\). Exchanging at \((m,w)=(1,4k+3)\)
+and deleting first \((4k+2,4k+3)\) and then \((4k+1,4k+2)\) produces the
+\((4k+1)\)-petal word
 \[
- W_k=(0,3,5,\ldots,4k-1,1,4,6,\ldots,4k,2).
+ W_k=(0,3,5,\ldots,4k-1,1,4,6,\ldots,4k,2),
 \]
-
-Rigidity forces the initial increase. The peak of this four-move path is therefore optimal for a first decrease.
+with \(W_1=(0,3,1,4,2)\). Since rigidity forces an initial increase,
+this four-move path achieves the least possible peak for a first
+decrease.
 
 Now let \(N=4k+1\ge9\). To apply Theorem~\ref{thm:obstruction} we
 must exclude an exchange after every insertion. Put \(M=N+2\) and
@@ -356,21 +443,22 @@ the old partner. It must have even length.
 \]
 \endgroup
 
-Here \(M=2n+3\) and \(n=2k\). In the first row, starting after
-basepoint \(1\), the entries before \(M-1\) are \(0,2,4,\ldots,M-3\), one zero and \(n\) positive even heights. In the second row they are
-\(4,6,\ldots,M-3\), of length \(n-1\). In the third row the basepoint
-\(M-2\) is immediately preceded by \(0,1\) in some order. Since
-pairing from the basepoint also pairs the last two entries before it,
-these two new heights are paired together. In the last row the entries
-after \(M-2\) and before \(M-3\) are \(2,4,\ldots,M-5\), again of
-length \(n-1\). The three prefix lengths are odd, and in the third
-row \(0\) cannot pair with \(x\). This excludes all four cuts.
+Here \(M=2n+3\) and \(n=2k\). Starting after basepoint \(1\), the
+entries preceding \(M-1\) are \(0,2,4,\ldots,M-3\) in the first row (a
+zero followed by \(n\) positive even heights) and \(4,6,\ldots,M-3\) in
+the second row (length \(n-1\)). In the third row, the basepoint \(M-2\)
+is immediately preceded by \(0\) and \(1\) in some order; because
+pairing forward from the basepoint also pairs the last two entries
+before it, the two new heights pair with each other, preventing \(0\)
+from pairing with \(x\). In the last row, the entries between \(M-2\)
+and \(M-3\) are \(2,4,\ldots,M-5\), again of length \(n-1\). Since all
+three prefix lengths are odd, none of the four cuts admits an exchange.
 
 \subsection{The two-strand torus knots}
-To deduce hardness from the first-decrease bounds we need the minimum
-petal number of the knot. In the grid for \(L_N\) all but two vertical
-edges point upwards. Moving the two descending edges to the right of
-the grid exposes a closed two-strand braid.
+To pass from first-decrease bounds to hardness we identify the knot type
+and minimum petal number of \(L_N\). In its grid diagram all vertical
+edges point upward except two; moving those two descending edges to the
+right of the grid reveals a closed two-strand braid.
 
 In the grid realization of a petal word~\cite[Lemmas~2.2--2.3]{LeeLee2024PetalGrid},
 the vertical segment \(V_j\) at \(c_j=j(n+1)\bmod N\) joins row
@@ -413,9 +501,12 @@ join an interior point \(v\) of \(D\) to its boundary vertices, including
 \(P,Q\). Replace one edge of \(a\) by its two radii to \(v\), then sweep
 the adjacent triangles in turn until \(a\) has become \(PvQ\).
 Reversing the same construction on the other boundary arc completes
-the move. Each elementary triangle move is a PL ambient isotopy
-relative to the rest of the polygonal knot~\cite[Section~2]{HassLagarias2001}.
-Section~S5 of the supplement gives the two ends for each rectangle.
+the move. For elementary triangle moves see~\cite[Section~2]{HassLagarias2001}.
+The PL ambient isotopy for the rectangles used here fixes every
+point of the complementary arc at every time. See \texttt{chartMove}
+in \texttt{ChartMove.lean} and \texttt{manuscriptStep} in
+\texttt{Checked.lean} for the relative construction.
+Section~S3 of the supplement gives the two ends for each rectangle.
 
 Write \(I_1=[1,N-1]\), \(I_2=[0,N-2]\) and \(J_i=[o_i,X_i]\). Use
 the larger original column first, namely \(o_2\) for \(4k+1\) and
@@ -432,9 +523,10 @@ parts added by the first return lie in \(x\ge\max(o_1,o_2)>o_i\).
 connectors meet this plane only at the ends of the raised edge.
 The unused grid lies below the plane, as does the entire first return
 when the second is being moved (\(2<3\)).
-\item Set \(K_1=[3/4,1]\), \(K_2=[N-2,N-7/4]\). In
-\(J_i\times K_i\times\{h_i\}\) replace the arm on the row
-\(I_i\cap K_i\) by the other three sides. The displaced vertical at
+\item Set \(K_1=[3/4,1]\), \(K_2=[N-2,N-7/4]\). Then
+\(I_i\cap K_i=\{u_i\}\), where \(u_1=1\) and \(u_2=N-2\).
+In \(J_i\times K_i\times\{h_i\}\) replace the arm on row \(u_i\)
+by the other three sides. The displaced vertical at
 \(X_i\) enters \(I_i\) from their common endpoint, the other arm is on
 the opposite row of \(I_i\), and the connector at \(o_i\) approaches
 from below. Thus only the chosen arm lies in this disk. At \(X_i\)
@@ -444,76 +536,86 @@ grid is absent. During the second return the previously moved return
 is at height at most two, while this disk is at height three.
 \end{enumerate}
 
-In row zero the connector at \(o_2\) and the bottom arm of \(D_2\)
-form two sides of \(J_2\times\{0\}\times[0,h_2]\). Replace them by
-the bottom side followed by the connector at \(X_2\), fixing
-\((o_2,0,0)\) and \((X_2,0,h_2)\). The fixed \(H_0\) runs left
-from \(o_2\) to zero. The upward arc starting in row zero leaves at
-\(x=0<o_2\), the displaced vertical leaves at \(X_2\), and the
-return \(D_1\) stays in \(y\ge3/4\). This accounts for every strand in
-the disk's row. For \(N=4k+1\), the top arm
-of \(D_1\) doubles back over \(H_n\). In the \((x,z)\)-plane of
-row \(N-1\), the two edges and their connectors run through
+In row zero, the connector at \(o_2\) and the bottom arm of \(D_2\) form
+two sides of \(J_2\times\{0\}\times[0,h_2]\); replace them by the bottom
+side followed by the connector at \(X_2\), keeping \((o_2,0,0)\) and
+\((X_2,0,h_2)\) fixed. On this row, \(H_0\) runs left from \(o_2\) to
+\(0\), the upward arc leaves at \(x=0<o_2\), the displaced vertical
+leaves at \(X_2\), and \(D_1\) remains in \(y\ge3/4\), so no other
+strand meets the rectangle. For \(N=4k+1\), the top arm of \(D_1\)
+doubles back over \(H_n\), and in the \((x,z)\)-plane of row \(N-1\) the
+two edges and their connectors run through
 \[
  (3k,1),\ (3k,0),\ (k,0),\ (k,3),\ (X_1,3).
 \]
-Fix the tail from \((3k,3)\) to \((X_1,3)\). The preceding arc and
+Fixing the tail from \((3k,3)\) to \((X_1,3)\), the preceding arc and
 the vertical segment from \((3k,1)\) to \((3k,3)\) bound the rectangle
-\([k,3k]\times[0,3]\) in this plane. In this column interval the
-last vertical of \(A\) meets the top row at \((3k,1)\), and the
-fixed tail extends to the right at \((3k,3)\). The other upward arc
-ends at row \(N-2\), and the displaced \(D_2\) reaches only \(N-7/4<N-1\).
-There are no other grid edges on the top row. The complementary side
-therefore straightens the arc relative to its ends. For \(N=4k+3\) the
-two top horizontals run rightwards from \(k\) through \(3k+2\) to
-\(X_1\) and already have disjoint projected interiors.
+\([k,3k]\times[0,3]\) in this plane. Within this column interval, the
+last vertical of \(A\) reaches the top row at \((3k,1)\) and the fixed
+tail exits rightward from \((3k,3)\), whereas the other upward arc ends
+at row \(N-2\) and the displaced \(D_2\) rises only to \(N-7/4<N-1\);
+hence replacing the arc by the complementary side straightens it
+relative to its endpoints. For \(N=4k+3\), the two top horizontals run
+rightward from \(k\) through \(3k+2\) to \(X_1\) and already have
+disjoint projected interiors.
 \end{proof}
 
-Round the joins in disjoint neighborhoods of the projected connector
-endpoints. In coordinates \((x,4y)\) the vertices are lattice points.
-A square of radius \(1/8\) about a vertex meets only its incident
-edges, and all interior crossings lie outside these squares.
-The incoming and outgoing directions at a join are equal or perpendicular.
-Within each square the two segments can therefore be joined by an
-embedded arc with the prescribed end tangents. The straight spatial
-chord gives a polygonal representative of the same diagram by at most
-two elementary triangle moves, even at joins of unequal heights
-(Section~S5 of the supplement). Figure~\ref{fig:returns} shows the
-resulting projections.
+We now round the joins inside disjoint neighborhoods of the projected
+connector endpoints. In scaled coordinates \((x,4y)\) all vertices are
+lattice points, so the coordinate squares of radius \(1/8\) around them
+meet only their incident edges and avoid all interior crossings. Because
+the incoming and outgoing directions at each join are either equal or
+perpendicular, the two segments inside each square can be connected by
+an embedded arc with the prescribed endpoint tangents. Replacing each
+clipped spatial arc by its straight chord yields a polygonal
+representative of the same diagram via at most two elementary triangle
+moves, even when the incoming and outgoing heights differ
+(Supplement, Section~S3). Figure~\ref{fig:returns} depicts the resulting
+projections.
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=0.42cm,y=0.41cm,
+\begin{tikzpicture}[x=0.42cm,y=0.39cm,
     first/.style={draw=black,line width=1.05pt,line join=round},
-    second/.style={draw=black!65,line width=0.95pt,dash pattern=on 5pt off 2pt,line join=round},
-    initial/.style={draw=black!40,thin,densely dotted},
-    gap/.style={preaction={draw=white,line width=3pt}}]
+    second/.style={draw=black!70,line width=1pt,dash pattern=on 4pt off 1.8pt,line join=round},
+    initial/.style={draw=black!45,thin,densely dotted},
+    gap/.style={solid,preaction={draw=white,solid,line width=4.4pt}},
+    flow/.style={solid,line width=.8pt,-latex}]
   \begin{scope}
-    \draw[initial] (2,1)--(2,9.1) (4,0)--(4,6.7);
-    \draw[first] (0,0)--(0,2)--(5,2)--(5,4)--(1,4)--(1,6)--(6,6)--(6,9.1)--(10,9.1)--(10,0.75)--(2,0.75)--(2,1);
-    \draw[second] (2,1)--(7,1)--(7,3)--(3,3)--(3,5)--(8,5)--(8,6.7)--(4,6.7)--(4,7.9)--(11,7.9)--(11,0)--(0,0);
-    \draw[first,gap] (5,2.8)--(5,3.2) (6,6.5)--(6,6.9) (10,7.7)--(10,8.1);
-    \draw[second,gap] (3,3.8)--(3,4.2) (5.8,7.9)--(6.2,7.9);
-    \foreach \x/\y/\lab in {6/6.7/1,6/7.9/2,10/7.9/3}
-      \fill (\x,\y) circle (1.1pt) node[above left=-1pt,font=\scriptsize] {$x_{\lab}$};
-    \node[font=\scriptsize,anchor=south] at (2,9.1) {$D_1$};
-    \node[font=\scriptsize,anchor=south] at (4,6.7) {$D_2$};
-    \node[font=\scriptsize,anchor=south] at (10,9.1) {$D_1'$};
-    \node[font=\scriptsize,anchor=west] at (11,7.9) {$D_2'$};
+    \draw[initial] (2,1.3)--(2,10.3) (4,0)--(4,7.5);
+    \draw[first] (0,0)--(0,2.35)--(5,2.35)--(5,4.45)--(1,4.45)--(1,6.55)--(6,6.55)--(6,10.3)--(10,10.3)--(10,0.65)--(2,0.65)--(2,1.3);
+    \draw[second] (2,1.3)--(7,1.3)--(7,3.4)--(3,3.4)--(3,5.5)--(8,5.5)--(8,7.5)--(4,7.5)--(4,8.9)--(11,8.9)--(11,0)--(0,0);
+    \draw[first,gap] (5,3.1)--(5,3.7) (6,7.2)--(6,7.8) (10,8.6)--(10,9.2);
+    \draw[second,gap] (3,4.15)--(3,4.75) (5.7,8.9)--(6.3,8.9);
+    \draw[first,flow] (4.88,4.45)--(4.23,4.45);
+    \draw[first,flow] (10,6.7)--(10,5.85);
+    \draw[second,flow] (6.55,3.4)--(5.7,3.4);
+    \draw[second,flow] (7.4,8.9)--(8.25,8.9);
+    \node[above right,font=\scriptsize] at (6,7.5) {$x_1$};
+    \node[above left,font=\scriptsize] at (6,8.9) {$x_2$};
+    \node[above left,font=\scriptsize] at (10,8.9) {$x_3$};
+    \node[font=\scriptsize,anchor=south] at (2,10.3) {$D_1$};
+    \node[font=\scriptsize,anchor=south east] at (4,7.5) {$D_2$};
+    \node[font=\scriptsize,anchor=south] at (10,10.3) {$D_1'$};
+    \node[font=\scriptsize,anchor=west] at (11,8.9) {$D_2'$};
     \node[font=\small] at (5.5,-1) {$(a)\quad L_9$};
   \end{scope}
   \begin{scope}[xshift=6.2cm]
-    \draw[initial] (5,1)--(5,9.1) (3,0)--(3,6.7);
-    \draw[first] (0,0)--(0,2.2)--(4,2.2)--(4,5.1)--(1,5.1)--(1,9.1)--(8,9.1)--(8,0.75)--(5,0.75)--(5,1);
-    \draw[second] (5,1)--(2,1)--(2,3.6)--(6,3.6)--(6,6.7)--(3,6.7)--(3,7.9)--(9,7.9)--(9,0)--(0,0);
-    \draw[second,gap] (2,2)--(2,2.4) (7.8,7.9)--(8.2,7.9);
-    \draw[first,gap] (4,3.4)--(4,3.8);
-    \foreach \x/\y/\lab in {4/3.6/1,8/7.9/2}
-      \fill (\x,\y) circle (1.1pt) node[above left=-1pt,font=\scriptsize] {$x_{\lab}$};
-    \node[font=\scriptsize,anchor=south,yshift=2pt] at (5,9.1) {$D_1$};
-    \node[font=\scriptsize,anchor=south east] at (3,6.7) {$D_2$};
-    \node[font=\scriptsize,anchor=south] at (8,9.1) {$D_1'$};
-    \node[font=\scriptsize,anchor=west] at (9,7.9) {$D_2'$};
+    \draw[initial] (5,1.3)--(5,10.3) (3,0)--(3,7.5);
+    \draw[first] (0,0)--(0,2.7)--(4,2.7)--(4,5.8)--(1,5.8)--(1,10.3)--(8,10.3)--(8,0.65)--(5,0.65)--(5,1.3);
+    \draw[second] (5,1.3)--(2,1.3)--(2,4.2)--(6,4.2)--(6,7.5)--(3,7.5)--(3,8.9)--(9,8.9)--(9,0)--(0,0);
+    \draw[second,gap] (2,2.4)--(2,3) (7.7,8.9)--(8.3,8.9);
+    \draw[first,gap] (4,3.9)--(4,4.5);
+    \draw[first,flow] (0.45,2.7)--(1.3,2.7);
+    \draw[first,flow] (8,6.7)--(8,5.85);
+    \draw[second,flow] (2.15,4.2)--(2.8,4.2);
+    \draw[second,flow] (5.6,8.9)--(6.45,8.9);
+    \node[above right,inner xsep=2.2pt,font=\scriptsize] at (4,4.2) {$x_1$};
+    \node[above left,font=\scriptsize] at (8,8.9) {$x_2$};
+    \node[font=\scriptsize,anchor=south] at (5,10.3) {$D_1$};
+    \node[font=\scriptsize,anchor=south east] at (3,7.5) {$D_2$};
+    \node[font=\scriptsize,anchor=south] at (8,10.3) {$D_1'$};
+    \node[font=\scriptsize,anchor=west] at (9,8.9) {$D_2'$};
     \node[font=\small] at (4.5,-1) {$(b)\quad L_7$};
   \end{scope}
   \begin{scope}[xshift=3.4cm,yshift=-2.8cm]
@@ -528,12 +630,12 @@ resulting projections.
     \node[font=\small] at (4,-1) {\((c)\quad y=N-1,\quad N=4k+1\)};
   \end{scope}
 \end{tikzpicture}
-\caption{The displaced returns for \(L_9\) and \(L_7\). In (a) and (b) dotted lines mark
-the original columns. The solid arc starts at row zero and the dashed
-arc at row one. The marked points are the last crossings on each arc,
-in order of traversal. In the \((x,z)\)-section in (c), push the
-dashed arc across the shaded disk to its right edge. The two marked
-ends and the horizontal tail to \(X_1\) stay fixed.}
+\caption{Displaced returns for \(L_9\) and \(L_7\). In (a) and (b)
+the dotted lines give the original columns. Row spacing is schematic.
+Follow the solid arc from row zero and the dashed arc from row one.
+The labels \(x_i\) mark the last crossings in traversal order on each arc.
+In the \((x,z)\)-section (c), push the dashed arc across the shaded disk
+to its right edge, fixing the marked endpoints and the tail to \(X_1\).}
 \label{fig:returns}
 \end{figure}
 
@@ -542,7 +644,7 @@ strictly between \(c_{n+s}\) and \(c_{n+s+1}\) for \(A\) to cross
 \(B\). At even row \(2s+2\), \(0\le s<n-1\), the test is whether
 \(c_{n+1+s}\) lies strictly between \(c_s\) and \(c_{s+1}\).
 Substituting the two column formulas gives the crossing rows below.
-The endpoint columns for each parity are given in Section~S5 of the supplement.
+The endpoint columns for each parity are given in Section~S3 of the supplement.
 \[
 \begin{array}{c|cc}
  & N=4k+1 & N=4k+3\\ \hline
@@ -554,16 +656,19 @@ The underpassing horizontal runs left in the first column and right
 in the second. An upward arc cannot cross itself because its
 horizontal rows and the interior rows of its verticals have opposite parity.
 
-The top arm of \(D_2\) crosses the last vertical of \(A\) precisely
-for \(N=4k+1\), when that vertical is at \(3k>c_{2n}=2k\).
-For \(N=4k+3\) it is at \(k<c_{2n}=2k+1\). The same arm crosses
-the displaced \(D_1\) at \(X_1\) in both cases. There are no further
-crossings, since only the last vertical of \(A\) reaches the strip
-above row \(N-2\) and the only upward vertical below row one is at \(x=0\). On each of \(A\) followed by \(D_1\), and \(B\) followed
-by \(D_2\), the interior crossings occur in row order and the return
-crossings follow in the order just described. For \(N=4k+1\) the new
-overpasses belong to \(B,A\), respectively. For \(N=4k+3\) the new
-overpass belongs to \(B\).
+The top arm of \(D_2\) crosses the last vertical of \(A\) precisely when
+\(N=4k+1\) (where that vertical lies at \(3k>c_{2n}=2k\), whereas for
+\(N=4k+3\) it lies at \(k<c_{2n}=2k+1\)), and in both branches the same
+arm crosses the displaced \(D_1\) at \(X_1\). Among the verticals of
+\(A\) and \(B\), only the last vertical of \(A\) rises above row
+\(N-2\), and only its first vertical (at \(x=0\)) extends below row one,
+while the bottom arm of \(D_1\) stops at \(o_1>0\) and the short joins
+on the original columns span \([3/4,1]\) and \([N-2,N-7/4]\) without
+meeting non-incident edges. No other crossings occur. Along both
+\(AD_1\) and \(BD_2\) the interior crossings appear in increasing row
+order, followed by the return crossings in the order just listed, where
+the overpasses lie on \(BD_2,AD_1\) for \(4k+1\) and on \(BD_2\) for
+\(4k+3\).
 
 Orient the projection by \((x,y)\) and traverse the arcs as above.
 Write \(e_x,e_y\) for its positive coordinate vectors. Interior
@@ -592,55 +697,80 @@ overpass or underpass thus gives the same cyclic list of visits,
 roles and signs. At \(k=1\) the first passages are \(O_1U_2O_3\)
 for \(L_5\) and \(U_1O_2U_3\) for \(L_7\).
 
-To recover the diagram on the oriented sphere from these data,
-use one vertex per label and one directed edge between successive
-visits, including the last and first. This graph is connected. At a
-positive vertex the counterclockwise order of its four half-edges is
-over-out, under-out, over-in, under-in. The order reverses at a
-negative vertex. Thus a label-preserving map of the two graphs sends
-the four attaching intervals around each oriented vertex disk to the
-corresponding intervals in cyclic order. Parametrize each edge band by
-a coordinate along the directed edge and a transverse coordinate increasing
-to its left. Choose the vertex-disk maps to identify the transverse
-coordinates on the attaching intervals. They then extend along the bands
-by the product map, including bands with both ends at one vertex.
-Each resulting regular neighborhood is a compact connected subsurface of \(S^2\). Each boundary
-circle bounds a complementary disk on the side away from the
-subsurface, by the Jordan--Schoenflies theorem and connectedness. Extending
-the boundary maps across these disks gives an orientation-preserving
-homeomorphism \(h\) of \(S^2\), isotopic to the identity. Lift both
-diagrams to the thickened sphere by raising the overpass and lowering
-the underpass in each crossing disk, with height zero outside the disks.
-Use the same height profiles in corresponding disks. The product of
-a sphere isotopy from the identity to \(h\) with the identity in height
-carries one lift to the other. Coning the sphere maps across the two
-complementary balls extends this ambient isotopy to \(S^3\).
+Take the chord representative in Section~S3 of the supplement and
+a polygonal braid closure.
+Each label gives a vertex, and successive visits, including the last
+and first, give directed edges. Match edges by the visits at their
+ends. At a positive crossing the counterclockwise order is over-out,
+under-out, over-in, under-in, and at a negative crossing it is reversed.
+Thus the correspondence preserves the cyclic orders of the half-edges.
+In small polygonal vertex disks match the four attaching intervals
+with transverse coordinate increasing to the left of each directed
+edge. Complete this correspondence around each boundary, cone from
+the center to match the radial strands, and use the product map
+along each edge band. This also treats loops and parallel edges.
+
+The resulting regular neighborhoods in \(S^2\) have connected
+interiors, since the graph is connected. By PL Jordan--Schoenflies
+each boundary circle bounds a disk on the side away from the
+interior. The open disk misses the neighborhood, which is the
+closure of its interior. Every complementary component abuts a
+boundary circle and hence is one of these disks.
+Coning the boundary maps in disk coordinates gives an
+orientation-preserving PL homeomorphism \(h\) of \(S^2\).
+
+Choose PL disks \(D,E\) with \(D\cup h(D)\)
+in the interior of \(E\), taking \(D\) sufficiently small.
+Extend \(h|_D\) to a PL homeomorphism \(g\) fixed off \(E\)
+by matching the two intervening annuli relative to
+\(\partial E\). Cut each along a PL arc joining corresponding
+boundary points and extend the resulting boundary map across the disk.
+The maps \(g\) and \(g^{-1}h\) are supported in \(E\) and
+\(S^2\setminus\operatorname{int}D\), respectively. Each is PL
+isotopic to the identity by the Alexander trick. In convex disk
+coordinates cone the map on the top of the disk cylinder and the
+identity on its sides and bottom from an interior point. Time is
+affine on each cone segment and unchanged at its ends, hence is
+preserved. Let \(H_t\) be the resulting isotopy from the identity
+to \(h\). On a thickened sphere containing both lifts in its
+interior, apply \(H_t\) at each height. In an outward collar on
+either side use
+\((p,s)\mapsto(H_{\min(t,1-s)}(p),s)\), \(0\le s\le1\), and use
+the identity beyond. This is a PL ambient isotopy of \(S^3\).
+
+The image of the first lift and the second lift now have the same
+projection and crossing data. Subdivide at every bend of either
+lift and at both visits to each crossing. To change a vertex
+height, insert the new vertex and remove the old one by the two
+triangles spanned by the vertical displacement and the incident
+edges. Their projections contain no interior crossings. At a
+crossing first raise the upper vertex above both lifts, then adjust
+the lower vertex and finally the upper one. The vertical displacement
+thus misses the other strand. These elementary moves identify the lifts.
 \end{proof}
 
-Thus \(L_5\) is the trefoil with the chirality of
-\cite[Fig.~2(e)]{LeeLee2024PetalGrid}. The two-bridge knot with single
-Conway coefficient \(2k+1\) has petal number \(2k+3\)
-by \cite[Theorem~4.8]{Adams2015Petal}, as does its mirror.
-Both branches have determinant \(2k+1\). It follows that \(L_5\) is
-minimal and every \(L_N\) with \(N\ge7\) is hard.
+Thus \(L_5\) represents the trefoil with the chirality shown
+in~\cite[Fig.~2(e)]{LeeLee2024PetalGrid}. By~\cite[Theorem~4.8]{Adams2015Petal},
+the two-bridge knot with single Conway coefficient \(2k+1\) and its
+mirror both have petal number \(2k+3\); consequently \(L_5\) is minimal
+and every \(L_N\) with \(N\ge7\) is hard.
 
-For \(L_7\) the four moves above already reach five petals. The
-reductions in Section~S1 of the supplement take \(L_9,L_{11}\) to seven petals
-with peak thirteen, and \(L_{13},L_{15}\) to nine with peak seventeen.
-Together with the first-decrease bounds these paths give the excesses
-in Theorem~\ref{thm:linear-family}. The words and their mirrors supply
-hard diagrams of both chiralities of every nontrivial two-strand torus
-knot, as asked by Vernitski~\cite[Question~7.4]{Vernitski2026Hard}.
-For \(k\ge2\) each chirality admits both first-decrease behaviors.
-A perturbation of the doubling word reduces in eight moves to
-\(L_{4k-7}\) for \(k\ge3\) (Supplement, Section~S2).
+For \(L_7\), the four moves above already reach five petals, while the
+explicit reductions in Section~S1 of the supplement carry \(L_9\) and
+\(L_{11}\) to seven petals with peak thirteen and \(L_{13}\) and
+\(L_{15}\) to nine petals with peak seventeen. Combined with the
+first-decrease bounds, these reductions establish the excess values in
+Theorem~\ref{thm:linear-family}. Together with their mirrors, the words
+\(L_N\) furnish hard diagrams of both chiralities for every nontrivial
+two-strand torus knot, answering~\cite[Question~7.4]{Vernitski2026Hard} for this family;
+for \(k\ge2\), each chirality exhibits both first-decrease behaviors.
 
 \section{Hard diagrams of the unknot}\label{sec:unknot}
-We construct a word \(\Omega_N\) in which an insertion of \((6,7)\)
-permits two exchanges. After these exchanges the low heights can be
-deleted, leaving adjacent pairs of extreme heights. Removing these
-pairs reduces the word to \((0)\). To prove that the insertion is
-necessary we examine the possible exchange pairs in the original word.
+We next construct a family of rigid unknot words \(\Omega_N\) in which
+inserting \((6,7)\) enables two exchanges; once the low heights are
+deleted, the remaining extreme heights pair off consecutively and reduce
+to \((0)\). Rigidity is established by classifying all candidate
+exchange pairs in the initial word.
 
 \subsection{The words}
 At \(N=9,11,15\) take
@@ -655,7 +785,7 @@ The first is Vernitski's \(\beta\). All three are rigid and reduce to
 \((0)\) within \(N+2\) petals. In the displayed representatives,
 insert \((6,7)\) after the first \(2,8,9\) entries for \(N=9,11,15\),
 respectively. Each reduction then uses two exchanges and, in total,
-\(5,6,8\) deletions, respectively. Sections~S1 and~S3 of the supplement give the reductions and exclude all initial exchanges.
+\(5,6,8\) deletions, respectively. Sections~S1 and~S2 of the supplement give the reductions and exclude all initial exchanges.
 
 For all other odd \(N\ge13\), the low heights in \(\Omega_N\) occur
 in the same order. Three blocks \(P,Q,R\) fill the intervening gaps.
@@ -721,6 +851,13 @@ For the other lengths put \(M=N-10\), \(d=(M-5)/2\), and write
          &\qquad d+3,d+1,\,U_{k-5},\ldots,U_0).
 \end{array}
 \]
+For \(4k+1\) the last pair and singleton of \(P-10\) give
+\(d,d+4,d+2\), leaving no \(U_t\) when \(k=4\). For \(4k-1\)
+the second entry of pair \(i\) in \(P-10\) and the following entry
+form \(V_{k-4-i}\) for \(1\le i\le k-4\), ending with the final
+zero. In \(R\), pair \(i\) gives \(U_{k-5-i}\) after subtraction
+for \(0\le i\le k-5\). The \(V_t\) and \(U_t\) correspond to
+\(s=2t\) and \(s=2t+1\), respectively.
 Thus for \(0\le s<d\), the heights \(\{s,M-1-s\}\) form disjoint
 adjacent pairs. Remove them in order of increasing \(s\). After the
 first \(s\) removals all surviving labels have decreased by \(s\),
@@ -735,7 +872,7 @@ A deletion would require a modular unit gap. Within the odd and even
 lists in~\eqref{eq:omega}, every absolute gap is even and lies between
 \(2\) and \(N-10\). At their joins and between the displayed single
 heights the gaps lie between \(2\) and \(N-2\)
-(Supplement, Section~S3). This excludes a deletion at every height cut.
+(Supplement, Section~S2). This excludes a deletion at every height cut.
 
 Write \(E_i=(p_i,p_{i+1})\) for a cyclic edge, including the edge
 at \(i=N-1\). Two disjoint edges are \emph{candidates} if, writing
@@ -758,14 +895,14 @@ Opposite unit shifts preserve the sum of the two heights modulo \(N\).
 Thus it suffices to compare edges with the same sum. For example, in
 the \(4k+1\) branch the sum-nine edges include
 \[
- U_i=(11+2i,4k-1-2i),\qquad V_i=(4k-2i,10+2i)
+ \widehat{U}_i=(11+2i,4k-1-2i),\qquad \widehat{V}_i=(4k-2i,10+2i)
  \quad(0\le i\le k-4).
 \]
-One shift of \(U_i\) gives \(V_i\). The other gives \(V_{i+1}\)
+One shift of \(\widehat{U}_i\) gives \(\widehat{V}_i\). The other gives \(\widehat{V}_{i+1}\)
 when \(i<k-4\), and is absent from the edge list when \(i=k-4\). These are the two
 indexed rows in the first block of Table~\ref{tab:blockers}.
 The complete comparison by residue, including the closing edge and the
-endpoint values of \(k\), appears in Section~S3 of the supplement.
+endpoint values of \(k\), appears in Section~S2 of the supplement.
 \end{proof}
 
 \begin{table}[htbp]
@@ -803,8 +940,8 @@ For example, in the first indexed row \(s=2k+2i+2\), so
 range gives an even \(\delta\) with \(0\le\delta\le\ell-2\).
 Both endpoints of \(E_t\) therefore lie on the arc, and
 Lemma~\ref{lem:arc} forces \(E_t\) into the pairing. For \(4k+1\) these edges,
-in table order, are \((6,v)\), \((8,2k+6)\), and \((2k+4,2)\) in
-the last three rows, where \(v=10\) for \(k=3\) and \(v=4k\)
+in table order, are \((6,z)\), \((8,2k+6)\), and \((2k+4,2)\) in
+the last three rows, where \(z=10\) for \(k=3\) and \(z=4k\)
 otherwise. For \(4k-1\) they are \((6,2k+5)\) and \((2k+5,2)\)
 in the last two rows. If \(a,b\) are the block starts in the last
 column, the open interval from \(a+1\) to \(b\) contains precisely
@@ -814,39 +951,48 @@ is \(6,8,2k+4,2k+4,2k+4\), respectively, and in the three rows for
 opposite interval.
 This excludes every exchange on the dihedral orbit.
 
-The reduction identifies the knot as the unknot. Rigidity forces a
-peak of at least \(N+2\), and the reduction attains it with one
-insertion. Conversely, Vernitski's nonincreasing reductions cover
-every unknot word with at most seven petals~\cite[Result~A]{Vernitski2026Hard}.
-This proves Theorem~\ref{thm:unknot-spectrum}. The eleven-petal unknot
-of Adams et al.~\cite[Section~5]{Adams2015Petal} also has excess two
+The reduction identifies \(\Omega_N\) as an unknot diagram whose peak
+\(N+2\) is achieved with a single insertion, while rigidity forces peak
+at least \(N+2\). Conversely, Vernitski's nonincreasing reductions cover
+all unknot words of at most seven
+petals~\cite[Result~A]{Vernitski2026Hard}, completing the proof of
+Theorem~\ref{thm:unknot-spectrum}. The eleven-petal unknot of Adams
+et~al.~\cite[Section~5]{Adams2015Petal} likewise has excess two
 (Supplement, Section~S1).
 
 \section{Rigidity of a random word}\label{sec:prob}
-The first obstruction to a decrease can be read from the cyclic word
-without identifying its knot. How often does it occur? Choose a cyclic
-word uniformly from the \((N-1)!\) possibilities, as in the Petaluma
-model~\cite{EvenZohar2016Invariants,EvenZohar2018Distribution}.
-Let \(A_N\) be the event that no two cyclic neighbors differ by
-\(\pm1\bmod N\), and let \(B_N\) be the event that some word in the
-dihedral orbit admits an exchange. By Lemma~\ref{lem:arc}, rigidity
-has probability \(\Prob(A_N)-\Prob(A_N\cap B_N)\).
+Because the obstruction to an immediate decrease depends only on the
+cyclic word and not on its knot type, we estimate its frequency under
+the uniform distribution on the \((N-1)!\) cyclic words of odd length
+\(N\ge3\), as in the Petaluma
+model~\cite{EvenZohar2016Invariants,EvenZohar2018Distribution}. Let
+\(A_N\) be the event that no two cyclic neighbors differ by
+\(\pm1\bmod N\), let \(B_N\) be the event that some word in the dihedral
+orbit admits an exchange, and set \(R_N=A_N\setminus B_N\) for the event
+of rigidity. By Lemma~\ref{lem:arc},
+\(\Prob(R_N)=\Prob(A_N)-\Prob(A_N\cap B_N)\).
 
-The two circular orders on the heights, one by traversal and one by
-increasing height, have no common edge precisely on \(A_N\). Tauraso's
-circular dinner-table estimate gives
-\(\Prob(A_N)=a_{N,0}/N!=e^{-2}+O(N^{-1})\)
-\cite[Section~1 and Proposition~1]{Tauraso2006Dinner}. We bound the
-probability lost to exchanges.
+The event \(A_N\) occurs precisely when the cyclic traversal order and
+the cyclic height order share no common edge. For \(A_N\) alone,
+Tauraso~\cite[Section~1 and Proposition~1]{Tauraso2006Dinner} obtained
+the expansion \(\Prob(A_N)=e^{-2}(1-4/N)+O(N^{-2})\). The theorem below
+provides explicit finite bounds for \(\Prob(A_N\cap B_N)\),
+\(\Prob(A_N)\), and \(\Prob(R_N)\), yielding the limit \(e^{-2}\) at
+rate \(O(N^{-1})\) directly.
 
 \begin{theorem}\label{thm:petaluma}
-For odd \(N\ge9\),
+For every odd \(N\ge9\),
 \[
- \Prob(A_N\cap B_N)\le\frac{3N}{(N-2)(N-6)}.
+ \Prob(A_N\cap B_N)\le\frac{N(N+2)}{(N-2)(N-4)(N-6)}
 \]
-The probability of rigidity is \(e^{-2}+O(N^{-1})\). The same asymptotic estimate
-holds for the probability that the chosen word itself admits neither
-a deletion nor an exchange.
+and
+\[
+ \bigl|\Prob(A_N)-e^{-2}\bigr|\le\frac{75}{N},\qquad
+ \bigl|\Prob(R_N)-e^{-2}\bigr|\le\frac{84}{N}.
+\]
+In particular, \(\Prob(A_N\cap B_N)=O(N^{-1})\) and
+\(\Prob(R_N)=e^{-2}+O(N^{-1})\) as \(N\) tends to infinity through
+odd values.
 \end{theorem}
 
 \begin{proof}
@@ -854,7 +1000,8 @@ Choose a uniform linear permutation. Each cyclic word has exactly \(N\)
 linear representatives, so the induced cyclic word is uniform.
 Fix a basepoint position \(b\) and an ordered choice of two distinct
 members of \(P_b\). If their heights match an exchange,
-the two open height intervals have total size \(N-4\). Name the shorter interval
+the two open height intervals have total size \(N-4\). Name the
+shorter interval
 \(J\) and put \(a=|J|\), so \(0\le a\le m=(N-5)/2\). With a suitable
 ordering of the two pairs their heights are
 \[
@@ -866,60 +1013,146 @@ the ordinary interior interval is shorter. If the complementary interval
 is shorter, start at \(x=w_0\) and interchange the two distinguished
 pairs. The two lengths sum to the odd number \(N-4\), so there is no tie.
 Rotation just changes \(x\) modulo \(N\), and reflection was accounted
-for in Section~\ref{sec:moves}. When \(a=0\) the inner edge is a modular unit pair, impossible on \(A_N\).
-For each fixed \(a\ge1\) the probability of the displayed height match,
-for the given positions, is
-\(4/((N-1)(N-2)(N-3))\), since there are \(N\) choices of \(x\) and
-two orders within each pair. There are \(Nn(n-1)\) choices of positions, where \(n=(N-1)/2\).
-The resulting union bound thus has prefactor \(N/(N-2)\) for each
-\(a\), before imposing the interval condition.
+for in Section~\ref{sec:moves}.
 
-If \(a=1\), its unique height must be the basepoint height, an event
-of conditional probability \(1/(N-4)\). In general remove the basepoint
-height from \(J\) if present. The remaining heights of \(J\) must
-occupy whole pairs, hence their number is \(2t\). For \(a\ge2\) we
-have \(1\le t\le\lfloor m/2\rfloor\). Given the four distinguished
-heights, the permissible basepoint probabilities for \(a=2t\) and
-\(a=2t+1\) sum to at most
-\[
- \frac{N-4-2t}{N-4}+\frac{2t+1}{N-4}=\frac{N-3}{N-4}.
-\]
-After also fixing the basepoint height, the \(2t\) positions occupied
-by the remaining heights of \(J\) are a uniform subset of \(2m\)
-positions. The probability of filling \(t\) whole pairs is
-\(f(t)=\binom{m}{t}/\binom{2m}{2t}\).
+Apart from the basepoint, \(J\) must consist of whole pairs.
+On \(A_N\), \(a=0\) is impossible since the inner pair has unit gap.
+For \(a=1\) the basepoint has height \(x+2\). Write \(E_x\) for the
+event that \(P_b\) at this height contains \(\{x,x+4\}\) and
+\(\{x+1,x+3\}\). This suffices for an exchange after rotation.
+For \(a=2\) the pair \(\{x+2,x+3\}\) contradicts \(A_N\).
+For \(a=3\) only the middle height \(x+3\) can be the basepoint,
+since either end leaves a unit pair. Now \(\{x+1,x+5\}\) and
+\(\{x+2,x+4\}\) give \(E_{x+1}\).
 
-Now \(f(1)=1/(2m-1)\), and \(f(t+1)/f(t)=(2t+1)/(2m-2t-1)\).
-For \(2\le t\le\lfloor m/2\rfloor\), this gives
-\(f(t)\le 3/((2m-1)(2m-3))\). Since \(m\ge2\) and
-\(3(\lfloor m/2\rfloor-1)<2m-3\), the sum of the \(f(t)\)'s is
-at most \(2/(2m-1)\). Summing over \(a\) now gives
+For fixed \(a,x\), summing the probability of the four prescribed
+heights over the \(Nn(n-1)\) choices of basepoint and ordered pairs,
+where \(n=(N-1)/2\), gives
 \[
- \Prob(A_N\cap B_N)
- \le \frac{N}{N-2}
- \left(\frac1{N-4}+\frac{N-3}{N-4}\frac2{N-6}\right)
- =\frac{3N}{(N-2)(N-6)}.
+ \frac{4Nn(n-1)}{N(N-1)(N-2)(N-3)}=\frac1{N-2}.
 \]
-Subtracting this bound from \(\Prob(A_N)\) gives the estimate for
-rigidity. A word admitting neither move
-directly can fail orbit rigidity only on \(A_N\cap B_N\) or when
-\(0,N-1\) are neighbors. The latter event has probability \(2/(N-1)\).
+The factor four counts the orders within the pairs. For \(E_x\)
+the basepoint height is prescribed as well, and the two pairs are
+uniquely located once the basepoint is known. Hence
+\(\Prob(E_x)=1/((N-2)(N-4))\).
+
+For \(a\ge4\) let \(2t\) be the number of heights in \(J\) other
+than the basepoint height. For \(a=2t\) the basepoint lies outside
+\(J\), and for \(a=2t+1\) it lies inside. Given the four heights,
+the respective numbers of choices for its height are \(N-4-2t\)
+and \(2t+1\), totaling at most \(N-3\) when restricted to \(a\le m\).
+After fixing this height the \(2t\) positions form a uniform subset
+of the \(2m\) remaining positions. The chance of filling whole pairs
+is \(f(t)=\binom mt/\binom{2m}{2t}\). Thus
+\[
+ \Prob(A_N\cap B_N)\le
+ \frac{N}{(N-2)(N-4)}
+ \left(1+(N-3)\sum_{t=2}^{\lfloor m/2\rfloor} f(t)\right).
+\]
+The sum is empty for \(m=2,3\). For \(m\ge4\), the ratio
+\(f(t+1)/f(t)=(2t+1)/(2m-2t-1)\) gives
+\[
+ \begin{aligned}
+ \sum_{t=2}^{\lfloor m/2\rfloor} f(t)
+ &\le f(2)+\frac{m-4}{2}f(3)\\
+ &=\frac{3}{(2m-1)(2m-3)}
+   \left(1+\frac{5(m-4)}{2(2m-5)}\right)
+ \le\frac{8}{(2m-1)(2m+2)}.
+ \end{aligned}
+\]
+Indeed, the last inequality reduces to \(5(m-6)(m-7)\ge0\).
+This proves the first inequality.
+
+For the second inequality, if \(9\le N<64\) then both \(\Prob(A_N)\)
+and \(e^{-2}\) lie in \([0,1]\), so
+\(|\Prob(A_N)-e^{-2}|\le 1<75/N\). Assume now that \(N\ge64\), put
+\(r=\lceil\log_2 N\rceil\ge6\), and set \(K=2r\); then \(3K\le N\)
+and \(N\le 2^r\). For each \(i\in\Z/N\Z\) and \(\sigma\in\{+1,-1\}\),
+let \(E_{i,\sigma}\) be the event that a uniform linear permutation
+\(p\) satisfies \(p(i+1)\equiv p(i)+\sigma\pmod N\), and set
+\[
+ S_k=\sum_{|T|=k}\Prob\!\Bigl(\bigcap_{e\in T}E_e\Bigr).
+\]
+Let \(1\le k<N\) and let \(T\) be a \(k\)-set of events \(E_{i,\sigma}\)
+at distinct positions \(i\). Fixing \(p(i)\in\Z/N\Z\) (\(N\) choices)
+for one edge \((i,\sigma)\in T\), deleting \(i+1\) from the position
+circle and \(p(i)+\sigma\) from the height circle, and recording the
+induced permutation of size \(N-1\) with the image of \(i\) pinned
+gives an injection into one pinned fibre of the height-rotation-invariant
+solution set of the remaining \(k-1\) constraints on \(\Z/(N-1)\Z\),
+and a bijection onto that fibre whenever the \(k\) positions are pairwise
+nonadjacent modulo \(N\). Since height rotation makes all \(N-1\) pinned
+fibres equinumerous, induction on \(k\) yields
+\[
+ \Bigl|\bigcap_{e\in T}E_e\Bigr|\le N(N-1-k)!,
+\]
+with equality whenever the \(k\) positions form an independent set on
+the \(N\)-cycle.
+
+Summing over the \(2^k\binom{N}{k}\) choices of \(k\) distinct
+positions and signs yields
+\[
+ S_k\le\frac{2^k\binom{N}{k}\,N(N-1-k)!}{N!}
+ =\frac{2^k}{k!}\cdot\frac{N}{N-k}.
+\]
+Conversely, for \(3k\le N\), choosing \(k\) pairwise nonadjacent
+positions greedily forbids at most three vertices per step, giving at
+least \(\frac{1}{k!}\prod_{j=0}^{k-1}(N-3j)\) independent
+\(k\)-sets. Since \(N!\le N^k\cdot N(N-1-k)!\),
+\[
+ S_k\ge\frac{2^k}{k!}\prod_{j=0}^{k-1}\Bigl(1-\frac{3j}{N}\Bigr)
+ \ge\frac{2^k}{k!}\Bigl(1-\frac{3k^2}{2N}\Bigr).
+\]
+For \(1\le k\le K\) we have \(3k\le N\), so
+\(\frac{N}{N-k}-1=\frac{k}{N-k}\le\frac{3k}{2N}\le\frac{3k^2}{2N}\),
+and hence
+\[
+ \Bigl|S_k-\frac{2^k}{k!}\Bigr|\le\frac{3}{2N}\cdot\frac{k^2 2^k}{k!}.
+\]
+Because \(8^r\le(2r)!\) for all \(r\ge6\), we have
+\(2^K/K!\le 2^{2r}/8^r=2^{-r}\le 1/N\) and thus
+\(S_K\le\frac{3}{2}\cdot\frac{2^K}{K!}\le\frac{3}{2N}\). Since \(K\)
+is even, the Bonferroni inequalities give
+\[
+ \sum_{k=0}^{K-1}(-1)^k S_k\le\Prob(A_N)\le\sum_{k=0}^{K}(-1)^k S_k,
+\]
+so \(\bigl|\Prob(A_N)-\sum_{k=0}^K(-1)^k S_k\bigr|\le S_K\le\frac{3}{2N}\).
+Moreover, \(\sum_{k=0}^K k^2 2^k/k!<6e^2<48\) and the alternating
+Taylor remainder for \(e^{-2}\) satisfies
+\(\bigl|e^{-2}-\sum_{k=0}^K(-2)^k/k!\bigr|\le 2^K/K!\le 1/N\) for
+this choice of \(K\). The triangle inequality therefore yields
+\[
+ \bigl|\Prob(A_N)-e^{-2}\bigr|
+ \le\frac{3}{2N}+\frac{3}{2N}\cdot 48+\frac{1}{N}
+ =\frac{149}{2N}<\frac{75}{N}.
+\]
+
+Finally, for odd \(N\ge9\) the identity
+\[
+\begin{aligned}
+ 9(N-2)(N-4)(N-6)-N^2(N+2)
+ &=8(N-9)^3+106(N-9)^2\\
+ &\qquad+360(N-9)+54>0
+\end{aligned}
+\]
+gives \(\Prob(A_N\cap B_N)\le 9/N\). Since
+\(\Prob(R_N)=\Prob(A_N)-\Prob(A_N\cap B_N)\), the triangle inequality
+gives \(|\Prob(R_N)-e^{-2}|\le 75/N+9/N=84/N\).
 \end{proof}
 
-At nine petals, \(3{,}106\) of the \(8!\) cyclic words have no
-modular unit gap and \(2{,}530\) are rigid. Thus
-\(\Prob(A_9\cap B_9)=576/8!=1/70\). A rigid diagram is hard precisely when it is nonminimal. For
-example, precisely two of the 46 rigid seven-petal words are hard,
-\(L_7\) and its mirror. The other 44 have Jones polynomials absent
-at all smaller sizes (Supplement, Section~S4).
-
-What proportion of petal diagrams are hard, either among all words or
-among unknot words~\cite[Question~7.3]{Vernitski2026Hard}? For the
-unknot it is also open whether the maximum excess at \(N\) petals
-tends to infinity~\cite[Question~7.1]{Vernitski2026Hard}. Even for the
-doubling words, the cost of reaching minimum size is known here only
-in the first few cases. Is the excess always four for \(L_{4k+1}\)
-when \(k\ge2\), and two for \(L_{4k+3}\) when \(k\ge1\)?
+At five, seven, and nine petals, the numbers of rigid cyclic words are
+\(2\) out of \(4!\), \(46\) out of \(6!\), and \(2{,}530\) out of
+\(8!\), respectively; at nine petals \(A_9\) contains \(3{,}106\) cyclic
+words, giving \(\Prob(A_9\cap B_9)=576/8!=1/70\). Because a rigid
+diagram is hard precisely when it is nonminimal, several natural
+problems remain open: determining the proportion of hard diagrams among
+all petal words or among unknot
+words~\cite[Question~7.3]{Vernitski2026Hard}, deciding whether the
+maximum excess of an \(N\)-petal unknot diagram grows without bound
+with \(N\)~\cite[Question~7.1]{Vernitski2026Hard}, and determining
+whether the doubling words have excess four for all \(L_{4k+1}\)
+(\(k\ge2\)) and excess two for all \(L_{4k+3}\) (\(k\ge1\)), beyond the
+small sizes settled above.
 
 \section*{Statements and Declarations}
 
@@ -928,26 +1161,38 @@ when \(k\ge2\), and two for \(L_{4k+3}\) when \(k\ge1\)?
 \paragraph{Competing interests.} The authors declare no competing interests.
 
 \paragraph{Author contributions.} Yuchen Sun conceived the study, developed
-the proofs and wrote the Lean and Python code. Cheng Chen wrote the first
+the proofs, and wrote the Lean and Python code. Cheng Chen wrote the first
 draft and prepared the figures. Both authors revised the manuscript.
 
-\paragraph{Data and code availability.} The supplement gives explicit
-reductions, the exchange-pair lists and the finite counts used in the
-proofs. The repository contains the Lean proofs for word moves and bounded
-paths in \texttt{lean/HardPetal}. In \texttt{lean/HardPetalProofs} it
-gives the relative PL isotopy of Lemma~\ref{lem:return-disks}, the isotopy
-of embeddings at the rounded joins, the signed crossing data and their
-cyclic orders, and the whole-pair count and sum estimate in
-Theorem~\ref{thm:petaluma}. The extension over the faces and into
-\(S^3\) is proved in Lemma~\ref{lem:closed-braid}. The Python programs
-reproduce the finite enumerations. The project repository is
+\paragraph{Data and code availability.} Explicit reductions,
+exchange-pair lists, and the local geometry used in the proofs appear in
+the online supplement. A Lean~4 formalization and independent Python
+cross-checks are archived at
 \url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv}.
+The \texttt{lean/HardPetal} library checks the move system,
+Lemma~\ref{lem:arc}, mirror height complementation, bounded reductions,
+Table~S1 reachability and insertion-layer counts, rigidity and five explicit
+reductions for the doubling words, and rigidity and reductions for the
+unknot family. The \texttt{lean/HardPetalProofs} library checks the general
+first-decrease bounds for the doubling words, the relative PL isotopy of
+Lemma~\ref{lem:return-disks}, the global polygonal chord replacement,
+boundary-relative planar chord-to-rounding isotopy and spatial rounding
+isotopy of Section~S3, the signed crossing data and cyclic orders of
+Lemma~\ref{lem:closed-braid}, the small-size rigidity counts, and
+Theorem~\ref{thm:petaluma} on cyclic words. The standard two- and
+three-dimensional PL sphere extension in Lemma~\ref{lem:closed-braid},
+the cited external knot-theoretic results, and expository intermediate
+tables or inequalities whose conclusions are proved directly in Lean
+(the modular-sum columns of Section~S2 and two auxiliary prose estimates
+in Section~\ref{sec:prob}) are not formalized in Lean.
 
-\paragraph{Use of artificial intelligence.} The authors used GPT~6.2 Astra
-for assistance with proofs and Gemini~4 Neon and Carbon for assistance
-with drafting. Codex assisted with checking the computations and revising
-the manuscript. The authors take responsibility for the final text and
-its mathematical content.
+\paragraph{Use of artificial intelligence.} The authors used Codex
+(GPT~6.3 Astra) during preparation and revision to assist with proof
+development and checking, computations, Lean formalization, figure
+coordinate and crossing checks, and editing, and Gemini~4 Neon and Carbon
+to assist with drafting. Both authors reviewed and verified all
+mathematical arguments, code, and text, and take full responsibility for
+the paper.
 
 \bibliographystyle{amsplain}
 \bibliography{references}

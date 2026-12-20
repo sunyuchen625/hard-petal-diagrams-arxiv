@@ -22,6 +22,11 @@ if p.name=='diff_main.tex':
 \addtocounter{section}{-1}%DIFAUXCMD"""
     assert s.count(old)==1
     s=s.replace(old,r'\DIFdelbegin \par\medskip\noindent\textbf{\DIFdel{Rigidity of a random word}}\par')
+    # Keep the two titles legible and anchor the current one exactly once.
+    old=r'\section{\DIFdelbegin \DIFdel{Hard diagrams of }\DIFdelend \DIFaddbegin \DIFadd{From }\DIFaddend the unknot \DIFaddbegin \DIFadd{to an arbitrary knot}\DIFaddend }\label{sec:unknot}'
+    assert s.count(old)==1
+    s=s.replace(old,r'\par\medskip\noindent\textbf{\DIFdel{Hard diagrams of the unknot}}\par\nobreak'+'\n'+
+                r'\section{\DIFadd{From the unknot to an arbitrary knot}}\label{sec:unknot}')
     s=s.replace(r'\usepackage{microtype}',r'\usepackage[expansion=false]{microtype}')
 s=s.replace(r'\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1}',r'\RequirePackage{color}\definecolor{oldtext}{rgb}{0.64,0.12,0.12}\definecolor{newtext}{rgb}{0.02,0.23,0.67}')
 s=s.replace(r'\protect\color{blue} \sf #1',r'\protect\color{newtext}#1')
@@ -57,5 +62,39 @@ for part in main supplement; do
   pdfinfo "diff_$part.pdf" | grep Pages
   if grep -En '^!|Overfull|Underfull|Undefined control sequence|[Ww]arning[: (]|Missing character' "diff_$part.log"; then
     exit 1
+  else
+    test "$?" -eq 1
   fi
 done
+python3 -I - <<'PY'
+import re
+from pathlib import Path
+import pymupdf as pdf
+from pypdf import PdfReader
+from runpy import run_path
+from subprocess import check_output
+check=run_path('../lifecycle/checks/bookmarks.py')['check']
+for key in ('main','supplement'):
+    stem='diff_'+key
+    def labels(path):
+        return re.findall(r'\\newlabel\{([^{}]+)\}\{\{([^{}]*)\}',Path(path+'.aux').read_text())
+    expected=labels('../../paper/'+key)
+    assert len(expected)==(20 if key=='main' else 6) and labels(stem)==expected
+    body=Path(stem+'.tex').read_text()
+    assert r'\section{\DIFdel{Rigidity of a random word}}' not in body
+    blg=Path(stem+'.blg').read_text()
+    assert 'This is BibTeX' in blg and not re.search(
+        r'(?i)Warning--|error message|couldn.t open|undefined|repeated entry',blg)
+    name=stem+'.pdf'
+    txt=''.join(check_output(['pdftotext',name,'-'],text=True).split())
+    assert all(x in txt for x in ('39faee4','Deletedtext','Addedtext'))
+    assert '??' not in txt and '\ufffd' not in txt
+    fonts=check_output(['pdffonts',name],text=True)
+    assert 'Type 3' not in fonts and len(fonts.splitlines())>4
+    assert all(x.split()[-5:-2:2]==['yes','yes'] for x in fonts.splitlines()[2:])
+    with pdf.open(name) as doc:
+        check(doc,PdfReader(name),'../../paper/'+key+'.tex')
+        assert all(('uri' in link or 0<=link['page']<len(doc))
+                   for page in doc for link in page.get_links())
+        print('[OK]',key,len(doc),'pages, current labels',expected)
+PY

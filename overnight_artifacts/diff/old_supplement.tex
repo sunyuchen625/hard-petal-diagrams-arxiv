@@ -1,4 +1,5 @@
 \documentclass[11pt]{amsart}
+\pdfglyphtounicode{hatwide}{005E}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,booktabs,microtype}
 \usepackage[hidelinks]{hyperref}
@@ -73,11 +74,8 @@ words and the minimal petal numbers used below are proved in the article.
 \smallskip\noindent \(a\) to \((0)\), peak \(13\).
 \(I^{-}_{5,0}\), \(X_{10,1,7}\), \(D_{6}\), \(I^{-}_{5,1}\), \(X_{10,2,8}\), \(D_{7}\), \(X_{2,0,3}\), \(D_{4}\), \(D_{3}\), \(D_{2}\), \(D_{1}\), \(D_{0}\).
 
-\smallskip\noindent \(\alpha_4\) to \((0)\), peak \(11\).
-\(I^{+}_{7,5}\), \(X_{8,6,9}\), \(D_{8}\), \(X_{8,0,6}\), \(D_{5}\), \(D_{1}\), \(D_{3}\), \(D_{0}\).
-
 Here \(a=(0,8,2,4,6,9,1,3,7,10,5)\) is Adams et al.'s
-eleven-petal example. For \(\gamma\) and \(f\) the lower
+eleven-petal example~\cite[Section~5]{Adams2015Petal}. For \(\gamma\) and \(f\) the lower
 bound uses Theorem~1.1 of the article. For each word, take every rotation of the heights
 of the starting word and of its simultaneous index and height
 reflection, keeping one representative starting at zero. For each
@@ -89,33 +87,13 @@ test, for each basepoint form its pairs. For each pair \(\{u,v\}\),
 \(u<v\), with \(v-u\ge3\), look for \(\{u+1,v-1\}\). If it occurs,
 test all other pairs against \([u+2,v-2]\). The ordinary insertion
 sets contain 2,916 and 1,458 words, respectively. No word in either set
-admits an exchange. For \(\Omega_9,\Omega_{11},
-\Omega_{13},\Omega_{15}\), \(a\) and \(\alpha_4\), the orbit test alone
+admits an exchange. Their dihedral closures contain 3,168 and 1,584
+words. The extra 252 and 126 words, respectively, have
+\(\{10,0\}\) as their only modular unit pair. Indeed, any ordinary
+deletion returns to the starting orbit by Lemma~2.2 of the article,
+so its inverse is an ordinary insertion.
+For \(\Omega_9,\Omega_{11},\Omega_{13},\Omega_{15}\) and \(a\), the orbit test alone
 gives the lower bound of two.
-
-\subsection*{The figure-eight endpoint and its auxiliary grid}
-The reduction of \(f\) ends at \(q=(0,2,4,1,6,3,5)\). In its
-seven-petal grid the columns, in traversal order, are \(0,4,1,5,2,6,3\).
-Starting on \(V_0\), label each crossing on its first visit. With
-\(O,U\) for over and under and the sign of
-\(\det(t_{\rm over},t_{\rm under})\) as superscript, the code is
-\[
-\begin{gathered}
- U_1^+\ U_2^+\ O_3^-\ U_4^-\ U_5^-\ O_1^+\ U_6^+\ O_7^-\ O_8^+\\
- O_5^-\ U_9^+\ U_3^-\ U_7^-\ U_8^+\ O_4^-\ O_9^+\ O_2^+\ O_6^+ .
-\end{gathered}
-\]
-Five crossings are positive and four are negative, giving writhe \(+1\).
-The auxiliary word \(W_4=(0,5,3,1,4,6,2)\) has four crossings and writhe zero.
-Its code in the same convention is
-\[
- U_1^-\ O_2^-\ U_3^+\ O_4^+\ U_2^-\ O_1^-\ U_4^+\ O_3^+ .
-\]
-Taking the height complement of \(W_4\) and applying \(R^6\) gives
-\((5,0,2,4,1,6,3)\), which reads as \(q\) from height zero.
-Complementation takes a diagram to its mirror, and the figure-eight
-knot is amphichiral. The word \(q\), with heights numbered from one,
-also occurs in the table of minimal diagrams~\cite[Table~1]{Adams2015Petal}.
 
 \subsection*{The least peak after successive insertions}
 
@@ -179,18 +157,18 @@ Orbit & Representative & Size & Exchange & Deletion\\
 \end{tabular}
 \end{table}
 
-To verify a row, generate all height rotations of its representative
-and of its simultaneous reflection, reading each result from zero.
-For each distinct word, try every cyclic neighbor pair of ordinary
-difference one for deletion. For each basepoint, pair the remaining
-entries and apply the exchange test above. Replace each output by
-the least word in its own orbit and collect the labels separately
-for the two moves. The starting word \(w\) belongs to \(A\).
-From \(A\) one reaches \(B,C,D\), then \(E,F,G\) by the indicated
-deletions. Thus the table is closed and all seven rows are reachable.
-The three levels contain \(3\cdot26=78\), \(3\cdot22=66\) and \(9\)
-cyclic words. The shortest have nine petals, so no nonincreasing
-path reaches a seven-petal figure-eight diagram.
+To verify each row, generate all height rotations of its representative
+and of its simultaneous reflection, reading each result from zero. For
+every distinct word, test each cyclic neighbor pair of ordinary
+difference one for deletion, and for each basepoint pair the remaining
+entries and apply the exchange test above; replacing each output by the
+lexicographically least word in its orbit gives the destination labels
+for the two move types. The starting word \(w\) lies in \(A\), from
+which exchanges and deletions reach \(B,C,D\) and then \(E,F,G\), so the
+table is closed and every row is reachable. The three levels contain
+\(3\cdot26=78\), \(3\cdot22=66\), and \(9\) cyclic words; because the
+shortest have nine petals, no nonincreasing path reaches a seven-petal
+figure-eight diagram.
 
 \subsection*{Paths with a prescribed number of insertions}
 Let \(C(S)\) be the set of cyclic words reachable
@@ -219,9 +197,9 @@ zero in every row.
 \]
 In \texttt{FigureEightLayers.lean}, three uses of \texttt{native\_decide}
 check closure, counts and seven-petal endpoints for \(S_0,\ldots,S_4\).
-The same compiled evaluator checks the small-size counts of Section~S4:
-\texttt{counts5} and \texttt{counts7and9} in \texttt{Proofs.lean}, and
-\texttt{rigidSmall} in \texttt{RigidCounts.lean}. The Python script
+The same compiled evaluator checks the small-size counts of Section~5 of
+the article: \texttt{counts5} and \texttt{counts7and9} in
+\texttt{Proofs.lean}, and \texttt{rigidSmall} in \texttt{RigidCounts.lean}. The Python script
 \texttt{verify\_small\_n.py} enumerates the layers directly from the moves.
 
 Thus every path from \(f\) to a seven-petal word uses at least three
@@ -272,65 +250,6 @@ the word reads \((1,3,5,2,4,6,0)\). The inserted block is now
 The survivors \(3,5,2,4,6\) renumber to \((1,3,0,2,4)\), a cyclic
 shift of \(L_5\).
 
-\section{A perturbation of the doubling word}
-For \(k\ge2\) put \(N=4k+1\) and let
-\[
-\begin{split}
- \alpha_{2k}=(0,2,\ldots,4k-4,\;1,4k-3,4k-1,\;
-              3,5,\ldots,4k-5,\;4k,4k-2).
-\end{split}
-\]
-This word is rigid. For \(k\ge3\) it represents \(T(2,2k-3)\)
-and reduces to \(L_{4k-7}\) within \(4k+3\) petals.
-The word \(\alpha_4\) is Vernitski's nine-petal unknot \(\alpha\).
-
-\begin{proof}
-The base case is covered in Section~\ref{sec:finite}. For \(k\ge3\)
-the modular steps of \(\alpha_{2k}\) are
-\(2,3,5,6,4k-4,4k-1\). The circular lengths of its edges thus belong
-to \(\{2,3,5,6\}\). If two disjoint edges match under opposite unit
-shifts of their endpoints, their lengths differ by two or sum to
-\(N-2\). The latter is possible only for lengths 5 and 6 at \(N=13\).
-There the unique edge of length 6 is \((8,1)\), of sum 9 modulo 13,
-whereas the sums for length 5 are \(10,1,6\). In the first case the
-lengths must be 3 and 5. Only \((4k-2,0)\) has length 3. Of the three
-edges of length 5, \((1,4k-3),(4k-1,3),(4k-5,4k)\), only the first
-has the required sum \(4k-2\bmod N\).
-
-The two open intervals of unused heights are \([2,4k-4]\) and
-\(\{4k-1,4k\}\). The odd index arc between the putative exchange edges
-has heights \((4k-1,3,5,\ldots,4k-5,4k)\). A basepoint at either end
-leaves just one height of the second interval to be paired. At an
-interior admissible basepoint the first two entries of the arc are
-paired and belong to different intervals. This excludes an exchange
-at every height cut, proving rigidity.
-
-For the reduction, insert \((4k-3,4k-2)\) before the entry \(4k\)
-at cut \(m=4k-3\). With the current height \(4k\) as basepoint,
-\((4k-1,4k+1)\) and \((4k-2,4k+2)\) are paired. The interior
-interval is the basepoint singleton. Exchange at
-\((m,w)=(4k-2,4k+1)\) and delete \((4k+1,4k)\). Use the new height
-\(4k\) as basepoint. The pairs include \(\{0,4k-1\}\) and
-\(\{1,4k-2\}\). The remaining ones lie in \([2,4k-3]\).
-Exchanging at \((0,4k-2)\) gives, starting at the basepoint,
-\[
- (4k,3,5,\ldots,4k-5,4k-3,4k-2,1,2,4,\ldots,4k-4,0,4k-1).
-\]
-The successive deletions \(D_{4k-3},D_1,D_{4k-5},D_0\) now give
-\(L_{4k-7}\). Together with the insertion, two exchanges and first
-deletion these are eight moves. Since \(4k-7=4(k-2)+1\), the knot
-type follows from Theorem~1.2 of the article.
-\end{proof}
-
-Rigidity and the descent give \(e_{\Msys}(\alpha_{2k})\ge2\).
-For \(k=2,3,4,5\) the four targets are \((0),L_5,L_9,L_{13}\).
-Their paths to minimal diagrams stay within the respective bounds,
-so equality holds in these four cases. For comparison, the progression
-\(j\mapsto nj\bmod (2n+1)\), \(n\ge2\), is the cyclic zero-based
-form of Lee and Lee's word for \(T(n,n+1)\)
-\cite[Remark~4.4]{LeeLee2024PetalGrid}. It already realizes petal
-number \(2n+1\) \cite[Corollary~4.16]{Adams2015Petal}.
-
 \section{Edge sums for the unknot construction}
 Number positions from zero in the word \(\Omega_N\) as displayed in
 the article. Tables~\ref{tab:omega-plus-edges} and
@@ -346,6 +265,8 @@ two possible partners are \(\{u+1,v-1\}\) and \(\{u-1,v+1\}\),
 with heights taken modulo \(N\).
 \begin{table}[htbp]
 \centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Cyclic edges of $\Omega_{4k+1}$.}
+\label{tab:omega-plus-edges}
 \begin{tabular}{@{}clll@{}}
 \toprule
 Edge index & Ordered heights & Sum mod $N$ & Range\\
@@ -372,12 +293,12 @@ $4k-1$ & $(2k+6,9)$ & $(2k+15)\bmod N$ & \\
 $4k$ & $(9,0)$ & $9$ & \\
 \bottomrule
 \end{tabular}
-\caption{Cyclic edges of $\Omega_{4k+1}$.}
-\label{tab:omega-plus-edges}
 \end{table}
 
 \begin{table}[htbp]
 \centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Cyclic edges of $\Omega_{4k-1}$.}
+\label{tab:omega-minus-edges}
 \begin{tabular}{@{}clll@{}}
 \toprule
 Edge index & Ordered heights & Sum mod $N$ & Range\\
@@ -400,8 +321,6 @@ $2k+6+2i$ & $(2k+1-2i,(2k+7+2i)\bmod N)$ & $9$ & $0\le i\le k-4$\\
 $2k+7+2i$ & $(2k+7+2i,2k-1-2i)$ & $7$ & $0\le i\le k-5$\\
 \bottomrule
 \end{tabular}
-\caption{Cyclic edges of $\Omega_{4k-1}$.}
-\label{tab:omega-minus-edges}
 \end{table}
 
 \subsection*{Candidates with the same height sum}
@@ -422,12 +341,13 @@ k&3&4&5&6&7\\ \hline
 (2k+14,2k+15)\bmod N&(7,8)&(5,6)&(3,4)&(1,2)&(28,0).
 \end{array}
 \]
-At \(k=3\) neither shift of \((8,12)\), namely \(\{9,11\},\{7,0\}\),
-occurs. The same holds for \((12,9)\), with shifts
-\(\{0,8\},\{11,10\}\). At \(k=4\) only \((8,14)\) has a repeated
-sum, and neither \(\{9,13\}\) nor \(\{7,15\}\) occurs.
-The remaining three columns have no collision. For \(k\ge8\)
-the two sums are distinct and strictly between \(2k+6\) and \(N\).
+At \(k=3\), neither shift of \((8,12)\) (namely \(\{9,11\}\) and
+\(\{7,0\}\)) nor either shift of \((12,9)\) (namely \(\{0,8\}\) and
+\(\{11,10\}\)) appears in the edge list. At \(k=4\), only \((8,14)\)
+shares a residue with another edge, and neither \(\{9,13\}\) nor
+\(\{7,15\}\) occurs. The remaining three columns have no residue
+collisions, and for \(k\ge8\) the two sums are distinct and lie strictly
+between \(2k+6\) and \(N\).
 
 Of the remaining edges, those of sum \(5\) have two even heights.
 Their shifts have two odd heights except for \(\{5,0\}\) from
@@ -441,15 +361,15 @@ edge. The edge \((0,11)\) requires \(\{1,10\}\) or \(\{4k,12\}\),
 both absent. The remaining two, \((7,4),(3,8)\), match. At sum
 \(2k+6\) the only two edges, \((2k+5,1),(2k+4,2)\), match.
 
-At sum \(9\) write \(U_i=(11+2i,4k-1-2i)\) and
-\(V_i=(4k-2i,10+2i)\), both for \(0\le i\le k-4\).
-Shifting \(U_i\) gives \(V_i\) and \(V_{i+1}\) as unordered sets,
-the latter occurring only for \(i<k-4\). The smaller entry of \(V_j\)
+At sum \(9\) write \(\widehat{U}_i=(11+2i,4k-1-2i)\) and
+\(\widehat{V}_i=(4k-2i,10+2i)\), both for \(0\le i\le k-4\).
+Shifting \(\widehat{U}_i\) gives \(\widehat{V}_i\) and \(\widehat{V}_{i+1}\) as unordered sets,
+the latter occurring only for \(i<k-4\). The smaller entry of \(\widehat{V}_j\)
 is \(10+2j\), which fixes \(j\). A shift between two even-even
 edges is impossible, since at least one height becomes odd.
 The remaining edge \((9,0)\) has shifts \(\{8,1\}\) and
-\(\{10,4k\}\). Only the latter occurs, as \(V_0\) for \(k\ge4\).
-At \(k=3\) both lists are empty. At \(k=4\) only \(U_0,V_0\)
+\(\{10,4k\}\). Only the latter occurs, as \(\widehat{V}_0\) for \(k\ge4\).
+At \(k=3\) both lists are empty. At \(k=4\) only \(\widehat{U}_0,\widehat{V}_0\)
 occur, so the \(i+1\) row is still empty.
 
 \emph{The branch \(4k-1\).}
@@ -499,65 +419,10 @@ N&(u,v)&(a,b)&(s,\ell)&t&E_t\\ \hline
 15&(4,10)&(3,7)&(6,4)&6&(6,14)
 \end{array}
 \]
-In each row exactly one endpoint of \(E_t\) belongs to the open
-interval from \(a+1\) to \(b\) in increasing height order. Thus
-every candidate fails the exchange rule. The three displayed words
-in the article also have no cyclic height gap of \(\pm1\bmod N\);
-this proves rigidity in the exceptional cases.
-
-\section{Finite probabilities}
-For each \(N\), we fixed the first height at zero and shuffled
-\(1,\ldots,N-1\) uniformly. Table~\ref{tab:sample} gives sample
-fractions from 50,000 draws at each size, using the seed 20261126.
-Here \(A\) means that the word has no modular unit gap, \(R\) denotes
-orbit rigidity, and \(R_0\) denotes absence of a direct deletion or
-exchange. The last column is the fraction of all draws that belong to \(A\) and admit
-an exchange somewhere in the orbit.
-\begin{table}[htbp]
-\centering\small
-\caption{Sample fractions and exact counts at seven and nine petals.}
-\label{tab:sample}
-\begin{tabular}{@{}rcccc@{}}
-\toprule
-\(N\)&\(A\)&\(R\)&\(R_0\)&\(A\setminus R\)\\
-\midrule
-7 (exact)&\(46/720\)&\(46/720\)&\(58/720\)&0\\
-7&.06358&.06358&.08014&.00000\\
-9 (exact)&\(3106/40320\)&\(2530/40320\)&\(3208/40320\)&\(1/70\)\\
-9&.07674&.06190&.07958&.01484\\
-11&.08396&.07226&.08794&.01170\\
-15&.09976&.08906&.10290&.01070\\
-21&.10996&.10234&.11302&.00762\\
-31&.11772&.11318&.12068&.00454\\
-51&.12730&.12424&.12906&.00306\\
-101&.13036&.12904&.13190&.00132\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection*{Minimality at five, seven and nine petals}
-There are \(2,46,2530\) rigid cyclic words at \(N=5,7,9\),
-respectively. If the Jones polynomial of a word is absent from the
-list for all shorter odd lengths, its diagram is minimal.
-
-For the exact minimality comparison, we used the grid in Section~3 of
-the article. For each state with \(a\) smoothings of type \(A\), \(b\) of
-type \(B\) and \(c\) circles, its bracket weight is
-\(A^{a-b}(-A^2-A^{-2})^{c-1}\). We sum the weights, multiply by
-\((-A^3)^{-w}\) for writhe \(w\), and set \(t=A^{-4}\)~\cite{Kauffman1987}.
-The odd words of lengths at most
-five give three distinct Jones polynomials, and the words of lengths
-at most seven give ten. Among the 2,530 rigid nine-petal words there
-are 186 dihedral orbits. We computed one polynomial per orbit and
-weighted it by the orbit size. Exactly 470 of the 2,530 words have a polynomial in the
-shorter list, giving the lower bound \(2530-470=2060\) for the
-number of minimal rigid words.
-
-At five petals the comparison proves minimality for both rigid words.
-At seven petals it proves minimality for 44 of the 46. The remaining
-two words are \(L_7\) and its mirror, both trefoils. At nine petals
-a match with the shorter list leaves the knot type undetermined
-by this comparison.
+In each row, exactly one endpoint of \(E_t\) lies in the open interval
+from \(a+1\) to \(b\) in increasing height order, ruling out every
+candidate pair. Because none of the three exceptional words has a cyclic
+height gap of \(\pm1\bmod N\), all three are rigid.
 
 \section{The projection of the doubling grid}
 \subsection*{The rectangles of Lemma 3.1}
@@ -592,8 +457,8 @@ vertex may still have positive length in the height direction.
 
 Choose coordinates \((x,Y,z)=(x,4y,z)\) and orient the
 projection plane by \((x,Y)\). Suppress interior subdivisions of each
-connector parallel to the \(z\)-axis. The projected starts of the
-remaining directed edges are distinct lattice points. An endpoint is
+connector parallel to the \(z\)-axis. The directed edges with nondegenerate
+projections start at distinct projected lattice points. An endpoint is
 in the interior of no projected edge. Indeed, the ascending edges are
 \[
  \begin{array}{@{}l@{\quad}l@{}}
@@ -605,9 +470,9 @@ in the interior of no projected edge. Indeed, the ascending edges are
 \]
 Here the first and third families have \(0\le j<n\), and the
 second and fourth have \(0\le j<n-1\). Different verticals on an
-ascending arc occupy distinct columns. Its successive horizontal
-rows differ by eight, and the other ascending arc uses the rows
-congruent to four modulo eight. The four return-arm levels are \(8n,8n-3,3,0\). The short vertical joins occupy \([8n-4,8n-3]\)
+ascending arc occupy distinct columns. On each ascending arc successive horizontal
+rows differ by eight. They are congruent to zero modulo eight on \(A\)
+and four modulo eight on \(B\). The four return-arm levels are \(8n,8n-3,3,0\). The short vertical joins occupy \([8n-4,8n-3]\)
 and \([3,4]\). On the top level of the negative branch the two
 successive horizontal intervals are \([k,3k+2]\) and
 \([3k+2,X_1]\). On level zero the two successive intervals are
@@ -667,14 +532,13 @@ For positive interpolation time the \(\ell\)-coordinate is strictly
 increasing, as a convex combination of a nondecreasing function
 and a strictly increasing one with positive weight. At time zero,
 any constant interval of the old projection parametrizes the
-nondegenerate vertical connector injectively. Both tips stay fixed,
-and the interior of the interpolating arc stays in the open
-\(\delta\)-square. These finitely many replacements agree with the
-fixed knot at the tips. Pasting gives an isotopy of the knot. The
-planar arcs fit with nonzero matching tangents after constant-speed
-reparametrization of the straight parts. Every transverse crossing
-of the straight edges lies at a lattice point outside all these
-squares, so its two heights and its sign are preserved.
+nondegenerate vertical connector injectively. Both tips stay fixed while the interior of the interpolating arc remains
+in the open \(\delta\)-square, so pasting these finitely many local
+replacements with the fixed knot yields an isotopy of embeddings. After
+constant-speed reparametrization of the straight segments, the planar
+arcs meet with matching nonzero tangents. Because every transverse
+crossing of the straight edges occurs at a lattice point outside all
+\(\delta\)-squares, its two heights and crossing sign remain unchanged.
 
 \subsection*{Columns at a crossing}
 Return to the original row coordinate \(y=Y/4\). For each grid row let $(L,V,R)$ denote the column at the start of the horizontal,
@@ -722,7 +586,7 @@ Reading along \(AD_1\) labels the crossings in the following order.
 \end{array}
 \]
 The last two lie on the shifted arm of \(D_2\), over \(A\) and under
-\(D_1\) in turn. The marks \(x_1,x_2,x_3\) in Figure~1(a) correspond
+\(D_1\) in turn. The marks \(x_1,x_2,x_3\) in Figure~2(a) correspond
 to \(3,4,5\). All signs are positive, giving the closure of \(\sigma_1^5\).
 
 \bibliographystyle{amsplain}
