@@ -23,7 +23,8 @@ d = art/'lifecycle'
 docs = {art/(x+'.md') for x in reports+original} | {d/'REVIEW_LEDGER.md'}
 readmes = {Path('README.md'), Path('lean/HardPetalProofs/README.md'),Path('submission/SUBMISSION_PACKAGE.md')}
 prefixes = ['lean','scripts','paper','submission',str(d/'checks'),str(d/'visual/options'),
-            str(d/'logs/base-decls/native.tsv'),'README.md']
+            str(d/'logs/base-decls/native.tsv'),'README.md',str(d/'reviewer'),
+            str(d/'research/fixedcut'),str(d/'research/finite'),str(d/'research/layers')]
 generated = {Path(f'{p}.{s}') for p in ('paper/main','paper/supplement','paper/zh/main','paper/zh/supplement')
              for s in ('pdf','bbl','log','blg','aux')}
 generated.update(Path(f'submission/{n}.{ext}') for n in ('initial-cover-letter','title-page-and-declarations')
@@ -59,7 +60,19 @@ def inputs():
     assert {d/'visual/options'/f'{k}.pdf' for k in 'ABC'} <= result
     assert d/'logs/base-decls/native.tsv' in result
     assert d/'checks/base-declarations.tsv' in result
-    lean={f for f in result if f.suffix=='.lean' and f.name!='lakefile.lean'}
+    all_lean={f for f in result if f.suffix=='.lean' and f.name!='lakefile.lean'}
+    beta={f for f in all_lean if f.is_relative_to(d/'research/fixedcut')}
+    finite={f for f in all_lean if f.is_relative_to(d/'research/finite')}
+    reader={d/'research/layers/LayerDump.lean'}
+    assert len(beta)==11 and len(finite)==18 and reader<=all_lean
+    lean=all_lean-beta-finite-reader
+    assert all(f.is_relative_to('lean') for f in lean)
+    assert len(all_lean-reader)==169
+    assert {d/'checks'/n for n in ('extra_contracts.lean.in','extra_proofs.py',
+          'extra_examples.py','extra-declarations.tsv','extra_mutations.py')}<=result
+    assert {d/'reviewer'/n for n in ('pack.py','check.sh','README.md',
+          'petal-review.zip','petal-review.zip.sha256')}<=result
+    assert {d/'research/layers'/n for n in ('run.sh','read_python.py','compare.py','orbit.cpp')}<=result
     older={f for f in lean if f.stem not in ('TripleMove','TriplePaths','TripleTheorem')}
     assert len(lean)==140
     assert len(older)==137 and len([f for f in older if not f.stem.startswith('Shield')])==126
@@ -98,6 +111,7 @@ def inspect():
         text=(art/(name+'.md')).read_text()
         assert '39faee4' in text and 'lifecycle/' in text and '126' in text and '137' in text,name
         assert all(str(n) in text for n in (140,16,38)), name
+        assert all(str(n) in text for n in (169,29)), name
     for n in ('main','supplement'):
         assert (art/'diff'/f'old_{n}.tex').read_bytes()==git('show',base+':paper/'+n+'.tex')
     assert (art/'diff/references.bib').read_bytes()==Path('paper/references.bib').read_bytes()
@@ -107,7 +121,8 @@ def inspect():
     agents=set(re.findall(r'/root/([a-z0-9_]+)',ledger))
     assert len(agents)>=36
     links=0
-    for f in sorted((docs | readmes)-{art/(n+'.md') for n in original}):
+    proof_docs={d/'research'/folder/'README.md' for folder in ('fixedcut','finite','layers')}
+    for f in sorted((docs | readmes | proof_docs | {d/'reviewer/README.md'})-{art/(n+'.md') for n in original}):
         data=f.read_text()
         assert len(data.strip())>=300,f
         refs=set(re.findall(r'/root/([a-z0-9_]+)',data))

@@ -2,52 +2,73 @@
 
 ## Source snapshot for mathematical review
 
-Read the four TeX files under `paper` for the mathematical statements. The
-English article and supplement are the reference texts. The archive contains
-the source of all 140 Lean modules, the 16 Python drivers, four C++ programs
-and three additional mathematical checks. It includes neither build products
-nor installed dependencies. `REVISION` identifies the mathematical inputs. The review wrappers
-`README.md` and `check.sh` were added for this archive. The file
-`SHA256SUMS` lists the input files including the runner.
+The four files under `paper` with extension `.tex` give the article and
+supplement in English and Chinese. The English texts are the reference
+editions. This archive includes 140 Lean modules under `lean` and another
+29 under `overnight_artifacts/lifecycle/research`. The 171 Lean files
+include these modules, the Lake configuration and a layer reader. The
+archive also contains 16 Python verification drivers, the four C++
+enumerations, additional checks and a fifth C++ program for the three-way
+comparison of the finite layers. Installed dependencies and
+compiled output are excluded. `REVISION` identifies the mathematical
+inputs. The two files `README.md` and `check.sh` were prepared for this
+archive. `SHA256SUMS` lists the inputs including this runner.
 
-In a new directory on Linux, extract `petal-review.zip` and run
+Extract `petal-review.zip` into a new directory on Linux. Start with
 
 ```sh
 bash check.sh
 ```
 
-This verifies the checksums, checks the path families and the two
-constructions, and reads the stated instructions and drawn paths from TeX.
-The default needs Python 3.10 or later and GNU coreutils. For all finite
-calculations, including the four C++ counts through 13 petals, use
+This reads the checksums, tests the path families and the two constructions
+and checks the figure instructions and drawn paths against TeX. It needs
+Python 3.10 or later and GNU coreutils. To include the four C++ enumerations
+through 13 petals, the 490 path tests and the matching and switching checks,
+run the finite suite with
 
 ```sh
 bash check.sh finite
 ```
 
-This also needs g++ with C++17 support. No Python packages, network access
-or TeX installation are required for the finite checks. The largest layer
-search uses substantial RAM. Use the formal proofs separately with
+This needs g++ with C++17 support. No Python packages, network access
+or TeX installation are required. The largest layer search uses
+substantial RAM. For the formal proofs and full layer comparison, run
 
 ```sh
 MATHLIB4_DIR=/path/to/built/mathlib4 bash check.sh formal
 ```
 
-The formal run requires Python with lzma, git, the Lean 4.36.0 toolchain
-(including Lake and leanchecker), and a clean tracked checkout of
-Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, with dependencies
-and compiled oleans already available. The build can take hours. The
-extension verifier prints its scratch path. Use `bash check.sh all` with
-the same environment to run both suites. The runner requests one standard worker per Lean invocation.
-The three native decisions in HardPetal/FigureEightLayers.lean appear
-in the transitive dependency report. This run also replays the combined
-imports and checks the theorem and declaration inventory.
+The formal run needs Python with lzma, g++, git, Lean 4.36.0 including
+Lake and leanchecker and a clean tracked checkout of Mathlib at
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842` with its dependencies and
+compiled oleans. Use a fresh extraction with no project build. The runner
+uses one standard worker per Lean invocation. Allow several hours. Use
+`bash check.sh all` with the same environment to run both suites together.
+The verifier prints the paths to the temporary proof and layer results.
+Set `TMPDIR` to a writable scratch directory if needed.
 
-Finite tests check identities, examples, explicit paths and finite counts.
-They do not prove infinite claims. See the article's data and code statement
-for the precise boundary of the formal results, including the use of
-rotations for Theorem 1.4, the PL extension and the probability estimates.
-For typesetting, use the separate journal or arXiv source package. This
-review copy does not run the publisher-specific build, PDF, mutation or report checks. The included
-sources identify the authors and retain their draft declarations. This is a
-local review copy, subject to approval by both authors before circulation.
+## What the replay checks
+
+The formal run compiles the core, the extensions and both additional proof
+families. It runs fresh kernel replay on the core, the original combined
+imports and then all 169 modules. It compares declaration records and
+calls the additional results with the hypotheses in the article's word
+and probability models. A second check compares all 934,491 layer records
+from Lean, Python and C++. The three native decisions in
+`lean/HardPetal/FigureEightLayers.lean` still rely on compiled evaluation.
+The axiom inventory identifies every affected theorem. The negative
+controls deliberately compile broken copies in a separate directory.
+See `extras/rejection.log` in the reported proof directory for their diagnostics.
+
+For Theorem 1.4, `fixedcut/Contracted.lean` proves the path with a fixed
+height cut. The assumption for the lower bound is that no shorter word
+is reachable at the original cap. Minimality as a knot diagram implies
+this assumption. For Theorem 5.1, `finite/FiniteTheorem.lean` proves all
+three finite estimates. The asymptotic formulas, the global PL extension
+and the identification of lifts use written arguments. The data and code
+paragraph in the article details the scope of formalization.
+
+For typesetting use the separate journal or arXiv source package. The
+full repository contains further PDF, manuscript and submission checks.
+This review copy identifies the authors and retains their draft declarations.
+It is for local review pending approval by both authors before circulation.

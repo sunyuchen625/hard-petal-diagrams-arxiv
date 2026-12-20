@@ -6,6 +6,9 @@ export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
 export PATH="$HOME/.elan/bin:$PATH:/opt/homebrew/bin:/Library/TeX/texbin"
 export PYTHONDONTWRITEBYTECODE=1
+TMPDIR=$(cd "${TMPDIR:-/tmp}" && pwd -P)
+test -w "$TMPDIR"
+export TMPDIR
 unset LEAN_PATH LEAN_SRC_PATH
 cd "$(git rev-parse --show-toplevel)"
 checks=overnight_artifacts/lifecycle/checks
@@ -95,10 +98,18 @@ if grep -nE 'sorryAx|ofReduceBool|trustCompiler' "$out/decls/axioms.log"; then e
 ) 2>&1 | tee "$out/combined-checker.log"
 grep -Fq 'replaying KnotAudit with --fresh' "$out/combined-checker.log"
 cp "$scratch/KnotAudit.lean" "$out/"
+echo "[Gate 3b] Fixed-cut and finite probability proofs, ten controls and joint replay $(date -u)"
+time python3 -I -u "$checks/extra_proofs.py" "$scratch" "$out/extras" | tee "$out/extra-proofs.log"
+grep -Fq '[OK] All 140+29 proof imports and additional declarations checked.' "$out/extra-proofs.log"
+grep -Fq '[OK] Contract calls before and after 2 premise, 4 proof and 4 import controls.' "$out/extra-proofs.log"
+test "$(grep -c '^\[REJECTED\]' "$out/extra-proofs.log")" -eq 10
+test "$(wc -l < "$out/extras/CompletePetalAudit.lean")" -eq 170
+cmp "$checks/extra-declarations.tsv" "$out/extras/declarations.tsv"
+cmp "$checks/extra_contracts.lean.in" "$out/extras/Contracts.lean"
 echo "[PASS] Source, declarations, axiom inventories and combined replay verified."
 
 echo "[Gate 4] All original checks, all four C++ enumerations and the new tests $(date -u)"
-for py in "${pys[@]}" "$checks/contraction.py" "$checks/extension.py" "$checks/block_colors.py"; do
+for py in "${pys[@]}" "$checks/contraction.py" "$checks/extension.py" "$checks/block_colors.py" "$checks/extra_examples.py"; do
   echo "python3 -I $py"
   test -s "$py"
   time python3 -I "$py" | tee "$out/${py##*/}.log"
@@ -106,6 +117,15 @@ done
 time python3 -I "$checks/mutations.py" "$scratch" | tee "$out/mutations.log"
 grep -Fq '[OK] 38 rejection tests with positive controls, 37 distinct edits.' "$out/mutations.log"
 
+echo "[Gate 4b] Compare the 934491 layer records in Lean, Python and C++ $(date -u)"
+(time bash overnight_artifacts/lifecycle/research/layers/run.sh) 2>&1 | tee "$out/layers.log"
+grep -Fq '[OK] 934491 records, five layers, three exact sorted sequences agree.' "$out/layers.log"
+grep -Fq 'Six rejection controls including a valid equal-count substitution passed' "$out/layers.log"
+echo "[Gate 4c] Reproduce the referee archive byte for byte $(date -u)"
+review=overnight_artifacts/lifecycle/reviewer
+python3 -I "$review/pack.py" "$out/petal-review.zip" | tee "$out/reviewer.log"
+cmp "$review/petal-review.zip" "$out/petal-review.zip"
+(cd "$review" && sha256sum --strict -c petal-review.zip.sha256)
 echo "[Gate 5] Rebuild both English documents $(date -u)"
 (cd paper && latexmk -g -pdf -interaction=nonstopmode -halt-on-error main.tex supplement.tex) \
   >"$out/en.log" 2>&1

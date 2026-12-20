@@ -14,7 +14,7 @@ if not __debug__:
 here = Path(__file__).resolve().parent
 root = here.parents[2]
 checks = 'overnight_artifacts/lifecycle/checks/'
-version = 'b9c42c52bd84b330d7318e18c4cd18479e32b745'
+version = '6cc38bd6568156194ef67b044a4f28d5a6fe7868'
 
 def git(*cmd):
     return sp.check_output(['git', *cmd], cwd=root)
@@ -35,6 +35,17 @@ def members():
     files.update(checks+s for s in ('block_colors.py','contraction.py','extension.py','lean_audit.py',
                                     'base-declarations.tsv','shield-axioms.log.xz'))
     files.add('overnight_artifacts/lifecycle/logs/base-decls/native.tsv')
+    more = 'overnight_artifacts/lifecycle/research/'
+    for subdir, size in [('fixedcut',11),('finite',18)]:
+        modules = {p for p in names if p.startswith(more+subdir+'/') and p.endswith('.lean')}
+        assert len(modules)==size
+        files.update(modules)
+    files.update(more+'layers/'+s for s in ('compare.py','read_python.py','run.sh','LayerDump.lean','orbit.cpp'))
+    files.update(checks+s for s in ('extra_examples.py','extra_proofs.py','extra_mutations.py',
+                                    'extra_contracts.lean.in','extra-declarations.tsv'))
+    assert sum(p.endswith('.lean') for p in files)==171 # 169, lakefile and layer reader
+    assert sum(p.endswith('.cpp') for p in files)==5
+    assert files<=set(names)
     entries = {}
     for p in sorted(files):
         entries[p] = git('show',version+':'+p)

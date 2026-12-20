@@ -1,0 +1,94 @@
+Sun Dec 20 10:39:08 UTC 2026
+075e19458ba866e4d559001cba23d457a0fc291e885e75159724c0482f0093d2 petal-review.zip 223 files 843199 bytes
+075e19458ba866e4d559001cba23d457a0fc291e885e75159724c0482f0093d2 again.zip 223 files 843199 bytes
+075e19458ba866e4d559001cba23d457a0fc291e885e75159724c0482f0093d2  petal-review.zip
+k  peak  short(4k+3)  short(4k+1)  minimum
+1 9 5 5 5
+2 13 7 7 7
+3 17 9 11 9
+4 21 13 15 11
+5 25 15 19 13
+6 29 17 23 15
+7 33 19 27 17
+8 37 21 31 19
+9 41 25 35 21
+10 45 27 39 23
+11 49 29 43 25
+12 53 31 47 27
+13 57 33 51 29
+14 61 37 55 31
+15 65 39 59 33
+16 69 41 63 35
+17 73 43 67 37
+18 77 45 71 39
+19 81 49 75 41
+20 85 51 79 43
+21 89 53 83 45
+22 93 55 87 47
+23 97 57 91 49
+24 101 61 95 51
+25 105 63 99 53
+26 109 65 103 55
+27 113 67 107 57
+28 117 69 111 59
+29 121 73 115 61
+30 125 75 119 63
+31 129 77 123 65
+32 133 79 127 67
+33 137 81 131 69
+34 141 85 135 71
+35 145 87 139 73
+36 149 89 143 75
+37 153 91 147 77
+38 157 93 151 79
+39 161 97 155 81
+40 165 99 159 83
+[OK] Both first decreases at the lower bound (L5 minimal).
+[OK] Run shortening for 4k+3. A proposed 4k+1 continuation is invalid.
+Omega 9 survivor 0
+M0 cut before survivor 9 (0, 2, 4, 1, 3) ['I+6,10', 'X10,8,11', 'D7', 'X9,7,10', 'D8', 'D6', 'D5', 'D5']
+Omega 11 survivor 10
+M0 cut before survivor 11 (0, 2, 4, 1, 3) ['I+6,11', 'X11,9,12', 'D8', 'X10,8,11', 'D9', 'D7', 'D6', 'D6', 'D5']
+Omega 13 survivor 12
+M0 cut before survivor 13 (0, 2, 4, 1, 3) ['I+14,11', 'X11,9,12', 'D8', 'X10,8,11', 'D9', 'D7', 'D6', 'D6', 'D5', 'D5']
+Omega 15 survivor 10
+M0 cut before survivor 15 (0, 2, 4, 1, 3) ['I+16,15', 'X15,13,16', 'D12', 'X14,12,15', 'D13', 'D11', 'D10', 'D10', 'D9', 'D6', 'D5']
+M0 cut before survivor 17 (0, 2, 4, 1, 3) ['I+14,12', 'X12,10,13', 'D9', 'X11,9,12', 'D10', 'D8', 'D7', 'D7', 'D6', 'D5', 'D6', 'D5']
+M0 cut before survivor 19 (0, 2, 4, 1, 3) ['I+14,13', 'X13,11,14', 'D10', 'X12,10,13', 'D11', 'D9', 'D8', 'D8', 'D7', 'D6', 'D5', 'D6', 'D5']
+One-insertion lifts to prescribed endpoints 776
+Matching lifts with fixed block labels using only I X D 776
+Compression {'products': 200032, 'exchanges': 22512}
+[OK] Host contraction, internal exchanges and lifted reductions.
+block 9 end tests (6, 4) cyclic tests (5, 3, 3, 3, 3, 3, 5, 3, 3) moves 10
+block 11 end tests (4, 4) cyclic tests (5, 7, 5, 3, 3, 3, 3, 3, 5, 3, 5) moves 12
+block 13 end tests (8, 6) cyclic tests (3, 5, 3, 5, 3, 3, 3, 3, 3, 5, 5, 5, 3) moves 12
+block 15 end tests (6, 4) cyclic tests (3, 5, 3, 3, 7, 3, 3, 5, 3, 3, 5, 3, 9, 5, 3) moves 13
+block 9 end tests (6, 4) cyclic tests (5, 3, 3, 3, 3, 3, 5, 3, 3) moves 10
+block 11 end tests (4, 4) cyclic tests (5, 7, 5, 3, 3, 3, 3, 3, 5, 3, 5) moves 12
+block 13 end tests (8, 6) cyclic tests (3, 5, 3, 5, 3, 3, 3, 3, 3, 5, 5, 5, 3) moves 13
+block 15 end tests (6, 4) cyclic tests (3, 5, 3, 3, 7, 3, 3, 5, 3, 3, 5, 3, 9, 5, 3) moves 14
+Negative examples: even heights, wrong inside cut, translated figure-eight.
+all cyclic inputs 1 minimum positive cover histogram {1: 1} restored blocks 8
+all cyclic inputs 3 minimum positive cover histogram {2: 2} restored blocks 32
+all cyclic inputs 5 minimum positive cover histogram {3: 12, 2: 10, 1: 2} restored blocks 520
+all cyclic inputs 7 minimum positive cover histogram {4: 116, 3: 462, 1: 128, 2: 14} restored blocks 19544
+small-word total 20104
+all 21 odd lengths through 41, 16 offsets each, restored blocks 4200
+[OK] Four fixed-cut paths in both editions agree with Lean and ambient replay.
+paper
+Two circles: P_9, bases and blocks, forced (5,4), both deletions OK
+L_9: [(5, Fraction(3, 1)), (3, Fraction(4, 1)), (6, Fraction(7, 1)), (6, Fraction(29, 4)), (10, Fraction(29, 4))], OUOUO/UOUOU, 4 orientation arrows, bridges and x/D label coordinates OK
+L_7: [(2, Fraction(2, 1)), (4, Fraction(3, 1)), (8, Fraction(21, 4))], UOU/OUO, 4 orientation arrows, bridges and x/D label coordinates OK
+Top fold: both endpoints and fixed tail OK
+paper/zh
+Two circles: P_9, bases and blocks, forced (5,4), both deletions OK
+L_9: [(5, Fraction(3, 1)), (3, Fraction(4, 1)), (6, Fraction(7, 1)), (6, Fraction(29, 4)), (10, Fraction(29, 4))], OUOUO/UOUOU, 4 orientation arrows, bridges and x/D label coordinates OK
+L_7: [(2, Fraction(2, 1)), (4, Fraction(3, 1)), (8, Fraction(21, 4))], UOU/OUO, 4 orientation arrows, bridges and x/D label coordinates OK
+Top fold: both endpoints and fixed tail OK
+Both editions use identical coordinates and agree with S3.
+[OK] short
+
+real	1m37.166s
+user	1m35.738s
+sys	0m0.035s
+Sun Dec 20 10:40:47 UTC 2026

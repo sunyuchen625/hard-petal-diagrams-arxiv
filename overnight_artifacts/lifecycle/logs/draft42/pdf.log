@@ -1,0 +1,367 @@
+check mode PDF and final TeX logs
+pdftotext version 26.12.0
+PyMuPDF 1.28.2
+pdfminer.six 20260107
+pypdf 7.4.1
+
+ paper/main.pdf 350036f245de52e601705d1a4ceb36c5dbdf42f33ed5cf1a69605b57659b05c6
+Title:           Obstructions to simplifying petal diagrams of knots
+Subject:         
+Keywords:        
+Author:          Yuchen Sun and Cheng Chen
+Creator:         LaTeX with hyperref
+Producer:        pdfTeX-1.40.29
+CreationDate:    Sun Dec 20 18:32:34 2026 CST
+ModDate:         Sun Dec 20 18:32:34 2026 CST
+Custom Metadata: yes
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           20
+Encrypted:       no
+Page size:       612 x 792 pts (letter)
+Page rot:        0
+File size:       572483 bytes
+Optimized:       no
+PDF version:     1.7
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+RHFJBD+SFBX1095                      Type 1            Custom           yes yes yes     84  0
+CLQHFF+SFRM0900                      Type 1            Custom           yes yes yes     85  0
+YIPVIU+SFCC0900                      Type 1            Custom           yes yes yes     86  0
+WJNDJL+CMMI9                         Type 1            Builtin          yes yes yes     87  0
+ZZMGMD+CMR9                          Type 1            Builtin          yes yes yes     88  0
+LDAHLO+CMSY9                         Type 1            Builtin          yes yes yes     89  0
+NQLEEW+CMSY6                         Type 1            Builtin          yes yes yes     90  0
+YPSQTS+CMR6                          Type 1            Builtin          yes yes yes     91  0
+WHLRQN+SFRM1095                      Type 1            Custom           yes yes yes     92  0
+XLFBEX+SFCC1095                      Type 1            Custom           yes yes yes     93  0
+GYBITH+SFTI1095                      Type 1            Custom           yes yes yes     94  0
+EXLLTM+CMMI10                        Type 1            Builtin          yes yes yes     95  0
+LQROPW+CMR10                         Type 1            Builtin          yes yes yes     96  0
+FFGBUJ+CMR8                          Type 1            Builtin          yes yes yes     97  0
+BRSLWT+SFTI0900                      Type 1            Custom           yes yes yes     98  0
+MEFBAV+SFTT0900                      Type 1            Custom           yes yes yes     99  0
+BTIRRX+SFRM0800                      Type 1            Custom           yes yes yes    100  0
+XOOTGJ+CMSS10                        Type 1            Builtin          yes yes yes    116  0
+YDMXZX+CMSY8                         Type 1            Builtin          yes yes yes    117  0
+ESMWXG+CMSY10                        Type 1            Builtin          yes yes yes    118  0
+ACSYXK+CMMI8                         Type 1            Builtin          yes yes yes    120  0
+IHPLDG+MSBM10                        Type 1            Builtin          yes yes yes    136  0
+UQHHTL+CMEX10                        Type 1            Builtin          yes yes yes    137  0
+TMHVPV+MSAM10                        Type 1            Builtin          yes yes yes    145  0
+UJKUKB+CMR7                          Type 1            Builtin          yes yes yes    190  0
+NJEHSX+SFRM1000                      Type 1            Custom           yes yes yes    240  0
+UAGOMC+CMBX10                        Type 1            Builtin          yes yes yes    287  0
+RUIYCL+CMMI6                         Type 1            Builtin          yes yes yes    288  0
+AWNZZS+SFTT1095                      Type 1            Custom           yes yes yes    317  0
+WZNORB+SFBX0900                      Type 1            Custom           yes yes yes    320  0
+Bookmarks checked at target coordinates paper/main.tex 15
+links: destinations 77 jumps 97 bookmarks 15 uris ['https://2018.permutationpatterns.com/docs/pp2018-program.pdf', 'https://arxiv.org/abs/2310.09569', 'https://arxiv.org/abs/2605.25322v7', 'https://arxiv.org/abs/2610.01596', 'https://arxiv.org/abs/2612.09626', 'https://github.com/sunyuchen625/hard-petal-diagrams-arxiv', 'https://orcid.org/0009-0000-5839-061X', 'https://orcid.org/0009-0006-0696-5948', 'mailto:yuchensun@stu.ouc.edu.cn']
+jump frequencies [('cite.Adams2015Bounds', 1), ('cite.Adams2015Petal', 7), ('cite.BarbensiCeloria2020', 1), ('cite.Colton2019Reidemeister', 3), ('cite.Dynnikov2006Arc', 2), ('cite.EvenZohar2016Invariants', 1), ('cite.EvenZohar2018Distribution', 1), ('cite.EvenZohar2018Permutations', 1), ('cite.HassLagarias2001', 1), ('cite.HsuehKegel2026', 1), ('cite.Jablonowski2025', 1), ('cite.KimNoYoo2022', 1), ('cite.LeeLee2024PetalGrid', 8), ('cite.Nie2023', 1), ('cite.Ozawa2026', 1), ('cite.Tauraso2006Dinner', 1), ('cite.Vernitski2026Hard', 14), ('equation.1', 2), ('figure.1', 2), ('figure.2', 2), ('lemma.2.1', 4), ('lemma.2.2', 1), ('lemma.2.3', 7), ('lemma.3.1', 1), ('lemma.3.2', 1), ('lemma.4.1', 2), ('lemma.4.2', 2), ('section.2', 3), ('section.5', 2), ('table.1', 2), ('theorem.1.1', 6), ('theorem.1.2', 1), ('theorem.1.3', 1), ('theorem.1.4', 4), ('theorem.1.5', 7), ('theorem.5.1', 1)]
+CMEX10 00:( 01:) 08:{ 09:} 12:( 13:) 14:[ 15:] 28:{ 2E:/ 30:⎛ 31:⎞ 40:⎝ 41:⎠ 4C:⨁ 50:∑ 51:∏ 58:∑ 62:^
+CMSY10 00:− 01:· 06:± 07:∓ 12:⊆ 14:≤ 15:≥ 21:→ 31:∞ 32:∈ 37:| 4D:M 5B:∪ 5C:∩ 62:⌊ 63:⌋ 66:{ 67:} 6A:| 6E:\
+CMSY6 00:− 30:′
+CMSY8 00:− 06:± 4D:M 62:⌊ 63:⌋
+CMSY9 15:≥ 21:→ 37:|
+Poppler 53119 3df84acff2e96e4848e0df6ae33b0e3508decdbdc00fbe361413d3095b0e3ad0 ≥≤⊆∓⌊⌋∑∏⨁∩→[]∞ clean obstructionstosimplifyingpetaldiagramsofknotsyuc
+Poppler compound context 'n\nj |→ 2j m' U+006E U+000A U+006A U+0020 U+007C U+2192 U+0020 U+0032 U+006A U+0020 U+006D
+PyMuPDF 52415 c877c4e71d88bfea69ed108ee4aaf8dc82145948cbefd9ff9935740827dda615 ≥≤⊆∓⌊⌋∑∏⨁∩→[]∞ clean obstructionstosimplifyingpetaldiagramsofknotsyuc
+PyMuPDF compound context 'n\nj |→2j mo' U+006E U+000A U+006A U+0020 U+007C U+2192 U+0032 U+006A U+0020 U+006D U+006F
+pdfminer.six 53200 c2a43015fb791340d48798b6e9a96ceb13ac19c974590e56d64805c624777341 ≥≤⊆∓⌊⌋∑∏⨁∩→[]∞ clean obstructionstosimplifyingpetaldiagramsofknotsyuc
+pdfminer.six compound context 'n\nj |→ 2j m' U+006E U+000A U+006A U+0020 U+007C U+2192 U+0020 U+0032 U+006A U+0020 U+006D
+pypdf 52689 ce3a22d9f8cfaaaa984ab211f7e0f86a1d9d03535a71324c01e656348d0b48d7 ≥≤⊆∓⌊⌋∑∏⨁∩→[]∞ clean obstructionstosimplifyingpetaldiagramsofknotsyuc
+pypdf compound context 'n\nj |→ 2j m' U+006E U+000A U+006A U+0020 U+007C U+2192 U+0020 U+0032 U+006A U+0020 U+006D
+
+ paper/supplement.pdf 2fb7b009be6c599009befba4f4f284aec03d98ff232741bc04733a268b160df2
+Title:           Supplement to Obstructions to simplifying petal diagrams of knots
+Subject:         
+Keywords:        
+Author:          Yuchen Sun and Cheng Chen
+Creator:         LaTeX with hyperref
+Producer:        pdfTeX-1.40.29
+CreationDate:    Sun Dec 20 18:32:36 2026 CST
+ModDate:         Sun Dec 20 18:32:36 2026 CST
+Custom Metadata: yes
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           20
+Encrypted:       no
+Page size:       612 x 792 pts (letter)
+Page rot:        0
+File size:       526543 bytes
+Optimized:       no
+PDF version:     1.7
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+TIQWRN+SFBX1095                      Type 1            Custom           yes yes yes    106  0
+SGPSAG+SFBI1095                      Type 1            Custom           yes yes yes    107  0
+LAHFLV+SFRM0900                      Type 1            Custom           yes yes yes    108  0
+EOSGPR+SFRM1095                      Type 1            Custom           yes yes yes    109  0
+RQUJGX+SFCC1095                      Type 1            Custom           yes yes yes    110  0
+MQJFNS+CMMI10                        Type 1            Builtin          yes yes yes    111  0
+GEERRX+CMSY8                         Type 1            Builtin          yes yes yes    112  0
+WJVIVY+CMMI8                         Type 1            Builtin          yes yes yes    113  0
+KHWASF+CMR10                         Type 1            Builtin          yes yes yes    114  0
+PUFQMY+CMSY10                        Type 1            Builtin          yes yes yes    115  0
+NADHWP+CMR8                          Type 1            Builtin          yes yes yes    116  0
+IMATLB+SFRM0800                      Type 1            Custom           yes yes yes    117  0
+EALAUQ+SFRM1000                      Type 1            Custom           yes yes yes    133  0
+BBDURT+MSBM10                        Type 1            Builtin          yes yes yes    134  0
+XOOTGJ+CMSS10                        Type 1            Builtin          yes yes yes    139  0
+CTLWLL+SFTT1095                      Type 1            Custom           yes yes yes    140  0
+VNSIJD+SFTI1095                      Type 1            Custom           yes yes yes    159  0
+IYMDQT+CMEX10                        Type 1            Builtin          yes yes yes    165  0
+UAGOMC+CMBX10                        Type 1            Builtin          yes yes yes    212  0
+XTJZVU+CMR6                          Type 1            Builtin          yes yes yes    213  0
+OCFFHI+CMMI6                         Type 1            Builtin          yes yes yes    214  0
+GINCXO+CMMI7                         Type 1            Builtin          yes yes yes    226  0
+OTYFUH+SFTI0900                      Type 1            Custom           yes yes yes    233  0
+SUWJLJ+SFBX0900                      Type 1            Custom           yes yes yes    234  0
+MPEVFL+SFCC0900                      Type 1            Custom           yes yes yes    235  0
+MEFBAV+SFTT0900                      Type 1            Custom           yes yes yes    236  0
+Bookmarks checked at target coordinates paper/supplement.tex 24
+links: destinations 58 jumps 12 bookmarks 24 uris ['https://arxiv.org/abs/2610.01596']
+jump frequencies [('supp-cite.Adams2015Petal', 1), ('supp-cite.FlajoletNoy2000', 1), ('supp-cite.HassLagarias2001', 1), ('supp-cite.Tauraso2006Dinner', 1), ('supp-cite.Vernitski2026Hard', 1), ('supp-equation.1', 1), ('supp-table.1', 1), ('supp-table.2', 2), ('supp-table.3', 2), ('supp-table.4', 1)]
+CMEX10 00:( 01:) 0C:⏐ 10:( 11:) 12:( 13:) 2E:/ 50:∑ 51:∏ 52:∫ 58:∑ 59:∏ 5A:∫ 5C:⋂ 62:^
+CMSY10 00:− 01:· 02:× 06:± 0E:∘ 11:≡ 12:⊆ 14:≤ 15:≥ 21:→ 32:∈ 36:̸ 37:| 5B:∪ 5C:∩ 62:⌊ 63:⌋ 64:⌈ 65:⌉ 66:{ 67:} 6A:| 6E:\
+CMSY8 00:− 06:± 30:′ 32:∈ 4D:M 62:⌊ 63:⌋ 6A:|
+Poppler 51899 34df28922f2c9b809734742b28d289996797d748bec1ee775c248daf0ec8c279 ≥≤⌊⌋⌈⌉∑∏∫⋂∩→∘ clean supplementtoobstructionstosimplifyingpetaldiagra
+Poppler compound context 'ng f → f1 t' U+006E U+0067 U+0020 U+0066 U+0020 U+2192 U+0020 U+0066 U+0031 U+0020 U+0074
+Poppler compound context 'ce e ̸= −d,' U+0063 U+0065 U+0020 U+0065 U+0020 U+0338 U+003D U+0020 U+2212 U+0064 U+002C
+PyMuPDF 50850 6f368c8c82d3b2777c743cfb6047f6f083c9a6f9bea456a684b8506cf57476b3 ≥≤⌊⌋⌈⌉∑∏∫⋂∩→∘ clean supplementtoobstructionstosimplifyingpetaldiagra
+PyMuPDF compound context 'ng f →f1 to' U+006E U+0067 U+0020 U+0066 U+0020 U+2192 U+0066 U+0031 U+0020 U+0074 U+006F
+PyMuPDF compound context 'nce e̸ = −d' U+006E U+0063 U+0065 U+0020 U+0065 U+0338 U+0020 U+003D U+0020 U+2212 U+0064
+pdfminer.six 51844 023ab82633d844a4581df59fc9df0a52692d09bc3d11d1ecc71727d953727043 ≥≤⌊⌋⌈⌉∑∏∫⋂∩→∘ clean supplementtoobstructionstosimplifyingpetaldiagra
+pdfminer.six compound context 'ng f → f1 t' U+006E U+0067 U+0020 U+0066 U+0020 U+2192 U+0020 U+0066 U+0031 U+0020 U+0074
+pdfminer.six compound context 'ce e ̸= −d,' U+0063 U+0065 U+0020 U+0065 U+0020 U+0338 U+003D U+0020 U+2212 U+0064 U+002C
+pypdf 51202 b378588682be2881de79fe205c6b62f7c45f43f26687c97064eca8f18779478a ≥≤⌊⌋⌈⌉∑∏∫⋂∩→∘ clean supplementtoobstructionstosimplifyingpetaldiagra
+pypdf compound context 'ng f → f1 t' U+006E U+0067 U+0020 U+0066 U+0020 U+2192 U+0020 U+0066 U+0031 U+0020 U+0074
+pypdf compound context 'ce e ̸= −d,' U+0063 U+0065 U+0020 U+0065 U+0020 U+0338 U+003D U+0020 U+2212 U+0064 U+002C
+
+ paper/zh/main.pdf e139025a8566ec34aafccfd066ef6e066fa983ce2f8a865f485a66026843f3b1
+Title:           纽结花瓣图的化简障碍
+Author:          Yuchen Sun and Cheng Chen
+Creator:         LaTeX with hyperref
+Producer:        xdvipdfmx (20260317)
+CreationDate:    Sun Dec 20 18:32:38 2026 CST
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           15
+Encrypted:       no
+Page size:       612 x 792 pts (letter)
+Page rot:        0
+File size:       653879 bytes
+Optimized:       no
+PDF version:     1.7
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+DWNTRA+FandolSong-Bold-Identity-H    CID Type 0C       Identity-H       yes yes yes      5  0
+VGPCXC+LMRoman9-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes      7  0
+UACRXE+FandolSong-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes      9  0
+OJFNKL+LMRomanCaps10-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes     11  0
+GMUGTJ+CMMI9                         Type 1C           Builtin          yes yes yes     13  0
+NYLDSO+CMR9                          Type 1C           Builtin          yes yes yes     14  0
+CZPDRK+CMSY9                         Type 1C           Builtin          yes yes yes     15  0
+NACSGL+CMSY6                         Type 1C           Builtin          yes yes yes     16  0
+PQPSQH+CMR6                          Type 1C           Builtin          yes yes yes     17  0
+NAHCEU+LMRoman10-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes     18  0
+HKRIDO+FandolKai-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes     27  0
+CWCSXT+CMMI10                        Type 1C           Builtin          yes yes yes     31  0
+NLVBTU+CMR10                         Type 1C           Builtin          yes yes yes     32  0
+BPVTAN+CMR8                          Type 1C           Builtin          yes yes yes     33  0
+JDTPVT+CMSS10                        Type 1C           Builtin          yes yes yes     34  0
+UJITJF+CMSY8                         Type 1C           Builtin          yes yes yes     35  0
+HWTRTL+CMSY10                        Type 1C           Builtin          yes yes yes     37  0
+ULGDNB+LMRoman9-Italic-Identity-H    CID Type 0C       Identity-H       yes yes yes     39  0
+JLSYEZ+LMMono9-Regular-Identity-H    CID Type 0C       Identity-H       yes yes yes     41  0
+SNZKIN+LMRoman8-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     46  0
+EANSWY+LMRoman10-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes     51  0
+ZFKKVS+CMMI8                         Type 1C           Builtin          yes yes yes     56  0
+UMNWCI+MSBM10                        Type 1C           Builtin          yes yes yes     60  0
+DFRJNH+CMEX10                        Type 1C           Builtin          yes yes yes     65  0
+NJRFSH+LMRoman10-Italic-Identity-H   CID Type 0C       Identity-H       yes yes yes     68  0
+KNCWOX+MSAM10                        Type 1C           Builtin          yes yes yes     70  0
+FCTWYZ+CMR7                          Type 1C           Builtin          yes yes yes    100  0
+EACVHT+CMBX10                        Type 1C           Builtin          yes yes yes    166  0
+SEUHZD+CMMI6                         Type 1C           Builtin          yes yes yes    167  0
+DOAZMB+LMMono10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    179  0
+YYTNGV+LMRoman9-Bold-Identity-H      CID Type 0C       Identity-H       yes yes yes    192  0
+Bookmarks checked at target coordinates paper/zh/main.tex 15
+links: destinations 72 jumps 97 bookmarks 15 uris ['https://2018.permutationpatterns.com/docs/pp2018-program.pdf', 'https://arxiv.org/abs/2310.09569', 'https://arxiv.org/abs/2605.25322v7', 'https://arxiv.org/abs/2610.01596', 'https://arxiv.org/abs/2612.09626', 'https://github.com/sunyuchen625/hard-petal-diagrams-arxiv', 'https://orcid.org/0009-0000-5839-061X', 'https://orcid.org/0009-0006-0696-5948', 'mailto:yuchensun@stu.ouc.edu.cn']
+jump frequencies [('cite.Adams2015Bounds', 1), ('cite.Adams2015Petal', 7), ('cite.BarbensiCeloria2020', 1), ('cite.Colton2019Reidemeister', 3), ('cite.Dynnikov2006Arc', 2), ('cite.EvenZohar2016Invariants', 1), ('cite.EvenZohar2018Distribution', 1), ('cite.EvenZohar2018Permutations', 1), ('cite.HassLagarias2001', 1), ('cite.HsuehKegel2026', 1), ('cite.Jablonowski2025', 1), ('cite.KimNoYoo2022', 1), ('cite.LeeLee2024PetalGrid', 8), ('cite.Nie2023', 1), ('cite.Ozawa2026', 1), ('cite.Tauraso2006Dinner', 1), ('cite.Vernitski2026Hard', 14), ('equation.1', 2), ('figure.1', 2), ('figure.2', 2), ('lemma.2.1', 4), ('lemma.2.2', 1), ('lemma.2.3', 7), ('lemma.3.1', 1), ('lemma.3.2', 1), ('lemma.4.1', 2), ('lemma.4.2', 2), ('section.2', 3), ('section.5', 2), ('table.1', 2), ('theorem.1.1', 6), ('theorem.1.2', 1), ('theorem.1.3', 1), ('theorem.1.4', 4), ('theorem.1.5', 7), ('theorem.5.1', 1)]
+CMEX10 00:( 01:) 08:{ 09:} 12:( 13:) 14:[ 15:] 28:{ 2E:/ 30:⎛ 31:⎞ 40:⎝ 41:⎠ 4C:⨁ 50:∑ 51:∏ 58:∑ 62:^
+CMSY10 00:− 01:· 06:± 07:∓ 12:⊆ 14:≤ 15:≥ 21:→ 31:∞ 32:∈ 37:| 4D:M 5B:∪ 5C:∩ 62:⌊ 63:⌋ 66:{ 67:} 6A:| 6E:\
+CMSY6 00:− 30:′
+CMSY8 00:− 06:± 4D:M 62:⌊ 63:⌋
+CMSY9 15:≥ 21:→ 37:|
+FandolKai-Regular 224 used codes SHA-256 769144e99bcef8fbdfc2c2dfeb016fd5776eb7c5216c5715df658323b93d11a2
+FandolSong-Bold 50 used codes SHA-256 2b3ffd9d552c0e52facfac752c57a3d0e078042b70efe4bbc7603c5c5d0d66a7
+FandolSong-Regular 635 used codes SHA-256 03435a731b842686cf597fe48673e2d5cf3b1bce0a2667777b3f79d30ba78d75
+Poppler 26767 6e9d740c7f76913fc57b2ae4eebbc1e24ffd134952046b83db8f5deaca520dd2 ≥≤⊆∓⌊⌋∑∏⨁∩→[]∞ clean 纽结花瓣图的化简障碍yuchensunandchengchen摘要.每个纽结都有必须先增加瓣数才
+Poppler compound context '列 j |→ 2j m' U+5217 U+0020 U+006A U+0020 U+007C U+2192 U+0020 U+0032 U+006A U+0020 U+006D
+PyMuPDF 25206 f7a2d24c077731066aa178086da0e0714f593c44438c3b2178e7b41d8c9a37e8 ≥≤⊆∓⌊⌋∑∏⨁∩→[]∞ clean 纽结花瓣图的化简障碍yuchensunandchengchen摘要.每个纽结都有必须先增加瓣数才
+PyMuPDF compound context '排列j |→2j mo' U+6392 U+5217 U+006A U+0020 U+007C U+2192 U+0032 U+006A U+0020 U+006D U+006F
+pdfminer.six 26891 b35db4e46898f5078393b01fb0e5328f51cedc066685162aa57dea74bbb64158 ≥≤⊆∓⌊⌋∑∏⨁∩→[]∞ clean 纽结花瓣图的化简障碍yuchensunandchengchen摘要.每个纽结都有必须先增加瓣数才
+pdfminer.six compound context '列 j |→ 2j m' U+5217 U+0020 U+006A U+0020 U+007C U+2192 U+0020 U+0032 U+006A U+0020 U+006D
+pypdf 26416 c7e73e1c4f346c85622111f460d127a1c5b7a2cce9ed7a31f7f7932b90cfe204 ≥≤⊆∓⌊⌋∑∏⨁∩→[]∞ clean 纽结花瓣图的化简障碍yuchensunandchengchen摘要.每个纽结都有必须先增加瓣数才
+pypdf compound context '列 j |→ 2j m' U+5217 U+0020 U+006A U+0020 U+007C U+2192 U+0020 U+0032 U+006A U+0020 U+006D
+
+ paper/zh/supplement.pdf a373d88a956178a19968b292cbcef2ef9ffc978a709435cbc8fdcbc2e6b33eea
+Title:           纽结花瓣图的化简障碍：补充材料
+Author:          Yuchen Sun and Cheng Chen
+Creator:         LaTeX with hyperref
+Producer:        xdvipdfmx (20260317)
+CreationDate:    Sun Dec 20 18:32:39 2026 CST
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           15
+Encrypted:       no
+Page size:       612 x 792 pts (letter)
+Page rot:        0
+File size:       525743 bytes
+Optimized:       no
+PDF version:     1.7
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+EILQUG+FandolSong-Bold-Identity-H    CID Type 0C       Identity-H       yes yes yes      4  0
+NLHFZS+LMRoman9-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes      6  0
+JPBTVD+LMRoman10-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes      8  0
+NQBJLB+FandolSong-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes     10  0
+WRSRWF+CMMI10                        Type 1C           Builtin          yes yes yes     12  0
+LNXCBK+CMSY8                         Type 1C           Builtin          yes yes yes     13  0
+TICUFI+CMMI8                         Type 1C           Builtin          yes yes yes     14  0
+BJKQRZ+CMR10                         Type 1C           Builtin          yes yes yes     15  0
+PCTPDE+CMSY10                        Type 1C           Builtin          yes yes yes     16  0
+ZQDQXD+CMR8                          Type 1C           Builtin          yes yes yes     19  0
+AVEBIP+LMRoman8-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     21  0
+WYBICU+LMRoman10-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes     26  0
+XKPZCG+LMRomanCaps10-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes     33  0
+JWAYPT+MSBM10                        Type 1C           Builtin          yes yes yes     35  0
+MTDDUX+CMSS10                        Type 1C           Builtin          yes yes yes     36  0
+UGRHHX+LMMono10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     37  0
+RWNAUP+FandolKai-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes     49  0
+QJFEHZ+CMEX10                        Type 1C           Builtin          yes yes yes     54  0
+QFXPXJ+CMBX10                        Type 1C           Builtin          yes yes yes     78  0
+NVHKQO+CMR6                          Type 1C           Builtin          yes yes yes     80  0
+QTGDRI+CMMI6                         Type 1C           Builtin          yes yes yes     81  0
+VRVTRO+CMMI7                         Type 1C           Builtin          yes yes yes     88  0
+LXPVOM+LMRoman9-Italic-Identity-H    CID Type 0C       Identity-H       yes yes yes     90  0
+ZNMFZJ+LMRoman9-Bold-Identity-H      CID Type 0C       Identity-H       yes yes yes     92  0
+ORVVSZ+LMMono9-Regular-Identity-H    CID Type 0C       Identity-H       yes yes yes     95  0
+Bookmarks checked at target coordinates paper/zh/supplement.tex 24
+links: destinations 53 jumps 12 bookmarks 24 uris ['https://arxiv.org/abs/2610.01596']
+jump frequencies [('supp-cite.Adams2015Petal', 1), ('supp-cite.FlajoletNoy2000', 1), ('supp-cite.HassLagarias2001', 1), ('supp-cite.Tauraso2006Dinner', 1), ('supp-cite.Vernitski2026Hard', 1), ('supp-equation.1', 1), ('supp-table.1', 1), ('supp-table.2', 2), ('supp-table.3', 2), ('supp-table.4', 1)]
+CMEX10 00:( 01:) 0C:⏐ 10:( 11:) 12:( 13:) 2E:/ 50:∑ 51:∏ 52:∫ 58:∑ 59:∏ 5A:∫ 5C:⋂ 62:^
+CMSY10 00:− 01:· 02:× 06:± 0E:∘ 11:≡ 12:⊆ 14:≤ 15:≥ 21:→ 32:∈ 36:̸ 37:| 5B:∪ 5C:∩ 62:⌊ 63:⌋ 64:⌈ 65:⌉ 66:{ 67:} 6A:| 6E:\
+CMSY8 00:− 06:± 30:′ 32:∈ 4D:M 62:⌊ 63:⌋ 6A:|
+FandolKai-Regular 22 used codes SHA-256 1fdb3dc8b23be760b9e243e91e75c57ee6ac1dff65739d64aa56c3ddfb905a37
+FandolSong-Bold 110 used codes SHA-256 b0fc3056bdd7e33990a8a75fb287c28f30332e52f9f30d3b0d662b4d2e7e71a0
+FandolSong-Regular 606 used codes SHA-256 ab252e54634070b3fafc2f602f1a781dd6435c4bbd6c76db4b014aad7705e311
+Poppler 26644 129020037968b9e9c368e69fa34f0d1a5bfc1136e1c7de9f7121ba2fd11f4825 ≥≤⌊⌋⌈⌉∑∏∫⋂∩→∘ clean 纽结花瓣图的化简障碍:补充材料yuchensunandchengchens1.有限化简路径±除本
+Poppler compound context '接上\nf → f1 ，' U+63A5 U+4E0A U+000A U+0066 U+0020 U+2192 U+0020 U+0066 U+0031 U+0020 U+FF0C
+Poppler compound context '因为 e ̸= −d，' U+56E0 U+4E3A U+0020 U+0065 U+0020 U+0338 U+003D U+0020 U+2212 U+0064 U+FF0C
+PyMuPDF 24774 b059a53ca9b9f4d364e052bf48bf92e1d1cb223e93f5a622fbdfbc755e80ef93 ≥≤⌊⌋⌈⌉∑∏∫⋂∩→∘ clean 纽结花瓣图的化简障碍:补充材料yuchensunandchengchens1.有限化简路径除本节
+PyMuPDF compound context '接上\nf →f1，便多' U+63A5 U+4E0A U+000A U+0066 U+0020 U+2192 U+0066 U+0031 U+FF0C U+4FBF U+591A
+PyMuPDF compound context 'e。因为e̸ = −d' U+0065 U+3002 U+56E0 U+4E3A U+0065 U+0338 U+0020 U+003D U+0020 U+2212 U+0064
+pdfminer.six 26611 aa171685b45957800798210b81bdf6f3a6ccbadc17ab836482098c8901caf585 ≥≤⌊⌋⌈⌉∑∏∫⋂∩→∘ clean 纽结花瓣图的化简障碍:补充材料yuchensunandchengchens1.有限化简路径除本节
+pdfminer.six compound context '接上\nf → f1，便' U+63A5 U+4E0A U+000A U+0066 U+0020 U+2192 U+0020 U+0066 U+0031 U+FF0C U+4FBF
+pdfminer.six compound context '因为 e ̸= −d，' U+56E0 U+4E3A U+0020 U+0065 U+0020 U+0338 U+003D U+0020 U+2212 U+0064 U+FF0C
+pypdf 26042 070a1791bd107ff529abbfec575158c0a61ed104e61bf4b08fa4636ec4a92e94 ≥≤⌊⌋⌈⌉∑∏∫⋂∩→∘ clean 纽结花瓣图的化简障碍:补充材料yuchensunandchengchens1.有限化简路径除本节
+pypdf compound context '接上\nf → f1，便' U+63A5 U+4E0A U+000A U+0066 U+0020 U+2192 U+0020 U+0066 U+0031 U+FF0C U+4FBF
+pypdf compound context '因为 e ̸= −d，' U+56E0 U+4E3A U+0020 U+0065 U+0020 U+0338 U+003D U+0020 U+2212 U+0064 U+FF0C
+
+ submission/initial-cover-letter.pdf 0aa3a0ae8b539b8646e10e2bdc6b230feb3a9fe02bc1fc9b07eed5e02304f791
+Title:           Cover letter for Obstructions to simplifying petal diagrams of knots
+Subject:         
+Keywords:        
+Author:          Yuchen Sun and Cheng Chen
+Creator:         LaTeX with hyperref
+Producer:        pdfTeX-1.40.29
+CreationDate:    Sun Dec 20 18:32:40 2026 CST
+ModDate:         Sun Dec 20 18:32:40 2026 CST
+Custom Metadata: yes
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           1
+Encrypted:       no
+Page size:       612 x 792 pts (letter)
+Page rot:        0
+File size:       90422 bytes
+Optimized:       no
+PDF version:     1.7
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+OSSBWK+LMRoman10-Regular             Type 1            Custom           yes yes yes      9  0
+GAVRJH+LMRoman10-Italic              Type 1            Custom           yes yes yes     10  0
+MZUXJU+LMMathItalic10-Regular        Type 1            Custom           yes yes yes     11  0
+HUWOHR+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes     12  0
+OSSBWK+LMRoman10-Regular             Type 1            Custom           yes yes yes     13  0
+ANTVSN+LMMathSymbols8-Regular        Type 1            Custom           yes yes yes     14  0
+PFCVHX+LMRoman8-Regular              Type 1            Custom           yes yes yes     15  0
+links: destinations 2 jumps 0 bookmarks 0 uris ['mailto:yuchensun@stu.ouc.edu.cn']
+jump frequencies []
+Poppler 1926 1f862a872289632ba7da36b91e6aa1b2fe60cfd29c07ae9e20e50d8890bb18c7  clean oceanuniversityofchinaqingdao,chinayuchensun@stu
+PyMuPDF 1921 6c6167e9f12387206d78648dabec9bec71ac7c21dcdff023194fb10f2e97cce1  clean oceanuniversityofchinaqingdao,chinayuchensun@stu
+pdfminer.six 1935 ae21b13411ce7ee7edfd8f3a6a3051eb082383e9d040f1c9c4b22f88bd79b945  clean oceanuniversityofchinaqingdao,chinayuchensun@stu
+pypdf 1922 b146f9926c7d91b1794a58b96fb31af72f0ddc53d01f1186c8e55749b3193a19  clean oceanuniversityofchinaqingdao,chinayuchensun@stu
+
+ submission/title-page-and-declarations.pdf 5f8087d413cff943cba13c5aeb79d1a4909aa1cbdda63759598570103f1c1bb9
+Title:           Title page for Obstructions to simplifying petal diagrams of knots
+Subject:         
+Keywords:        
+Author:          Yuchen Sun and Cheng Chen
+Creator:         LaTeX with hyperref
+Producer:        pdfTeX-1.40.29
+CreationDate:    Sun Dec 20 18:32:40 2026 CST
+ModDate:         Sun Dec 20 18:32:40 2026 CST
+Custom Metadata: yes
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           1
+Encrypted:       no
+Page size:       612 x 792 pts (letter)
+Page rot:        0
+File size:       123855 bytes
+Optimized:       no
+PDF version:     1.7
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+TYIUKI+LMRoman12-Bold                Type 1            Custom           yes yes yes     11  0
+XIIIBQ+LMRoman10-Regular             Type 1            Custom           yes yes yes     12  0
+EVZEEC+LMRoman10-Bold                Type 1            Custom           yes yes yes     13  0
+OYRYBB+LMMono10-Regular              Type 1            Custom           yes yes yes     14  0
+FBKFPG+LMMathItalic10-Regular        Type 1            Custom           yes yes yes     21  0
+INNBNS+LMMathItalic8-Regular         Type 1            Custom           yes yes yes     22  0
+links: destinations 8 jumps 0 bookmarks 0 uris ['https://github.com/sunyuchen625/hard-petal-diagrams-arxiv', 'https://orcid.org/0009-0000-5839-061X', 'https://orcid.org/0009-0006-0696-5948']
+jump frequencies []
+Poppler 2184 2fa75b429612271aa89c4b002e6b0f28e4e41e1829234d17fab2c3919c20e09a  clean obstructionstosimplifyingpetaldiagramsofknotsyuc
+PyMuPDF 2174 1d1419a9653c940e3dce9854a6034fd34301edba09d93cc4c6714b9e444a1156  clean obstructionstosimplifyingpetaldiagramsofknotsyuc
+pdfminer.six 2188 276bbe500056d8e8f24f22a69530f595fa407452babe0049bd0e6ecd4bffa429  clean obstructionstosimplifyingpetaldiagramsofknotsyuc
+pypdf 2173 7d3fbf43a80dae42e752c2447a388863bd4b87cc46dc213f6b6e7ebcc90d632b  clean obstructionstosimplifyingpetaldiagramsofknotsyuc
+[OK] Six PDFs. All named jump counts and used CMEX/CMSY slots agree between editions.
