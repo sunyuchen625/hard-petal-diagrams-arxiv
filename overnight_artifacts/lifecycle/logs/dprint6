@@ -1,0 +1,37 @@
+Sun Dec 20 12:39:43 UTC 2026
+008e2df918d7ed52e99dbb3d8b60835a73889214aa699952d8875b817f44be68  finite-note.tex
+a48f2596faf8dd467bf85cc3cd8e212063ce39baa32ad3f0a83cfae536ed7f69  finite-note.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+JJBTEQ+LMRoman12-Bold                Type 1            Custom           yes yes yes      9  0
+OVSZTQ+LMRoman10-Regular             Type 1            Custom           yes yes yes     10  0
+XTBKBT+LMRoman10-Italic              Type 1            Custom           yes yes yes     11  0
+OVSZTQ+LMRoman10-Regular             Type 1            Custom           yes yes yes     12  0
+PBDSEK+LMMathItalic10-Regular        Type 1            Custom           yes yes yes     13  0
+AUFCQT+LMMathSymbols10-Regular       Type 1            Custom           yes yes yes     14  0
+LLLQKR+LMMathItalic8-Regular         Type 1            Custom           yes yes yes     15  0
+GRLLXM+MSBM10                        Type 1            Builtin          yes yes yes     16  0
+UREDGD+LMRoman10-Bold                Type 1            Custom           yes yes yes     17  0
+ZDEGBX+LMMathSymbols8-Regular        Type 1            Custom           yes yes yes     18  0
+SEAVZG+LMRoman8-Regular              Type 1            Custom           yes yes yes     19  0
+ALSQEM+LMMathExtension10-Regular     Type 1            Custom           yes yes yes     20  0
+TMHVPV+MSAM10                        Type 1            Builtin          yes yes yes     50  0
+GRXKET+LMMono10-Regular              Type 1            Custom           yes yes yes     52  0
+548:Output written on finite-note.pdf (5 pages, 235313 bytes).
+Pages:           5
+1 21 [(689, 701, 'equals −8(−1)n. We use the c'), (798, 809, '1')]
+https://arxiv.org/pdf/2406.06931v2#page=29
+2 53 [(692, 707, 'T[x4] = −4x5 + 54x6,\nT[x5] ='), (719, 774, 'Thus f(x) = 1 −4x + 20x3/3 +')]
+https://oeis.org/A326411/a326411_2.pdf
+https://oeis.org/A326411/a326411_1.pdf
+3 32 [(714, 725, 'When p = q, only a = 2t is a'), (727, 779, 'the weighted mean. The avera')]
+4 57 [(726, 738, '(︁u'), (728, 743, '2\n)︁−v more.')]
+5 22 [(587, 679, 'The accompanying files algeb'), (685, 709, 'These results concern rigidi')]
+https://arxiv.org/pdf/2406.06931v2#page=29
+https://arxiv.org/pdf/2406.06931v2#page=29
+https://oeis.org/A326411/a326411.pdf
+https://oeis.org/A002816
+https://oeis.org/A078603
+https://math.colgate.edu/~integers/g11/g11.pdf#page=4
+https://oeis.org/A089222
+Sun Dec 20 12:39:46 UTC 2026

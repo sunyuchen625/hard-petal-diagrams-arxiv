@@ -25,6 +25,16 @@ def circles():
     for n in range(9,1002):
         a.append((n+2)*a[-1]-(3*n-10)*a[-2]-8*a[-3]+(4*n-19)*a[-4]-
                  (n-2)*a[-5]-(n-6)*a[-6]-8*(-1)**n)
+    # Page 118, first column. Each polygon has two directed cycles.
+    assert a[3:12]==[2*x for x in (0,0,1,3,23,177,1553,14963,157931)]
+    for i in range(6,1000):
+        assert (a[i+2]*(i*i-3*i-1)-a[i+1]*(i**3-2*i*i-2*i-9)
+                -4*a[i]*(i-3)*(i+2)+2*a[i-1]*(i-4)*(i*i-i-3)
+                -a[i-2]*(i*i-3*i-1)-a[i-3]*(i-3)*(i*i-i-3))==0
+    assert a[2]==0 and 9*(a[7]-a[3])-56*a[6]-56*a[5]+34*a[4]-34*a[2]==-34
+    linear=sum(all(abs(x-y)!=1 for x,y in zip(p,p[1:])) for p in permutations(range(4)))
+    assert linear==2 and a[4]==0
+    print('Poulet pp. 118, 120-121. Oriented/unoriented counts and both boundaries checked.')
     # Positive rational Taylor sums give 1/hi < exp(-2) < 1/lo.
     lo=sum(F(2**i,factorial(i)) for i in range(35))
     hi=lo+F(2**35,factorial(35))*F(18,17)

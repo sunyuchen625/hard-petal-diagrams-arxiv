@@ -40,6 +40,15 @@ def generating():
     A=lambda t:t*t-7*t+9
     C=lambda t:t*t-5*t+3
     Q=lambda t:[A(t),-t**3+8*t**2-18*t+21,-4*t*(t-5),2*(t-6)*C(t),-A(t),-(t-5)*C(t)]
+    # Poulet (1919), p. 120, eq. (6), for index i>5.
+    # The variable list in decreasing subscript starts at gamma_(i+2)^0.
+    i=n-2
+    original=[i*i-3*i-1,-(i**3-2*i*i-2*i-9),-4*(i-3)*(i+2),
+              2*(i-4)*(i*i-i-3),-(i*i-3*i-1),-(i-3)*(i*i-i-3)]
+    assert len(original)==len(Q(n))==6
+    for old,new in zip(original,Q(n)):
+        same(old,new)
+    print('Poulet equation (6) maps to Q_n at i=n-2, hence n>=8.')
     def poly(lst):
         return sum(z**i*v for i,v in enumerate(lst))
     same(A(n)*A(n-1)*(poly(L(n))+z*poly(L(n-1))),

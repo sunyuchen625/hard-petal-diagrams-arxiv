@@ -2,6 +2,10 @@
 
 The [five-page note](finite-note.pdf) is for mathematical review by the authors. Its estimates are separate from the article, Online Resource 1, the submission archives, the Lean statements and the main verification gate. The note uses the cyclic sample space in Section 5 of the article and keeps the exchange test of Section 2. Write \(p_n\) for the probability of no common edge on the two circles. We obtain \(0< e^{-2}-p_n\le 4e^{-2}/n\) for all \(n\ge3\), with the sharp constant even on the odd subsequence. For odd \(N\ge9\), the loss to exchanges is less than \(1/(3N)\) and \(0< e^{-2}-\Pr(R_N)<7/(8N)\). The last two constants are upper bounds. We make no claim of priority for the recurrence or the coefficient in the circular count.
 
+## Original recurrence
+
+P. Poulet's [reply to question 4750](https://oeis.org/A326411/a326411.pdf) begins on p. 117. The [table on p. 118](https://oeis.org/A326411/a326411_1.pdf) uses unoriented polygons. After eliminating the reading origin, the count here is twice the first column for $n\ge3$. In [equation (6) on p. 120](https://oeis.org/A326411/a326411_2.pdf) set the original index to $n-2>5$. The independent derivation in the note yields the relation for $n\ge8$. The extrapolation to $n=7$ with $a_2=0$ leaves residual $-34$. The linear problem at the end of the reply has two solutions on four letters. The cyclic count at four is zero. See the [scan metadata and hashes](../../logs/poulet5).
+
 ## Reproduction
 
 Use the complete repository, Python 3 with SymPy (tested with 1.14), Poppler and the checked-in PDF. From the repository root, in the CPU workspace, run
@@ -21,7 +25,9 @@ The [runner](review.py) executes the following checks.
 To rebuild in an empty directory with TeX Live, keeping the checked-in PDF unchanged, use
 
 ~~~sh
-out=$(mktemp -d "$TMPDIR/dinner.XXXXXXXX")
+(
+set -euo pipefail
+out=$(mktemp -d "${TMPDIR:-/tmp}/dinner.XXXXXXXX")
 cp "$d/finite-note.tex" "$out/"
 (
   set -eu
@@ -33,6 +39,8 @@ cp "$d/finite-note.tex" "$out/"
   pdftotext -layout finite-note.pdf finite-note.txt
 )
 pdftotext -layout "$d/finite-note.pdf" - | cmp - "$out/finite-note.txt"
+cmp "$out/finite-note.txt" "$d/../../logs/dprint6out/finite-note.txt"
+)
 ~~~
 
-See the [mathematical checks](../../logs/dreview5), [layout run](../../logs/dprint5) and the linked sources on page 5. The PDF says “Author review copy”. No part of this note certifies authorship, journal approval or machine verification of its inequalities.
+See the [mathematical checks](../../logs/dreview6), [layout run](../../logs/dprint6) and the linked sources on page 5. The PDF says “Author review copy”. No part of this note certifies authorship, journal approval or machine verification of its inequalities.

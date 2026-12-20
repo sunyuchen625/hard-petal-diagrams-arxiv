@@ -86,11 +86,11 @@ Write $D_n=n^2-7n+9$, $C_n=n^2-5n+3$, and set
  &+2(n-6)C_n a_{n-3}-(n-5)C_n a_{n-5}.
 \end{aligned}
 \]
-The recurrence $Q_n=0$ is recorded under
-\href{https://oeis.org/A002816}{OEIS A002816}, attributed there to Poulet.
-Its counts identify opposite directions. Doubling them gives our
-\href{https://oeis.org/A078603}{oriented counts}. To verify the formula directly,
-compare coefficients of $a_n,\ldots,a_{n-7}$ in
+This is \href{https://oeis.org/A326411/a326411_2.pdf}{Poulet's (6), p.~120},
+with his index set to $n-2>5$. His
+\href{https://oeis.org/A326411/a326411_1.pdf}{table on p.~118}
+counts unoriented polygons, so $a_n=2\gamma_n^0$ for $n\ge3$.
+For a direct check compare coefficients of $a_n,\ldots,a_{n-7}$ in
 \[
  D_{n-1}Q_n-2(n-3)(n-5)Q_{n-1}-D_nQ_{n-2}
  =D_nD_{n-1}(L_n+L_{n-1}).
@@ -339,9 +339,13 @@ $\ee^2>\sum_{k=0}^8 2^k/k!=2327/315>96/13$, and therefore
 The circular rearrangement count is classical. See
 \href{https://arxiv.org/pdf/2406.06931v2\#page=29}{D. Lyskov,
 \emph{Operadic structure on Hamiltonian paths and cycles}, p.~29},
-and the recurrence recorded in
-\href{https://oeis.org/A002816}{A002816}. Section 1 above supplies a
-derivation independent of the transcription of the recurrence.
+and P.~Poulet,
+\href{https://oeis.org/A326411/a326411.pdf}{reply to question 4750},
+\emph{L'Interm\'ediaire des Math\'ematiciens} \textbf{26} (1919), 117--121.
+The counts in
+\href{https://oeis.org/A002816}{A002816} and
+\href{https://oeis.org/A078603}{A078603} are respectively $a_n/2$ and
+$a_n$ for $n\ge3$. The linear problem on p.~121 is different.
 The fifth coefficient printed in
 \href{https://math.colgate.edu/~integers/g11/g11.pdf\#page=4}{R. Tauraso,
 \emph{The dinner table problem: the rectangular case}, Proposition 1}
