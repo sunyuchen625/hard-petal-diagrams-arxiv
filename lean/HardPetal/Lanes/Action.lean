@@ -1,8 +1,16 @@
 import HardPetal.Lanes.Moves
+import HardPetal.FigureEight
 import HardPetal.Lanes.Read
 
 namespace HardPetal.Lanes
 open FigureEight
+
+variable {u i : Nat} in
+@[simp] theorem row_norm (h : on u i) (p : Matrix) :
+    row i (norm u p) = fromZero (row i p) := by
+  rw [norm,row_scan h,Nat.zero_add]
+  rfl
+
 
 inductive Op | rotate | reflect | erase | exchange | insert
 

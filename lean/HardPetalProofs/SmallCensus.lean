@@ -118,7 +118,8 @@ private theorem checked (i : Fin 120) :
         some expected[i.val]!.2.2 by
     have same : noExchange = Lanes.Orbit.passes := by
       funext p
-      simp only [noExchange,Lanes.Orbit.passes,Lanes.Orbit.everyCut,List.length_map]
+      delta noExchange
+      simp only [Lanes.Orbit.passes,Lanes.Orbit.everyCut,List.length_map]
     unfold scores
     rw [same]
     exact Prod.ext h.1 (Prod.ext h.2.1 (Lanes.Nine.count h.2.2))

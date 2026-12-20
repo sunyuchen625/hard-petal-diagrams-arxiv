@@ -1,8 +1,7 @@
 import HardPetal.Lanes.Digits
-import HardPetal.FigureEight
+import HardPetal.Moves
 
 namespace HardPetal.Lanes
-open FigureEight
 variable {u i : Nat} {x y : Dig} {p q : Matrix}
 
 @[simp] theorem row_len (s : Matrix) : (row i s).length = s.length := List.length_map _
@@ -94,11 +93,6 @@ theorem row_scan (h : on u i) (p t : Matrix) (j : Nat) :
       rw [ite_eq_right ha,eq,show j+1+(row i t).idxOf 0 = j+((row i t).idxOf 0+1) by omega]
 
 def norm (u : Nat) (p : Matrix) := scan u p p 0
-@[simp] theorem row_norm (h : on u i) (p : Matrix) :
-    row i (norm u p) = fromZero (row i p) := by
-  rw [norm,row_scan h,Nat.zero_add]
-  rfl
-
 /-- Order the *actual* decoded words. No injectivity of the binary
 representation is needed. -/
 def earlier : Word → Word → Prop

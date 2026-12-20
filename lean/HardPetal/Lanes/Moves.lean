@@ -4,7 +4,6 @@ import HardPetal.Lanes.Arithmetic
 row. No table size or numeral from S1 occurs in those lemmas. -/
 namespace HardPetal.Lanes
 variable {u i : Nat}
-open FigureEight
 
 def swivel (p : Matrix) : Dig → Nat → Matrix
   | [], _ => p
@@ -182,8 +181,9 @@ theorem legal_spec (h : on u i) (p : Matrix) (m w : Dig) :
       obtain ⟨y,t,rfl⟩ := List.mem_map.mp mx
       exact ⟨y,t,px⟩
     · rintro ⟨y,t,py⟩; exact ⟨_,List.mem_map.mpr ⟨y,t,rfl⟩,py⟩
+  delta isValidXMW
   simp only [legal,on_and,on_xor,iff_true_intro h,on_less,num_digit h,num_plus,bit_true h,
-    on_some,on_all h,sameness_spec h,isValidXMW, Bool.and_eq_true,decide_eq_true_eq,
+    on_some,on_all h,sameness_spec h,Bool.and_eq_true,decide_eq_true_eq,
     List.any_eq_true,List.all_eq_true,←row_pairs,row_len,mem,List.forall_mem_map,
     readPair]
   have aux (t : Dig × Dig) := interference h t.1 t.2 m w
