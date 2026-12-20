@@ -126,6 +126,8 @@ python3 -I scripts/embed_gb1.py | tee "$out/gb1.log"
 (cd submission && latexmk -g -pdf -interaction=nonstopmode -halt-on-error initial-cover-letter.tex title-page-and-declarations.tex) \
   >"$out/intake.log" 2>&1
 python3 -I "$checks/alignment.py" | tee "$out/alignment.log"
+python3 -I "$checks/citation_tests.py" | tee "$out/citation-tests.log"
+grep -Fq '[OK] 6 citation rejection tests with restored controls.' "$out/citation-tests.log"
 python3 -I "$checks/pdf_qa.py" | tee "$out/pdf.log"
 python3 -I "$checks/print_art.py" "$out/art" | tee "$out/print.log"
 python3 -I "$checks/packages.py" "$out/packages" --same-engine | tee "$out/packages.log"

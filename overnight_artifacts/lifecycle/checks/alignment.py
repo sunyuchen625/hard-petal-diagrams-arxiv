@@ -41,6 +41,12 @@ def cites(s):
     return Counter(k.strip() for x in matches for k in x.split(','))
 
 
+def locations(s):
+    # A wrong theorem number shared by both editions also has to fail.
+    items = re.findall(r'\\cite(?:\[([^]]*)\])?\{([^}]+)\}', s)
+    return [(keys, compact(note.replace('~',' ')) or '-') for note,keys in items]
+
+
 def baseline(f):
     return check_output(['git','show',base+':'+f],text=True)
 
@@ -48,6 +54,12 @@ def baseline(f):
 def paired(part):
     d=['paper/'+part,'paper/zh/'+part]
     en,zh=[read(s+'.tex') for s in d]
+    table=Path(__file__).with_name('locators.tsv').read_text().splitlines()
+    assert table[0]=='part\tkeys\tlocator' and len(table)==47
+    fixed=[(k,v) for p,k,v in (x.split('\t') for x in table[1:]) if p==part]
+    assert len(fixed)=={'main':41,'supplement':5}[part]
+    assert locations(en)==locations(zh)==fixed, ('citation locators',part)
+    print(part, len(fixed), 'citation groups, keys, order and locators matched')
     a,b=[refs(read(s+'.aux')) for s in d]
     assert a==b and len(a)>0, (a,b)
     env=r'\\begin\{(theorem|lemma|table|figure|proof|equation\*?)\}'

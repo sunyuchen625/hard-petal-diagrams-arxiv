@@ -93,6 +93,15 @@ for k,b in entries:
             assert fields['volume']=='6' and fields['pages']=='A11' and fields['journal']=='Integers'
         else:
             assert row['url'] in fields['howpublished']
+            if k=='Ozawa2026':
+                # Theorem 11.11 has a different statement in v6.
+                assert fields['howpublished']==(
+                    r'\href{https://arxiv.org/abs/2605.25322v7}'
+                    r'{arXiv:\allowbreak 2605.25322v7}'), 'Ozawa version'
+            if k=='Nie2023':
+                assert fields['howpublished']==(
+                    r'\href{https://arxiv.org/abs/2310.09569}'
+                    r'{arXiv:2310.09569}'), 'Nie link'
     else:
         assert plain(row['container'])==plain(fields.get('journal',fields.get('booktitle')))
         assert plain(row['pages'])==plain(fields['pages'])
