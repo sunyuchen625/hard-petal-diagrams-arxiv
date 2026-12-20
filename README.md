@@ -19,12 +19,12 @@ In the Petaluma model, the probability that every chord meets another in every m
 | Definitions, proofs and two TikZ figures | [Main TeX](paper/main.tex), [references](paper/references.bib), [diagram check](scripts/verify_overnight_figures.py) |
 | Explicit reductions, insertion layers, edge tables, geometry and probability estimates | [Supplement TeX](paper/supplement.tex), [transcript and table reader](scripts/verify_overnight_manuscript.py), [independent layers](scripts/verify_small_n.py) |
 | Word obstruction, orbit bounds and finite examples | [Core Lean](lean/HardPetal), [formalization map](lean/HardPetalProofs/README.md) |
-| Theorem 1.4, one insertion | [`theorem14`](lean/HardPetalProofs/BlockTheorem.lean), [independent substitution test](scripts/verify_overnight_inflation.py) |
+| Theorem 1.4, one insertion | [`theorem14`](lean/HardPetalProofs/BlockTheorem.lean), [`theorem14_fixed`](overnight_artifacts/lifecycle/research/fixedcut/Contracted.lean), [independent substitution test](scripts/verify_overnight_inflation.py) |
 | Theorem 1.5, exact four-petal peak | [`theorem15`](lean/HardPetalProofs/ShieldTheorem.lean), [printed certificates](lean/HardPetalProofs/TriplePaths.lean), [independent paths](lean/HardPetalProofs/ShieldCertificates.lean), [`composite15`](lean/HardPetalProofs/TripleTheorem.lean), [both editions and ambient paths](scripts/verify_overnight_shields.py) |
 | Matchings, doubling paths and obstructions to local recursions | [Chords](scripts/verify_overnight_chords.py), [paths](scripts/verify_overnight_peaks.py), [doubling](scripts/verify_overnight_doubling.py), [local tests](scripts/verify_overnight_local.py) |
-| Cyclic probabilities and counts | [Contraction bounds](scripts/verify_overnight_petaluma.py), [switching](scripts/verify_overnight_frequency.py), [exits](scripts/verify_overnight_escape.py), [marked exchanges](scripts/verify_overnight_marked.py), [two C++ counts](scripts/verify_overnight_census.py), [independent cover counts](scripts/verify_overnight_cover.py) |
+| Cyclic probabilities and counts | [Finite bounds in Lean](overnight_artifacts/lifecycle/research/finite/FiniteTheorem.lean), [Contraction bounds](scripts/verify_overnight_petaluma.py), [switching](scripts/verify_overnight_frequency.py), [exits](scripts/verify_overnight_escape.py), [marked exchanges](scripts/verify_overnight_marked.py), [two C++ counts](scripts/verify_overnight_census.py), [independent cover counts](scripts/verify_overnight_cover.py) |
 
-The topological interpretation uses written arguments and external knot results. The sharp probability estimates in Section 5 also use written proofs. The [proof map](lean/HardPetalProofs/README.md) identifies the exact machine-checked statements and the three finite computations that rely on Lean's compiled evaluator.
+The topological interpretation uses written arguments and external knot results. Lean checks the three finite bounds of Theorem 5.1. The expansions and the covering argument use written proofs. The [proof map](lean/HardPetalProofs/README.md) identifies the exact machine-checked statements and the three finite computations that rely on Lean's compiled evaluator.
 
 ## Reproduction
 
@@ -36,13 +36,15 @@ python3 -I scripts/verify_overnight_inflation.py
 python3 -I scripts/verify_overnight_shields.py
 ```
 
-For the core and extension proofs, set `MATHLIB4_DIR` to that checkout and run
+For the 140 modules under `lean`, set `MATHLIB4_DIR` to that checkout and run
 
 ```sh
 export LEAN_NUM_THREADS=1
 (cd lean && lake build && lake env lean -j1 HardPetal/Main.lean && lake env leanchecker --fresh --verbose HardPetal)
 ./lean/HardPetalProofs/verify.sh "$MATHLIB4_DIR"
 ```
+
+The [review archive](overnight_artifacts/lifecycle/reviewer/petal-review.zip) includes these modules and 29 additional Lean modules for the [fixed-cut path](overnight_artifacts/lifecycle/research/fixedcut/README.md) and the [finite probability bounds](overnight_artifacts/lifecycle/research/finite/README.md). See the [archive instructions](overnight_artifacts/lifecycle/reviewer/README.md) for a short check and for full mathematical verification without TeX. Both the archive and the full gate replay all 169 modules and compare the five layer sets in Lean, Python and C++.
 
 Run the full gate in a clean, disposable checkout (no `lean/.lake/build`) containing commit `39faee4` in its history. Set `BIRKJOUR_CLS` to the unmodified [Springer class](https://media.springer.com/full/springer-instructions-for-authors-assets/zip/814998_birkjour.zip). Use TeX Live 2026 with LuaLaTeX, Java 17 and `VERAPDF` set to the full path of the veraPDF 1.30.4 CLI. `GATE_LOG_DIR`, if supplied, should be a new directory outside the checkout. The [verification report](overnight_artifacts/03_VERIFICATION_LOG.md) lists the PDF, TeX, font and Python dependencies, resource use and individual checks.
 
