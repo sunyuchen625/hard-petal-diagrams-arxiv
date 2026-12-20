@@ -72,6 +72,9 @@ ShieldCode
 ShieldCertificates
 ShieldIterate
 ShieldTheorem
+TripleMove
+TriplePaths
+TripleTheorem
 Ribbon
 RibbonCells
 RibbonFaces

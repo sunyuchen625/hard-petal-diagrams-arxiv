@@ -27,11 +27,11 @@ theorem no_shift (m w : Nat) (a : Nat) :
     Nat.add_right_cancel_iff]
   repeat (first | split | omega)
 
-theorem lift_exchange (fr : z∉t) (hz : z≤t.length) (even : t.length%2=0)
+theorem lift_exchange_trace (fr : z∉t) (hz : z≤t.length) (even : t.length%2=0)
     (le : l.length%2=0) (re : r.length%2=0) (ge : 5≤(l++a::r).length)
-    (ok : isValidXMW (pairsAdj (r++l)) (l++a::r).length m w)
-    (cap : (l++a::r).length+t.length≤B) :
-    Plain B (surround z t (l++a::r)) (surround z t ((l++a::r).map (swapMW m w))) := by
+    (ok : isValidXMW (pairsAdj (r++l)) (l++a::r).length m w) :
+    ∃ u v, CyclicEq (surround z t (l++a::r)) u ∧ XMoveAtZero u v ∧
+      CyclicEq v (surround z t ((l++a::r).map (swapMW m w))) := by
   let N := (l++a::r).length
   let U := raised z l
   let E := t.map (shift z N)
@@ -93,11 +93,18 @@ theorem lift_exchange (fr : z∉t) (hz : z≤t.length) (even : t.length%2=0)
       obtain ⟨hx,hy⟩ := mem_pairsAdj_mem E x y hi
       have off (i) (hi : i∈E) : ¬ (m+z+2 ≤ i ∧ i≤w+z-1) := by have := cross i hi;omega
       simp [validOtherPair,← Bool.decide_and,off x hx,off y hy]
-  have hh : (U++(a+z)::V).length≤B := by rw [← src,length];exact cap
-  change N+t.length≤B at cap
   rw [src,dst]
-  refine (cut (swapCut _ _) hh).trans (.cons (by rw [List.cons_append,len]; exact cap) (.exchange g) ?_)
-  exact cut (map_cut f (swapCut ((a+z)::V) U)) (by rw [List.length_map,len];exact cap)
+  exact ⟨_,_,swapCut U ((a+z)::V),g,map_cut f (swapCut ((a+z)::V) U)⟩
+
+theorem lift_exchange (fr : z∉t) (hz : z≤t.length) (even : t.length%2=0)
+    (le : l.length%2=0) (re : r.length%2=0) (ge : 5≤(l++a::r).length)
+    (ok : isValidXMW (pairsAdj (r++l)) (l++a::r).length m w)
+    (cap : (l++a::r).length+t.length≤B) :
+    Plain B (surround z t (l++a::r)) (surround z t ((l++a::r).map (swapMW m w))) := by
+  obtain ⟨u,v,c,g,d⟩ := lift_exchange_trace fr hz even le re ge ok
+  have h : (surround z t (l++a::r)).length≤B := by rw [length];exact cap
+  have hu : u.length≤B := (cyclicEq_length c) ▸ h
+  exact (cut c h).trans (.cons hu (.exchange g) (cut d (by rw [xMoveAtZero_length g]; exact hu)))
 
 end HardPetal.Shield
 #print axioms HardPetal.Shield.lift_exchange

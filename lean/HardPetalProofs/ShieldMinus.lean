@@ -7,10 +7,11 @@ variable {a b z B : Nat} {p q t l r : Word}
 
 def shrink (a b i : Nat) := if i<min a b then i else i-2
 
-theorem lift_minus (fr : z∉t) (ab : a+1=b ∨ b+1=a)
+theorem lift_minus_trace (fr : z∉t) (ab : a+1=b ∨ b+1=a)
     (bound : max a b < (l++a::b::r).length)
-    (good : a∉l++r ∧ b∉l++r) (cap : (l++a::b::r).length+t.length≤B) :
-    Plain B (surround z t (l++a::b::r)) (surround z t ((l++r).map (shrink a b))) := by
+    (good : a∉l++r ∧ b∉l++r) :
+    ∃ u v, CyclicEq (surround z t (l++a::b::r)) u ∧ TMinusAtHead u v ∧
+      CyclicEq v (surround z t ((l++r).map (shrink a b))) := by
   let N := l.length + r.length
   let f := shrink (a+z) (b+z)
   let U := raised z l
@@ -40,16 +41,21 @@ theorem lift_minus (fr : z∉t) (ab : a+1=b ∨ b+1=a)
       mid l (by intro i hi;exact no i (by simp [hi])),
       mid r (by intro i hi;exact no i (by simp [hi]))]
     simp [raised,N]
-  have low : (V.map f ++ U.map f).length ≤ B := by
-    simp only [List.length_append,List.length_map,V,U,raised] at *
-    omega
-  have high : (U++(a+z)::(b+z)::V).length ≤ B := by rw [← e,length];exact cap
   rw [e,d]
-  refine (cut (swapCut U ((a+z)::(b+z)::V)) high).trans ?_
-  refine .cons (by simpa only [List.length_append,Nat.add_comm] using high)
-    (.delete (q:=(V++U).map f) ⟨a+z,b+z,V++U,rfl,by omega,rfl⟩) ?_
+  refine ⟨_,(V++U).map f,swapCut U ((a+z)::(b+z)::V),
+    ⟨a+z,b+z,V++U,rfl,by omega,rfl⟩,?_⟩
   rw [List.map_append]
-  exact cut (swapCut _ _) low
+  exact swapCut _ _
+
+theorem lift_minus (fr : z∉t) (ab : a+1=b ∨ b+1=a)
+    (bound : max a b < (l++a::b::r).length)
+    (good : a∉l++r ∧ b∉l++r) (cap : (l++a::b::r).length+t.length≤B) :
+    Plain B (surround z t (l++a::b::r)) (surround z t ((l++r).map (shrink a b))) := by
+  obtain ⟨u,v,c,g,d⟩ := lift_minus_trace fr ab bound good
+  have h : (surround z t (l++a::b::r)).length≤B := by rw [length];exact cap
+  have hu : u.length≤B := (cyclicEq_length c) ▸ h
+  have hv := tMinusAtHead_length g
+  exact (cut c h).trans (.cons hu (.delete g) (cut d (by omega)))
 
 end HardPetal.Shield
 #print axioms HardPetal.Shield.lift_minus
