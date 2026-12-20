@@ -1,0 +1,48 @@
+Sun Dec 20 11:01:50 UTC 2026
+3ccefb5d6b8df6233c53e03852780530b4b33ec1cfba7f7a137bb4bf0567aa64 overnight_artifacts/lifecycle/research/dinner/algebra.py
+ca6e839a61bade54730600c2e9701b81b473c0e180941639110d8ec7761ad68b overnight_artifacts/lifecycle/research/dinner/exact.py
+bb51f93c2a5bb6cd230babdca0f4dd2597b3a619f61e2ecc09fe6cde42e0e168 overnight_artifacts/lifecycle/research/dinner/finite-note.tex
+21fd774f64b0b1238bae85ce8037c2a1319590b620d6c4d68a9caf7d2b6a45a7 overnight_artifacts/lifecycle/research/dinner/finite-note.pdf
+7e7c35caa98935df972b113503abe98a8a30247311739cea75b4ba45fa8a8519 overnight_artifacts/lifecycle/research/dinner/review.py
+6a1a02ff89b431c21f083d664a25b3b765aeb894b619dd6a2073861e32683588 overnight_artifacts/lifecycle/research/marked_series.py
+60ea9460043939092504cc8ffe4dcbfb56b13e773f7ba0fa6df48329b0a1fa8e scripts/verify_overnight_frequency.py
+7c5080aa9e145ab3ac3b7a08849d842de00675436440997f4d48c4d00346008a scripts/verify_overnight_manuscript.py
+Formal differential equation, six lags and five lags verified.
+Positive polynomial identities for both monotonicities verified.
+T [1, -4, 0, 20/3, 58/3, 796/15] residual for 736/15: 20*x**6
+S [1, -4, 0, 20/3, 58/3, 796/15] residual for 736/15: 20*x**6
+Complete and punctured intervals, paired weights and residual verified.
+Fourth-order path count, derivative and transition inequalities verified.
+[OK] Exact identities in the finite-bounds note.
+Traceback (most recent call last):
+  File "/root/autodl-tmp/knot-audit/notechecks/overnight_artifacts/lifecycle/research/dinner/review.py", line 89, in <module>
+    review()
+  File "/root/autodl-tmp/knot-audit/notechecks/overnight_artifacts/lifecycle/research/dinner/review.py", line 65, in review
+    run_path(str(here/test),run_name='__main__')
+  File "/root/miniconda3/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/root/miniconda3/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/root/miniconda3/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/root/autodl-tmp/knot-audit/notechecks/overnight_artifacts/lifecycle/research/dinner/exact.py", line 205, in <module>
+    circles()
+  File "/root/autodl-tmp/knot-audit/notechecks/overnight_artifacts/lifecycle/research/dinner/exact.py", line 24, in circles
+    values=run_path('scripts/verify_overnight_frequency.py')
+  File "/root/miniconda3/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/root/miniconda3/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/root/miniconda3/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "scripts/verify_overnight_frequency.py", line 17, in <module>
+    by_runs = run_path(str(Path(__file__).with_name('verify_overnight_chords.py')))['by_runs']
+  File "/root/miniconda3/lib/python3.10/runpy.py", line 288, in run_path
+    code, fname = _get_code_from_file(run_name, path_name)
+  File "/root/miniconda3/lib/python3.10/runpy.py", line 252, in _get_code_from_file
+    with io.open_code(decoded_path) as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/root/autodl-tmp/knot-audit/notechecks/scripts/verify_overnight_chords.py'
+
+real	0m1.945s
+user	0m1.880s
+sys	0m0.064s
