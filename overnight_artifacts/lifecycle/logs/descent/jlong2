@@ -1,0 +1,27 @@
+Sun Dec 20 13:14:25 UTC 2026
+Every odd size 49..4999 satisfies the parameter bound.
+t 3 N 37 all orders 6 BFS 2 seen at first hit 5
+t 4 N 45 all orders 24 BFS 3 seen at first hit 16
+t 5 N 53 all orders 120 BFS 4 seen at first hit 54
+t 6 N 55 all orders 720 BFS 5 seen at first hit 186
+t 7 N 63 all orders 5040 BFS 6 seen at first hit 660
+Total orders checked 5910
+Size 49 minimum exchanges 2
+Size 51 minimum exchanges 3
+Size 53 minimum exchanges 4
+Size 55 minimum exchanges 5
+Size 57 minimum exchanges 3
+Size 59 minimum exchanges 4
+Size 65 minimum exchanges 4
+Size 101 minimum exchanges 10
+Size 203 minimum exchanges 28
+Size 323 minimum exchanges 49
+Rejected five out-of-domain sizes and one change of a connector.
+[OK] All checks of the finite-distance family.
+
+real	1m45.144s
+user	1m45.159s
+sys	0m0.000s
+{"N": 49, "t": 3, "s": 2, "word": [3, 6, 0, 19, 10, 7, 13, 16, 22, 28, 31, 34, 37, 40, 43, 46, 25, 5, 1, 17, 8, 11, 14, 20, 26, 29, 32, 35, 38, 41, 44, 47, 23, 4, 2, 15, 45, 48, 42, 9, 12, 18, 24, 27, 30, 33, 36, 39, 21], "base_position": 0, "exchanges_m_w": [[0, 5], [1, 4]], "before_deletion": [3, 4, 2, 19, 10, 7, 13, 16, 22, 28, 31, 34, 37, 40, 43, 46, 25, 6, 0, 17, 8, 11, 14, 20, 26, 29, 32, 35, 38, 41, 44, 47, 23, 5, 1, 15, 45, 48, 42, 9, 12, 18, 24, 27, 30, 33, 36, 39, 21], "delete_at_position": 0}
+{"N": 101, "t": 11, "s": 2, "word": [11, 22, 0, 35, 26, 23, 29, 32, 38, 44, 50, 56, 62, 68, 71, 74, 77, 80, 83, 86, 89, 92, 95, 98, 41, 21, 1, 47, 53, 20, 2, 59, 65, 19, 3, 33, 24, 27, 30, 36, 42, 48, 54, 60, 66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99, 39, 18, 4, 45, 51, 17, 5, 57, 63, 16, 6, 31, 97, 100, 94, 25, 28, 34, 40, 46, 52, 58, 64, 79, 82, 85, 88, 91, 37, 15, 7, 43, 49, 14, 8, 55, 61, 13, 9, 67, 70, 12, 10, 73, 76], "base_position": 0, "exchanges_m_w": [[0, 21], [1, 20], [2, 19], [3, 18], [4, 17], [5, 16], [6, 15], [7, 14], [8, 13], [9, 12]], "before_deletion": [11, 12, 10, 35, 26, 23, 29, 32, 38, 44, 50, 56, 62, 68, 71, 74, 77, 80, 83, 86, 89, 92, 95, 98, 41, 22, 0, 47, 53, 21, 1, 59, 65, 20, 2, 33, 24, 27, 30, 36, 42, 48, 54, 60, 66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99, 39, 19, 3, 45, 51, 18, 4, 57, 63, 17, 5, 31, 97, 100, 94, 25, 28, 34, 40, 46, 52, 58, 64, 79, 82, 85, 88, 91, 37, 16, 6, 43, 49, 15, 7, 55, 61, 14, 8, 67, 70, 13, 9, 73, 76], "delete_at_position": 0}
+Sun Dec 20 13:16:11 UTC 2026
