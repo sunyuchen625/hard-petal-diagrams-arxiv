@@ -1,0 +1,97 @@
+import Nested
+
+namespace HardPetal.Chords.Nested.Cases
+
+/-- Literal base positions for fixed parameters, with the source notation
+w = b+1. The expression under filter is the original Boolean test. -/
+def bases (p : Word) (a b : Nat) : List Nat :=
+  (List.range p.length).filter fun k =>
+    isValidXMW (pairsAtZero (rotPos k p)) p.length a (b+1)
+
+example : bases [3,1,2,4,0] 0 1 = [3] := by decide
+example : bases [2,4,0,3,1] 0 1 = [1] := by decide
+example : bases [4,0,2,3,1] 0 2 = [2] := by decide
+example : bases [0,6,1,5,2,3,4] 0 4 = [4,6] := by decide
+example : bases [0,8,5,1,10,7,4,2,9,6,3] 1 8 = [0] := by decide
+example : bases [0,7,2,4,1,6,3,5,8,10,12,9,11] 0 5 = [8,10,12] := by decide
+example : bases [0,4,5,1,3,2,6] 0 2 = [] := by decide
+-- A failed parameter test on this word does not imply rigidity.
+example : 1 ∈ bases [0,4,5,1,3,2,6] 0 4 := by decide
+example : bases [0,5,6,3,1,4,2] 0 3 = [] := by decide
+example : bases [0,4,1,3,5,2,6] 0 2 = [] := by decide
+
+theorem forward_and_reverse :
+    (admits [3,1,2,4,0] 0 3 ∧ admits [3,1,2,4,0] 1 2) ∧
+    (admits [4,0,2,3,1] 0 4 ∧ admits [4,0,2,3,1] 1 3) := by
+  constructor
+  · apply (arbitrary_iff (p:=[3,1,2,4,0]) (a:=0) (b:=1)
+      ((isPetalWordB_true_iff _).mp (by decide)) (by decide)).mpr
+    exact ⟨rotPos 3 _,⟨3,rfl⟩,by decide⟩
+  · apply (arbitrary_iff (p:=[4,0,2,3,1]) (a:=0) (b:=2)
+      ((isPetalWordB_true_iff _).mp (by decide)) (by decide)).mpr
+    exact ⟨rotPos 2 _,⟨2,rfl⟩,by decide⟩
+
+theorem outer_fails :
+    ¬ ∃ w, CyclicEq [0,4,5,1,3,2,6] w ∧
+      isValidXMW (pairsAtZero w) w.length 0 3 = true := by
+  intro h
+  have q := (executable_iff (e:=(0,4)) (d:=(1,3)) (u:=[5]) (v:=[2,6])
+    ((isPetalWordB_true_iff _).mp (by decide))
+    (a:=0) (b:=2) (by decide) (by decide) (by decide)).mpr h
+  exact (by decide : edgeTest [0,4,5,1,3,2,6] ≠ 1) q.1
+
+theorem inner_fails :
+    ¬ ∃ w, CyclicEq [0,5,6,3,1,4,2] w ∧
+      isValidXMW (pairsAtZero w) w.length 0 4 = true := by
+  intro h
+  have q := (executable_iff (e:=(0,5)) (d:=(1,4)) (u:=[6,3]) (v:=[2])
+    ((isPetalWordB_true_iff _).mp (by decide))
+    (a:=0) (b:=3) (by decide) (by decide) (by decide)).mpr h
+  exact (by decide : edgeTest [1,4,2,0,5,6,3] ≠ 1) q.2
+
+example : (edgeTest [0,4,5,1,3,2,6],edgeTest [1,3,2,6,0,4,5])=(3,1) := by decide
+example : (edgeTest [0,5,6,3,1,4,2],edgeTest [1,4,2,0,5,6,3])=(1,3) := by decide
+example : (edgeTest [0,4,1,3,5,2,6],edgeTest [1,3,5,2,6,0,4])=(3,3) := by decide
+
+#print axioms forward_and_reverse
+#print axioms outer_fails
+#print axioms inner_fails
+
+private def distinctCut : Word := [3,1,2,4,0]
+
+/-- The two initial clear witnesses use distinct base heights, 4 and 3. -/
+theorem independent_witnesses :
+    ∃ w, CyclicEq distinctCut w ∧ isValidXMW (pairsAtZero w) w.length 0 2 = true := by
+  apply (arbitrary_iff (p:=distinctCut) (a:=0) (b:=1)
+    ((isPetalWordB_true_iff _).mp (by decide)) (by decide)).mp
+  refine ⟨⟨[4,0,3,1,2],(0,3),⟨3,rfl⟩,rfl,?_⟩,
+    distinctCut,(1,2),cyclicEq_refl _,rfl,?_⟩ <;>
+    simp [clear,distinctCut,pairsAtZero,pairsAdj,inside,side]
+
+/-- Without changing the height cut, this word has no exchange. -/
+def noFixed (p : Word) : Bool :=
+  (List.range p.length).all fun i => !(hasXMoveAtZeroB (rotPos i p))
+example : noFixed [2,0,1,3,4] = true := by decide
+example : rotHeight [2,0,1,3,4] = distinctCut := by decide
+
+theorem after_turn : ∃ w z, Recut [2,0,1,3,4] w ∧ XMoveAtZero w z := by
+  have ht : Recut [2,0,1,3,4] distinctCut := (Recut.refl _).turn
+  have hp : IsPetalWord [2,0,1,3,4] := (isPetalWordB_true_iff _).mp (by decide)
+  exact (recut_iff hp).mp ⟨distinctCut,0,1,ht,by decide,
+    (arbitrary_iff (p:=distinctCut) (a:=0) (b:=1) (ht.petal hp) (by decide)).mpr
+      independent_witnesses⟩
+
+/-- Here the obstruction is global, including changes of the height cut. -/
+theorem no_recut_exchange :
+    ¬ ∃ w z, Recut FigureEight.f w ∧ XMoveAtZero w z := by
+  have hp : IsPetalWord FigureEight.f := (isPetalWordB_true_iff _).mp (by decide)
+  intro h
+  obtain ⟨t,_,_,r,_,⟨q,e,c,_,he⟩,_⟩ := (recut_iff hp).mpr h
+  have ht : hasAtCut false t := ⟨q,c,show single (pairsAtZero q) from ⟨e,he⟩⟩
+  exact neither_isolated.1 ((hasAtCut_one _).mp (recut_pull hp r ht))
+
+#print axioms no_recut_exchange
+#print axioms independent_witnesses
+#print axioms after_turn
+
+end HardPetal.Chords.Nested.Cases
