@@ -1,6 +1,6 @@
 """Exercise the hand-off checks on temporary Linux copies of this Git tree.
 
-No Git command writes into the source repository. Each Git negative case
+Mutations and commits are confined to scratch clones. Each Git negative case
 is a clean, disposable detached commit, with a fresh file list unless the
 case is explicitly about a stale list. Nothing is pushed or fetched.
 Proof-log controls are separate from the article gate's mutation count.
@@ -15,8 +15,20 @@ from tempfile import TemporaryDirectory
 
 if not __debug__ or sys.version_info < (3, 10):
     raise SystemExit("Run Python 3.10+ with assertions.")
+# Ignore inherited Git redirection, index overrides and global hooks, even in
+# children of the verified original inventory.py. Keep source reads optional-lock free.
+for key in tuple(os.environ):
+    if key.startswith("GIT_"):
+        del os.environ[key]
+os.environ.update(GIT_OPTIONAL_LOCKS="0", GIT_CONFIG_NOSYSTEM="1",
+                  GIT_CONFIG_GLOBAL=os.devnull, GIT_ATTR_NOSYSTEM="1",
+                  GIT_NO_REPLACE_OBJECTS="1", GIT_TERMINAL_PROMPT="0",
+                  GIT_ALLOW_PROTOCOL="file", GIT_CONFIG_COUNT="3",
+                  GIT_CONFIG_KEY_0="core.hooksPath", GIT_CONFIG_VALUE_0=os.devnull,
+                  GIT_CONFIG_KEY_1="core.fsmonitor", GIT_CONFIG_VALUE_1="false",
+                  GIT_CONFIG_KEY_2="pack.threads", GIT_CONFIG_VALUE_2="1")
 os.environ.update(CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="1", LEAN_NUM_THREADS="1",
-                  PYTHONDONTWRITEBYTECODE="1", GIT_TERMINAL_PROMPT="0")
+                  PYTHONDONTWRITEBYTECODE="1")
 SRC = Path(__file__).resolve().parents[2]
 TMP = Path(os.environ["TMPDIR"]).resolve(strict=True)
 assert TMP.is_dir() and not TMP.is_relative_to(SRC)
@@ -188,6 +200,8 @@ def receipts_controls():
         ("core", "checker.log", "HardPetal", "Other", "AssertionError: ('HardPetal'"),
         ("last", "extras/fresh.log", "CompletePetalAudit", "Other", "replaying CompletePetalAudit"),
         ("native", "decls/native.tsv", "third_checked", "xthird_checked", "assert sorted(a+"),
+        ("ordinary-name", "extras/axioms.log", "THM HardPetal.Fixed.rigid_setup #",
+         "THM HardPetal.Fixed.rigid_setup_v2 #", "theorem identity or dependency row differs"),
         ("foreign", "extras/axioms.log", "THM HardPetal.Fixed.rigid_setup #[propext,",
          "THM HardPetal.Fixed.rigid_setup #[custom,", "AssertionError: ('HardPetal.Fixed.rigid_setup'"),
     )

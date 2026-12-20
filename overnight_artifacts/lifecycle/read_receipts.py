@@ -19,6 +19,11 @@ native = {prefix + suffix + name + '._native.native_decide.ax_1_1': n
                                   ('', 'third_checked', 7), ('', 'fourth_checked', 4)]}
 projections = {'decls': 'f97fa5e609a5ca14c1861ec2a1a2e9b26e200f537ab4fc111b4ee53a5f77d858',
                'extras': '3825be7eb57ae7f5aeb2798816234d938e44c858cb470eaa23554cf4bc88fecf'}
+# SHA-256 of the byte-sorted module + TAB + THM lines, including final LF.
+# Independent derivation on each axioms.log:
+# awk '/^MODULE / {m=substr($0,8)} /^THM / {print m "\t" $0}' | LC_ALL=C sort | sha256sum
+identities = {'decls': '60e4ce50d7b428a9e9f9b0da7fcda8a990774c8e510e6315cefa86e1e00c98df',
+              'extras': '4b55491e5ad7d9b248f173b893250a7e0252b8d70fb1433bd50809158acdd9b2'}
 members = '33ee8af4b64f97fa71acdc1e6885bc3ad310d3c28dc270de6c8b9de5dc63d0e8'
 
 layers = [
@@ -83,6 +88,7 @@ def read_one(root):
         modules.extend(group)
         rows = [s for s in data.splitlines() if s.startswith('THM ')]
         assert len(rows) == size
+        canonical = []
         unit = None
         for row in data.splitlines():
             if row.startswith('MODULE '):
@@ -93,12 +99,16 @@ def read_one(root):
             key = (unit, name)
             assert unit in group and body.endswith(']') and key not in all_keys, key
             all_keys.add(key)
+            canonical.append((unit + '\t' + row + '\n').encode())
             dependencies = body[:-1].split(', ') if body[:-1] else []
             assert len(set(dependencies)) == len(dependencies)
             assert set(dependencies) <= (standard | set(ax)), (name, dependencies)
             by_name[name][unit] = tuple(dependencies)
             uses.update(dependencies)
             pair_rows.extend((a, name) for a in dependencies if a in native)
+        signature = sha256(b''.join(sorted(canonical))).hexdigest()
+        assert signature == identities[part], ('theorem identity or dependency row differs', part)
+        print('Canonical', part, len(canonical), signature)
     assert len(set(modules)) == len(modules) == 169 and len(all_keys) == 14534
     repeated = {name: set(group) for name, group in by_name.items() if len(group) > 1}
     assert repeated == {

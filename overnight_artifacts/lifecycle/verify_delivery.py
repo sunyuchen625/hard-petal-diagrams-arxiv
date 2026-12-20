@@ -37,6 +37,18 @@ RUN_DIGESTS = {
     "gate3/files.sha256": "ad949bb38e4041ec924e49de02c8970654357095ec0fa885189be72b8f4d4113",
     "gate3/reports.sha256": "a58c5e3703bed7df69ae5cab81ae1cf28b4c37bc51f6e4fdb0d5471cdfa1dcad",
 }
+# Ignore inherited Git redirection, index overrides and global hooks, even in
+# children of the verified original inventory.py. Keep source reads optional-lock free.
+for key in tuple(os.environ):
+    if key.startswith("GIT_"):
+        del os.environ[key]
+os.environ.update(GIT_OPTIONAL_LOCKS="0", GIT_CONFIG_NOSYSTEM="1",
+                  GIT_CONFIG_GLOBAL=os.devnull, GIT_ATTR_NOSYSTEM="1",
+                  GIT_NO_REPLACE_OBJECTS="1", GIT_TERMINAL_PROMPT="0",
+                  GIT_ALLOW_PROTOCOL="file", GIT_CONFIG_COUNT="3",
+                  GIT_CONFIG_KEY_0="core.hooksPath", GIT_CONFIG_VALUE_0=os.devnull,
+                  GIT_CONFIG_KEY_1="core.fsmonitor", GIT_CONFIG_VALUE_1="false",
+                  GIT_CONFIG_KEY_2="pack.threads", GIT_CONFIG_VALUE_2="1")
 os.environ.update(CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="1",
                   LEAN_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
 
