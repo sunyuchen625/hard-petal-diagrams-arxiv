@@ -16,7 +16,7 @@ Yuchen Sun and Cheng Chen · Ocean University of China, Qingdao, China
 
 ## 系统摘要
 
-Every knot admits hard petal diagrams. Given a minimal petal word of length p(K) for a knot K and any odd N ≥ p(K)+8, we construct an N-petal diagram of K that cannot be shortened without first increasing its size. A single insertion suffices to reach the prescribed word, so the least possible peak is N+2. The construction replaces one strand of a rigid unknot diagram by the given word. Before the first insertion, every exchange acts entirely within this block. A second obstruction comes from drawing matchings as chords on the height circle. If every chord meets another in each matching, any path to a shorter word reaches at least N+4 petals. For the doubling permutation j ↦ 2j mod N, the least peak for a first decrease is N+4 or N+2 according as N ≥ 7 is 1 or 3 modulo four. In the Petaluma model the probability of the chord obstruction tends to e⁻³, while the probability that no shorter word is reachable within the original size tends to e⁻².
+Every knot has petal diagrams that must grow before they can be shortened. Fix a minimal petal word of length p(K) for a knot K. At every odd size N ≥ p(K)+8 we construct a diagram of K for which the least peak on a path to the given word is N+2. One insertion suffices. At every odd N ≥ 5p(K)+4 we also realize the least peak N+4. In each case even the first decrease costs the full increase. Thus both costs occur for the unknot at every odd size from nine on. The constructions replace strands by blocks consecutive in two cyclic orders. The stronger obstruction holds when every chord meets another in each induced matching on the height circle. For the doubling permutation j ↦ 2j mod N, N ≥ 7, the least peak for a first decrease is N+4 or N+2 according as N is 1 or 3 modulo four. In the Petaluma model the chord obstruction has limiting probability e⁻³, while the probability that no shorter word is reachable within the original size tends to e⁻².
 
 ## 投稿文件
 
@@ -29,7 +29,7 @@ Every knot admits hard petal diagrams. Given a minimal petal word of length p(K)
 
 ## arXiv
 
-[英文源码包](packages/arxiv-sources.zip) 含两个 TeX 入口、两份同名 BBL 和文献库。选 pdfLaTeX，按 `main.tex`、`supplement.tex` 的顺序选中两个顶层源文件，检查拼接预览，并与[本地 38 页合稿](../overnight_artifacts/lifecycle/visual/en-combined.pdf)比对，抽查补件表 S1 和文献的链接。题录见 [arxiv-metadata.txt](arxiv-metadata.txt)。以实际稿件复核许可证、主分类和已发布记录。已有同稿记录时走换版。期刊审稿信、声明单页、中译本、校样和内部审计不放进 arXiv 包。[上传步骤](https://info.arxiv.org/help/submit/index.html) · [TeX 说明](https://info.arxiv.org/help/submit_tex.html) · [许可](https://info.arxiv.org/help/license/index.html)
+[英文源码包](packages/arxiv-sources.zip) 含两个 TeX 入口、两份同名 BBL 和文献库。选 pdfLaTeX，按 `main.tex`、`supplement.tex` 的顺序选中两个顶层源文件，检查拼接预览，并与[本地 40 页合稿](../overnight_artifacts/lifecycle/visual/en-combined.pdf)比对，抽查补件表 S1 和文献的链接。题录见 [arxiv-metadata.txt](arxiv-metadata.txt)。以实际稿件复核许可证、主分类和已发布记录。已有同稿记录时走换版。期刊审稿信、声明单页、中译本、校样和内部审计不放进 arXiv 包。[上传步骤](https://info.arxiv.org/help/submit/index.html) · [TeX 说明](https://info.arxiv.org/help/submit_tex.html) · [许可](https://info.arxiv.org/help/license/index.html)
 
 ## 系统声明
 
@@ -49,7 +49,7 @@ Yuchen Sun conceived the study, developed the proofs, and wrote the Lean and Pyt
 
 **Data and code availability**
 
-The supplement gives explicit paths, tables and geometric details. The project repository is <https://github.com/sunyuchen625/hard-petal-diagrams-arxiv>. Lean 4 covers the peak bounds and constructions in the word model of Theorems 1.1–1.4, Lemmas 2.1–2.3, the larger-step peak bound, the layers and residues in Sections S1–S2, and the small rigidity counts. The verified path in Theorem 1.4 allows height rotations. It also covers the relative PL moves of Lemma 3.1, the chord replacement and rounding in Section S3, and the signed visits, cyclic orders, triangle side pairings, face cycles and square-coordinate cone and collar formulas of Lemma 3.2. For Section 5 it gives the probability of $E_x$ and the weaker bounds $F_N,75/N,84/N$ of Section S4. The global sphere extension and matching of lifts, external results, larger-step braid computation and the new finite and asymptotic probability estimates use written proofs.
+The supplement gives explicit paths, tables and geometric details. The project repository is <https://github.com/sunyuchen625/hard-petal-diagrams-arxiv>. Lean 4 covers the peak bounds and constructions in the word model of Theorems 1.1–1.5, Lemmas 2.1–2.3, the larger-step peak bound, the layers and residues in Sections S1–S2, and the small rigidity counts. The verified path in Theorem 1.4 allows height rotations. Lean also covers the relative PL moves of Lemma 3.1, the chord replacement and rounding in Section S3, and the signed visits, cyclic orders, triangle side pairings, face cycles and square-coordinate cone and collar formulas of Lemma 3.2. For Section 5 it gives the probability of $E_x$ and the weaker bounds $F_N,75/N,84/N$ of Section S4. The global sphere extension and matching of lifts, external results, larger-step braid computation and the new finite and asymptotic probability estimates use written proofs.
 
 **Use of artificial intelligence**
 

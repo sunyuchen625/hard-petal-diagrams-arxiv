@@ -15,25 +15,25 @@
 Please consider our research article \textit{Obstructions to simplifying
 petal diagrams of knots} for the \textit{Mediterranean Journal of Mathematics}.
 
-Every grid diagram of the unknot can be simplified without increasing its
-size. For petal diagrams Vernitski found an unknot that requires an
-increase and asked whether this can happen for nontrivial knots. We
-answer his question for every knot. Given any minimal petal word, we
-construct a diagram at each odd size at least eight petals larger
-from which every shortening path must first grow. One insertion
-suffices to reach the prescribed word at the least possible peak.
+Vernitski found a petal diagram of the unknot that must grow before
+it can be shortened. He asked whether nontrivial knots have such
+diagrams. We prove that every knot does, at every odd size at least
+eight petals above its minimum. No smaller even offset works for all
+knots, by the unknot case. For comparison, grid diagrams of the unknot always simplify
+without an increase in size.
 
-The proof uses two cyclic orders on the strands. We replace a surviving
-strand of a rigid unknot diagram by the prescribed diagram and show
-that, before an insertion, every exchange stays inside the replacement
-block. The same two orders yield a chord test for a stronger obstruction.
-For the doubling words of odd length \(N\ge7\), which represent
-two-strand torus knots or their mirrors, a first decrease costs
-exactly two or four extra petals according to \(N\bmod 4\).
-The chord obstruction behind the four-petal bound occurs with
-limiting probability \(e^{-3}\) in a uniform random cyclic word.
-This turns a question about simplifying knot diagrams into one about
-permutations and crossings in random matchings.
+We can prescribe both the final diagram and the cost of the first
+decrease. Fix a minimal word of length \(n\). At each odd size
+\(N\ge 5n+4\) we construct two diagrams of the same knot for which the
+least peaks are \(N+2\) and \(N+4\). In each case the first decrease
+already incurs the full cost of reaching the prescribed word.
+
+Both constructions use the cyclic orders of heights and visits. In
+one we replace a surviving strand of an unknot diagram by the given
+word. In the other we replace selected strands of the word to exclude
+isolated chords in every induced matching. The latter obstruction has
+limiting probability \(e^{-3}\) for a uniform cyclic permutation.
+It also distinguishes the two costs for a family of torus knot diagrams.
 
 The supplement gives explicit paths, geometric details and counts.
 The manuscript identifies the parts verified in Lean~4 and describes
