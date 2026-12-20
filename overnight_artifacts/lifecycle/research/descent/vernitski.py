@@ -48,15 +48,20 @@ def check():
     q = tuple(x+2 if x >= 6 else x for x in p)
     q = q[:2] + (6, 7) + q[2:]
     assert q == (0, 2, 6, 7, 5, 3, 10, 1, 9, 4, 8)
+    assert q[2] == 6
     r = dict(moves(q))[0, 2, 4, 7]
     assert r == (0, 2, 6, 8, 4, 3, 10, 1, 9, 5, 7)
     s = remove(r, 3)
     assert s == (0, 2, 4, 6, 8, 1, 7, 3, 5) and not unit(s)
     print('After insertion, exchange and deletion:', s)
+    assert s[8] == 5
+    # S1 indexes X by base height, not by the zero-based position b.
+    assert tuple(zip(s[::2], s[1::2])) == ((0, 2), (4, 6), (8, 1), (7, 3))
     t = dict(moves(s))[0, 8, 3, 6]
     assert t == (0, 2, 3, 7, 8, 1, 6, 4, 5)
     assert remove(t, 2) == (0, 5, 6, 1, 4, 2, 3)
-    print('After X(8,3,6):', t, 'units', unit(t))
+    print('S1 notation: I^+_{2,6}, X_{6,4,7} (b=2), D_3, X_{5,3,6} (b=8), D_2')
+    print('After the second exchange, base position 8, height 5:', t, 'units', unit(t))
     table = Path(__file__).resolve().parents[2] / 'logs/descent/distance2/words.tsv'
     starts = [tuple(map(int, line.split())) for line in table.read_text().splitlines()]
     assert len(starts) == len(set(starts)) == 2706
