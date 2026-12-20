@@ -1,0 +1,17 @@
+Sun Dec 20 10:26:59 UTC 2026
+Safe does not imply rigid. Orbit sizes and union: 18 18 18
+Non-equivariance at the height cut and failure of counts to fix order passed.
+Seven inverse exchange pairs. Omega9 paths IXDX and IXXD agree at step 4.
+Fixed-start scripts IXDX followed by deletions, block preserved, first drop at 5: 490
+Matching moments including short and empty paths: 813
+Invalid partial or punctured interval factors: 7/15, 2/3, 2/5.
+N 5 all linear permutations 120 zero common edges 10
+N 7 all linear permutations 5040 zero common edges 322
+N 9 all linear permutations 362880 zero common edges 27954
+Orientation, two signs, both endpoints, wrap and N=21,23 passed.
+[OK] Fixed cuts, matching distributions and the directed switch.
+
+real	0m24.181s
+user	0m24.175s
+sys	0m0.008s
+Sun Dec 20 10:27:23 UTC 2026
