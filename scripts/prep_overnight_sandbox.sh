@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export CUDA_VISIBLE_DEVICES="" LEAN_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export PATH="$HOME/.elan/bin:/opt/homebrew/bin:/Library/TeX/texbin:$PATH"
 
 # 用法: MATHLIB4_DIR=/path/to/mathlib4 bash scripts/prep_overnight_sandbox.sh
@@ -26,7 +27,7 @@ echo "Base tag: $BASE_TAG" | tee -a overnight_artifacts/BASELINE_STATUS.log
 echo "Work branch: $WORK_BRANCH" | tee -a overnight_artifacts/BASELINE_STATUS.log
 
 # 1. Lean 基础工程基线校验
-(cd lean && lake build && lake env lean HardPetal/Main.lean) 2>&1 | tee -a overnight_artifacts/BASELINE_STATUS.log
+(cd lean && lake build && lake env lean -j1 HardPetal/Main.lean) 2>&1 | tee -a overnight_artifacts/BASELINE_STATUS.log
 
 # 2. Lean 几何证明校验（如提供了 MATHLIB4_DIR）
 if [[ -n "${MATHLIB4_DIR:-}" && -d "${MATHLIB4_DIR}" ]]; then

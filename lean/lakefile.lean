@@ -7,3 +7,5 @@ package «HardPetal» where
 @[default_target]
 lean_lib «HardPetal» where
   roots := #[`HardPetal]
+  -- Limit Lean's per-file worker pool even on large shared hosts.
+  moreLeanArgs := #["-j1"]

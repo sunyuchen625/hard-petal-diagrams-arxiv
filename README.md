@@ -28,7 +28,7 @@ The topological interpretation uses written arguments and external knot results.
 
 ## Reproduction
 
-Run from the repository root. The verification environment uses Linux, Lean 4.36.0, a built Mathlib checkout at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, Python 3.10 and a C++ compiler. Keep Python assertions enabled. For a short check of the doubling paths and both constructions, run
+Run from the repository root. The verification environment uses Linux, Lean 4.36.0, a built Mathlib checkout at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, Python 3.10 and a C++ compiler. Lake requests one standard Lean worker per file. Pass `-j1` for standalone Lean invocations as shown below. Keep Python assertions enabled. For a short check of the doubling paths and both constructions, run
 
 ```sh
 python3 -I scripts/verify_overnight_peaks.py
@@ -40,7 +40,7 @@ For the core and extension proofs, set `MATHLIB4_DIR` to that checkout and run
 
 ```sh
 export LEAN_NUM_THREADS=1
-(cd lean && lake build && lake env lean HardPetal/Main.lean && lake env leanchecker --fresh --verbose HardPetal)
+(cd lean && lake build && lake env lean -j1 HardPetal/Main.lean && lake env leanchecker --fresh --verbose HardPetal)
 ./lean/HardPetalProofs/verify.sh "$MATHLIB4_DIR"
 ```
 

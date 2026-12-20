@@ -61,7 +61,7 @@ fi
 echo '[PASS] Zero sorry/admit in Lean sources.'
 
 echo "[Gate 2] Lake, Main and replay from a fresh kernel $(date -u)"
-(time (cd lean && lake build && lake env lean HardPetal/Main.lean)) 2>&1 | tee "$out/core.log"
+(time (cd lean && lake build && lake env lean -j1 HardPetal/Main.lean)) 2>&1 | tee "$out/core.log"
 (time (cd lean && lake env leanchecker --fresh --verbose HardPetal)) 2>&1 | tee "$out/checker.log"
 grep -Fq 'replaying HardPetal with --fresh' "$out/checker.log"
 
