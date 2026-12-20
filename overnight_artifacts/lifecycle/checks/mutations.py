@@ -93,7 +93,21 @@ block_cases = [
 ]
 
 
+label_cases = [
+    ('Table 1 branch', 'paper/zh/main.tex', r'\(4k+1\)&\(2k-3', r'\(4k-1\)&\(2k-3',
+     module('manuscript')+"u['edge_tables'](Path('paper/zh/main.tex').read_text(),Path('paper/zh/supplement.tex').read_text())", 'row[:-4]'),
+    ('Table 1 offset heading', M, r'\((\ell,\delta)\)&block starts', r'\((\delta,\ell)\)&block starts',
+     data+"u['edge_tables'](m,s)", 'count(header'),
+    ('S2 branch in caption', S, r'Cyclic edges of $\Omega_{4k+1}$ for $k\ge3$', r'Cyclic edges of $\Omega_{4k-1}$ for $k\ge3$',
+     data+"u['edge_tables'](m,s)", 'in caption'),
+    ('S3 range in caption', 'paper/zh/supplement.tex', r'$\Omega_{4k-1}$ 的循环边，$k\ge5$', r'$\Omega_{4k-1}$ 的循环边，$k\ge4$',
+     module('manuscript')+"u['edge_tables'](Path('paper/zh/main.tex').read_text(),Path('paper/zh/supplement.tex').read_text())", 'in caption'),
+]
+
+
+edits=[]
 def execute(work, source, old, new, cmd, reason, name, env=None):
+    edits.append((source,old,new))
     f = work/source
     before = f.read_text()
     assert before.count(old) == 1, (name, old, before.count(old))
@@ -125,7 +139,7 @@ if __name__ == '__main__':
                   *Path('scripts').glob('verify*.py')]:
             (root/f).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f,root/f)
-        for label,filename,old,new,body,needle in cases+block_cases:
+        for label,filename,old,new,body,needle in cases+block_cases+label_cases:
             execute(root,filename,old,new,[sys.executable,'-I','-c',load+body],needle,label)
         scratch = Path(sys.argv[1]).resolve(strict=True)
         lib = Path('lean/.lake/build/lib/lean').resolve(strict=True)
@@ -154,4 +168,8 @@ if __name__ == '__main__':
                 ['lean','-j1',lean], 'decide', 'bad shortened insertion', env=env)
         assert len(cases)==23
         assert len(block_cases)==6
-        print(f'[OK] Rejected {len(cases)+len(block_cases)+5} targeted changes with positive controls.')
+        assert len(label_cases)==4
+        assert len(edits)==len(cases)+len(block_cases)+5+len(label_cases)==38
+        assert len(set(edits))==37
+        assert edits.count((S,'I^{-}_{11,15}','I^{+}_{11,15}'))==2
+        print('[OK] 38 rejection tests with positive controls, 37 distinct edits.')

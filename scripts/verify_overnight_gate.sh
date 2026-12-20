@@ -38,10 +38,10 @@ python3 -I -c 'import pymupdf, PIL, pdfminer, pypdf, sys; assert __debug__; prin
 (cd lean && lean --version && lake --version)
 git -C "$MATHLIB4_DIR" rev-parse HEAD
 pys=(scripts/verify_all.py scripts/verify_small_n.py scripts/verify_overnight_*.py)
-for unit in all small_n overnight_{census,chords,doubling,escape,figures,frequency,inflation,local,manuscript,marked,peaks,petaluma}; do
+for unit in all small_n overnight_{census,chords,cover,doubling,escape,figures,frequency,inflation,local,manuscript,marked,peaks,petaluma,shields}; do
   test -s "scripts/verify_$unit.py"
 done
-test "${#pys[@]}" -ge 14
+test "${#pys[@]}" -ge 16
 
 echo '[Gate 1] All project sources, toolchain and native-decision inventory'
 python3 -I "$checks/inventory.py" start "$out"
@@ -71,6 +71,7 @@ scratch=$(grep -E '^/.*/hard-petal-verify\.[[:alnum:]]+$' "$out/extensions.log" 
 test -d "$scratch"
 test -s "$scratch/BlockTheorem.olean"
 test -s "$scratch/ShieldTheorem.olean"
+test -s "$scratch/TripleTheorem.olean"
 test -s "$scratch/RibbonFaces.olean"
 test -s "$scratch/ConeIsotopy.olean"
 time python3 -I "$checks/lean_audit.py" "$scratch" "$out/decls" | tee "$out/declarations.log"
@@ -84,8 +85,11 @@ if grep -nE 'sorryAx|ofReduceBool|trustCompiler' "$out/decls/axioms.log"; then e
   export LEAN_PATH="$scratch:$project:$math"
   cd "$scratch"
   grep '^import ' AllDeclarations.lean > KnotAudit.lean
-  test "$(grep -cv '^import Shield' KnotAudit.lean)" -eq 127
-  test "$(wc -l <KnotAudit.lean)" -eq 138
+  grep -v '^import Triple' KnotAudit.lean > audit137.txt
+  test "$(grep -cv '^import Shield' audit137.txt)" -eq 127
+  test "$(wc -l <audit137.txt)" -eq 138
+  test "$(grep -c '^import Triple' KnotAudit.lean)" -eq 3
+  test "$(wc -l <KnotAudit.lean)" -eq 141
   time lean -j1 -o KnotAudit.olean KnotAudit.lean
   time leanchecker --fresh --verbose KnotAudit
 ) 2>&1 | tee "$out/combined-checker.log"
@@ -93,14 +97,14 @@ grep -Fq 'replaying KnotAudit with --fresh' "$out/combined-checker.log"
 cp "$scratch/KnotAudit.lean" "$out/"
 echo "[PASS] Source, declarations, axiom inventories and combined replay verified."
 
-echo "[Gate 4] All original checks, both C++ enumerations and the new tests $(date -u)"
+echo "[Gate 4] All original checks, all four C++ enumerations and the new tests $(date -u)"
 for py in "${pys[@]}" "$checks/contraction.py" "$checks/extension.py" "$checks/block_colors.py"; do
   echo "python3 -I $py"
   test -s "$py"
   time python3 -I "$py" | tee "$out/${py##*/}.log"
 done
 time python3 -I "$checks/mutations.py" "$scratch" | tee "$out/mutations.log"
-grep -Fq '[OK] Rejected 26 targeted changes with positive controls.' "$out/mutations.log"
+grep -Fq '[OK] 38 rejection tests with positive controls, 37 distinct edits.' "$out/mutations.log"
 
 echo "[Gate 5] Rebuild both English documents $(date -u)"
 (cd paper && latexmk -g -pdf -interaction=nonstopmode -halt-on-error main.tex supplement.tex) \
@@ -145,6 +149,7 @@ for doc in 01_AUDIT_REPORT 02_VERIFICATION_LOG 01_LIFECYCLE_AUDIT \
   test -s "overnight_artifacts/$doc.md"
 done
 test -s overnight_artifacts/lifecycle/REVIEW_LEDGER.md
+python3 -I "$checks/inventory.py" seal "$out"
 python3 -I "$checks/inventory.py" finish "$out"
 echo "Finished at $(date -u)"
 echo "ALL VERIFICATION GATES PASSED!"

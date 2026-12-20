@@ -299,6 +299,21 @@ def edge_tables(main, supp):
     cyclic = [line.strip(' \\').replace('$','').replace(' ', '').split('&')
               for line in supp.splitlines() if line.startswith('$') and line.count('&')==3]
     assert len(table)==8 and len(cyclic)==36
+    assert [row[:-4] for row in table] == [['4k+1'],[],[],[],[],['4k-1'],[],[]]
+    zh = '花瓣' in main
+    header = r'\(N\)&\((u,v)\)&\(t\)&\((\ell,\delta)\)&' + ('块起点' if zh else 'block starts')
+    assert main.splitlines().count(header+r'\\')==1
+    edges_header = ('边下标 & 有序高度 & 和（模 $N$） & 范围' if zh else
+                    'Edge index & Ordered heights & Sum mod $N$ & Range')
+    for branch,sign,k,count in [('plus','+',3,20),('minus','-',5,16)]:
+        anchor = r'\label{tab:omega-'+branch+'-edges}'
+        assert supp.count(anchor)==1
+        before,after=supp.split(anchor)
+        caption = before.rsplit(r'\caption{',1)[1]
+        assert r'\Omega_{4k'+sign+'1}' in caption and r'$k\ge'+str(k)+'$' in caption
+        box=after.split(r'\end{tabular}',1)[0].splitlines()
+        assert box.count(edges_header+r'\\')==1
+        assert sum(row.startswith('$') and row.count('&')==3 for row in box)==count
     for n in sorted(EXCEPTION):
         p = omega(n)
         sums = Counter(sum(e)%n for e in edges(p))
