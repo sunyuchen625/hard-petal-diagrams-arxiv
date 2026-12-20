@@ -89,6 +89,26 @@
 |R71|一次 verbose 回放必打印所有导入模块的逐项确认|[第一次包装器](lifecycle/logs/exchanges/nestedall1)[退出 1](lifecycle/logs/exchanges/nestedall1.exit)。4.36 只打印请求目标的回放行，改成[六次单独请求](lifecycle/logs/exchanges/nestedall2)。该次含五条具名用例。[第三轮六条](lifecycle/logs/exchanges/nestedall3)才含 R69 的全轨道否定。|proofcuts160、recut162|
 |R72|按基点加权的长交换期望与存在概率同阶，或可直接读成所有交换的三阶项|前者是 $3/N^2+O(N^{-3})$，存在概率为 $39/N^3+O(N^{-4})$。$13e^{-2}$ 是联合概率 $\Pr(A\cap G\cap M^c)$ 的三阶系数。以 $A\cap M^c$ 为条件时系数为 13。[第 6–7 页](lifecycle/research/exchanges/isolation.pdf#page=6)|nested149、uncut150、readfast157|
 
+## 稿外首删距离与核验口径
+
+|编号|被否定的主张或方案|反证及处置|独立复核|
+|---|---|---|---|
+|R73|两个短交换的读边齐备，两个短标记即同时成立|十三瓣词 $(2,4,0,7,10,3,1,5,8,11,6,9,12)$ 有 $E_0$ 和 $E_1$ 所需的四条边。用基高三从后一个位置起配对时，有 $(1,5)$，缺 $(2,4)$，不满足 $E_1$。另有间距二的[例子](lifecycle/research/descent/local.py#L346)。|near175、shortexit177|
+|R74|所有近邻标记独立付同一奇偶代价|间距三的间隙权为 12 和 4。合计首系数 $1/3$，并非 $1/4$。首系数随间距取 $1,1/2,1/3,1/2$。[双算法](lifecycle/logs/descent/jcheck3)|near175、sums195|
+|R75|在短区间长度五时可直接计数基点代表不同词|十五瓣固定起点、不排除单位边时，[词数与标记数](lifecycle/logs/descent/jcheck3#L27)之比为 $5/7$。锚定第一外对。其余一外对、二内对、三普通对有 $6!/(2!\,3!)=60$ 种类型序列。标记基点可取七缝，统一选奇长内段首位则去掉紧跟内对的两缝。恢复标签及方向因子相消。长度四另须检至少一个基点。两个不同基点在长度五时需第五条边，故重数对首项和有限计数影响不同。[第 9 页](lifecycle/research/descent/distance.pdf#page=9)|local185、numerator189、negative204|
+|R76|把四种一步触发相加就是一步首删概率|同起点重计三阶权 9，异起点重计 $3/2$。还须补三对中的一步情形，得 $43/2+2=47/2$，以 $e^{-2}$ 为单位。[第 10–11 页](lifecycle/research/descent/distance.pdf#page=10)|shortexit177、delay178|
+|R77|只要构造出 $J=t-1$，任意外段长度都给出线性下界|固定 $t=3$ 则 $N=37+6s$ 而 $J=2$。取 $s=3$ 有 $N=55,J=2<14/6$。按带余除法选 $t=6,s=0$ 得同规模五步。[两组参数的直接搜索](lifecycle/logs/descent/jshort3)|longword180、longtest183|
+|R78|最短路必须在第一次有机会删除时立刻执行删除，任意首删证书也必最短|免费变换可以延后删除。另有九瓣词在相同参数做三次交换，第一次已能删，第三次又能删。精确距离为一。[两个定理](lifecycle/research/descent/Boundary.lean.in#L18)|leandist191、notes201|
+|R79|十五瓣最大有限距离的词都只有一条最短词路|180 词中，恰有一条、三条、五条者各 60。第一例一条词路有 324 种基点序列，第二例有五条词路。[两算法](lifecycle/logs/descent/jways2)及[状态图](lifecycle/visual/descent/routes.png)。|witness190、manual196、ways197|
+|R80|已查状态总数和距离极值，故每格和每个代表都可靠|十五瓣可互换距离六和七的 1,950 与 180 而保持迟出总数。九瓣可用步二等差词顶替一行而保持行数，实则它永无首删。[全表](lifecycle/logs/descent/distance2/distance.tsv)与[死端定理](lifecycle/research/descent/Boundary.lean.in#L51)另查。|distance184、graph193|
+|R81|九瓣基点 16 与 7 同余就应接收，末层只查删除即可|两种读序下删除位置分别为 2 与 0。同余能给出循环路，但原参数越界。另有[单元素层](lifecycle/research/descent/Boundary.lean.in#L44)即便目标下界一仍不能通过免费闭包。[五个单条件试验](lifecycle/logs/descent/jmuts2)。|leandist191、graph193、notes201|
+|R82|算出相同多项式便会通过结构比较，改乱外段便构成有效突变|[首次符号比较](lifecycle/logs/descent/jcheck1)只展开等式左侧。[初次长词变异](lifecycle/logs/descent/jlong1)未满足扰动本身的断言。分别展开两边及核实变异后重跑。|verifycubic187、longtest183|
+|R83|从抽中两组成功推出全部 Lean 证书通过|[初试](lifecycle/logs/descent/jproof1)线程创建失败。[抽查](lifecycle/logs/descent/jproof3)只能代表所列两组。整轮需重建、反读每组并核联合导入，[首轮](lifecycle/logs/descent/jformal1)另存。|jreplay194、notes201|
+|R84|输出写灰度即满足单通道，边标总数和表体字数一致即可验收|[首次图检](lifecycle/logs/descent/jgraph1)未通过 PNG 模式与尺寸的联合断言。[重出单通道](lifecycle/logs/descent/jgraph3)，按坐标核 U、V，并核图流和每格。[早期](lifecycle/logs/descent/jrev3)实做十个变异但输出九个，后续改为按清单计数。|ways197、draw198、pages199|
+|R85|38 个非空格均为正距离，组目录含逐层的全部成员|前者有十个无穷项。后者给每组一个代表和逐层新增词数。个体起点在[独立清单](lifecycle/logs/descent/distance2/words.tsv)。|runner200、notes201|
+|R86|Vernitski 的起始 β 只需一次交换便可删|[§6.1 第 11 页](https://arxiv.org/pdf/2610.01596#page=11)先插入。初词无单位边且无交换。一次插入、一次交换和一次删除后的中间词 $024681735$ 才有 $J=1$。[逐切口复算](lifecycle/logs/descent/vbeta2)与[第 16 行](lifecycle/logs/descent/distance2/words.tsv#L16)吻合。已订正复核簿。|summary203、negative204|
+|R87|在所有模块中合计 14,534 行就有同样多的不同定理名|[独立检查首轮](lifecycle/logs/delivery/receipts1)在第二处 `HardPetal.FigureEight.fromZero.eq_1` 被拒。九组等式名跨模块重复，共多 13 行，按名称有 14,521 项。[按完整键核对](lifecycle/logs/delivery/receipts2)。|duplicates210|
+
 ## 复核入口
 
 [证明及边界](01_LIFECYCLE_AUDIT.md) · [三个未闭合推理的细节及文献](02_INNOVATION_AND_OPEN_PROBLEMS.md) · [机器复核](03_VERIFICATION_LOG.md) · [作者必须确认的事项](BLOCKERS_FOR_HUMAN.md)。在仓库根目录用 `git show 22f3eee:paper/main.tex` 核早稿，或 `git show 0bee5a7:paper/supplement.tex` 对照被删材料。计算重演遵守第 03 号报告的隔离环境。
