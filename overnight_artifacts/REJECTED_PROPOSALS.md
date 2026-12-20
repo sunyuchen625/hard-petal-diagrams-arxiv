@@ -86,7 +86,7 @@
 |R68|两个高度置换对易，便可先后自由执行|$(0,8,5,1,10,7,4,2,9,6,3)$ 中两者都换 12，一者还换 9 与 10，另一者还换 45。任一先做都会破坏另一动作的配对条件。[第 2 页](lifecycle/research/exchanges/isolation.pdf#page=2)|stack151、run154|
 |R69|固定交换参数失败即可排除全轨道上的交换|$(0,4,5,1,3,2,6)$ 在 $(m,w)=(0,3)$ 的基点表为空，$(0,5)$ 则允许位置 1。全轨道的否定另以八字结词证明。[用例](lifecycle/research/exchanges/Cases.lean.in#L17)|proofcuts160、recut162|
 |R70|将右端严格比较放宽到允许相等，一定能靠最终动作表发现|[旧测试失败](lifecycle/logs/exchanges/extreme1)，共端点的读边在步长二的序上相距 n 或 $n+1$，截断至 n 掩盖了伪相交。加入逐次严格相交不变量后，[十项负例](lifecycle/logs/exchanges/exall7)全部触发。|fast152、sweep156|
-|R71|一次 verbose 回放必打印所有导入模块的逐项确认|[第一次包装器](lifecycle/logs/exchanges/nestedall1)[退出 1](lifecycle/logs/exchanges/nestedall1.exit)。4.36 只打印请求目标的回放行，改成[六次单独请求](lifecycle/logs/exchanges/nestedall2)。这是五条具名用例的早期运行，未含 R69 的全轨道用例。|proofcuts160、recut162|
+|R71|一次 verbose 回放必打印所有导入模块的逐项确认|[第一次包装器](lifecycle/logs/exchanges/nestedall1)[退出 1](lifecycle/logs/exchanges/nestedall1.exit)。4.36 只打印请求目标的回放行，改成[六次单独请求](lifecycle/logs/exchanges/nestedall2)。该次含五条具名用例。[第三轮六条](lifecycle/logs/exchanges/nestedall3)才含 R69 的全轨道否定。|proofcuts160、recut162|
 |R72|按基点加权的长交换期望与存在概率同阶，或可直接读成所有交换的三阶项|前者是 $3/N^2+O(N^{-3})$，存在概率为 $39/N^3+O(N^{-4})$。$13e^{-2}$ 是联合概率 $\Pr(A\cap G\cap M^c)$ 的三阶系数。以 $A\cap M^c$ 为条件时系数为 13。[第 6–7 页](lifecycle/research/exchanges/isolation.pdf#page=6)|nested149、uncut150、readfast157|
 
 ## 复核入口

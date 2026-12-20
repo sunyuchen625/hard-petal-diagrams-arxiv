@@ -1,0 +1,114 @@
+Sun Dec 20 12:37:14 UTC 2026
+lean/lean-toolchain: OK
+lean/lakefile.lean: OK
+lean/HardPetal/Basic.lean: OK
+lean/HardPetal/FigureEight.lean: OK
+lean/HardPetal/FigureEightCounts.lean: OK
+lean/HardPetal/FigureEightLayers.lean: OK
+lean/HardPetal/GammaData.lean: OK
+lean/HardPetal/GammaSuperRigid.lean: OK
+lean/HardPetal/InsertionCounts.lean: OK
+lean/HardPetal/InsertionPeak.lean: OK
+lean/HardPetal/Lemma21.lean: OK
+lean/HardPetal/LinearFamily.lean: OK
+lean/HardPetal/Main.lean: OK
+lean/HardPetal/Mirror.lean: OK
+lean/HardPetal/Moves.lean: OK
+lean/HardPetal/Nonincreasing.lean: OK
+lean/HardPetal/Obstruction.lean: OK
+lean/HardPetal/OmegaBlockers.lean: OK
+lean/HardPetal/OmegaCandidates.lean: OK
+lean/HardPetal/OmegaLowDeletions.lean: OK
+lean/HardPetal/OmegaMatching.lean: OK
+lean/HardPetal/OmegaOrbit.lean: OK
+lean/HardPetal/OmegaPairing.lean: OK
+lean/HardPetal/OmegaPeel.lean: OK
+lean/HardPetal/OmegaReductionMoves.lean: OK
+lean/HardPetal/OmegaReductionPrefix.lean: OK
+lean/HardPetal/OmegaReductionShape.lean: OK
+lean/HardPetal/OmegaRigidity.lean: OK
+lean/HardPetal/OmegaSpectrum.lean: OK
+lean/HardPetal/OmegaTable.lean: OK
+lean/HardPetal/OmegaWords.lean: OK
+lean/HardPetal/PathComposition.lean: OK
+lean/HardPetal/UnknotSpectrum.lean: OK
+lean/HardPetalProofs/ChordRuns.lean: OK
+lean/HardPetalProofs/ChordPair.lean: OK
+lean/HardPetalProofs/ChordContract.lean: OK
+lean/HardPetalProofs/ChordInsertion.lean: OK
+overnight_artifacts/lifecycle/research/exchanges/Nested.lean: OK
+overnight_artifacts/lifecycle/research/exchanges/Cases.lean.in: OK
+overnight_artifacts/lifecycle/research/exchanges/check-nested.sh: OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+info: HardPetal: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [1/9] Built HardPetal.Basic (1.0s)
+✔ [3/15] Built HardPetal.Moves (3.4s)
+✔ [5/15] Built HardPetal.Obstruction (17s)
+✔ [8/19] Built HardPetal.Nonincreasing (371ms)
+✔ [10/19] Built HardPetal.InsertionPeak (437ms)
+✔ [12/19] Built HardPetal.PathComposition (222ms)
+✔ [14/19] Built HardPetal.GammaData (73s)
+✔ [16/19] Built HardPetal.FigureEight (109s)
+✔ [18/19] Built HardPetal.GammaSuperRigid (8.2s)
+Build completed successfully (19 jobs).
+ChordRuns.lean: OK
+ChordPair.lean: OK
+ChordContract.lean: OK
+ChordInsertion.lean: OK
+Nested.lean: OK
+Cases.lean: OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+102cf10135a8b730e9690c61de76e28db48daec6dfa5d3375db6669b91c1db12  ChordRuns.lean
+'HardPetal.Chords.run_contribution' depends on axioms: [propext, Quot.sound]
+'HardPetal.Chords.oneHole_iff' depends on axioms: [propext, Quot.sound]
+'HardPetal.Chords.tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.example_counts' depends on axioms: [propext]
+'HardPetal.Chords.neither_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+78e8e0f26719d5bf36d3e0245beb975754a46333fed33aea09eb471773e01f43  ChordPair.lean
+'HardPetal.Chords.two_of_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.recut_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+325613eb26e35eaff9a219b81bd32cd5f807292b7840144f50e3c978e1488cf5  ChordContract.lean
+'HardPetal.Chords.matching_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.after_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+853f9895402045618fbd893a685c3096dc003c57b7ae238d6aa71c7fcaf349d4  ChordInsertion.lean
+'HardPetal.Chords.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.closure_to_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.chord_to_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.isolated_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+02822651b7ce35a86d835894a94c24aacbafa73106561b853477236fd64334d3  Nested.lean
+'HardPetal.Chords.Nested.common_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.Nested.executable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.Nested.arbitrary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.Nested.recut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+4e809ee9a92ee774600abe74695bda9a0c4a3a3104ee82b9f7b48b463ecba62d  Cases.lean
+'HardPetal.Chords.Nested.Cases.forward_and_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.Nested.Cases.outer_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.Nested.Cases.inner_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.Nested.Cases.no_recut_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.Nested.Cases.independent_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Chords.Nested.Cases.after_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 12:41:19 UTC 2026
+replaying ChordRuns with --fresh
+c7412c35dc6a6aca7bbc76e8fcf807acdce08c17c28fa0599d7e659e956f24f3  ChordRuns.checker.log
+Sun Dec 20 12:44:46 UTC 2026
+replaying ChordPair with --fresh
+f35534c88c5e9a2c677a0cf58a949b23372e27660e06c4e564bb8ff01bf6025e  ChordPair.checker.log
+Sun Dec 20 12:48:19 UTC 2026
+replaying ChordContract with --fresh
+97e5b0f34472ef696589f9068ce12664cff3592782673bac6aa947c1b9173790  ChordContract.checker.log
+Sun Dec 20 12:51:49 UTC 2026
+replaying ChordInsertion with --fresh
+668a702dd350dd8d9476a58e42f25acd2cad94bdeb0afc49b99a7d70d4a86bbe  ChordInsertion.checker.log
+Sun Dec 20 12:55:19 UTC 2026
+replaying Nested with --fresh
+2acdaab2a51063d2617a03063aaa6ca60ef3cbffcd2776481d88280ec5dea9f0  Nested.checker.log
+Sun Dec 20 12:58:51 UTC 2026
+replaying Cases with --fresh
+4c5f92501e38afe505efdfb7f04a0784776cd1b60101f92d91ad2b8a5046347e  Cases.checker.log
+[OK] Replayed the common-basepoint criterion and its interface tests.
+
+real	25m3.476s
+user	24m5.602s
+sys	0m57.513s
+Sun Dec 20 13:02:17 UTC 2026
