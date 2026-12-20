@@ -61,6 +61,17 @@ BlockEnds
 BlockEight
 BlockShort
 BlockTheorem
+ShieldRuns
+ShieldBlock
+ShieldEdges
+ShieldCover
+ShieldPlain
+ShieldMinus
+ShieldExchange
+ShieldCode
+ShieldCertificates
+ShieldIterate
+ShieldTheorem
 Ribbon
 RibbonCells
 RibbonFaces
