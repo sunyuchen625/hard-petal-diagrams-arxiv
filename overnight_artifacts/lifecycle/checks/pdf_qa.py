@@ -13,6 +13,9 @@ import unicodedata
 from pdfminer.high_level import extract_text
 from pypdf import PdfReader
 import pymupdf as pdf
+from runpy import run_path
+
+bookmarks=run_path(str(Path(__file__).with_name("bookmarks.py")))
 
 if not __debug__:
     raise SystemExit("Run without optimization")
@@ -29,7 +32,7 @@ MAIN_LINKS = ORCIDS | {REPO, VERN, 'https://arxiv.org/abs/2612.09626',
                       'https://2018.permutationpatterns.com/docs/pp2018-program.pdf'}
 FAIL = re.compile(r'Overfull|Underfull|Undefined control sequence|Reference .* undefined|'
                   r'Citation .* undefined|[Mm]ultiply[- ]defined|There were undefined references|'
-                  r'Missing character|^!|Warning:|LaTeX Error|Fatal error', re.M)
+                  r'Missing character|^!|[Ww]arning[: (]|LaTeX Error|Fatal error', re.M)
 
 
 def run(*args):
@@ -72,6 +75,7 @@ def links(doc, reader, path):
                 targets[act['/D']] += 1
     if name in ('main', 'supplement'):
         assert targets and doc.get_toc()
+        bookmarks['check'](doc,reader,path.with_suffix('.tex'))
         assert all(1 <= i <= len(doc) for level, title, i in doc.get_toc())
         assert uris == (MAIN_LINKS if name == 'main' else {VERN}), uris
     elif name == 'initial-cover-letter':

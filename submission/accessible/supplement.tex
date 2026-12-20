@@ -1,0 +1,1106 @@
+\DocumentMetadata{lang=en-US,pdfstandard=ua-2,tagging=on,tagging-setup={math/setup={mathml-SE,mathml-AF},float/here}}
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,unicode-math,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+% Keep supplemental links local when the two PDFs are concatenated.
+\renewcommand*{\HyperDestNameFilter}[1]{supp-#1}
+\usepackage{xurl}
+\newcommand{\Tp}{\mathsf T^+}
+\newcommand{\Tm}{\mathsf T^-}
+\newcommand{\Xmv}{\mathsf X}
+\newcommand{\Rmv}{\mathsf R}
+\newcommand{\Smv}{\mathsf S}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Msys}{\mathcal M}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\title[Supplement to Obstructions to simplifying petal diagrams]{Supplement to\\
+\textit{Obstructions to simplifying petal diagrams of knots}}
+\author{Yuchen Sun}
+\address{Ocean University of China, Qingdao, China}
+\email{yuchensun@stu.ouc.edu.cn}
+\author{Cheng Chen}
+\address{Ocean University of China, Qingdao, China}
+\email{chencheng5999@stu.ouc.edu.cn}
+
+\date{}
+\hypersetup{pdftitle={Supplement to Obstructions to simplifying petal diagrams of knots},pdfauthor={Yuchen Sun and Cheng Chen}}
+\makeatletter
+\newcommand{\ESMbookmark}[3][0]{%
+ \bookmark[level=#1,dest={\HyperDestNameFilter{#3.#1}}]{#2}%
+ \hyper@anchorstart{#3.#1}\hyper@anchorend}
+\makeatother
+\begin{document}
+\maketitle
+{\centering\small Online Resource 1. Yuchen Sun is the corresponding author.\par}
+
+\section{Finite reductions}\label{sec:finite}
+Use the representative starting at height zero before each move.
+Write \(I^\pm_{j,m}\) for an insertion after the first \(j\) entries,
+with the lower height \(m\) placed first for \(+\) and second for \(-\).
+In \(X_{h,m,w}\) the basepoint is the unique position \(b\) with \(p_b=h\).
+Choosing a new starting position costs no move in the cyclic word.
+Write \(D_m\) for deletion of the adjacent heights \(m,m+1\), and \(R\)
+for the rotation adding one to every height modulo the current length.
+Read each line from left to right. For the doubling words, Section~3
+of the article identifies the knot types and minimum sizes.
+The reduction of \(\gamma\) follows Vernitski~\cite[Section~6.1]{Vernitski2026Hard}.
+
+\smallskip\noindent \(\gamma\) to \((0)\), peak \(13\).
+\(I^{+}_{3,6}\), \(I^{+}_{7,7}\), \(X_{10,8,11}\), \(D_{10}\), \(X_{5,3,6}\), \(D_{2}\), \(D_{5}\), \(D_{4}\), \(D_{1}\), \(D_{0}\).
+
+\smallskip\noindent \(f\) to \((0,2,4,1,6,3,5)\), peak \(13\).
+\(I^{+}_{6,9}\), \(I^{+}_{10,10}\), \(X_{8,6,9}\), \(D_{5}\), \(I^{-}_{3,7}\), \(X_{7,5,8}\), \(D_{4}\), \(X_{3,1,4}\), \(D_{5}\), \(D_{4}\), \(R\), \(R\), \(R\).
+
+\smallskip\noindent \(L_{7}\) to \((0,3,1,4,2)\), peak \(9\).
+\(I^{-}_{4,0}\), \(X_{0,1,7}\), \(D_{6}\), \(D_{5}\).
+
+\smallskip\noindent \(L_{9}\) to \((0,2,5,1,4,6,3)\), peak \(13\).
+\(I^{-}_{0,2}\), \(I^{+}_{6,1}\), \(X_{2,0,3}\), \(X_{6,4,11}\), \(D_{10}\), \(D_{9}\), \(D_{3}\).
+
+\smallskip\noindent \(L_{11}\) to \((0,3,1,5,2,6,4)\), peak \(13\).
+\(I^{-}_{0,0}\), \(R\), \(X_{2,0,3}\), \(D_{4}\), \(D_{3}\), \(I^{-}_{5,4}\), \(X_{5,3,6}\), \(D_{7}\), \(D_{6}\), \(R\).
+
+\smallskip\noindent \(L_{13}\) to \((0,2,7,3,5,1,6,8,4)\), peak \(17\).
+\(I^{-}_{0,2}\), \(I^{-}_{7,3}\), \(X_{6,4,15}\), \(D_{14}\), \(D_{13}\), \(I^{+}_{12,4}\), \(X_{5,3,6}\), \(X_{8,6,13}\), \(D_{12}\), \(D_{11}\), \(I^{+}_{5,2}\), \(X_{2,0,3}\), \(X_{12,0,10}\), \(D_{11}\), \(I^{+}_{2,2}\), \(X_{0,1,11}\), \(D_{10}\), \(R\), \(D_{0}\).
+
+\smallskip\noindent \(L_{15}\) to \((0,4,8,6,1,5,3,7,2)\), peak \(17\).
+\(I^{-}_{0,0}\), \(R\), \(X_{2,0,3}\), \(D_{4}\), \(D_{3}\), \(I^{-}_{7,4}\), \(X_{5,3,6}\), \(D_{7}\), \(D_{6}\), \(I^{-}_{2,0}\), \(R\), \(X_{12,0,10}\), \(D_{11}\), \(D_{9}\).
+
+\smallskip\noindent \(\Omega_{9}\) to \((0)\), peak \(11\).
+\(I^{+}_{2,6}\), \(X_{6,4,7}\), \(D_{3}\), \(X_{5,3,6}\), \(D_{2}\), \(D_{5}\), \(D_{2}\), \(D_{0}\).
+
+\smallskip\noindent \(\Omega_{11}\) to \((0)\), peak \(13\).
+\(I^{+}_{8,6}\), \(X_{6,4,7}\), \(D_{3}\), \(X_{5,3,6}\), \(D_{2}\), \(D_{5}\), \(D_{2}\), \(D_{1}\), \(D_{0}\).
+
+\smallskip\noindent \(\Omega_{13}\) to \((0)\), peak \(15\).
+\(I^{+}_{8,6}\), \(X_{6,4,7}\), \(D_{3}\), \(X_{5,3,6}\), \(D_{2}\), \(D_{5}\), \(D_{2}\), \(D_{1}\), \(D_{0}\), \(D_{0}\).
+
+\smallskip\noindent \(\Omega_{15}\) to \((0)\), peak \(17\).
+\(I^{+}_{9,6}\), \(X_{6,4,7}\), \(D_{3}\), \(X_{5,3,6}\), \(D_{2}\), \(D_{5}\), \(D_{2}\), \(D_{1}\), \(D_{0}\), \(D_{2}\), \(D_{1}\).
+
+\smallskip\noindent \(a\) to \((0)\), peak \(13\).
+\(I^{-}_{5,0}\), \(X_{10,1,7}\), \(D_{6}\), \(I^{-}_{5,1}\), \(X_{10,2,8}\), \(D_{7}\), \(X_{2,0,3}\), \(D_{4}\), \(D_{3}\), \(D_{2}\), \(D_{1}\), \(D_{0}\).
+
+Here \(a=(0,8,2,4,6,9,1,3,7,10,5)\) is Adams et al.'s
+eleven-petal example~\cite[Section~5]{Adams2015Petal}. For \(\gamma\) and \(f\) the lower
+bound uses Theorem~1.1 of the article. For each word, take every rotation of the heights
+of the starting word and of its simultaneous index and height
+reflection, keeping one representative starting at zero. For each
+resulting word test all cyclic neighbor gaps and all exchanges. Then,
+for each of its \(N\) insertion gaps, each \(m=0,\ldots,N\) and both
+orders, form the inserted word and again keep one representative
+starting at zero. Test every such word for exchanges. To do the latter
+test, for each basepoint form its pairs. For each pair \(\{u,v\}\),
+\(u<v\), with \(v-u\ge3\), look for \(\{u+1,v-1\}\). If it occurs,
+test all other pairs against \([u+2,v-2]\). The starting orbits have
+18 and 9 words, respectively, and their ordinary insertion sets
+contain 2,916 and 1,458 words. No word in either set
+admits an exchange. Their dihedral closures contain 3,168 and 1,584
+words. The extra 252 and 126 words, respectively, have
+\(\{10,0\}\) as their only modular unit pair. Indeed, any ordinary
+deletion returns to the starting orbit by Lemma~2.2 of the article,
+so its inverse is an ordinary insertion.
+For \(\Omega_9,\Omega_{11},\Omega_{13},\Omega_{15}\) and \(a\), the orbit test alone
+gives the lower bound of two.
+
+\subsection*{Beyond the first decrease for the doubling words}
+\ESMbookmark[2]{Beyond the first decrease for the doubling words}{sub0}
+The seven steps for \(L_9\) extend to all \(L_{4k+1}\), \(k\ge2\),
+as in Section~3. For \(L_{4k+3}\) we can continue the four steps
+to \(W_k\) without exceeding the original peak \(4k+5\).
+
+In a word of current length \(n\), suppose all heights at least
+\(h\) form two runs, each consecutive in the traversal,
+\(A=(h,h+2,\ldots)\) and \(B=(h+1,h+3,\ldots)\).
+Suppose \(d\), the forward distance from the start of \(B\) to
+the start of \(A\), is odd. Initially \(h=3\), \(d=2k+1\).
+While \(n-h\ge5\), insert \((h+1,h)\) at height cut \(h\)
+after the second entry of \(B\), then use
+\[
+ X_{h+3,h+1,h+4},\qquad D_{h+5},\qquad D_{h+3}.
+\]
+Indeed, the new \(B\) starts \(h+3,h+5,h+1,h\), and \(A\) starts
+\(h+2,h+4,h+6\) at odd distance \(d+2\) from the basepoint.
+The only interior height is the basepoint. After the exchange the
+two deletions remove the second and third entries of \(A\) and
+the first two of \(B\). The lists now read
+\((h+1,h+4,h+6,\ldots)\) and \((h+2,h,h+3,h+5,\ldots)\),
+truncated at the new maximum \(n-3\).
+If another iteration is needed, replace \(h\) by \(h+3\).
+The new \(A,B\) are the tails of the old \(B,A\) after omitting their
+first two and first entries, respectively. The new distance is
+\(n-d-1\), again odd. Since \(n-h\) starts at \(4k-2\) and falls
+by five per round, the size reached is
+\[
+ 4k+1-2\lfloor(4k-2)/5\rfloor=2k+3+2\lfloor(k+1)/5\rfloor .
+\]
+This gives the minimum for \(k\le3\). The finite paths above need
+not follow these particular moves.
+
+\subsection*{The least peak after successive insertions}
+\ESMbookmark[2]{The least peak after successive insertions}{sub1}
+
+Write \(H(x)=|x|+e_{\Msys}(x)\) for the least peak
+on a path to minimum size. Suppose \(r\) successive insertions take
+\(x\) to \(y\). Deleting back to \(x\) and then following an optimal
+path gives \(H(y)\le\max\{|y|,H(x)\}\). Prepending the insertions to
+an optimal path from \(y\) gives \(H(x)\le H(y)\), since \(H(y)\ge|y|\).
+Since \(|y|=|x|+2r\), we obtain
+\begin{equation}\label{eq:insertion-peak}
+ H(y)=\max\{|y|,H(x)\},\qquad
+ e_{\Msys}(y)=\max\{0,e_{\Msys}(x)-2r\}.
+\end{equation}
+
+For the nine-petal words \(f\) and \(\gamma\) of Section~2,
+\(H(f)=H(\gamma)=13\). The first two insertions in the reductions
+above give the following words.
+\[
+ \begin{aligned}
+ f_1&=(0,4,8,1,5,7,9,10,2,6,3),\\
+ w&=(0,4,8,1,5,7,9,12,2,6,10,11,3),\\[2pt]
+ \gamma_1&=(0,2,4,6,7,9,3,10,8,1,5),\\
+ \gamma_2&=(0,2,4,6,9,11,3,7,8,12,10,1,5).
+ \end{aligned}
+\]
+
+In both cases \eqref{eq:insertion-peak} gives least peaks
+\(13,13,13\) at starting lengths \(9,11,13\), hence excesses \(4,2,0\).
+In particular, \(\gamma_1\) is hard although deleting its adjacent
+\(6,7\) takes it back to \(\gamma\).
+
+From \(\gamma_2\) the path to \((0)\) uses two exchanges and six
+deletions. From \(w\) the path to \(q\) uses one more insertion,
+from eleven petals back to thirteen, placing \((8,7)\) after the
+first three entries when read from zero.
+
+\subsection*{Nonincreasing paths from thirteen petals}
+\ESMbookmark[2]{Nonincreasing paths from thirteen petals}{sub2}
+A nonincreasing path uses symmetries, exchanges and deletions.
+Table~\ref{tab:nonincreasing} gives all the words reachable from \(w\)
+by these moves, grouped into dihedral orbits. Each row is represented
+by the lexicographically least word in its orbit among those starting
+at zero.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Nonincreasing paths from \(w\). Size counts cyclic words in each orbit.
+The last two columns give the destination orbits of a single exchange
+or deletion, taking the union over all members of the source orbit.}\label{tab:nonincreasing}
+\tagpdfsetup{table/header-rows=1,table/header-columns=1}
+\begin{tabular}{@{}clccc@{}}
+\toprule
+Orbit & Representative & Size & Exchange & Deletion\\
+\midrule
+\(A\)&\((0,1,5,9,12,2,4,6,10,3,7,11,8)\)&26&\(C,D\)&\(B\)\\
+\(C\)&\((0,1,4,6,10,3,7,11,8,12,2,5,9)\)&26&\(A\)&\(F\)\\
+\(D\)&\((0,1,5,7,10,2,4,6,11,8,12,3,9)\)&26&\(A\)&\(G\)\\
+\(B\)&\((0,1,3,5,9,2,6,10,7,4,8)\)&22&\(\varnothing\)&\(E\)\\
+\(F\)&\((0,1,4,8,3,5,9,2,6,10,7)\)&22&\(\varnothing\)&\(E\)\\
+\(G\)&\((0,2,4,7,10,1,8,3,5,9,6)\)&22&\(\varnothing\)&\(\varnothing\)\\
+\(E\)&\((0,2,6,1,7,4,8,3,5)\)&9&\(\varnothing\)&\(\varnothing\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To verify each row, generate all height rotations of its representative
+and of its simultaneous reflection, reading each result from zero. For
+every distinct word, test each cyclic neighbor pair of ordinary
+difference one for deletion, and for each basepoint pair the remaining
+entries and apply the exchange test above; replacing each output by the
+lexicographically least word in its orbit gives the destination labels
+for the two move types. The starting word \(w\) lies in \(A\), from
+which exchanges and deletions reach \(B,C,D\) and then \(E,F,G\), so the
+table is closed and every row is reachable. The three levels contain
+\(3\cdot26=78\), \(3\cdot22=66\), and \(9\) cyclic words; because the
+shortest have nine petals, no nonincreasing path reaches a seven-petal
+figure-eight diagram.
+
+\subsection*{Paths with a prescribed number of insertions}
+\ESMbookmark[2]{Paths with a prescribed number of insertions}{sub3}
+Let \(C(S)\) be the set of cyclic words reachable
+from \(S\) by nonincreasing moves. At cap thirteen put \(S_0=C(\{f\})\)
+and \(S_{i+1}=C(\Tp(\{u\in S_i:|u|\le11\}))\). Splitting a path at its
+last insertion shows inductively that \(S_i\) consists of the endpoints
+of paths from \(f\) within this cap with exactly \(i\) insertions.
+For \(i\le2\) the cap is automatic, since the peak is at most \(9+2i\).
+For the third insertion the eligible sources are the nine words of length
+nine and the \(1{,}628\) words of length eleven in \(S_2\).
+For the fourth insertion the eligible sources in \(S_3\) are the seven
+words of length seven, the 171 of length nine and the \(2{,}002\) of
+length eleven.
+Enumerating cyclic words with the zero entry first gives the following
+counts. These are \(934{,}491\) records \((i,u)\), with the same word
+possibly counted at several levels. The remaining odd lengths under the cap, \(1,3,5\), have count
+zero in every row.
+\[
+\begin{array}{c|rrrr}
+ \text{layer} & |u|=7 & |u|=9 & |u|=11 & |u|=13\\ \hline
+ u\in S_0 & 0 & 9 & 0 & 0\\
+ u\in S_1 & 0 & 9 & 1{,}584 & 0\\
+ u\in S_2 & 0 & 9 & 1{,}628 & 240{,}786\\
+ u\in S_3 & 7 & 171 & 2{,}002 & 252{,}902\\
+ u\in S_4 & 14 & 1{,}503 & 45{,}375 & 388{,}492
+\end{array}
+\]
+Three checks in \texttt{FigureEightLayers.lean} rely on Lean's
+compiled evaluator (\texttt{native\_decide}). They verify closure,
+counts and seven-petal endpoints in these five layers.
+The script \path{scripts/verify_small_n.py} enumerates the layers
+independently from the moves.
+
+Thus every path from \(f\) to a seven-petal word uses at least three
+insertions. Prepending \(f\to f_1\) to any such reduction from \(f_1\)
+adds one insertion, so the reduction from \(f_1\) uses at least two.
+The displayed reduction of \(f\)
+and its two suffixes reach the same \(q\) within thirteen petals,
+so the minima over all seven-petal endpoints are \(3,2,1\) for
+\(f,f_1,w\), respectively.
+
+The seven-petal endpoints in \(S_3\) form precisely the dihedral orbit
+of \(q\). Write \(q_j\) for the zero-initial representative of \(\Rmv^j q\).
+The complete list is
+\[
+\begin{alignedat}{2}
+ q_0&=(0,2,4,1,6,3,5),\qquad &q_4&=(0,2,4,6,1,5,3),\\
+ q_1&=(0,4,6,1,3,5,2),       &q_5&=(0,2,6,4,1,3,5),\\
+ q_2&=(0,2,4,6,3,1,5),       &q_6&=(0,5,2,4,6,1,3),\\
+ q_3&=(0,4,2,6,1,3,5).
+\end{alignedat}
+\]
+These seven height shifts are distinct, and \(\Smv q\) has representative
+\(q_6\). Since \(\Smv\Rmv^j=\Rmv^{-j}\Smv\), reflection preserves this list.
+
+The fourteen seven-petal words in \(S_4\) form two disjoint dihedral
+orbits of size seven. Their representatives are \(q=(0,2,4,1,6,3,5)\)
+and \(r=(0,2,5,3,1,6,4)\). A path from \(q\) to \(r\) uses one insertion.
+At \(j=m=0\) insert the pair \((1,0)\), then
+apply \(\Rmv\) followed by \(\Smv\) to obtain \((0,2,8,4,1,3,5,7,6)\).
+The exchange \(X_{6,4,7}\) gives \((0,2,7,5,1,3,4,8,6)\).
+Deleting its adjacent \(3,4\) and renumbering gives \(r\). This suffix
+has peak nine, so it extends the three-insertion path from \(f\) to \(q\)
+within the thirteen-petal cap.
+
+For \(\gamma,\gamma_1,\gamma_2\) the corresponding least insertion
+counts to \((0)\) are \(2,1,0\). A path from length \(n\) with \(j\)
+insertions has peak at most \(n+2j\), so the common least peak of
+thirteen gives these three lower bounds. The reduction from \(\gamma\)
+and its two suffixes attain them at peak thirteen.
+
+\subsection*{A deletion across the cyclic cut}
+\ESMbookmark[2]{A deletion across the cyclic cut}{sub4}
+
+For example, insert \((0,1)\) before the first entry of the trefoil
+word \(L_5=(0,2,4,1,3)\). This gives \((0,1,2,4,6,3,5)\).
+Rotate heights down by one and start at the old entry now labeled \(1\):
+the word reads \((1,3,5,2,4,6,0)\). The inserted block is now
+\((6,0)\). Delete the mixed pair \((0,1)\) across the position cut.
+The survivors \(3,5,2,4,6\) renumber to \((1,3,0,2,4)\), a cyclic
+shift of \(L_5\).
+
+\section{Edge sums for the unknot construction}
+Number positions from zero in the word \(\Omega_N\) as displayed in
+the article. Tables~\ref{tab:omega-plus-edges} and
+\ref{tab:omega-minus-edges} give its cyclic edges \(E_i\) with their
+height sums modulo \(N\), for \(k\ge3\) and \(k\ge5\), respectively.
+Index each edge by its first endpoint. The closing edge has index
+\(4k\) in the first table and \(2k+6+2i\) at \(i=k-4\) in the second,
+where the second height reduces to zero modulo \(N\). Within each
+sum the only possible partners of \((u,v)\) are
+\(\{u+1,v-1\}\) and \(\{u-1,v+1\}\) modulo \(N\).
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Cyclic edges of $\Omega_{4k+1}$ for $k\ge3$. A blank in the last column means no further restriction.
+An empty $i$-range gives no edges.}
+\label{tab:omega-plus-edges}
+\tagpdfsetup{table/header-rows=1,table/header-columns=1}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Edge index & Ordered heights & Sum mod $N$ & Range\\
+\midrule
+$0$ & $(0,11)$ & $11$ & \\
+$2i+1$ & $(11+2i,4k-1-2i)$ & $9$ & $0\le i\le k-4$\\
+$2i+2$ & $(4k-1-2i,13+2i)$ & $11$ & $0\le i\le k-5$\\
+$2k-6$ & $(2k+7,2k+5)$ & $11$ & $k\ge4$\\
+$2k-5$ & $(2k+5,1)$ & $2k+6$ & \\
+$2k-4$ & $(1,7)$ & $8$ & \\
+$2k-3$ & $(7,4)$ & $11$ & \\
+$2k-2$ & $(4,6)$ & $10$ & \\
+$2k-1$ & $(6,4k)$ & $5$ & $k\ge4$\\
+$2k-1$ & $(6,10)$ & $3$ & $k=3$\\
+$2k+2i$ & $(4k-2i,10+2i)$ & $9$ & $0\le i\le k-4$\\
+$2k+2i+1$ & $(10+2i,4k-2-2i)$ & $7$ & $0\le i\le k-5$\\
+$4k-7$ & $(2k+2,2k+4)$ & $5$ & $k\ge4$\\
+$4k-6$ & $(2k+4,2)$ & $2k+6$ & \\
+$4k-5$ & $(2,5)$ & $7$ & \\
+$4k-4$ & $(5,3)$ & $8$ & \\
+$4k-3$ & $(3,8)$ & $11$ & \\
+$4k-2$ & $(8,2k+6)$ & $(2k+14)\bmod N$ & \\
+$4k-1$ & $(2k+6,9)$ & $(2k+15)\bmod N$ & \\
+$4k$ & $(9,0)$ & $9$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Cyclic edges of $\Omega_{4k-1}$ for $k\ge5$. A blank in the last column means no further restriction.}
+\label{tab:omega-minus-edges}
+\tagpdfsetup{table/header-rows=1,table/header-columns=1}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Edge index & Ordered heights & Sum mod $N$ & Range\\
+\midrule
+$0$ & $(0,2k+4)$ & $2k+4$ & \\
+$2i+1$ & $(2k+4-2i,2k+6+2i)$ & $11$ & $0\le i\le k-4$\\
+$2i+2$ & $(2k+6+2i,2k+2-2i)$ & $9$ & $0\le i\le k-4$\\
+$2k-5$ & $(10,1)$ & $11$ & \\
+$2k-4$ & $(1,7)$ & $8$ & \\
+$2k-3$ & $(7,4)$ & $11$ & \\
+$2k-2$ & $(4,6)$ & $10$ & \\
+$2k-1$ & $(6,2k+5)$ & $(2k+11)\bmod N$ & \\
+$2k$ & $(2k+5,2)$ & $2k+7$ & \\
+$2k+1$ & $(2,5)$ & $7$ & \\
+$2k+2$ & $(5,3)$ & $8$ & \\
+$2k+3$ & $(3,8)$ & $11$ & \\
+$2k+4$ & $(8,2k+3)$ & $(2k+11)\bmod N$ & \\
+$2k+5$ & $(2k+3,2k+1)$ & $5$ & \\
+$2k+6+2i$ & $(2k+1-2i,(2k+7+2i)\bmod N)$ & $9$ & $0\le i\le k-4$\\
+$2k+7+2i$ & $(2k+7+2i,2k-1-2i)$ & $7$ & $0\le i\le k-5$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Candidates with the same height sum}
+\ESMbookmark[2]{Candidates with the same height sum}{sub5}
+The two opposite unit shifts of the endpoints preserve their sum modulo
+\(N\). We use Tables~\ref{tab:omega-plus-edges}
+and~\ref{tab:omega-minus-edges} to compare the edges within each residue.
+The resulting candidate indices are those in the table of forced edges
+in Section~4 of the article.
+
+\emph{The branch \(4k+1\).}
+First set aside the last two edges before the closing edge. Their
+sums are \(2k+14,2k+15\). The other residues are among
+\(5,7,8,9,10,11,2k+6\), with residue \(3\) replacing \(5\) at
+\(k=3\). Reducing the two set-aside sums gives
+\[
+\begin{array}{c|ccccc}
+k&3&4&5&6&7\\ \hline
+(2k+14,2k+15)\bmod N&(7,8)&(5,6)&(3,4)&(1,2)&(28,0).
+\end{array}
+\]
+At \(k=3\), neither shift of \((8,12)\) (namely \(\{9,11\}\) and
+\(\{7,0\}\)) nor either shift of \((12,9)\) (namely \(\{0,8\}\) and
+\(\{11,10\}\)) appears in the edge list. At \(k=4\), only \((8,14)\)
+shares a residue with another edge, and neither \(\{9,13\}\) nor
+\(\{7,15\}\) occurs. The remaining three columns have no residue
+collisions, and for \(k\ge8\) the two sums are distinct and lie strictly
+between \(2k+6\) and \(N\).
+
+Of the remaining edges, those of sum \(5\) have two even heights.
+Their shifts have two odd heights except for \(\{5,0\}\) from
+\((6,4k)\), which is absent. At sums \(7\) and \(8\), respectively,
+the even-even and odd-odd edges shift to the opposite parity in
+both entries without wrapping. The extra edge \((2,5)\) at sum
+\(7\) requires \(\{1,6\}\) or \(\{3,4\}\), both absent. Sums \(3\)
+and \(10\), when present, are singletons. At sum \(11\) shifting
+an odd-odd edge gives two even heights and there is no even-even
+edge. The edge \((0,11)\) requires \(\{1,10\}\) or \(\{4k,12\}\),
+both absent. The remaining two, \((7,4),(3,8)\), match. At sum
+\(2k+6\) the only two edges, \((2k+5,1),(2k+4,2)\), match.
+
+At sum \(9\) write \(\widehat{U}_i=(11+2i,4k-1-2i)\) and
+\(\widehat{V}_i=(4k-2i,10+2i)\), both for \(0\le i\le k-4\).
+Shifting \(\widehat{U}_i\) gives \(\widehat{V}_i\) and \(\widehat{V}_{i+1}\) as unordered sets,
+the latter occurring only for \(i<k-4\). The smaller entry of \(\widehat{V}_j\)
+is \(10+2j\), which fixes \(j\). A shift between two even-even
+edges is impossible, since at least one height becomes odd.
+The remaining edge \((9,0)\) has shifts \(\{8,1\}\) and
+\(\{10,4k\}\). Only the latter occurs, as \(\widehat{V}_0\) for \(k\ge4\).
+At \(k=3\) both lists are empty. At \(k=4\) only \(\widehat{U}_0,\widehat{V}_0\)
+occur, so the \(i+1\) row is still empty.
+
+\emph{The branch \(4k-1\).}
+Besides \(5,7,8,9,10,11\), the sums are \(2k+11,2k+7,2k+4\)
+modulo \(N\). At \(k=5,6\) these triples are \((2,17,14)\) and
+\((0,19,16)\). For \(k\ge7\) they are distinct and lie strictly
+between \(11\) and \(N\). In each case the last two residues each
+have one edge. For the first residue the shifts of \((6,2k+5)\)
+are \(\{5,2k+6\},\{7,2k+4\}\), neither equal to the only other
+edge \(\{8,2k+3\}\).
+
+Sums \(5\) and \(10\) are singletons. At sums \(7,8\) the odd-odd
+edges have two even shifted heights and no even-even partner.
+The extra edge \((2,5)\) at sum \(7\) again has neither partner.
+At sum \(11\) the even-even edges shift to two odd heights or, at the top height, to \(\{0,11\}\). None occurs. Neither shift
+\(\{11,0\},\{9,2\}\) of \((10,1)\) occurs, leaving the match
+\((7,4),(3,8)\).
+
+At sum \(9\) put \((h,l)=(2k+6+2i,2k+2-2i)=E_{2i+2}\),
+\(0\le i\le k-4\). The two shifts \(\{l-1,h+1\}\) and
+\(\{l+1,h-1\}\) have suffix indices \(2k+6+2i\) and \(2k+4+2i\),
+respectively, whenever present. Indeed the first entry of suffix
+edge \(E_{2k+6+2j}\) is \(2k+1-2j\), the smaller of its two heights
+until the final wrap. This gives \(j=i\) or \(j=i-1\).
+At \(i=0\) the missing second shift is \(\{2k+3,2k+5\}\).
+At \(i=k-4\) the first shift wraps to the closing edge \((9,0)\). Its other shift \(\{8,1\}\) is absent. Ordinary suffix edges have
+two odd heights and shift to two even heights, so these comparisons
+exhaust the group. For \(k=5\) the prefix indices correspond to
+\(i=0,1\), and only \(i=1\) has both partners. Reading the indices
+of the matches in the two lists gives the asserted rows.
+
+\subsection*{The three exceptional words}
+\ESMbookmark[2]{The three exceptional words}{sub6}
+
+For the exceptional words the only repeated sums are \(2,8\) at nine
+petals, \(0,8,10\) at eleven and \(7,8,9,11\) at fifteen. Testing
+both shifts within those sums gives all the pairs \((u,v)\) below.
+The height blocks start at \(a,b\); the even index arc starts at \(s\)
+and has \(\ell\) vertices. It forces \(E_t\) since \((t-s)\bmod N\)
+is even and at most \(\ell-2\).
+\[
+\begin{array}{r|ccccc}
+N&(u,v)&(a,b)&(s,\ell)&t&E_t\\ \hline
+ 9&(0,3)&(2,8)&(5,4)&5&(1,7)\\
+ 9&(3,6)&(3,7)&(8,4)&8&(6,0)\\
+11&(2,10)&(0,7)&(4,6)&6&(10,2)\\
+11&(3,9)&(3,7)&(5,4)&5&(6,10)\\
+15&(4,10)&(3,7)&(6,4)&6&(6,14)
+\end{array}
+\]
+In each row, exactly one endpoint of \(E_t\) lies in the open interval
+from \(a+1\) to \(b\) in increasing height order, ruling out every
+candidate pair. Because none of the three exceptional words has a cyclic
+height gap of \(\pm1\bmod N\), all three are rigid.
+
+\section{The projection of the doubling grid}
+\subsection*{The rectangles of Lemma 3.1}
+\ESMbookmark[2]{The rectangles of Lemma 3.1}{sub7}
+Let \(I_1=[1,N-1]\), \(I_2=[0,N-2]\), \(I_i=[a_i,b_i]\)
+and \(J_i=[o_i,X_i]\), with the columns of Lemma~3.1.
+Put \(u_1=1\), \(u_2=N-2\), and let \(K_i\) join \(u_i\) to its
+shifted value \(3/4\) or \(N-7/4\). The table gives the two points
+where each closed rectangle meets the fixed arc. Coordinates in
+the last column are taken in the indicated plane.
+\[
+\begin{array}{@{}lcll@{}}
+ \text{move}&\text{plane}&\text{rectangle}&\text{points on the fixed arc}\\ \hline
+ \text{raise}&x=o_i&I_i\times[1,h_i]&(a_i,1),\ (b_i,1)\\
+ \text{move right}&z=h_i&J_i\times I_i&(o_i,a_i),\ (o_i,b_i)\\
+ \text{shift one arm}&z=h_i&J_i\times K_i&(o_i,u_i),\ (X_i,u_i)\\
+ \text{bottom arm}&y=0&J_2\times[0,h_2]&(o_2,0),\ (X_2,h_2)\\
+ \text{top fold }(4k+1)&y=N-1&[k,3k]\times[0,3]&(3k,1),\ (3k,3)
+\end{array}
+\]
+The first three rows are used twice, in the order \(2k,k\) of
+original columns for \(4k+1\), and \(3k+2,2k+1\) for \(4k+3\).
+At \(k=1\) the column pairs are \(2,1\) and \(5,3\), respectively.
+The two shifted levels satisfy \(0<3/4<1\) and
+\(N-2<N-7/4<N-1\) even at these smallest sizes.
+
+In each move the old arc \(a\) and its replacement are complementary
+boundary arcs of a rectangle \(D\), with common ends \(P,Q\).
+Write \(F\) for the closed complementary arc of the current knot.
+We check \(D\cap F=\{P,Q\}\) at each step. To see why this suffices,
+join an interior point \(v\) of \(D\) to its boundary vertices, including
+\(P,Q\). Replace one edge of \(a\) by its two radii to \(v\), then sweep
+the adjacent triangles in turn until \(a\) has become \(PvQ\).
+Reversing the same construction on the other boundary arc completes
+the move. For elementary triangle moves see~\cite[Section~2]{HassLagarias2001}.
+The PL ambient isotopy for the rectangles used here fixes every
+point of the complementary arc at every time. See \texttt{chartMove}
+in \texttt{ChartMove.lean} and \texttt{manuscriptStep} in
+\texttt{Checked.lean} for the relative construction.
+Apply the three pushes below first to
+the rightmost original return, then to the other.
+\begin{enumerate}
+\item In \(\{o_i\}\times I_i\times[1,h_i]\) replace the edge at \(z=1\)
+by the other three sides. The original grid lies in \(z\le1\) and its
+only vertical in column \(o_i\) is \(D_i\). The two old connectors
+approach the ends from below. On the second push of this kind all
+parts added by the first return lie in \(x\ge\max(o_1,o_2)>o_i\).
+\item In \(J_i\times I_i\times\{h_i\}\) replace the raised edge at
+\(x=o_i\) by the two arms and the edge at \(x=X_i\). Its two
+connectors meet this plane only at the ends of the raised edge.
+The unused grid lies below the plane, as does the entire first return
+when the second is being moved (\(2<3\)).
+\item Set \(K_1=[3/4,1]\), \(K_2=[N-2,N-7/4]\). Then
+\(I_i\cap K_i=\{u_i\}\), where \(u_1=1\) and \(u_2=N-2\).
+In \(J_i\times K_i\times\{h_i\}\) replace the arm on row \(u_i\)
+by the other three sides. The displaced vertical at
+\(X_i\) enters \(I_i\) from their common endpoint, the other arm is on
+the opposite row of \(I_i\), and the connector at \(o_i\) approaches
+from below. Thus only the chosen arm lies in this disk. At \(X_i\)
+the short extension joins the descending edge, and at \(o_i\) a short
+join leads back to the original row. At height \(h_i\) the unchanged
+grid is absent. During the second return the previously moved return
+is at height at most two, while this disk is at height three.
+\end{enumerate}
+
+In row zero, the connector at \(o_2\) and the bottom arm of \(D_2\) form
+two sides of \(J_2\times\{0\}\times[0,h_2]\); replace them by the bottom
+side followed by the connector at \(X_2\), keeping \((o_2,0,0)\) and
+\((X_2,0,h_2)\) fixed. On this row, \(H_0\) runs left from \(o_2\) to
+\(0\), the upward arc leaves at \(x=0<o_2\), the displaced vertical
+leaves at \(X_2\), and \(D_1\) remains in \(y\ge3/4\), so no other
+strand meets the rectangle. For \(N=4k+1\), the top arm of \(D_1\)
+doubles back over \(H_n\), and in the \((x,z)\)-plane of row \(N-1\) the
+two edges and their connectors run through
+\[
+ (3k,1),\ (3k,0),\ (k,0),\ (k,3),\ (X_1,3).
+\]
+Fixing the tail from \((3k,3)\) to \((X_1,3)\), the preceding arc and
+the vertical segment from \((3k,1)\) to \((3k,3)\) bound the rectangle
+\([k,3k]\times[0,3]\) in this plane. Within this column interval, the
+last vertical of \(A\) reaches the top row at \((3k,1)\) and the fixed
+tail exits rightward from \((3k,3)\), whereas the other upward arc ends
+at row \(N-2\) and the displaced \(D_2\) rises only to \(N-7/4<N-1\);
+hence replacing the arc by the complementary side straightens it
+relative to its endpoints. For \(N=4k+3\), the two top horizontals run
+rightward from \(k\) through \(3k+2\) to \(X_1\) and already have
+disjoint projected interiors.
+
+\subsection*{Rounding the projected joins}
+\ESMbookmark[2]{Rounding the projected joins}{sub8}
+After the two returns have been displaced, a connector at a projected
+vertex may still have positive length in the height direction.
+
+Choose coordinates \((x,Y,z)=(x,4y,z)\) and orient the
+projection plane by \((x,Y)\). Suppress interior subdivisions of each
+connector parallel to the \(z\)-axis. The directed edges with nondegenerate
+projections start at distinct projected lattice points. An endpoint is
+in the interior of no projected edge. Indeed, the ascending edges are
+\[
+ \begin{array}{@{}ll@{}}
+ (c_j,8j)\longrightarrow(c_j,8j+8),&
+ (c_j,8j+8)\longrightarrow(c_{j+1},8j+8),\\
+ (c_{n+j},8j+4)\longrightarrow(c_{n+j+1},8j+4),&
+ (c_{n+j+1},8j+4)\longrightarrow(c_{n+j+1},8j+12).
+ \end{array}
+\]
+Here the first and third families have \(0\le j<n\), and the
+second and fourth have \(0\le j<n-1\). Different verticals on an
+ascending arc occupy distinct columns. On each ascending arc successive horizontal
+rows differ by eight. They are congruent to zero modulo eight on \(A\)
+and four modulo eight on \(B\). The four return-arm levels are \(8n,8n-3,3,0\). The short vertical joins occupy \([8n-4,8n-3]\)
+and \([3,4]\). On the top level of the negative branch the two
+successive horizontal intervals are \([k,3k+2]\) and
+\([3k+2,X_1]\). On level zero the two successive intervals are
+\([0,o_2]\) and \([o_2,X_2]\). At their shared ends both pairs
+continue in the same direction. Splitting a descending edge at a
+former arm level likewise gives two successive collinear edges.
+The bounds in Lemma~3.1 of the article and the formulas for
+\(c_{2m},c_{2m+1}\) give a unique incoming and outgoing visible
+edge at each projected vertex. No join reverses direction.
+
+Let \(P\) be such a vertex, and let \(d,e\) be the oriented unit
+directions of the incoming and outgoing edges. Set
+\(\delta=1/8\) in these scaled coordinates. The open coordinate squares
+of radius \(1/4\) about the different \(P\)'s are disjoint. If a closed
+axis-parallel lattice segment meets such a square, its coordinate
+intervals both contain the corresponding coordinate of \(P\), since an
+integer endpoint strictly beyond that coordinate is at distance at
+least one. Thus only the two incident segments and the connector over
+\(P\) occur in the closed square of radius \(\delta\).
+Truncate the two segments at \(P-\delta d\) and \(P+\delta e\).
+Their original heights are denoted by \(z_0,z_1\).
+
+Replace the projection of the truncated arc by
+\[
+ B(s)=P-\delta(1-s)^2d+\delta s^2 e,\qquad 0\le s\le1.
+\]
+The endpoint velocities in the scaled coordinates are \(2\delta d,2\delta e\). Since
+\(e\ne-d\), there is a linear functional \(\ell\) with
+\(\ell(d)=\ell(e)=1\). Hence \(\ell(B(s)-P)=\delta(2s-1)\).
+This proves injectivity and nonvanishing of the velocity, including
+at a straight join. The interior stays strictly inside the small
+square since \((1-s)^2+s^2<1\) for \(0<s<1\).
+
+A polygonal representative is obtained by replacing the clipped arc
+\(ACDE\), with \(C=(P,z_0)\) and \(D=(P,z_1)\), by its chord \(AE\).
+For \(z_0\ne z_1\) first slide \(ACD\) across its triangle to \(AD\),
+then \(ADE\) to \(AE\). The first triangle projects onto the incoming
+radius and meets \(DE\) only at \(D\). Both triangles lie over the
+closed square, which the fixed arc meets in projection only at the
+ends \(A,E\). Ignoring collinear subdivisions and their inverses, at equal
+heights a corner takes one triangle move and a straight join needs none. In the square the projected chord and the
+simple arc \(B(s)\) are isotopic relative to the boundary.
+
+This chord construction suffices for the PL argument. For a separate
+isotopy of embeddings to the rounded picture, first suppose
+\(z_0\ne z_1\). Put
+\[
+ U(s)=\min(0,3s-1),\quad V(s)=\max(0,3s-2),\quad
+ W(s)=3s-1-U(s)-V(s).
+\]
+Use \(P+\delta U(s)d+\delta V(s)e\) as the old projection and
+\(z_0+(z_1-z_0)W(s)\) as the height. The three successive thirds
+trace precisely the old incoming piece, connector, and outgoing
+piece. If \(z_0=z_1\), use \(U(s)=\min(0,2s-1)\) and
+\(V(s)=\max(0,2s-1)\) at constant height. Interpolate linearly
+between the old projection and \(B(s)\), keeping that height.
+For positive interpolation time the \(\ell\)-coordinate is strictly
+increasing, as a convex combination of a nondecreasing function
+and a strictly increasing one with positive weight. At time zero,
+any constant interval of the old projection parametrizes the
+nondegenerate vertical connector injectively. Both tips stay fixed while the interior of the interpolating arc remains
+in the open \(\delta\)-square, so pasting these finitely many local
+replacements with the fixed knot yields an isotopy of embeddings. After
+constant-speed reparametrization of the straight segments, the planar
+arcs meet with matching nonzero tangents. Because every transverse
+crossing of the straight edges occurs at a lattice point outside all
+\(\delta\)-squares, its two heights and crossing sign remain unchanged.
+
+\subsection*{Columns at a crossing}
+\ESMbookmark[2]{Columns at a crossing}{sub9}
+Return to the original row coordinate \(y=Y/4\). For each grid row let $(L,V,R)$ denote the column at the start of the horizontal,
+the column of the opposite vertical, and the column at the end of the horizontal.
+The test is $\min(L,R)<V<\max(L,R)$. On row $2s+1$ the triple is
+$(c_{n+s},c_s,c_{n+s+1})$ for $0\le s<n$. On row $2s+2$ it is
+$(c_s,c_{n+1+s},c_{s+1})$ for $0\le s<n-1$. Substitution of
+$c_{2j}=j$ and $c_{2j+1}=n+1+j$ gives the following triples
+$(L-m,V-m,R-m)$.
+\[
+\begin{array}{c|c|c|c}
+ \text{row}&s & n=2k & n=2k+1\\\hline
+2s+1&2m&(k,0,3k+1)&(3k+2,0,k+1)\\
+2s+1&2m+1&(3k+1,2k+1,k+1)&(k+1,2k+2,3k+3)\\
+2s+2&2m&(0,3k+1,2k+1)&(0,k+1,2k+2)\\
+2s+2&2m+1&(2k+1,k+1,1)&(2k+2,3k+3,1).
+\end{array}
+\]
+Thus both branches contribute $k$ crossings at odd rows $4m+3$
+($0\le m<k$). On even rows the positive branch contributes
+$k-1$ at $4m+4$ ($0\le m<k-1$), and the negative branch contributes
+$k$ at $4m+2$ ($0\le m<k$).
+In the positive branch the upper arm passes over the last vertical
+of \(A\) at \(3k\), and under the descending return at \(X_1\).
+In the negative branch its sole crossing is over the return at
+\(X_1\). In either case the total is \(2k+1\), including \(k=1\).
+At each interior crossing the ordered unit tangents (over, under)
+are \((e_y,-e_x)\) in the positive branch and \((e_y,e_x)\) in the
+negative branch. The positive-branch return pairs are
+\((e_x,e_y)\) and \((-e_y,e_x)\); the negative-branch return pair is
+\((e_x,-e_y)\). Thus the signed sums are \(2k+1\) and
+\(-(2k+1)\), respectively.
+
+\subsection*{The five crossings for nine petals}
+\ESMbookmark[2]{The five crossings for nine petals}{sub10}
+For \(L_9=(0,2,4,6,8,1,3,5,7)\) the columns are \(0,5,1,6,2,7,3,8,4\).
+Move the return in column \(4\) to column \(11\) at height \(2\),
+then the return in column \(2\) to column \(10\) at height \(3\).
+Reading along \(AD_1\) labels the crossings in the following order.
+\[
+\begin{array}{c|ccccc}
+ \text{crossing}&1&2&3&4&5\\ \hline
+ (x,y)&(5,3)&(3,4)&(6,7)&(6,29/4)&(10,29/4)\\
+ AD_1&O&U&O&U&O\\
+ BD_2&U&O&U&O&U
+\end{array}
+\]
+The last two lie on the shifted arm of \(D_2\), over \(A\) and under
+\(D_1\) in turn. The marks \(x_1,x_2,x_3\) in Figure~2(a) correspond
+to \(3,4,5\). All signs are positive, giving the closure of \(\sigma_1^5\).
+
+\subsection*{From signed visits to the ambient isotopy}
+\ESMbookmark[2]{From signed visits to the ambient isotopy}{sub11}
+Use the polygonal chord representative, cutting the two passages
+at the midpoints of the chords replacing the joins at \((0,0)\)
+and \((o_1,1)\) in unscaled grid coordinates. The two passages in
+Lemma~3.2 have the same signed visits as the two strands of the
+standard polygonal braid closure.
+Each label gives a vertex, and successive visits, including the last
+and first, give directed edges. Match edges by the visits at their
+ends. At a positive crossing the counterclockwise order is over-out,
+under-out, over-in, under-in, and at a negative crossing it is reversed.
+Thus the correspondence preserves the cyclic orders of the half-edges.
+In small polygonal vertex disks match the four attaching intervals
+by the same transverse coordinate \(u\in[-1,1]\), increasing to the
+left of the directed edge and zero on its core. Thus \(u\) runs in
+opposite boundary directions at the two ends of each band. Complete this correspondence around each boundary, cone from
+the center to match the radial strands, and use the product map
+along each edge band. This also treats loops and parallel edges.
+
+The resulting regular neighborhoods in \(S^2\) have connected
+interiors, since the graph is connected. By PL Jordan--Schoenflies
+each boundary circle bounds a disk on the side away from the
+interior. The open disk misses the neighborhood, which is the
+closure of its interior. Every complementary component abuts a
+boundary circle and hence is one of these disks.
+Coning the boundary maps in disk coordinates gives an
+orientation-preserving PL homeomorphism \(h\) of \(S^2\).
+
+Choose PL disks \(D,E\) with \(D\cup h(D)\)
+in the interior of \(E\), taking \(D\) sufficiently small.
+Extend \(h|_D\) to a PL homeomorphism \(g\) fixed off \(E\)
+by matching the two intervening annuli relative to
+\(\partial E\). Cut each along a PL arc joining corresponding
+boundary points and use the same interval map on both copies
+of the cut, and extend the resulting boundary map across the disk.
+It therefore descends under gluing.
+The maps \(g\) and \(g^{-1}h\) are supported in \(E\) and
+\(S^2\setminus\operatorname{int}D\), respectively. Each is PL
+isotopic to the identity by the Alexander trick. In square coordinates
+\(Q=[-1,1]^2\), cone the disk map \(f\) on the top of \(Q\times[0,1]\)
+and the identity on the sides and bottom from the same interior
+point \((0,0,1/2)\) in source and target. At time \(t\) this gives
+\(p\mapsto r f(p/r)\) on \(rQ\) for \(r=2t-1>0\), and the identity
+elsewhere. Coning the boundary triangulations makes this a PL
+homeomorphism with inverse obtained from \(f^{-1}\). Time is affine
+on each cone segment and unchanged at its ends. Composing the two
+isotopies in the order \(g\circ(g^{-1}h)\) now gives an isotopy
+\(H_t\) from the identity to \(h\). Take a planar disk containing both projections as a
+flat patch of the PL sphere, using the ordinary vertical product
+over this disk. On the thickened sphere containing both lifts in
+its interior, apply \(H_t\) at each height. In the two outward collars
+use the maps
+\[
+ (p,s)\longmapsto (H_{\min(t,1-s)}(p),s),\qquad 0\le s\le1,
+\]
+and extend by the identity beyond them. At \(s=0,1\) the maps restrict to \(H_t\) and
+the identity. They start at the identity and end at \(H_{1-s}\)
+on the collar. The two formulas agree on \(t+s=1\) and are jointly
+PL on the two pieces. Their inverses use the same parameter in the
+inverse isotopy. Thus the ambient isotopy is PL on \(S^3\).
+
+The two lifts now have matching projections and crossing data.
+Subdivide both over the projection of every vertex of either lift,
+including those with collinear projected edges, and at every crossing. To change a vertex
+height, insert the new vertex and remove the old one by the two
+triangles spanned by the vertical displacement and the incident
+edges. Skip unchanged vertices.
+Each triangle projects to just one incident segment. Its interior
+projects to no vertex of the common subdivision and meets no
+nonincident edge, since all crossings are subdivision vertices. At a
+crossing first raise the upper vertex above both lifts within
+the thickening, then adjust
+the lower vertex and finally the upper one. The vertical displacement
+thus misses the other strand. These elementary moves identify the lifts.
+
+\section{Finite probabilities and exact counts}
+For one fixed basepoint, removing its height leaves a uniform
+matching on \(N-1\) points. In that model the number of isolated
+chords converges in law to a Poisson variable of mean one, by the
+component results of Flajolet and Noy~\cite{FlajoletNoy2000}.
+Indeed, with probability tending to one all components except the
+largest are single chords. The event \(C_N\) in Theorem~5.1 tests
+all \(N\) dependent matchings of the same word.
+
+\subsection*{Exchanges that lead to a deletion}
+\ESMbookmark[2]{Exchanges that lead to a deletion}{sub12}
+We prove the second-order terms of Theorem~5.1.
+Take \(N\) sufficiently large and write \(N=2n+1\). Work on
+labelled cyclic words, allowing all height cuts when testing for
+an exchange or a deletion. A symmetry can be moved past an exchange
+by conjugating it, so it suffices to follow exchanges up to the first
+common edge of the two circles. We use the notation \(a,E_x,L,f(t)\)
+of the exchange count in the article. A specified set of \(j\) distinct
+traversal edges costs \(O(N^{-j})\) for fixed \(j\), by contraction.
+
+\emph{A single short exchange.}
+Given \(E_0\), start at 2. The pair \(\{0,4\}\) occupies a uniform
+slot among the \(n\) slots, in either order. Each of 0 and 4 is
+adjacent to 2 with probability \(1/n\), by the first and last slots.
+The neighbor of 1 other than 3 is the basepoint with probability
+\(1/n\) and lies in the other prescribed pair with probability
+\((1-1/n)/(n-1)=1/n\). Each of the \(N-5\) unused heights therefore
+occurs there with probability \((1-2/n)/(N-5)=1/(N-1)\). The same
+holds for the neighbor of 3 other than 1. This proves the four
+probabilities in the article.
+
+Given \(E_0\) and any one of the four additional edges, the probability
+of \(A_N\) is \(e^{-2}+O(N^{-1})\). Indeed, after removing the five or
+six specified heights the remaining order is uniform. Apply the
+deletion comparison of Section~5, now bounding each incident unit
+edge by the four-edge bound divided by a probability of order \(N^{-3}\).
+Two additional edges at one start cost \(O(N^{-4})\). Two starts
+at circular distance at most six also cost \(O(N^{-4})\), using just
+the four edges specified by their two \(E\)'s. Farther apart they
+specify six distinct edges including the two additional ones.
+Thus on summing over starts the probability of a word in \(A_N\)
+with an immediate exit by a short exchange is
+\[
+ \frac{6N}{(N-1)(N-2)(N-4)}
+ \left(e^{-2}+O(N^{-1})\right)+O(N^{-3}).
+\]
+
+\emph{Exceptional configurations.}
+Let \(T_x\) denote \(E_x\) with the additional pair \(\{x-1,x+5\}\)
+in the same matching. This is exactly the configuration for
+\(a=3\) with start \(x-1\) on \(A_N\). Let \(H\subseteq A_N\)
+consist of words satisfying at least one of the following conditions:
+there is an exchange with \(a\ge4\), two \(E\)'s have starts at
+distance at most six, \(L\ge3\), or some \(T_x\) occurs together
+with \(E_y\) for \(y\ne x\). Then
+\[
+ \Prob(H)=O(N^{-3}),\qquad \mathbb E[(L)_3]=O(N^{-3}).
+\]
+For \(a=4,5\) the two distinguished pairs and two interior pairs
+prescribe four edges, with boundedly many choices per start.
+For \(a\ge6\) use the bound in Section~5 with the tail starting
+at \(t=3\), at most \(f(3)+m f(4)=O(N^{-3})\) for large \(m\).
+Two nearby starts cost four edges, three distinct starts six, and
+\(T_x,E_y\) five since the extra pair has circular length six.
+
+\emph{Counting words with an exchange.}
+We compare a uniform word with one conditioned on \(E_0\).
+Expose the positions of \(0,\ldots,4\) and delete them, leaving a
+uniform cycle of \(M=N-5\) heights. Let \(q\) be the probability that
+this cycle avoids the original unit edges. If deletion creates \(j\)
+joins, the probability of avoidance off the joins is
+\(q+2je^{-2}/N+O(N^{-2})\). Indeed, each join is a unit edge with
+probability \(2/M\), and two specified joins both are with probability
+\(O(N^{-2})\), even if adjacent. Given the endpoints of one unit join,
+the other edges avoid unit gaps with probability \(e^{-2}+O(N^{-1})\)
+by the deletion comparison in Section~5, deleting these endpoints too.
+
+In the two experiments \(\mathbb E j\) is \(5+O(N^{-1})\) and
+\(3+O(N^{-1})\), respectively. The five exposed heights form five
+blocks or, under \(E_0\), three blocks, except for adjacencies of
+probability \(O(N^{-1})\). The six unit edges from \(\{-1,0\}\) through
+\(\{4,5\}\) have probabilities \(2/(N-1)\) each in the first experiment
+and \(1,1,2,2,1,1\) divided by \(N-1\) in the second, by the slot count
+above. Two of these edges together cost \(O(N^{-2})\) by contraction.
+Given any one, avoidance off the joins still has probability
+\(e^{-2}+O(N^{-1})\), by exposing its outside endpoint if present.
+Since \(10-12=6-8\), we obtain
+\(\Prob(A_N\mid E_0)=\Prob(A_N)+O(N^{-2})\).
+
+For starts at distance greater than six, fix their basepoint positions.
+Place the four labelled pairs in turn, each in \(n+O(1)\) slots of its
+own matching with either orientation. Averaging over the basepoint
+positions gives
+\(\Prob(E_x\cap E_y)=16(n+O(1))^4/(N-2)_8=N^{-4}+O(N^{-5})\).
+Deleting the ten heights gives the conditional factor
+\(e^{-2}+O(N^{-1})\) for \(A_N\), since each incident unit edge costs
+\(O(N^{-5})\) jointly with both marks. There are \(N^2/2+O(N)\)
+unordered distant pairs. The estimates for \(H\) and \((L)_3\) now give
+\[
+ \Prob(A_N\cap B_N)=\frac{N\Prob(A_N)}{(N-2)(N-4)}
+                  -\frac{e^{-2}}{2N^2}+O(N^{-3}).
+\]
+Here \(T_x\) already contributes to \(E_x\).
+
+\emph{Following exchanges.}
+Starting words in \(H\) already have probability \(O(N^{-3})\).
+From \(A_N\setminus H\) follow a path until it first meets \(H\)
+or leaves \(A_N\).
+Before that time, apart from immobile words, there are just three
+possibilities. If \(E_x\) is the sole mark and \(T_x\) fails,
+only the short involution is available. Two distant
+\(E\)'s give commuting involutions on disjoint supports. A single
+\(T_x\) allows the two adjacent transpositions of its three nested
+pairs, acting in the same order on both sides of their center.
+The marked configuration persists, including on the last step.
+Indeed, a short exchange preserves its own two pairs as a set.
+It cannot create or destroy \(T_x\) at the same center, or any
+distant \(E_y\), since it fixes the relevant outer pair or all five
+positions, respectively. Both exchanges of a triple preserve the
+triple. The three groups thus give at most \(2,4,6\) words for fixed
+marks.
+
+An endpoint in \(H\) has at most \(O(L+L^2)\) choices of the
+persisting marks. Applying the same groups backwards bounds the
+total probability of initial words leading there by
+\[
+ O\left(\mathbb E[(L+L^2)\mathbf1_H]\right)
+ =O\left(\Prob(H)+\mathbb E[(L)_3]\right)=O(N^{-3}).
+\]
+If the first exit is instead from \(A_N\), a word carrying two distant
+marks or a triple still has all four or three prescribed edges.
+It also has a unit edge meeting a moved height, with boundedly many
+choices for fixed marks. The same backward count gives
+\(O(N^2 N^{-5}+N N^{-4})\). With just one short exchange available
+any exit is immediate. This proves the asserted difference
+\(\Prob(A_N\setminus D_N)\). The circular expansion has zero
+coefficient at order \(N^{-2}\)~\cite[Proposition~1]{Tauraso2006Dinner}.
+Apart from a set of probability \(O(N^{-2})\) (multiple marks, triples,
+paths to \(H\) or exits), a word in \(A_N\cap B_N\) therefore admits
+only a single involution throughout its exchange orbit.
+
+For instance, \((3,0,6,9,12,4,2,7,10,5,1,8,11)\) has just the two
+exchanges \((0\ 1)(5\ 6)\) and \((1\ 2)(4\ 5)\). Indeed, \(T_1\) occurs, \(\{1,5\}\)
+is the only edge of circular length four, and \(a=4\) would require
+two length-two interior edges, whereas only \(\{2,4\}\) has that
+length. Neither exchange alone creates a unit edge. In the indicated
+order they bring 3 next to 2.
+
+\subsection*{The switching estimate in Theorem 5.1}
+\ESMbookmark[2]{The switching estimate in Theorem 5.1}{sub13}
+Write \(U_i\) for adjacency of heights \(i,i+1\bmod N\) on a
+uniform cyclic word, where \(N\ge9\) is odd. Use
+\(A_N,R_N,B_N,C_N,D_N\) as in the article.
+Let \(X\) count the \(U_i\), \(\lambda=\mathbb E X=2N/(N-1)\),
+and \(S=U_0\). On \(S\) leave the word alone. Otherwise replace
+\[
+ (0,u_1,\ldots,u_l,1,v_1,\ldots,v_m)
+ \quad\text{by}\quad (0,1,u_l,\ldots,u_1,v_1,\ldots,v_m),
+\]
+reversing the new traversal with probability \(1/2\). This gives a
+uniform word conditional on \(S\), since each forward target has
+\(N-3\) preimages off \(S\), one for each split. For its count \(X'\),
+symmetry gives \(\mathbb E[X f(X)]=\lambda\mathbb E f(X')\).
+
+Put \(f(k)=\int_0^1 t^{k-1}e^{-\lambda t}\,dt\) for \(k\ge1\),
+\(f(0)=f(1)\), and \(g(k)=\lambda(f(k)-f(k+1))\).
+Integration gives
+\(\lambda f(k+1)-kf(k)=\mathbf1_{k=0}-e^{-\lambda}\).
+Changing variables to \(u=t^k\) gives, for \(k\ge1\),
+\[
+ 0\le kg(k)=\lambda\int_0^1(1-u^{1/k})e^{-\lambda u^{1/k}}\,du
+ \le g(1)=1-\frac{1-e^{-\lambda}}{\lambda}
+ \le \frac{4N+3}{7N}=:b,
+\]
+using \(e^{-2}<1/7\). Now \(Y=\lambda(f(X+1)-f(X'))\) has mean
+\(\Prob(A_N)-e^{-\lambda}\). On \(S\), \(Y=-g(X)\) and
+\(\mathbb E[\mathbf1_Sg(X)]=\mathbb E[Xg(X)]/N\le b/N\).
+Off \(S\), put
+\[
+ d=X+1-X'=\mathbf1_{u_1=N-1}+\mathbf1_{v_1=2}
+       -\mathbf1_{|u_1-v_1|=1}.
+\]
+The pair \(u_1,v_1\) is uniform and distinct among \(2,\ldots,N-1\).
+For either \(d_\pm=\max(\pm d,0)\) we get
+\(\mathbb E[\mathbf1_{S^c}d_\pm]\le2(N-3)/((N-1)(N-2))<2/N\).
+As \(-bd_+\le Y\le bd_-\) there, \(|\mathbb E Y|\le3b/N\).
+Using \(e^{-2}-e^{-\lambda}\le2/(7(N-1))\) yields
+\[
+ N|\Prob(A_N)-e^{-2}|\le3b+\frac{2N}{7(N-1)}\le\frac{61}{28}<\frac94 .
+\]
+
+\subsection*{A second estimate by inclusion and exclusion}
+\ESMbookmark[2]{A second estimate by inclusion and exclusion}{sub14}
+We record a proof using only signed adjacencies. This gives the
+bounds verified on cyclic words in \texttt{PetalumaBridge.lean},
+without the matching refinement or the coupling above.
+For the notation of that section put
+\(F_N=N(N+2)/((N-2)(N-4)(N-6))\). The first count there gives
+\(\Prob(A_N\cap B_N)\le F_N\).
+If \(9\le N<64\) then both \(\Prob(A_N)\)
+and \(e^{-2}\) lie in \([0,1]\), so
+\(|\Prob(A_N)-e^{-2}|\le 1<75/N\). Assume now that \(N\ge64\), put
+\(r=\lceil\log_2 N\rceil\ge6\), and set \(K=2r\); then \(3K\le N\)
+and \(N\le 2^r\). For each \(i\in\Z/N\Z\) and \(\sigma\in\{+1,-1\}\),
+let \(E_{i,\sigma}\) be the event that a uniform linear permutation
+\(p\) satisfies \(p(i+1)\equiv p(i)+\sigma\pmod N\), and set
+\[
+ S_k=\sum_{|T|=k}\Prob\!\left(\bigcap_{e\in T}E_e\right).
+\]
+Let \(1\le k<N\) and let \(T\) be a \(k\)-set of events \(E_{i,\sigma}\)
+at distinct positions \(i\). (Opposite signs at one position are incompatible.)
+Choose \((i,\sigma)\) at the end of a run, so the next position is
+unconstrained. Fixing \(p(i)\in\Z/N\Z\) (\(N\) choices)
+for this edge, deleting \(i+1\) from the position
+circle and \(p(i)+\sigma\) from the height circle, and recording the
+induced permutation of size \(N-1\) with the image of \(i\) pinned
+gives an injection into one pinned fibre of the height-rotation-invariant
+solution set of the remaining \(k-1\) constraints on \(\Z/(N-1)\Z\),
+and a bijection onto that fibre whenever the \(k\) positions are pairwise
+nonadjacent modulo \(N\). Indeed, no remaining constraint uses the
+deleted position. The deleted height cannot lie between the consecutive
+images of a remaining constraint. Conversely, when the positions are
+independent, reinsertion cannot break such an adjacency, as that
+would require the pinned height at one of its ends. Since height rotation makes all \(N-1\) pinned
+fibres equinumerous, induction on \(k\) yields
+\[
+ \left|\bigcap_{e\in T}E_e\right|\le N(N-1-k)!,
+\]
+with equality whenever the \(k\) positions form an independent set on
+the \(N\)-cycle.
+
+Summing over the \(2^k\binom{N}{k}\) choices of \(k\) distinct
+positions and signs yields
+\[
+ S_k\le\frac{2^k\binom{N}{k}\,N(N-1-k)!}{N!}
+ =\frac{2^k}{k!}\cdot\frac{N}{N-k}.
+\]
+Conversely, for \(3k\le N\), choosing \(k\) pairwise nonadjacent
+positions greedily forbids at most three vertices per step, giving at
+least \(\frac{1}{k!}\prod_{j=0}^{k-1}(N-3j)\) independent
+\(k\)-sets. Since \(N!\le N^k\cdot N(N-1-k)!\),
+\[
+ S_k\ge\frac{2^k}{k!}\prod_{j=0}^{k-1}\left(1-\frac{3j}{N}\right)
+ \ge\frac{2^k}{k!}\left(1-\frac{3k^2}{2N}\right).
+\]
+For \(1\le k\le K\) we have \(3k\le N\), so
+\(\frac{N}{N-k}-1=\frac{k}{N-k}\le\frac{3k}{2N}\le\frac{3k^2}{2N}\),
+and hence
+\[
+ \left|S_k-\frac{2^k}{k!}\right|\le\frac{3}{2N}\cdot\frac{k^2 2^k}{k!}.
+\]
+Because \(8^r\le(2r)!\) for all \(r\ge6\), we have
+\(2^K/K!\le 2^{2r}/8^r=2^{-r}\le 1/N\) and thus
+\(S_K\le\frac{3}{2}\cdot\frac{2^K}{K!}\le\frac{3}{2N}\). Since \(K\)
+is even, the Bonferroni inequalities give
+\[
+ \sum_{k=0}^{K-1}(-1)^k S_k\le\Prob(A_N)\le\sum_{k=0}^{K}(-1)^k S_k,
+\]
+so \(\left|\Prob(A_N)-\sum_{k=0}^K(-1)^k S_k\right|\le S_K\le\frac{3}{2N}\).
+Moreover, \(\sum_{k=0}^K k^2 2^k/k!<6e^2<48\) by splitting
+\(k^2=k(k-1)+k\) and bounding the exponential tail from index
+four by a geometric series of ratio \(2/5\). The alternating
+Taylor remainder for \(e^{-2}\) satisfies
+\(\left|e^{-2}-\sum_{k=0}^K(-2)^k/k!\right|\le 2^K/K!\le 1/N\) for
+this choice of \(K\). The triangle inequality therefore yields
+\[
+ \left|\Prob(A_N)-e^{-2}\right|
+ \le\frac{3}{2N}+\frac{3}{2N}\cdot 48+\frac{1}{N}
+ =\frac{149}{2N}<\frac{75}{N}.
+\]
+
+Finally, for odd \(N\ge9\) the identity
+\[
+\begin{aligned}
+ 9(N-2)(N-4)(N-6)-N^2(N+2)
+ &=8(N-9)^3+106(N-9)^2\\
+ &\qquad+360(N-9)+54>0
+\end{aligned}
+\]
+gives \(\Prob(A_N\cap B_N)\le 9/N\). Since
+\(\Prob(R_N)=\Prob(A_N)-\Prob(A_N\cap B_N)\), the triangle inequality
+gives \(|\Prob(R_N)-e^{-2}|\le 75/N+9/N=84/N\).
+
+\subsection*{Exact counts for small words}
+\ESMbookmark[2]{Exact counts for small words}{sub15}
+For Table~\ref{tab:frequency} fix the initial height at zero.
+Discard words with a common edge of the two circles.
+\begin{table}[htbp]
+\caption{Counts among all \((N-1)!\) cyclic words. The events
+in Section~5 of the article can overlap.}
+\label{tab:frequency}
+\centering
+\small
+\tagpdfsetup{table/header-rows=1,table/header-columns=1}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(N\)&\(A_N\)&\(A_N\cap B_N\)&\(R_N\)&\(D_N\)&\(C_N\)\\
+\midrule
+5  &2&0&2&2&2\\
+7  &46&0&46&46&16\\
+9  &3,106&576&2,530&2,710&964\\
+11 &315,862&45,232&270,630&284,336&89,920\\
+13 &45,132,474&5,748,418&39,384,056&41,876,858&12,942,342\\
+\bottomrule
+\end{tabular}
+\end{table}
+Test the remaining words for isolated chords and for exchanges over
+all height cuts.
+For \(D_N\) follow exchanges until a common edge appears or the
+component is exhausted. The exchange relation taken over all height
+cuts and the common-edge test are invariant under the symmetries,
+so we need not follow symmetry moves separately. We checked the counts twice, first
+on labelled words with a direct matching test, then modulo height
+translations and traversal reversal, using actual orbit sizes and
+the run test of Section~2. Reversing traversal alone preserves the
+undirected matching at every basepoint and hence the exchange graph
+and its exits, whether or not it is a permitted move.
+For instance, at \(N=9\) there are
+\(2710-2530=180\) words admitting an exchange but no decrease
+under the original cap.
+
+\ESMbookmark[1]{References}{bib}
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

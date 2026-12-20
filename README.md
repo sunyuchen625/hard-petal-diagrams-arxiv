@@ -19,7 +19,7 @@ In the Petaluma model, the probability that every chord meets another in every m
 | Word obstruction, orbit bounds and finite examples | [Core Lean](lean/HardPetal), [formalization map](lean/HardPetalProofs/README.md) |
 | General construction in the word model | [`theorem14`](lean/HardPetalProofs/BlockTheorem.lean), [independent substitution test](scripts/verify_overnight_inflation.py) |
 | Matchings, doubling paths and obstructions to local recursions | [Chords](scripts/verify_overnight_chords.py), [paths](scripts/verify_overnight_peaks.py), [doubling](scripts/verify_overnight_doubling.py), [local tests](scripts/verify_overnight_local.py) |
-| Cyclic probabilities and counts | [Contraction bounds](scripts/verify_overnight_petaluma.py), [switching](scripts/verify_overnight_frequency.py), [exits](scripts/verify_overnight_escape.py), [two C++ counts](scripts/verify_overnight_census.py) |
+| Cyclic probabilities and counts | [Contraction bounds](scripts/verify_overnight_petaluma.py), [switching](scripts/verify_overnight_frequency.py), [exits](scripts/verify_overnight_escape.py), [marked exchanges](scripts/verify_overnight_marked.py), [two C++ counts](scripts/verify_overnight_census.py) |
 
 The topological interpretation uses written arguments and external knot results. The sharp probability estimates in Section 5 also use written proofs. The [proof map](lean/HardPetalProofs/README.md) identifies the exact machine-checked statements and the three finite computations that rely on Lean's compiled evaluator.
 
@@ -40,7 +40,7 @@ export LEAN_NUM_THREADS=1
 ./lean/HardPetalProofs/verify.sh "$MATHLIB4_DIR"
 ```
 
-Run the full gate in a disposable checkout containing commit `39faee4` in its history. Set `BIRKJOUR_CLS` to the unmodified [Springer class](https://media.springer.com/full/springer-instructions-for-authors-assets/zip/814998_birkjour.zip). The [verification report](overnight_artifacts/03_VERIFICATION_LOG.md) lists the PDF, TeX, font and Python dependencies, resource use and individual checks.
+Run the full gate in a clean, disposable checkout (no `lean/.lake/build`) containing commit `39faee4` in its history. Set `BIRKJOUR_CLS` to the unmodified [Springer class](https://media.springer.com/full/springer-instructions-for-authors-assets/zip/814998_birkjour.zip). Use TeX Live 2026 with LuaLaTeX, Java 17 and `VERAPDF` set to the full path of the veraPDF 1.30.4 CLI. `GATE_LOG_DIR`, if supplied, should be a new directory outside the checkout. The [verification report](overnight_artifacts/03_VERIFICATION_LOG.md) lists the PDF, TeX, font and Python dependencies, resource use and individual checks.
 
 ```sh
 bash scripts/verify_overnight_gate.sh
@@ -54,6 +54,10 @@ To rebuild just the papers and the intake forms in that environment, run
 python3 -I scripts/embed_gb1.py
 (cd submission && latexmk -g -pdf -halt-on-error initial-cover-letter.tex title-page-and-declarations.tex)
 python3 -I overnight_artifacts/lifecycle/checks/packages.py "$(mktemp -d)" --same-engine --write
+python3 -I overnight_artifacts/lifecycle/checks/accessible.py "$(mktemp -d)" --write
+python3 -I overnight_artifacts/lifecycle/checks/merge.py overnight_artifacts/lifecycle/visual
 ```
+
+The [tagged supplement](submission/ESM_1.pdf) includes MathML. The automated checks cover structure, destinations and machine-testable requirements. Reading order, pronunciation and [figure descriptions](submission/figure-alt-text.md) also require human review.
 
 [MedJM and arXiv file guide](submission/SUBMISSION_PACKAGE.md) · [Author review](overnight_artifacts/MORNING_REPORT.md)

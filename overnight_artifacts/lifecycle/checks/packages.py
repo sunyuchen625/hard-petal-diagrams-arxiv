@@ -12,6 +12,10 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipInfo, ZipFile, ZIP_DEFLATED
 import pymupdf as pdf
+from pypdf import PdfReader
+from runpy import run_path
+
+bookmarks=run_path(str(Path(__file__).with_name("bookmarks.py")))
 
 if not __debug__:
     raise SystemExit('Requires assertions')
@@ -75,6 +79,7 @@ def labelmap(s):
     return re.findall(r'\\newlabel\{([^{}]+)\}\{\{([^{}]*)\}',s)
 
 def compiled(d,key,label):
+    rawpaths=set()
     for i in range(3):
         with (d/f'pass-{i}').open('wb') as writer:
             job=run([exe,'-shell-restricted','-recorder','-file-line-error','-interaction=nonstopmode',
@@ -82,9 +87,11 @@ def compiled(d,key,label):
         if job.returncode:
             print((d/f'pass-{i}').read_text(errors='replace')[-2000:])
             job.check_returncode()
+        used=(d/(key+'.fls')).read_text()
+        rawpaths.update(r[6:] for r in used.splitlines() if r.startswith('INPUT '))
     log=(d/(key+'.log')).read_text(errors='replace')
     warnings=[x for x in log.splitlines() if re.search(
-        r'Underfull|Overfull|Warning|Missing character|undefined|multiply defined',x)]
+        r'Underfull|Overfull|Warning|warning[: (]|Missing character|undefined|multiply defined',x)]
     print(label,key,'final log',warnings,flush=True)
     assert not warnings
     aux=(d/(key+'.aux')).read_text()
@@ -92,8 +99,6 @@ def compiled(d,key,label):
     assert set(re.findall(r'\\bibcite\{([^{}]+)\}',aux))==set(
         re.findall(r'\\bibitem\{([^{}]+)\}',files[key+'.bbl'].decode()))
     # Verify the fonts and the actual packages opened by the requested engine.
-    used=(d/(key+'.fls')).read_text()
-    rawpaths = {r[6:] for r in used.splitlines() if r.startswith('INPUT ')}
     paths = {(d/p).resolve() for p in rawpaths}
     assert any(p.is_relative_to(dist) for p in paths)
     assert any(p.is_relative_to(sysvar) and p.name=='pdflatex.fmt' for p in paths)
@@ -108,7 +113,14 @@ def compiled(d,key,label):
     assert '??' not in text and '\ufffd' not in text
     with pdf.open(result) as doc,pdf.open(paper/(key+'.pdf')) as baseline:
         assert len(doc)==len(baseline)==release[key]
+        r=PdfReader(result)
+        targets=bookmarks['check'](doc,r,paper/(key+'.tex'))
         if ref:
+            other=PdfReader(paper/(key+'.pdf'))
+            assert targets==bookmarks['outline'](other)
+            def anchors(rd):
+                return {k:bookmarks['anchor'](rd,x) for k,x in rd.named_destinations.items()}
+            assert anchors(r)==anchors(other)
             for a,b in zip(doc,baseline):
                 assert a.rect==b.rect and a.get_text()==b.get_text()
                 assert a.get_pixmap(dpi=144).digest==b.get_pixmap(dpi=144).digest

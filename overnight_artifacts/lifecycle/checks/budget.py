@@ -137,8 +137,8 @@ def build(name,mode,tex,bibliography):
         pages=','.join(a+b for a,b in re.findall(r'\\newlabel\{fig:option([ABC])\}\{\{[^}]+\}\{(\d+)\}',aux))
         over=log.count('Overfull')
         under=log.count('Underfull')
-        warnings=log.count('Warning')
-        detail=[x for x in log.splitlines() if re.search('Overfull|Underfull|Warning|Missing character',x)]
+        warnings=len(re.findall(r'Warning|warning[: (]',log))
+        detail=[x for x in log.splitlines() if re.search('Overfull|Underfull|Warning|warning[: (]|Missing character',x)]
         assert not any(x in log for x in ['undefined references','undefined citations','Missing character'])
         f=td/'main.pdf'
         doc=pdf.open(f)

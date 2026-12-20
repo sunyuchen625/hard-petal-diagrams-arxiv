@@ -7,6 +7,9 @@ from pathlib import Path
 from pypdf import PdfReader, PdfWriter
 import pymupdf as pdf
 import sys
+from runpy import run_path
+
+outline=run_path(str(Path(__file__).with_name("bookmarks.py")))["outline"]
 
 if not __debug__:
     raise SystemExit('Assertions required')
@@ -38,6 +41,11 @@ def boxes(page):
 
 for key,d,n,expected in [('en',Path('paper'),38,127),('zh',Path('paper/zh'),29,118)]:
     paths=[d/'main.pdf',d/'supplement.pdf']
+    if len(sys.argv)>2:
+        assert len(sys.argv)==3
+        if key!='en':
+            continue
+        paths=[Path(sys.argv[2])/('arxiv-sources-'+q+'.pdf') for q in ('main','supplement')]
     sources=[PdfReader(p) for p in paths]
     a,b=[set(r.named_destinations) for r in sources]
     assert not a & b, sorted(a & b)
@@ -50,6 +58,7 @@ for key,d,n,expected in [('en',Path('paper'),38,127),('zh',Path('paper/zh'),29,1
     writer.write(path)
     target=PdfReader(path)
     assert set(target.named_destinations)==a|b and len(a|b)==expected
+    assert outline(target)==outline(sources[0])+outline(sources[1],len(sources[0].pages))
     bookmarks=[]
     total=Counter()
     with pdf.open(path) as result:
