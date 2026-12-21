@@ -15,7 +15,7 @@ def package(out):
     manifest = x['hashes'](paths).encode()
     data = {p.relative_to(here.parent).as_posix(): p.read_bytes() for p in paths}
     data['review-inputs.sha256'] = manifest
-    data['README.md'] = (here/'QUICKSTART.md').read_bytes()
+    data['README.md'] = (here.parent/'LEAN_CHECKS.md').read_bytes()
     if len(data) != len(paths)+2 or any('..' in Path(n).parts or Path(n).is_absolute() for n in data):
         raise ValueError('unsafe or duplicate member')
     root = 'medjm-lean/'
