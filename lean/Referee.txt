@@ -91,3 +91,23 @@ PetalProbability.Chance.cover_iff
 PetalProbability.Chance.theorem51_C
 PetalProbability.Chance.cover_limit
 PetalProbability.Chance.abstract_limits
+# Expansions and exchange dynamics
+PetalProbability.Dinner.exact_probability
+PetalProbability.Dinner.dinner
+PetalProbability.Marks.contraction
+PetalProbability.Marks.exit_rates
+PetalProbability.Marks.cancellation
+PetalProbability.Series.distant_clear
+PetalProbability.Series.bound_three
+PetalProbability.Lengths.large_cost
+PetalProbability.Flow.actual
+PetalProbability.Flow.changes
+PetalProbability.Flow.direct
+PetalProbability.Orbit.Shield.path
+PetalProbability.Orbit.all_cases
+PetalProbability.Orbit.difference
+PetalProbability.Orbit.exit_expansion
+PetalProbability.theorem51
+PetalProbability.Orbit.typical
+PetalProbability.Orbit.rare
+PetalProbability.Orbit.conditional_involution
