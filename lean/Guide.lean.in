@@ -23,6 +23,39 @@ open HardPetal.Trail
 #check Petal.Fill.Cut.Boundary.unlabelled
 #check Petal.Fill.Cut.centered
 
+-- Read heights off an actual diagram, without a supplied chart or word.
+#print Petal.Fill.Star.Neighbors
+#print Petal.Fill.Star.Raw
+#print Petal.Fill.Star.Raw.word
+#print Petal.Fill.Star.Reads
+#print Petal.Fill.Star.lengths
+#print Petal.Fill.Star.peaks
+#check Petal.Fill.Star.Neighbors.order
+#check Petal.Fill.Star.ordered
+#check Petal.Fill.Star.axes
+#check Petal.Fill.Star.Axes.det
+#check Petal.Fill.Star.Axes.iso
+#check Petal.Fill.Star.Raw.exists_chart
+#check Petal.Fill.Star.Raw.unlabelled
+#check Petal.Fill.Star.include_draws
+#check Petal.Fill.Star.canonical
+#check Petal.Fill.Star.Reads.knot
+#check Petal.Fill.Star.Reads.valid
+#check Petal.Fill.Star.same_word
+#check Petal.Fill.Star.same_knot
+#check Petal.Fill.Star.invariant
+#check Petal.Fill.Star.length_set
+#check Petal.Fill.Star.actual_minimum
+#check Petal.Fill.Star.Reads.least
+#check Petal.Fill.Star.Reads.peaks
+#check Petal.Fill.Star.actual_peak
+#check Petal.Fill.Star.Reads.moves
+#check Petal.Fill.Star.Reads.positive
+#check Petal.Fill.Star.doubling
+#check Petal.Fill.Star.spectrum
+#check Petal.Fill.Star.prescribed
+#check Petal.Fill.Star.arbitrary
+
 -- Numbered results. The typeset statements have the same order.
 #check Article.theorem11
 #check Article.theorem12
