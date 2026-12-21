@@ -351,3 +351,16 @@ HardPetal.Trail.lemma23
 HardPetal.Block.at_height
 HardPetal.Fixed.rigid_replacement
 HardPetal.Trail.lemma42
+
+# Explicit interfaces for cited completeness and the positive torus estimate
+HardPetal.Space.mirror_number
+HardPetal.Strand.identifies
+HardPetal.Strand.positive_presented
+HardPetal.Strand.same_number
+HardPetal.Strand.parameters
+HardPetal.Strand.application
+HardPetal.Trail.Connection.moves
+HardPetal.Trail.Connection.reduces
+HardPetal.Trail.Connection.value
+HardPetal.Trail.Connection.linear
+HardPetal.Trail.Connection.larger

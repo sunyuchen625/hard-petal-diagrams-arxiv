@@ -78,6 +78,10 @@ open HardPetal.Trail
 #check Space.even_excess
 #check Space.reflected
 #check Space.of_connectivity
+#print Trail.Connection
+#check Trail.Connection.moves
+#check Trail.Connection.value
+#check Trail.Connection.linear
 
 section
 variable {p q : Word} {N k : ℕ}
@@ -199,6 +203,12 @@ end
 #print Grid.Shape
 #check Strand.larger_steps
 #check Strand.barrier
+#check Space.mirror_number
+#check Strand.same_number
+#check Strand.parameters
+#check Strand.application
+#check Trail.Connection.larger
+-- A uniform variant with a stronger input.
 #print Strand.KimBound
 #check Strand.hard
 

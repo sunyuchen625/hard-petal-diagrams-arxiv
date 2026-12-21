@@ -574,6 +574,7 @@ SpaceFirst
 SpaceLevel
 SpaceManuscript
 SpaceMinimum
+SpaceMirrorNumber
 SpaceMotion
 SpaceNumber
 SpacePoles
@@ -607,6 +608,7 @@ StrandGate
 StrandGrid
 StrandLetters
 StrandMirror
+StrandNumber
 StrandOrdered
 StrandOthers
 StrandPath
@@ -621,6 +623,7 @@ StrandSorting
 StrandSteps
 StrandTime
 StrandTrim
+StrandUse
 StrandWeb
 StrandWrap
 TerminalCarrier
@@ -664,6 +667,7 @@ TorusTile
 TorusTurns
 TorusVisit
 Trace
+TrailConnection
 TrailFirst
 TrailLemmas
 TrailMaximum
