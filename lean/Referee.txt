@@ -510,3 +510,27 @@ HardPetal.Petal.Fill.Star.doubling
 HardPetal.Petal.Fill.Star.spectrum
 HardPetal.Petal.Fill.Star.prescribed
 HardPetal.Petal.Fill.Star.arbitrary
+
+# Unbounded complementary regions, orientation and actual diagrams at every vertex.
+HardPetal.Petal.Fill.Outside.variation
+HardPetal.Petal.Fill.Outside.Counts.zero
+HardPetal.Petal.Fill.Outside.sides
+HardPetal.Petal.Fill.Outside.Drawing.sector
+HardPetal.Petal.Fill.Outside.Drawing.orientation
+HardPetal.Petal.Fill.Outside.Drawing.reverse_turn
+HardPetal.Petal.Fill.Outside.Drawing.unlabelled
+HardPetal.Petal.Fill.Outside.unnested
+HardPetal.Petal.Fill.Outside.canonical
+HardPetal.Petal.Fill.Outside.same_word
+HardPetal.Petal.Fill.Outside.invariant
+HardPetal.Petal.Fill.Outside.realize
+HardPetal.Petal.Fill.Outside.achieves
+HardPetal.Petal.Fill.Outside.length_set
+HardPetal.Petal.Fill.Outside.actual_minimum
+HardPetal.Petal.Fill.Outside.peak_set
+HardPetal.Petal.Fill.Outside.minimum
+HardPetal.Petal.Fill.Outside.doubling
+HardPetal.Petal.Fill.Outside.spectrum
+HardPetal.Petal.Fill.Outside.prescribed
+HardPetal.Petal.Fill.Outside.arbitrary
+HardPetal.Petal.Fill.Outside.connection

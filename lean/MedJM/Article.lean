@@ -1,4 +1,4 @@
-import StarSpectrum
+import OutsideTargets
 import ExchangeFull
 import TrailLemmas
 import CoverPaths
@@ -11,7 +11,7 @@ import WarpS3
 
 The numbered statements, in paper order. Heights and places start at zero.
 A word is given together with its validity proof. The diagrams in the
-statements are actual subsets of space. See `Petal.Fill.Star.actual_minimum`
+statements are actual subsets of space. See `Petal.Fill.Outside.actual_minimum`
 for the equivalent formulation allowing different drawings of one word.
 
 `Connection` names the cited completeness implication. Its only occurrence

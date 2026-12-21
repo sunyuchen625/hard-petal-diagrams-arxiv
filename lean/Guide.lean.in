@@ -56,6 +56,40 @@ open HardPetal.Trail
 #check Petal.Fill.Star.prescribed
 #check Petal.Fill.Star.arbitrary
 
+-- Global nonnesting and arbitrary direction of travel.
+#print Petal.Fill.Outside.exterior
+#print Petal.Fill.Outside.lobe
+#print Petal.Fill.Outside.Unnested
+#print Petal.Fill.Outside.Drawing
+#print Petal.Fill.Outside.Drawing.oriented
+#print Petal.Fill.Outside.Drawing.read
+#print Petal.Fill.Outside.Diagram
+#print Petal.Fill.Outside.Realizes
+#print Petal.Fill.Outside.lengths
+#print Petal.Fill.Outside.peaks
+#check Petal.Fill.Outside.variation
+#check Petal.Fill.Outside.Counts.zero
+#check Petal.Fill.Outside.sides
+#check Petal.Fill.Outside.Drawing.sector
+#check Petal.Fill.Outside.Drawing.orientation
+#check Petal.Fill.Outside.Drawing.reverse_turn
+#check Petal.Fill.Outside.Drawing.unlabelled
+#check Petal.Fill.Outside.unnested
+#check Petal.Fill.Outside.canonical
+#check Petal.Fill.Outside.same_word
+#check Petal.Fill.Outside.invariant
+#check Petal.Fill.Outside.realize
+#check Petal.Fill.Outside.achieves
+#check Petal.Fill.Outside.length_set
+#check Petal.Fill.Outside.actual_minimum
+#check Petal.Fill.Outside.peak_set
+#check Petal.Fill.Outside.minimum
+#check Petal.Fill.Outside.doubling
+#check Petal.Fill.Outside.spectrum
+#check Petal.Fill.Outside.prescribed
+#check Petal.Fill.Outside.arbitrary
+#check Petal.Fill.Outside.connection
+
 -- Numbered results. The typeset statements have the same order.
 #check Article.theorem11
 #check Article.theorem12
