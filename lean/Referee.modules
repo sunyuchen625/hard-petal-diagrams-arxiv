@@ -664,6 +664,12 @@ TorusTile
 TorusTurns
 TorusVisit
 Trace
+TrailFirst
+TrailMaximum
+TrailMinimum
+TrailPath
+TrailSharp
+TrailTargets
 TripleMove
 TriplePaths
 TripleTheorem

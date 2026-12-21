@@ -321,3 +321,22 @@ HardPetal.MedJM.Display.crossing_rows
 HardPetal.MedJM.Display.overpasses
 ReturnGrid.rowEndpoints
 ReturnGrid.manuscriptStep
+
+# Literal paths. Maximum over all vertices, earliest drop and insertions
+HardPetal.Trail.bounded_iff
+HardPetal.Trail.counted_iff
+HardPetal.Trail.ordinary_iff
+HardPetal.Trail.Path.maximum
+HardPetal.Trail.Path.attained
+HardPetal.Trail.Path.ceiling
+HardPetal.Trail.stop_early
+HardPetal.Trail.first_peak
+HardPetal.Trail.minimum
+HardPetal.Trail.change
+HardPetal.Trail.obstruction
+HardPetal.Trail.plus
+HardPetal.Trail.minus
+HardPetal.Trail.omega
+HardPetal.Trail.one_path
+HardPetal.Trail.prescribed
+HardPetal.Trail.arbitrary
