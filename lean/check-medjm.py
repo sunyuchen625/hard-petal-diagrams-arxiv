@@ -55,6 +55,8 @@ def input_list(files, history, article):
     extra = [HERE/n for n in ['lakefile.lean', 'lake-manifest.json', 'lean-toolchain',
                               'cert/build.cpp', 'cert/route.hpp', 'cert/nine.py', 'Referee.txt',
                               'Referee.lean.in', 'Referee.modules', 'check-medjm.py']]
+    if 'TrailTargets' in files:
+        extra.append(HERE/'Guide.lean.in')
     if 'FrequencyStatement' in files:
         extra.append(HERE/'cert/frequency.cpp')
     if article:
@@ -147,38 +149,57 @@ def inspect(files, core, fresh, scratch, env, out):
         f'#check {k}\n#print axioms {k}\n' for k in keys)
     report = 'import Lean\nimport MedJMComplete\n' + (HERE/'Referee.lean.in').read_text().replace(
         '@@MODULES@@', ', '.join(chr(96)+m for m in names))
-    for stem, code in [('Statements', statements), ('Dependencies', report)]:
+    queries = [('Statements', statements), ('Dependencies', report)]
+    if not core:
+        guide = (HERE/'Guide.lean.in').read_text()
+        require(guide.startswith('import MedJMComplete\n') and not BANNED.search(guide),
+                'bad guide or proof shortcut')
+        queries.append(('Guide', guide))
+    for stem, code in queries:
         (scratch/(stem+'.lean')).write_text(code)
         (out/(stem+'.lean')).write_text(code)
         run(['lean','-j1',stem+'.lean'], scratch, env, out/(stem+'.log'))
 
-    modules, rows, thms = {}, Counter(), set()
+    modules, rows, entries, thms, decls = {}, Counter(), Counter(), set(), set()
+    allowed = {'propext', 'Quot.sound', 'Classical.choice'}
+    kinds = {'THEOREM', 'DEFINITION', 'OPAQUE', 'INDUCTIVE', 'CONSTRUCTOR',
+             'RECURSOR', 'QUOTIENT'}
     lines = (out/'Dependencies.log').read_text().splitlines()
     for line in lines[:-1]:
         kind, m, *rest = line.split('\t')
         if kind == 'MODULE':
-            require(m not in modules, m)
-            modules[m] = int(rest[0])
+            require(m not in modules and len(rest) == 2, line)
+            modules[m] = tuple(map(int, rest))
         else:
-            require(kind == 'THEOREM' and len(rest) == 2, line)
-            rows[m] += 1
-            thms.add(rest[0])
-    total = sum(rows.values())
-    require(sorted(modules) == names and all(rows[m] == n for m,n in modules.items())
-            and set(rows) <= set(modules), 'module coverage')
-    require(lines[-1] == f'TOTAL\t{len(files)}\t{total}', 'inconsistent total')
+            require(kind in kinds and len(rest) == 2, line)
+            name, deps = rest
+            require(deps.startswith('#[') and deps.endswith(']') and
+                    (not deps[2:-1] or set(deps[2:-1].split(', ')) <= allowed), line)
+            entries[m] += 1
+            decls.add(name)
+            if kind == 'THEOREM':
+                rows[m] += 1
+                thms.add(name)
+    total, count = sum(rows.values()), sum(entries.values())
+    require(sorted(modules) == names and set(entries) <= set(modules)
+            and all((rows[m],entries[m]) == n for m,n in modules.items()), 'module coverage')
+    require(lines[-1] == f'TOTAL\t{len(files)}\t{total}\t{count}', 'inconsistent total')
     require(set(keys) <= thms, ('missing theorem', set(keys)-thms))
     require(source.read_text() == root, 'changed replay root')
-    print(f'Checked {len(names)} modules and {total} theorem entries including auxiliaries.')
+    print(f'Checked {len(names)} modules, {count} entries ({len(decls)} distinct names), '
+          f'including {total} theorem entries ({len(thms)} names) with auxiliaries.')
     print('Project axioms 0. Dependencies within propext, Quot.sound, Classical.choice.')
     print(f'{len(keys)} statements and axiom lists in {out}/Statements.log', flush=True)
+    if not core:
+        print(f'Article definitions and statement checks in {out}/Guide.log', flush=True)
     if fresh:
         t = run(['leanchecker', '--fresh', '--verbose', 'MedJMComplete'],
                 scratch, env, out/'fresh.log')
         require((out/'fresh.log').read_text().count('replaying MedJMComplete with --fresh') == 1,
                 'missing fresh replay')
         print(f'Fresh kernel replay succeeded in {t:.1f}s.', flush=True)
-    return total
+    return (f'{count} declaration entries ({len(decls)} names), '
+            f'{total} theorem entries ({len(thms)} names)')
 
 
 def compare(stage, work, env, out):
@@ -300,7 +321,7 @@ def main():
             compare(stage, work, env, out)
         total = inspect(files, args.core, args.fresh, work, env, out)
         require(checksums == hashes(input_list(files, args.history, args.article)), 'input changed')
-    result = (f'{len(files)} modules, {total} theorem entries, {time.monotonic()-start:.1f}s, '
+    result = (f'{len(files)} modules, {total}, {time.monotonic()-start:.1f}s, '
               f'fresh replay {args.fresh}, historical comparison {args.history}, article {args.article}\n')
     (out/'success.txt').write_text(result)
     print('OK', result, flush=True)

@@ -7,19 +7,31 @@ run_cmd do
   let mods : List Name := [@@MODULES@@]
   let allowed : List Name := [`propext, `Quot.sound, `Classical.choice]
   let mut total := 0
+  let mut declarations := 0
   for m in mods do
     let some i := env.getModuleIdx? m | throwError "missing module {m}"
     let mut count := 0
+    let mut entries := 0
     for info in env.header.moduleData[i.toNat]!.constants do
       if let .axiomInfo _ := info then
         throwError "project axiom declaration in {m}: {info.name}"
-      if let .thmInfo _ := info then
-        let deps ← collectAxioms info.name
-        for a in deps do
-          unless allowed.contains a do
-            throwError "{info.name} in {m} depends on {a}"
-        IO.println s!"THEOREM\t{m}\t{info.name}\t{deps.qsort Name.lt}"
-        count := count + 1
-    IO.println s!"MODULE\t{m}\t{count}"
+      let deps ← collectAxioms info.name
+      for a in deps do
+        unless allowed.contains a do
+          throwError "{info.name} in {m} depends on {a}"
+      let kind := match info with
+        | .thmInfo _ => "THEOREM"
+        | .defnInfo _ => "DEFINITION"
+        | .opaqueInfo _ => "OPAQUE"
+        | .inductInfo _ => "INDUCTIVE"
+        | .ctorInfo _ => "CONSTRUCTOR"
+        | .recInfo _ => "RECURSOR"
+        | .quotInfo _ => "QUOTIENT"
+        | .axiomInfo _ => "AXIOM"
+      IO.println s!"{kind}\t{m}\t{info.name}\t{deps.qsort Name.lt}"
+      if kind == "THEOREM" then count := count + 1
+      entries := entries + 1
+    IO.println s!"MODULE\t{m}\t{count}\t{entries}"
     total := total + count
-  IO.println s!"TOTAL\t{mods.length}\t{total}"
+    declarations := declarations + entries
+  IO.println s!"TOTAL\t{mods.length}\t{total}\t{declarations}"
