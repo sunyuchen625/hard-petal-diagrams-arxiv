@@ -1,0 +1,25 @@
+-- Filled with the exact module list compiled from source. This program
+-- only inspects the environment. The replay root is import-only.
+open Lean Elab Command
+set_option maxHeartbeats 0
+run_cmd do
+  let env ← getEnv
+  let mods : List Name := [@@MODULES@@]
+  let allowed : List Name := [`propext, `Quot.sound, `Classical.choice]
+  let mut total := 0
+  for m in mods do
+    let some i := env.getModuleIdx? m | throwError "missing module {m}"
+    let mut count := 0
+    for info in env.header.moduleData[i.toNat]!.constants do
+      if let .axiomInfo _ := info then
+        throwError "project axiom declaration in {m}: {info.name}"
+      if let .thmInfo _ := info then
+        let deps ← collectAxioms info.name
+        for a in deps do
+          unless allowed.contains a do
+            throwError "{info.name} in {m} depends on {a}"
+        IO.println s!"THEOREM\t{m}\t{info.name}\t{deps.qsort Name.lt}"
+        count := count + 1
+    IO.println s!"MODULE\t{m}\t{count}"
+    total := total + count
+  IO.println s!"TOTAL\t{mods.length}\t{total}"
