@@ -1,0 +1,22 @@
+-- Run after building the import-only root. Report references occurring
+-- in types and bodies separately, including private helper declarations.
+open Lean Elab Command
+set_option maxHeartbeats 0
+run_cmd do
+  let env ← getEnv
+  let mods : List Name := [@@MODULES@@]
+  let mut project : NameSet := {}
+  for m in mods do
+    let some i := env.getModuleIdx? m | throwError "missing module {m}"
+    for c in env.header.moduleData[i.toNat]!.constants do
+      project := project.insert c.name
+  let showRefs := fun (ns : NameSet) =>
+    String.intercalate " " ((ns.toList.filter project.contains).map toString)
+  for m in mods do
+    let some i := env.getModuleIdx? m | throwError "missing module {m}"
+    for c in env.header.moduleData[i.toNat]!.constants do
+      let typeRefs := showRefs c.type.getUsedConstantsAsSet
+      let valueRefs := match c.value? (allowOpaque := true) with
+        | some v => showRefs v.getUsedConstantsAsSet
+        | none => ""
+      IO.println s!"{m}\t{c.name}\t{typeRefs}\t{valueRefs}"

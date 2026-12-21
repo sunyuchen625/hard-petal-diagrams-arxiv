@@ -5,10 +5,13 @@ network download, or prebuilt project object is required.
 """
 from argparse import ArgumentParser
 from collections import Counter
+from contextlib import nullcontext
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 from hashlib import sha256
 from pathlib import Path
+import json
 import os
+import shlex
 import re
 import shutil
 import subprocess
@@ -21,6 +24,7 @@ ROOT = HERE.parent
 SUPPORT = ROOT / 'overnight_artifacts/lifecycle/research'
 MATHLIB = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
 VERSION = '4.36.0'
+LEAN_COMMIT = '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9'
 BANNED = re.compile(r'\b(sorry|admit|axiom|native_decide|sorryAx|ofReduceBool|trustCompiler)\b')
 BAD_LOG = re.compile(r'(?i)(?:warning:|error:|sorryAx|ofReduceBool|trustCompiler|native_decide|_native\.)')
 
@@ -62,7 +66,7 @@ def input_list(files, history, article):
     if article:
         extra += [HERE/'cert/article.py', HERE/'cert/article_controls.py',
                   HERE/'cert/claims.py', HERE/'cert/countercheck.py', HERE/'cert/numbered.py',
-                  HERE/'Claims.tsv'] + [
+                  HERE/'Claims.tsv', HERE/'Reach.lean.in', HERE/'cert/routes.py'] + [
             ROOT/'paper'/d/f for d in ('', 'zh') for f in ('main.tex','supplement.tex')]
     if history:
         extra += [HERE/'HardPetalProofs'/n for n in ['units.txt','verify.sh']]
@@ -72,7 +76,11 @@ def input_list(files, history, article):
             'checks/extra_contracts.lean.in', 'logs/base-decls/native.tsv',
             'logs/gate3/decls/native.tsv', 'logs/gate3/decls/axioms.log',
             'logs/gate3/decls/declarations.tsv']]
-    return sorted([*files.values(), *extra])
+    sources = sorted([*files.values(), *extra])
+    require(len(sources) == len(set(sources)), 'duplicate files')
+    for p in sources:
+        require(p.is_file() and p.resolve() == p, ('missing or linked file', p))
+    return sources
 
 
 def hashes(paths):
@@ -81,6 +89,56 @@ def hashes(paths):
 
 def get(args, cwd, env):
     return subprocess.check_output(args, cwd=cwd, text=True, env=env).strip()
+
+
+def math_imports(files):
+    return sorted({name for src in files.values()
+                   for name in re.findall(r'^import[ \t]+(Mathlib(?:\.\w+)*)\b',
+                                          src.read_text(), re.M)})
+
+
+def checkout(directory, commit, env):
+    rev = get(['git', 'rev-parse', 'HEAD'], directory, env)
+    require(rev == commit, ('unexpected HEAD', directory, rev, commit))
+    status = get(['git', 'status', '--porcelain', '-uno'], directory, env)
+    require(not status, ('tracked dependency sources modified', directory, status))
+    return rev
+
+
+def dependencies(root, files, prefix, env, out):
+    """Record the pinned Lean search path and reject stale project objects."""
+    rev = checkout(root, MATHLIB, env)
+    require((root/'lean-toolchain').read_text().strip() == (HERE/'lean-toolchain').read_text().strip(),
+            'mathlib and project toolchains differ')
+    env['MATHLIB4_DIR'] = str(root)
+    imports = math_imports(files)
+    missing = [m for m in imports if not (
+        root/'.lake/build/lib/lean'/Path(*m.split('.'))).with_suffix('.olean').is_file()]
+    require(not missing, ('missing Mathlib cache, see --imports', missing))
+    leanpath = get(['lake', 'env', 'printenv', 'LEAN_PATH'], root, env)
+    paths = [Path(p) if Path(p).is_absolute() else root/p for p in leanpath.split(os.pathsep)]
+    manifest = json.loads((root/'lake-manifest.json').read_text())
+    revisions = ['lean\t'+LEAN_COMMIT, 'mathlib\t'+rev]
+    expected = [root/'.lake/build/lib/lean', prefix/'lib/lean']
+    for dep in manifest['packages']:
+        require(dep['type'] == 'git', dep['name'])
+        folder = root/manifest['packagesDir']/dep['name']
+        revision = checkout(folder, dep['rev'], env)
+        revisions.append(dep['name']+'\t'+revision)
+        expected.append(folder/'.lake/build/lib/lean')
+    require({p.resolve() for p in paths} == {p.resolve() for p in expected},
+            ('unexpected search path', leanpath))
+    names = set(files) | {'MedJMComplete'}
+    for p in paths:
+        if not p.is_dir():
+            continue
+        # Project modules are either flat or in the HardPetal namespace.
+        require(not (p/'HardPetal').exists(), ('shadowed namespace', p))
+        require(not (names & {q.stem for q in p.glob('*.olean')}), ('shadowed module', p))
+    (out/'versions.tsv').write_text('\n'.join(revisions)+'\n')
+    (out/'imports.txt').write_text('\n'.join(imports)+'\n')
+    print('Mathlib', rev, 'and', len(manifest['packages']), 'pinned packages', flush=True)
+    return os.pathsep.join(map(str, paths))
 
 
 def run(cmd, cwd, env, log):
@@ -204,6 +262,18 @@ def inspect(files, core, fresh, scratch, env, out):
             f'{total} theorem entries ({len(thms)} names)')
 
 
+def references(files, work, word, env, out):
+    """Keep actual body references distinct from the curated reading list."""
+    modules = ', '.join(chr(96)+name for name in sorted(files))
+    text = 'import Lean\nimport MedJMComplete\n' + (
+        word/'Reach.lean.in').read_text().replace('@@MODULES@@', modules)
+    (work/'References.lean').write_text(text)
+    (out/'References.lean').write_text(text)
+    run(['lean', '-j1', 'References.lean'], work, env, out/'References.tsv')
+    run([sys.executable, '-I', 'cert/routes.py', str(out)], word, env, out/'routes.log')
+    print((out/'routes.log').read_text().splitlines()[-1], flush=True)
+
+
 def compare(stage, work, env, out):
     """Reuse the checked objects. The two pinned historical inventories
     retain their independent declaration, body and multiplicity checks."""
@@ -244,7 +314,17 @@ def main():
     parser.add_argument('--fresh', action='store_true', help='replay from an empty environment')
     parser.add_argument('--out', type=Path, help='new directory for logs')
     parser.add_argument('--jobs', type=int, default=3, help='concurrent extension files')
+    parser.add_argument('--imports', action='store_true',
+                        help='print Mathlib imports for lake exe cache get, then exit')
+    parser.add_argument('--keep', action='store_true',
+                        help='keep the isolated objects for follow-up Lean queries')
     args = parser.parse_args()
+    if args.imports:
+        if len(sys.argv) != 2:
+            parser.error('use --imports by itself')
+        a, b = inventory(False)
+        print(*math_imports(a | b), sep='\n')
+        return
     if args.core and args.article:
         parser.error('--article needs the extension proofs')
     if args.core and args.history:
@@ -261,10 +341,20 @@ def main():
     env['PATH'] = str(prefix/'bin') + os.pathsep + env['PATH']
     version = get(['lean','--version'], HERE, env)
     require('version '+VERSION+',' in version, version)
+    require(get(['lean', '--githash'], HERE, env) == LEAN_COMMIT, 'unexpected Lean revision')
     kernel, units = inventory(args.core)
     files = kernel | units
     sources = input_list(files, args.history, args.article)
     checksums = hashes(sources)
+    manifest = ROOT/'review-inputs.sha256'
+    if manifest.exists():
+        # The optional source bundle carries its own file list. A subset
+        # run still verifies every file it is about to use.
+        expected = manifest.read_text()
+        require(set(checksums.splitlines()) <= set(expected.splitlines()), 'bundle hash mismatch')
+        if args.history and args.article:
+            require(checksums == expected, 'bundle file list mismatch')
+        print('Matched bundle input digests.', flush=True)
     if args.out:
         out = args.out.resolve()
         out.mkdir(parents=True, exist_ok=False)
@@ -278,18 +368,18 @@ def main():
     if not args.core:
         mathroot = args.mathlib.resolve(strict=True)
         env['MATHLIB4_DIR'] = str(mathroot)
-        rev = get(['git','rev-parse','HEAD'], mathroot, env)
-        require(rev == MATHLIB, ('Mathlib HEAD', rev))
-        require(not get(['git','status','--porcelain','-uno'], mathroot, env),
-                'tracked Mathlib sources were modified')
-        math = [get(['lake','env','printenv','LEAN_PATH'], mathroot, env)]
-        print('Mathlib', rev, flush=True)
-    with tempfile.TemporaryDirectory(prefix='medjm-check-') as path:
+        math = [dependencies(mathroot, files, prefix, env, out)]
+    stage_dir = nullcontext(out/'checked') if args.keep else tempfile.TemporaryDirectory(
+        prefix='medjm-check-')
+    with stage_dir as path:
         stage = Path(path).resolve()
         for p in sources:
             q = stage/p.relative_to(ROOT)
             q.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(p, q)
+        copied = ''.join(f'{sha256((stage/p.relative_to(ROOT)).read_bytes()).hexdigest()}'
+                         f'  {p.relative_to(ROOT)}\n' for p in sources)
+        require(copied == checksums, 'staged sources differ')
         word = stage/'lean'
         work = stage/'objects'
         work.mkdir()
@@ -325,13 +415,22 @@ def main():
             compare(stage, work, env, out)
         total = inspect(files, args.core, args.fresh, work, env, out)
         if args.article:
+            references(files, work, word, env, out)
             run([sys.executable, '-I', 'cert/countercheck.py', str(work), str(out)],
                 word, env, out/'countercheck.log')
             run([sys.executable, '-I', 'cert/numbered.py', str(work), str(out)],
                 word, env, out/'numbered.log')
             print('Positive controls passed. Type rejections in countercheck.log and numbered.log.',
                   flush=True)
-        require(checksums == hashes(input_list(files, args.history, args.article)), 'input changed')
+        a, b = inventory(args.core)
+        require(checksums == hashes(input_list(a | b, args.history, args.article)), 'input changed')
+        if args.keep:
+            # Local paths only. No precompiled objects are distributed.
+            (out/'environment.sh').write_text(
+                'export PATH='+shlex.quote(str(prefix/'bin'))+':"$PATH"\n'
+                'export LEAN_PATH='+shlex.quote(env['LEAN_PATH'])+'\n'
+                'export LEAN_NUM_THREADS=1\n')
+            print('Checked objects retained. Source', out/'environment.sh', flush=True)
     result = (f'{len(files)} modules, {total}, {time.monotonic()-start:.1f}s, '
               f'fresh replay {args.fresh}, historical comparison {args.history}, article {args.article}\n')
     (out/'success.txt').write_text(result)
