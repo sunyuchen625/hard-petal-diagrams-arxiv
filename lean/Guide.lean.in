@@ -17,6 +17,11 @@ open HardPetal.Trail
 #check Petal.Fill.Roof.SimpleLoop.reduce
 #check Petal.Fill.Roof.replace
 #check Petal.Fill.Roof.family
+#print Petal.Fill.Cut.Germs
+#print Petal.Fill.Cut.Boundary
+#check Petal.Fill.Cut.Boundary.small
+#check Petal.Fill.Cut.Boundary.unlabelled
+#check Petal.Fill.Cut.centered
 
 -- Numbered results. The typeset statements have the same order.
 #check Article.theorem11

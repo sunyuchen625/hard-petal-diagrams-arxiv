@@ -473,3 +473,13 @@ HardPetal.Petal.Fill.Roof.replace
 HardPetal.Petal.Fill.Roof.family
 HardPetal.Petal.Fill.Roof.SimpleLoop.reduce
 HardPetal.Petal.Fill.Roof.of_loop
+
+# Choose a common cut and read the knot directly from the boundary, in a centered slope chart.
+HardPetal.Petal.Fill.Cut.Loc.unique
+HardPetal.Petal.Fill.Cut.Boundary.small
+HardPetal.Petal.Fill.Cut.Boundary.Clear.disjoint
+HardPetal.Petal.Fill.Cut.Boundary.Clear.contact
+HardPetal.Petal.Fill.Cut.Boundary.Clear.cut
+HardPetal.Petal.Fill.Cut.Boundary.Clear.replace
+HardPetal.Petal.Fill.Cut.Boundary.unlabelled
+HardPetal.Petal.Fill.Cut.old_arms
