@@ -248,7 +248,11 @@ EvenSide
 ExampleCut
 ExampleThirteen
 Exceptional
+ExchangeArc
 ExchangeCount
+ExchangeFull
+ExchangeIndices
+ExchangeWitness
 Exposure
 FiniteEstimates
 FiniteTheorem

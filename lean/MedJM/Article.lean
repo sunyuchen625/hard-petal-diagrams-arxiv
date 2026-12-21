@@ -1,4 +1,5 @@
 import TrailConnection
+import ExchangeFull
 import TrailLemmas
 import CoverPaths
 import PrintedPairs
@@ -95,6 +96,15 @@ open Chords
 
 theorem lemma21 (g : IsPetalWord p) (l : 3 ≤ p.length) :
     ((∃ q z, InDihedralOrbit p q ∧ TMinusAtHead q z) ↔ HasModUnitGap p) ∧
+    (∀ r b q, r < p.length → b < p.length → XMoveAtZero (orbitWord p r b false) q →
+      ∃ u v m w, Exchange.Witness p q r b u v m w ∧
+        (Exchange.size p.length u v % 2 = 0 ∧ (p.length-4-Exchange.size p.length u v)%2=1) ∧
+        ∀ j, 2*j+1<Exchange.size p.length u v →
+          let t := (Exchange.start p.length u v+2*j)%p.length
+          let e := Exchange.rotated p r t
+          t ≠ b ∧ (t+1)%p.length ≠ b ∧
+            e ∈ pairsAtZero (orbitWord p r b false) ∧
+            ((Exchange.Inside m w e.1 ∧ Exchange.Inside m w e.2) ∨ (Exchange.Outside m w e.1 ∧ Exchange.Outside m w e.2))) ∧
     ∀ u v, DisjointEdges p.length u v →
       let a := v-u-2
       let b := p.length-2-(v-u)
@@ -111,7 +121,7 @@ theorem lemma21 (g : IsPetalWord p) (l : 3 ≤ p.length) :
           x ≠ m ∧ x ≠ m+1 ∧ x ≠ w ∧ x ≠ w+1 ∧
           y ≠ m ∧ y ≠ m+1 ∧ y ≠ w ∧ y ≠ w+1 ∧
           (m+2 ≤ x ∧ x ≤ w-1 ↔ m+2 ≤ y ∧ y ≤ w-1) := by
-  refine ⟨orbit_admits_deletion_iff g l,?_⟩
+  refine ⟨orbit_admits_deletion_iff g l,fun _ _ _ => Exchange.full g,?_⟩
   intro u v d
   obtain ⟨s,e,f⟩ := Trail.parity g.1 d
   exact ⟨s,e,f,fun _ _ _ _ i j x y a b c h _ t => lemma21_evenArc g i j d x y a b c h t⟩

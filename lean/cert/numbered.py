@@ -24,6 +24,7 @@ CASES = [
     ('theorem14', 't.inserts = 1', 't.inserts = 2'),
     ('theorem15', '5*p.length+4 ≤ N', '5*p.length+2 ≤ N'),
     ('lemma21', 'v-u-2', 'v-u-1'),
+    ('lemma21', 'u v+2*j)%p.length', 'u v+2*j+1)%p.length'),
     ('lemma21', 'Paired p.length j t', 'Paired p.length j (t+1)'),
     ('lemma22', '¬HasModUnitGap p', 'HasModUnitGap p'),
     ('lemma23', 'TPlusStep p u', 'TPlusStep u p'),

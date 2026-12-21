@@ -139,6 +139,14 @@ example (v : IsPetalWord p) (h : Omega.Rigid p)
 #check Omega.orbit_admits_deletion_iff
 #check Trail.parity
 #check Omega.lemma21_evenArc
+#print Exchange.Witness
+#print Exchange.start
+#print Exchange.size
+#print Exchange.Inside
+#print Exchange.Outside
+#check Exchange.iff_witness
+#check Exchange.arc_index
+#check Exchange.full
 #print Chords.returns
 #check Chords.return_iff
 #print Chords.isolated

@@ -455,3 +455,9 @@ HardPetal.Article.lemma32
 HardPetal.Article.lemma41
 HardPetal.Article.lemma42
 HardPetal.Article.theorem51
+
+# 2.1 from a concrete exchange, including the original and resulting words.
+HardPetal.Exchange.pairs
+HardPetal.Exchange.iff_witness
+HardPetal.Exchange.arc_index
+HardPetal.Exchange.full
