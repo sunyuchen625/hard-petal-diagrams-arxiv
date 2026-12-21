@@ -47,6 +47,9 @@ def check():
             n, label, _, _, names = row
             msg = (file, n, label, 'compare statement and declarations again')
             assert names and set(names.split()) <= keys, msg
+            prefix = 'theorem' if label.startswith('thm:') else 'lemma'
+            target = 'HardPetal.Article.' + prefix + n.replace('.', '')
+            assert names.split()[0] == target and len(names.split()) > 1, msg
             print(lang, n, label, f'{file.relative_to(HERE.parent)}:{item[1]}-{item[2]}', names)
         # Corrupt each paired statement in isolation without changing its labels.
         for index, m in enumerate(LABEL.finditer(t)):

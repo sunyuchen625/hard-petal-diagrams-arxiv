@@ -61,7 +61,8 @@ def input_list(files, history, article):
         extra.append(HERE/'cert/frequency.cpp')
     if article:
         extra += [HERE/'cert/article.py', HERE/'cert/article_controls.py',
-                  HERE/'cert/claims.py', HERE/'cert/countercheck.py', HERE/'Claims.tsv'] + [
+                  HERE/'cert/claims.py', HERE/'cert/countercheck.py', HERE/'cert/numbered.py',
+                  HERE/'Claims.tsv'] + [
             ROOT/'paper'/d/f for d in ('', 'zh') for f in ('main.tex','supplement.tex')]
     if history:
         extra += [HERE/'HardPetalProofs'/n for n in ['units.txt','verify.sh']]
@@ -326,7 +327,10 @@ def main():
         if args.article:
             run([sys.executable, '-I', 'cert/countercheck.py', str(work), str(out)],
                 word, env, out/'countercheck.log')
-            print('Positive controls passed. See countercheck.log for type rejections.', flush=True)
+            run([sys.executable, '-I', 'cert/numbered.py', str(work), str(out)],
+                word, env, out/'numbered.log')
+            print('Positive controls passed. Type rejections in countercheck.log and numbered.log.',
+                  flush=True)
         require(checksums == hashes(input_list(files, args.history, args.article)), 'input changed')
     result = (f'{len(files)} modules, {total}, {time.monotonic()-start:.1f}s, '
               f'fresh replay {args.fresh}, historical comparison {args.history}, article {args.article}\n')

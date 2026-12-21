@@ -440,3 +440,18 @@ HardPetal.MedJM.Braided.factors_range
 HardPetal.MedJM.Braided.representative
 HardPetal.MedJM.Braided.examples
 HardPetal.MedJM.Braided.application
+
+# All numbered statements in printed order. See MedJM/Article.lean.
+HardPetal.Article.theorem11
+HardPetal.Article.theorem12
+HardPetal.Article.theorem13
+HardPetal.Article.theorem14
+HardPetal.Article.theorem15
+HardPetal.Article.lemma21
+HardPetal.Article.lemma22
+HardPetal.Article.lemma23
+HardPetal.Article.lemma31
+HardPetal.Article.lemma32
+HardPetal.Article.lemma41
+HardPetal.Article.lemma42
+HardPetal.Article.theorem51

@@ -11,6 +11,21 @@ open HardPetal
 open HardPetal.Petal HardPetal.Space
 open HardPetal.Trail
 
+-- Numbered results. The typeset statements have the same order.
+#check Article.theorem11
+#check Article.theorem12
+#check Article.theorem13
+#check Article.theorem14
+#check Article.theorem15
+#check Article.lemma21
+#check Article.lemma22
+#check Article.lemma23
+#check Article.lemma31
+#check Article.lemma32
+#check Article.lemma41
+#check Article.lemma42
+#check Article.theorem51
+
 -- The conventions on words, moves and the two notions of cost.
 #print IsPetalWord
 #print CyclicEq
