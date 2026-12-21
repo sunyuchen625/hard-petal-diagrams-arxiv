@@ -9,12 +9,11 @@ variable {n i j k : ℕ} {t r : ℝ} {y : Labels} {A B C : V} {F U D E : Set V}
 lengths amount to the choice of a sufficiently small cut along each
 ray. The outer boundary of a cap may have arbitrarily many edges.
 The only order constraint on heights occurs at the central crossing. -/
-structure Drawing (n : ℕ) (y : Labels) (K : Set V) where
+structure Picture (n : ℕ) (K : Set V) where
   frame : Frame
   d : Labels
   pencil : Pencil n d
   paint : Paint
-  order : Sorted n y paint.h
   chain : ℕ → Set V
   disk : ℕ → Set V
   fills : ∀ i<2*n+1, Cap (frame.apply (L n d paint i)) (frame.apply (R n d paint i))
@@ -23,6 +22,10 @@ structure Drawing (n : ℕ) (y : Labels) (K : Set V) where
   touch : ∀ i<2*n+1, Seam (disk i) (frame.apply '' spokeSet n d paint)
     {frame.apply (L n d paint i),frame.apply (R n d paint i)}
   trace : K=frame.apply '' spokeSet n d paint ∪ ⋃ i∈slots (2*n+1), chain i
+
+/-- Readings by comparison with a specified row of labels. -/
+structure Drawing (n : ℕ) (y : Labels) (K : Set V) extends Picture n K where
+  order : Sorted n y paint.h
 
 variable {K : Set V}
 

@@ -414,3 +414,19 @@ HardPetal.Petal.Fill.unique_knot
 HardPetal.Petal.Fill.invariant
 HardPetal.Petal.Fill.actual_minimum
 HardPetal.Petal.Fill.Draws.minimum
+
+# Original crossing heights, projection and measured least peak
+HardPetal.Petal.Fill.rank_word
+HardPetal.Petal.Fill.scan_valid
+HardPetal.Petal.Fill.scan_word
+HardPetal.Petal.Fill.unlabelled
+HardPetal.Petal.Fill.read_back
+HardPetal.Petal.Fill.Picture.positive
+HardPetal.Petal.Fill.Picture.straight
+HardPetal.Petal.Fill.Picture.transverse
+HardPetal.Petal.Fill.Picture.fiber
+HardPetal.Petal.Fill.Picture.single
+HardPetal.Petal.Fill.Loop.single
+HardPetal.Petal.Fill.actual_peak
+HardPetal.Petal.Fill.prescribed
+HardPetal.Petal.Fill.arbitrary

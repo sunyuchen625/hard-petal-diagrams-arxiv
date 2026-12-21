@@ -76,6 +76,7 @@ open HardPetal.Trail
 -- Projections with triangulated outer polygons, arbitrary ordered
 -- slopes, height labels and boundary lifts.
 #print Petal.Fill.Cap
+#print Petal.Fill.Picture
 #print Petal.Fill.Drawing
 #print Petal.Fill.Loop
 #print Petal.Fill.Draws
@@ -84,6 +85,11 @@ open HardPetal.Trail
 #check Petal.Fill.invariant
 #check Petal.Fill.actual_minimum
 #check Petal.Fill.Draws.minimum
+#check Petal.Fill.unlabelled
+#check Petal.Fill.read_back
+#check Petal.Fill.actual_peak
+#check Petal.Fill.prescribed
+#check Petal.Fill.arbitrary
 #check Trail.minimum
 #check Space.at_peak
 #check Space.even_excess
