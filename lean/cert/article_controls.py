@@ -5,7 +5,7 @@ from shutil import copyfile
 import subprocess
 import sys
 root=Path(__file__).resolve().parents[2]
-names=['lean/MedJM/RoundingRows.lean','lean/MedJM/PrintedData.lean','lean/MedJM/PrintedTables.lean','lean/MedJM/FrequencyStatement.lean','lean/HardPetalProofs/ShieldCertificates.lean','lean/HardPetalProofs/TriplePaths.lean','lean/cert/article.py']+['paper/'+d+f+'.tex' for f in ('main','supplement') for d in ('','zh/')]
+names=['lean/MedJM/ArrayInput.lean','lean/MedJM/RoundingRows.lean','lean/MedJM/PrintedData.lean','lean/MedJM/PrintedTables.lean','lean/MedJM/FrequencyStatement.lean','lean/HardPetalProofs/ShieldCertificates.lean','lean/HardPetalProofs/TriplePaths.lean','lean/cert/article.py']+['paper/'+d+f+'.tex' for f in ('main','supplement') for d in ('','zh/')]
 with TemporaryDirectory() as tmp:
     for n in names:
         t=Path(tmp)/n
@@ -31,6 +31,12 @@ with TemporaryDirectory() as tmp:
       ('S3 crossing row','supplement','(6,29/4)','(6,27/4)'),
       ('S3 crossing role','supplement','BD_2&U&O&U&O&U','BD_2&U&O&U&O&O'),
       ('S3 grid columns','supplement','0,5,1,6,2,7,3,8,4','0,5,1,6,2,7,4,8,3'),
+      ('S1 layer size','supplement','388{,}492','388{,}491'),
+      ('S2 end sum','supplement','(28,0).','(28,1).'),
+      ('S2 forced pair','supplement','(4,6)&6&(10,2)','(4,6)&6&(10,3)'),
+      ('S3 upper row','main',r'4m+4,\ 0\le m<k-1',r'4m+4,\ 0\le m<k'),
+      ('S3 vertex','supplement',r'(c_{n+j+1},8j+12)',r'(c_{n+j+1},8j+8)'),
+      ('S3 fixed point','supplement',r'(X_i,u_i)',r'(X_i,b_i)'),
       ('S4 event label','supplement',r'\(R_N\)&\(D_N\)',r'\(D_N\)&\(R_N\)'),
       ('S4 number','supplement','41,876,858','41,876,859')]
     for n,f,x,y in trials:

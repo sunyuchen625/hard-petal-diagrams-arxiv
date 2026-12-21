@@ -307,3 +307,17 @@ PetalProjection.Rounded.nine
 PetalProjection.Rounded.complete9
 PetalProjection.visitOrder
 PetalProjection.manuscriptSigned
+# The other six arrays in the article and supplement
+HardPetal.MedJM.Display.table
+HardPetal.MedJM.Display.totals
+HardPetal.MedJM.Display.last_two
+HardPetal.MedJM.Display.exception_rows
+HardPetal.MedJM.Display.forced
+HardPetal.MedJM.Display.no_omissions
+HardPetal.MedJM.Display.rectangle_test
+HardPetal.MedJM.Display.directions
+HardPetal.MedJM.Display.ranges
+HardPetal.MedJM.Display.crossing_rows
+HardPetal.MedJM.Display.overpasses
+ReturnGrid.rowEndpoints
+ReturnGrid.manuscriptStep

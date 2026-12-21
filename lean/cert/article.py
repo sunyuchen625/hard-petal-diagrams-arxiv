@@ -248,6 +248,121 @@ def roles : List (Bool × Bool) := ['''+roles+''']
 end PetalProjection.Rounded
 '''
 
+
+def arrays(s,m):
+    def read(text,kind):
+        piece = text.split(r'\begin{array}{'+kind+'}')
+        ensure(len(piece)==2, ('array',kind))
+        blocks = piece[1].split(r'\end{array}',1)
+        ensure(len(blocks)==2, ('unterminated array',kind))
+        body = re.sub(r'\s+','',blocks[0]).replace(r'\hline','').replace(r'{,}','')
+        return [r.rstrip('.,').split('&') for r in body.split(r'\\')]
+
+    def nat(t):
+        ensure(re.fullmatch(r'(?:0|[1-9][0-9]*)',t), ('integer',t))
+        return t
+
+    def pair(t):
+        ensure(re.fullmatch(r'\(\d+,\d+\)',t), ('integer pair',t))
+        return t
+
+    def lit(items):
+        return '['+','.join(items)+']'
+
+    h,*a = read(s,'c|rrrr')
+    ensure(h==['','|u|=7','|u|=9','|u|=11','|u|=13'] and len(a)==5,'layer header')
+    for j,r in enumerate(a):
+        ensure(r[0]==rf'u\inS_{j}' and len(r)==5, ('layer row',j))
+    layers = ',\n  '.join(lit(map(nat,r[1:])) for r in a)
+    h,r = read(s.split(r'\begin{array}{c|c|c|c}')[0],'c|ccccc')
+    ensure(h==['k','3','4','5','6','7'] and r[0]==r'(2k+14,2k+15)\bmodN'
+           and len(r)==6,'residue array')
+    reduced = lit(map(pair,r[1:]))
+    h,*a = read(s,'r|ccccc')
+    ensure(h==['N','(u,v)','(a,b)',r'(s,\ell)','t','E_t'] and len(a)==5,'exception array')
+    exceptional = ',\n  '.join('⟨'+','.join([nat(n),pair(uv),pair(ab),pair(sl),nat(t),pair(cd)])+'⟩'
+                               for n,uv,ab,sl,t,cd in a)
+    h,*a = read(m,'c|cc')
+    ensure(h==['','N=4k+1','N=4k+3'] and len(a)==2,'row test')
+    def crossings(row,x,y):
+        name,plus,minus = row
+        ensure(name in [x+'\\text{'+w+'}'+y for w in ('over','上穿')],('over',name))
+        def cell(c):
+            p = re.fullmatch(r'4m\+([234]),\\0\\lem<k(-1)?',c)
+            ensure(p,('domain',c))
+            return '(4*m+'+p[1]+',k'+(p[2] or '')+')'
+        return '('+cell(plus)+','+cell(minus)+')'
+    one = crossings(a[0],'A','B')
+    two = crossings(a[1],'B','A')
+
+    # The two geometric displays use the same scaled y-coordinate as
+    # ReturnGrid. The parser admits only the symbols of the displayed chart.
+    h,*a = read(s,'@{}lcll@{}')
+    ensure(len(h)==4 and len(a)==5,'rectangles')
+    move = [('raise','抬升'),('moveright','右移'),('shiftonearm','移臂'),
+            ('bottomarm','下臂'),('topfold','顶部折回')]
+    fields = {'a_i':'l.a','b_i':'l.b','o_i':'l.o','X_i':'l.X',
+              'u_i':'l.u','h_i':'l.h','o_2':'l.p','X_2':'l.Y','h_2':'l.g',
+              'N-1':'l.top','k':'k','3k':'(3*k)','0':'0','1':'1','3':'3'}
+    def pair2(t):
+        ensure(t[0]+t[-1] in ['()','[]'],t)
+        x,y = t[1:-1].split(',')
+        ensure(x in fields and y in fields,t)
+        return '('+fields[x]+','+fields[y]+')'
+    def region(t):
+        u = {'I_i':'(l.a,l.b)','J_i':'(l.o,l.X)','K_i':'(l.u,l.shift)','J_2':'(l.p,l.Y)'}
+        if t in u:
+            return u[t]
+        ensure(t.startswith('['),t)
+        return pair2(t)
+    frames=[]
+    for j,(name,plane,rect,tips) in enumerate(a):
+        ensure(name in [r'\text{'+w+'}'+('(4k+1)' if j==4 else '') for w in move[j]],name)
+        coord,value=plane.split('=')
+        ensure(coord in ['x','y','z'] and value in fields,plane)
+        u,v = rect.split(r'\times')
+        p,q = tips.split(',\\')
+        ensure(p.startswith('(') and q.startswith('('),tips)
+        frames.append(f'  | .{["raiseBar","moveRight","shift","floor","top"][j]} => '+
+            'box .'+coord+' '+fields[value]+' '+region(u)+' '+region(v)+' '+pair2(p)+' '+pair2(q))
+    t = read(s,r'@{}l@{\quad}l@{}')
+    ensure(len(t)==2 and all(len(r)==2 for r in t),'ascending edges')
+    def endpoint(s):
+        result=re.fullmatch(r'\((c_j|c_\{j\+1\}|c_\{n\+j\}|c_\{n\+j\+1\}),(8j(?:\+(?:4|8|12))?)\)',s)
+        ensure(result,s)
+        tag=result[1][2:].strip('{}')
+        return '(col n ('+tag+'),'+result[2].replace('8j','8*j')+')'
+    def ascending(s):
+        x,y = s.rstrip(',').split(r'\longrightarrow')
+        return '('+endpoint(x)+','+endpoint(y)+')'
+    edges = ',\n  '.join(ascending(c) for r in t for c in r)
+    return '''import ArrayTypes
+
+/- Unnumbered arrays of Sections 3 and S1–S3 in both editions.
+Table row heights in the rectangles are stored in quarter rows. -/
+namespace HardPetal.MedJM.Display
+open ReturnGrid
+
+def layerRows : List (List ℕ) := [
+  '''+layers+''']
+
+def residues : List (ℕ × ℕ) := '''+reduced+'''
+
+def exceptions : List ExceptionRow := [
+  '''+exceptional+''']
+
+def gridRows (k m : ℤ) := ('''+one+''',
+  '''+two+''')
+
+def frame (k : ℤ) (l : Parameters) : Action → Frame
+'''+ '\n'.join(frames)+'''
+
+def ascending (n j : ℤ) := [
+  '''+edges+''']
+
+end HardPetal.MedJM.Display
+'''
+
 def main():
     a,b = [p.read_text() for p in [PAPER/'supplement.tex',PAPER/'zh/supplement.tex']]
     grid = projection(a)
@@ -262,6 +377,12 @@ def main():
         fixed(f)
         frequency(f)
     m,n = [p.read_text() for p in [PAPER/'main.tex',PAPER/'zh/main.tex']]
+    display = arrays(a,m)
+    ensure(display==arrays(b,n),'unnumbered arrays differ between editions')
+    if sys.argv[1:]==['--arrays']:
+        print(display, end='')
+        return
+    ensure(display==(LEAN/'MedJM/ArrayInput.lean').read_text(),'unnumbered array mismatch')
     tab = tables(a,m)
     ensure(tab==tables(b,n),'tables differ between the editions')
     if sys.argv[1:]==['--tables']:
@@ -274,7 +395,7 @@ def main():
     ensure(not sys.argv[1:], sys.argv[1:])
     ensure(tab==(LEAN/'MedJM/PrintedTables.lean').read_text(),'S1-S3 or Table 1 mismatch')
     ensure(code==(LEAN/'MedJM/PrintedData.lean').read_text(), 'S1 Lean record mismatch')
-    print('EN/ZH and Lean agree on the 12 cyclic paths, 4 fixed-cut paths, all five numbered tables and both S3 arrays.')
+    print('EN/ZH and Lean agree on the 12 cyclic paths, 4 fixed-cut paths, all five numbered tables and all eight arrays in Sections 3 and S1-S3.')
 
 
 if __name__=='__main__':

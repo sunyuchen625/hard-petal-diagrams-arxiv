@@ -38,6 +38,12 @@ AnnulusMatch
 AnnulusPanels
 AnnulusSlide
 ArcFlip
+ArrayEdges
+ArrayExceptions
+ArrayFrames
+ArrayInput
+ArrayLayer
+ArrayTypes
 AtlasCover
 AtlasDisk
 AtlasGraph
