@@ -375,3 +375,26 @@ HardPetal.Trail.choose_pair
 HardPetal.Trail.peel_cover
 HardPetal.Trail.covered
 HardPetal.Trail.first_four
+
+# Minimum vertex covers, simultaneous first paths and the literal path events
+HardPetal.Trail.cover_least
+HardPetal.Trail.cover_bounds
+HardPetal.Trail.cover_one
+HardPetal.Trail.first_by_cover
+HardPetal.Trail.first_two
+HardPetal.Trail.both_rigid
+PetalProbability.Events.least_h
+PetalProbability.Events.max_h
+PetalProbability.Events.all_stable_positive
+PetalProbability.Events.d_path
+PetalProbability.Events.conditional_h
+PetalProbability.Events.a_cut
+PetalProbability.Events.b_cut
+PetalProbability.Events.c_cut
+PetalProbability.Events.r_cut
+PetalProbability.Events.locked_path
+PetalProbability.Events.h_paths
+PetalProbability.Events.path51
+PetalProbability.Chance.matching
+PetalProbability.Chance.exceptional_prob
+PetalProbability.Chance.outside

@@ -119,11 +119,13 @@ BoardWord
 Bonferroni
 Boundary
 CapChart
+ChanceBadMatching
 ChanceBounds
 ChanceBridge
 ChanceCompare
 ChanceCouple
 ChanceCycle
+ChanceCyclicBad
 ChanceEncoding
 ChanceFibre
 ChanceFlags
@@ -163,7 +165,9 @@ ConePieces
 Contracted
 CoverEvent
 CoverPair
+CoverPaths
 CoverProbability
+CoverSize
 CrossingLabels
 CrossingSigns
 CyclicLoss
@@ -671,6 +675,7 @@ TrailBlock
 TrailComposite
 TrailConcat
 TrailConnection
+TrailCover
 TrailFirst
 TrailIterate
 TrailLemmas
@@ -679,6 +684,7 @@ TrailMinimum
 TrailPath
 TrailPeel
 TrailSharp
+TrailTargetPair
 TrailTargets
 TripleMove
 TriplePaths

@@ -252,6 +252,21 @@ example :
   PetalProbability.theorem51
 end
 
+-- The minimum over sets of vertices, the two actual paths and the
+-- probability statements over original edges, chords and paths.
+#print Trail.VertexCover
+#check Trail.cover_least
+#check Trail.first_by_cover
+#print Trail.TwoAt
+#check Trail.both_rigid
+#print PetalProbability.Events.noDescent
+#print PetalProbability.Events.noIsolated
+#check PetalProbability.Events.path51
+#check PetalProbability.Chance.exceptional_prob
+#check PetalProbability.Chance.outside
+#check PetalProbability.Events.conditional_h
+#check PetalProbability.Events.h_paths
+
 -- Supplementary reductions, arrays and counts.
 #check Drawing.Four.figure
 #check Space.figure_number
