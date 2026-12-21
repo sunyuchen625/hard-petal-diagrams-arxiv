@@ -1,0 +1,49 @@
+"""Corrupt both editions together. Every change must fail the data comparison."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from shutil import copyfile
+import subprocess
+import sys
+root=Path(__file__).resolve().parents[2]
+names=['lean/MedJM/PrintedData.lean','lean/MedJM/PrintedTables.lean','lean/MedJM/FrequencyStatement.lean','lean/HardPetalProofs/ShieldCertificates.lean','lean/HardPetalProofs/TriplePaths.lean','lean/cert/article.py']+['paper/'+d+f+'.tex' for f in ('main','supplement') for d in ('','zh/')]
+with TemporaryDirectory() as tmp:
+    for n in names:
+        t=Path(tmp)/n
+        t.parent.mkdir(exist_ok=True,parents=True)
+        copyfile(root/n,t)
+    def test():
+        return subprocess.run([sys.executable,'-I','lean/cert/article.py'],cwd=tmp,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+
+    if test().returncode:
+        raise RuntimeError('positive control')
+    trials=[
+      ('S1 base height', 'supplement', 'X_{10,8,11}', 'X_{11,8,11}'),
+      ('S1 deletion', 'supplement', 'D_{10}', 'D_{11}'),
+      ('S1 cut', 'supplement','I^{+}_{3,6}', 'I^{+}_{4,6}'),
+      ('S1 orientation','supplement','I^{-}_{3,7}', 'I^{+}_{3,7}'),
+      ('S1 fixed block', 'supplement','I^{-}_{11,15}', 'I^{-}_{10,15}'),
+      ('S1 exchange arc', 'supplement',r'\(C,D\)&',r'\(D\)&'),
+      ('S2 empty range', 'supplement',r'$0\le i\le k-4$',r'$0\le i\le k-3$'),
+      ('S2 residue','supplement',r'$(2k+14)\bmod N$',r'$(2k+13)\bmod N$'),
+      ('S3 closing edge','supplement',r'$(2k+1-2i,(2k+7+2i)\bmod N)$',r'$(2k+1-2i,(2k+5+2i)\bmod N)$'),
+      ('Table 1 offset','main',r'\(2k-2,\ 2(k-5-i)\)',r'\(2k-2,\ 2(k-4-i)\)'),
+      ('S4 event label','supplement',r'\(R_N\)&\(D_N\)',r'\(D_N\)&\(R_N\)'),
+      ('S4 number','supplement','41,876,858','41,876,859')]
+    for n,f,x,y in trials:
+        for d in ('','zh/'):
+            p='paper/'+d+f+'.tex'
+            s=(root/p).read_text()
+            if x not in s:
+                raise ValueError((n,p,x))
+            (Path(tmp)/p).write_text(s.replace(x,y))
+        res=test()
+        if res.returncode==0 or 'ValueError:' not in res.stdout:
+            raise ValueError((n,res.stdout[-500:]))
+        print('rejected',n,res.stdout.splitlines()[-1])
+        for d in ('','zh/'):
+            p='paper/'+d+f+'.tex'
+            copyfile(root/p,Path(tmp)/p)
+
+    if test().returncode:
+        raise RuntimeError('positive control')
+    print('Passed in isolated copies',len(trials))

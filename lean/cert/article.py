@@ -1,0 +1,222 @@
+"""Match the printed records in both supplements to the Lean data.
+
+No TeX engine or external Python package is needed. These checks compare
+the typeset inputs. The proofs of the moves and bounds reside in Lean.
+"""
+from pathlib import Path
+import re
+import sys
+
+LEAN = Path(__file__).resolve().parent.parent
+PAPER = LEAN.parent/'paper'
+
+
+def ensure(valid, problem):
+    if not valid:
+        raise ValueError(str(problem))
+
+
+def op(t):
+    if t == 'R':
+        return '.R'
+    x = re.fullmatch(r'I\^\{([+-])\}_\{(\d+),(\d+)\}', t)
+    if x:
+        return f'.I {x[2]} {x[3]} ' + ('false' if x[1] == '+' else 'true')
+    ensure(re.fullmatch(r'X_\{\d+,\d+,\d+\}|D_\{\d+\}', t), t)
+    return '.'+t[0]+' '+t[3:-1].replace(',', ' ')
+
+
+def words(s):
+    items = re.findall(r'\\\((.*?)\\\)', s, re.S)
+    ensure(items, s[:100])
+    ensure(s.count(r'\(')==s.count(r'\)')==len(items), 'unbalanced display')
+    ensure('\x00' not in s, 'malformed display')
+    return items
+
+
+def paths(content):
+    starts = {r'\gamma': 'gammaWord', 'f': 'FigureEight.f', 'a': 'adams11Word'}
+    starts.update({f'L_{{{n}}}': f'(linearWord {n//2})' for n in range(7,16,2)})
+    starts.update({rf'\Omega_{{{n}}}': f'(Omega.word {n})' for n in range(9,16,2)})
+    data = []
+    for chunk in content.split(r'\smallskip\noindent')[1:]:
+        header = chunk.split('\n\n',1)[0]
+        name, end, cap, *steps = words(header)
+        ensure(re.fullmatch(r'\(\d+(?:,\d+)*\)', end) and cap.isdigit(), name)
+        ensure(len(steps)>0, name)
+        ops = list(map(op,steps))
+        k = sum(z.startswith('.I') for z in ops)
+        ensure(name in starts, name)
+        start = starts.pop(name)
+        data.append(f'  ⟨{start}, [{end[1:-1]}], {cap}, {k},\n    [' + ', '.join(ops) + ']⟩')
+    ensure(not starts, starts)
+    return ',\n'.join(data)
+
+
+def fixed(content):
+    sizes = [9,11,13,15]
+    blocks = content.split(r'\medskip\noindent')[1:]
+    ensure(len(blocks)==len(sizes), 'fixed-cut paths')
+    source = (LEAN/'HardPetalProofs/ShieldCertificates.lean').read_text()
+    moves = (LEAN/'HardPetalProofs/TriplePaths.lean').read_text()
+    for n, block in zip(sizes, blocks):
+        header,*steps = words(block.split('\n\n',1)[0])
+        initial = re.search(rf'def W{n} : Word := \[([\d,]+)\]',source)[1]
+        seq = re.search(rf'def short{n} : List Op :=\s*\[(.*?)\]',moves,re.S)[1]
+        ensure(header==f'G_{{{n}}}=({initial})', header)
+        ensure([v.strip() for v in seq.split(',')]==list(map(op,steps)), header)
+
+
+def frequency(s):
+    header = s.split(r'\label{tab:frequency}')[1].split(r'\toprule')[1]
+    ensure(header.split(r'\midrule')[0].strip()==
+           r'\(N\)&\(A_N\)&\(A_N\cap B_N\)&\(R_N\)&\(D_N\)&\(C_N\)\\', 'S4 columns')
+    tab = header.split(r'\midrule')[1].split(r'\bottomrule')[0]
+    rows = [r.strip().replace(',','').split('&') for r in tab.split(r'\\') if r.strip()]
+    expect = [list(map(int,row)) for row in re.findall(
+        r'^\s*Result (\d+) (\d+) (\d+) (\d+) (\d+) (\d+)', (LEAN/'MedJM/FrequencyStatement.lean').read_text(),re.M)]
+    ensure(len(expect)==len(rows)==5, 'S4 shape')
+    for (m,*counts),row in zip(expect,rows):
+        ensure([2*m+5,*counts]==list(map(int,row)), row)
+
+
+def data(payload):
+    return '''import PrintedRead
+
+/- S1 paths transcribed from both editions by cert/article.py. -/
+namespace HardPetal.MedJM.S1
+
+def printed : List Line := [
+'''+payload+''']
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem valid : printed.length=12 ∧ printed.all Line.matches=true := by
+  decide +kernel
+
+theorem records (z : Line) (h : z∈printed) :
+    IsPetalWord z.p ∧ Record z.H z.p z.steps z.q z.H z.k ∧
+    ReachableWithInsertions z.H z.k z.p z.q ∧ Space.related z.p z.q :=
+  Line.reading (List.all_eq_true.mp valid.2 _ h)
+
+end HardPetal.MedJM.S1
+'''
+
+
+def body(s, key):
+    a = s.split(r'\label{tab:'+key+'}')
+    ensure(len(a)==2,key)
+    b = a[1].split(r'\bottomrule')[0].split(r'\midrule',1)[1]
+    return b.replace(r'\midrule','').replace(r'\(', '').replace(r'\)','').replace('$','')
+
+
+def rows(s, key):
+    for line in body(s,key).split(r'\\'):
+        if not line.strip():
+            continue
+        yield [v.strip().replace(r'\ ', '').replace(' ','') for v in line.split('&')]
+
+
+def graph(s):
+    def names(v):
+        if v==r'\varnothing':
+            return '[]'
+        ensure(re.fullmatch(r'[A-G](?:,[A-G])*',v),v)
+        return '[.'+v.replace(',',',.')+']'
+    data = []
+    for label,p,n,x,d in rows(s,'nonincreasing'):
+        ensure(re.fullmatch(r'[A-G]',label) and re.fullmatch(r'\([\d,]+\)',p) and n.isdigit(),label)
+        data.append(f'    (.{label},[{p[1:-1]}],{n},{names(x)},{names(d)})')
+    ensure(len(data)==7,'S1 shape')
+    return '''theorem nonincreasing :
+    (S1.rows.map fun r => (r,r.rep,r.members.length,r.exchanges,r.deletions)) =
+    [
+'''+',\n'.join(data)+'''] := by
+  decide +kernel
+'''
+
+
+def formula(t, n):
+    e = t.replace(r'\bmodN',f'%({n})')
+    ensure(re.fullmatch(r'[0-9ik()+%*-]+',e), t)
+    return re.sub(r'(?<=\d)(?=[ik(])','*',e)
+
+
+def edges(s, plus):
+    branch = 'plus' if plus else 'minus'
+    n = '4*k+1' if plus else '4*k-1'
+    ty = 'Edges'+branch.title()
+    guards = {'':'',r'0\lei\lek-4':' {i : ℕ} (h : i+4≤k)',
+              r'0\lei\lek-5':' {i : ℕ} (h : i+5≤k)',
+              r'k\ge4':' (h : 4≤k)','k=3':' (h : k=3)'}
+    ans = [f'inductive {ty} (k : ℕ) : ℕ → ℕ → ℕ → ℕ → Prop where']
+    for r,(j,ab,res,guard) in enumerate(rows(s,'omega-'+branch+'-edges')):
+        ensure(ab[0]=='(' and ab[-1]==')', ab)
+        a,b = ab[1:-1].split(',')
+        vs = ' '.join('('+formula(t,n)+')' for t in [j,a,b,res])
+        ensure(guard in guards, 'unrecognized bound '+guard)
+        ans.append(f'  | row{r}'+guards[guard]+f' : {ty} k {vs}')
+    ensure(len(ans)==(21 if plus else 17),branch)
+    return '\n'.join(ans)+'\n'
+
+
+def blockers(s):
+    out = []
+    # These ranges are specified in the lemma preceding Table 1.
+    guards = ['','',' {i : ℕ} (h : i+4≤k)',' {i : ℕ} (h : i+5≤k)',' (h : 4≤k)',
+              '',' {i : ℕ} (h : i+4≤k)',' {i : ℕ} (lo : 1 ≤ i) (hi : i+4≤k)']
+    tab = list(rows(s,'blockers'))
+    ensure(len(tab)==8,'Table 1 shape')
+    for r,(n,p,t,ld,ab) in enumerate(tab):
+        if r in [0,5]:
+            ensure(n==('4k+1' if r==0 else '4k-1'),n)
+            name = 'BlockPlus' if r==0 else 'BlockMinus'
+            out.append(f'inductive {name} (k : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop where')
+        else:
+            ensure(not n,n)
+        vs = ' '.join('('+formula(v,'')+')' for v in ','.join([p,t,ld,ab]).split(','))
+        out.append(f'  | row{r%5}'+guards[r]+f' : {name} k {vs}')
+        if r==4:
+            out.append('')
+    return '\n'.join(out)+'\n'
+
+
+def tables(s,m):
+    return '''import NonincreaseTable
+
+/- Columns of Tables 1, S1, S2 and S3 read from both editions.
+The indexed ranges use addition so negative upper limits give no rows. -/
+namespace HardPetal.MedJM.Columns
+
+open FigureEight
+
+'''+graph(s)+'\n'+edges(s,True)+'\n'+edges(s,False)+'\n'+blockers(m)+'''
+end HardPetal.MedJM.Columns
+'''
+
+
+def main():
+    a,b = [p.read_text() for p in [PAPER/'supplement.tex',PAPER/'zh/supplement.tex']]
+    x = paths(a)
+    ensure(x==paths(b), 'paths differ between the supplements')
+    for f in [a,b]:
+        fixed(f)
+        frequency(f)
+    m,n = [p.read_text() for p in [PAPER/'main.tex',PAPER/'zh/main.tex']]
+    tab = tables(a,m)
+    ensure(tab==tables(b,n),'tables differ between the editions')
+    if sys.argv[1:]==['--tables']:
+        print(tab, end='')
+        return
+    code = data(x)
+    if sys.argv[1:]==['--emit']:
+        print(code, end='')
+        return
+    ensure(not sys.argv[1:], sys.argv[1:])
+    ensure(tab==(LEAN/'MedJM/PrintedTables.lean').read_text(),'S1-S3 or Table 1 mismatch')
+    ensure(code==(LEAN/'MedJM/PrintedData.lean').read_text(), 'S1 Lean record mismatch')
+    print('EN/ZH and Lean agree on the 12 cyclic paths, 4 fixed-cut paths and all five tables.')
+
+
+if __name__=='__main__':
+    main()

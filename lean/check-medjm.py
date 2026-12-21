@@ -51,12 +51,15 @@ def inventory(core):
     return kernel, flats
 
 
-def input_list(files, history):
+def input_list(files, history, article):
     extra = [HERE/n for n in ['lakefile.lean', 'lake-manifest.json', 'lean-toolchain',
                               'cert/build.cpp', 'cert/route.hpp', 'cert/nine.py', 'Referee.txt',
                               'Referee.lean.in', 'Referee.modules', 'check-medjm.py']]
     if 'FrequencyStatement' in files:
         extra.append(HERE/'cert/frequency.cpp')
+    if article:
+        extra += [HERE/'cert/article.py', HERE/'cert/article_controls.py'] + [
+            ROOT/'paper'/d/f for d in ('', 'zh') for f in ('main.tex','supplement.tex')]
     if history:
         extra += [HERE/'HardPetalProofs'/n for n in ['units.txt','verify.sh']]
         extra += [SUPPORT.parent/n for n in [
@@ -211,12 +214,16 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('mathlib', nargs='?', type=Path, help='built mathlib4 checkout')
     parser.add_argument('--core', action='store_true', help='only the standalone word library')
+    parser.add_argument('--article', action='store_true',
+                        help='match EN/ZH paths and tables with the checked Lean inputs')
     parser.add_argument('--history', action='store_true',
                         help='compare declarations with both archived inventories')
     parser.add_argument('--fresh', action='store_true', help='replay from an empty environment')
     parser.add_argument('--out', type=Path, help='new directory for logs')
     parser.add_argument('--jobs', type=int, default=3, help='concurrent extension files')
     args = parser.parse_args()
+    if args.core and args.article:
+        parser.error('--article needs the extension proofs')
     if args.core and args.history:
         parser.error('--history also needs the Mathlib extension proofs')
     if not args.core and args.mathlib is None:
@@ -233,7 +240,7 @@ def main():
     require('version '+VERSION+',' in version, version)
     kernel, units = inventory(args.core)
     files = kernel | units
-    sources = input_list(files, args.history)
+    sources = input_list(files, args.history, args.article)
     checksums = hashes(sources)
     if args.out:
         out = args.out.resolve()
@@ -263,6 +270,10 @@ def main():
         word = stage/'lean'
         work = stage/'objects'
         work.mkdir()
+        if args.article:
+            run([sys.executable,'-I','cert/article.py'], word, env, out/'article.log')
+            run([sys.executable,'-I','cert/article_controls.py'], word, env, out/'mutations.log')
+            print((out/'article.log').read_text().strip(), flush=True)
         run([sys.executable,'-I','cert/nine.py'], word, env, out/'nine.log')
         t = run(['lake','build','HardPetal','HardPetal.Lanes.Nine','HardPetal.Lanes.Controls'],
                 word, dict(env, LEAN_NUM_THREADS=str(min(args.jobs, 2))), out/'lake.log')
@@ -288,9 +299,9 @@ def main():
         if args.history:
             compare(stage, work, env, out)
         total = inspect(files, args.core, args.fresh, work, env, out)
-        require(checksums == hashes(input_list(files, args.history)), 'input changed')
+        require(checksums == hashes(input_list(files, args.history, args.article)), 'input changed')
     result = (f'{len(files)} modules, {total} theorem entries, {time.monotonic()-start:.1f}s, '
-              f'fresh replay {args.fresh}, historical comparison {args.history}\n')
+              f'fresh replay {args.fresh}, historical comparison {args.history}, article {args.article}\n')
     (out/'success.txt').write_text(result)
     print('OK', result, flush=True)
 
