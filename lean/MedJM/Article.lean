@@ -5,6 +5,7 @@ import CoverPaths
 import PrintedPairs
 import Checked
 import WarpS3
+import ReturnArms
 
 /-!
 # Obstructions to simplifying petal diagrams of knots
@@ -155,6 +156,10 @@ theorem lemma31 {k : ℤ} (hk : 1 ≤ k) (b : ReturnGrid.Branch) :
     (∀ e ∈ outerParts l true, e ∈ one b l (finalStage b).one) ∧
     (∀ e ∈ outerParts l false, e ∈ two b l (finalStage b).two) ∧
     (⟨⟨l.Y,0,0⟩,⟨l.p,0,0⟩⟩ : ReturnGrid.Edge) ∈ two b l (finalStage b).two ∧
+    (Arms.Level (diagram b l (finalStage b)) (Arms.firstTop b l) l.h ∧
+      Arms.Level (diagram b l (finalStage b)) (Arms.firstBottom l) l.h ∧
+      Arms.Level (diagram b l (finalStage b)) (Arms.secondTop l) l.g ∧
+      Arms.Level (diagram b l (finalStage b)) (Arms.secondBottom l) 0) ∧
     (l.X=n+1 ∧ l.Y=n+2) ∧
     M (point (outerSpine l true).a) = ((l.X:ℝ),((n:ℝ)-1:ℝ),(l.h:ℝ)) ∧
     M (point (outerSpine l true).b) = ((l.X:ℝ),(3/4:ℝ),(l.h:ℝ)) ∧
@@ -162,7 +167,7 @@ theorem lemma31 {k : ℤ} (hk : 1 ≤ k) (b : ReturnGrid.Branch) :
     M (point (outerSpine l false).b) = ((l.Y:ℝ),(0:ℝ),(l.g:ℝ)) := by
   obtain ⟨u,v⟩ := manuscriptLemma31 hk b
   obtain ⟨a,c,d⟩ := finalEdges k b
-  exact ⟨u,v,by cases b <;> rfl,finalSpines hk b,a,c,d,rowEndpoints b⟩
+  exact ⟨u,v,by cases b <;> rfl,finalSpines hk b,a,c,d,Arms.levels b _,rowEndpoints b⟩
 
 /-- Each letter of the two-strand closure has the same sign. The additional
 sphere statement is in quarter rows. Both maps of space-time are PL. -/

@@ -31,6 +31,8 @@ CASES = [
     ('lemma31', '3/4', '1/4'),
     ('lemma31', '7/4', '5/4'),
     ('lemma31', '(3,2)', '(2,3)'),
+    ('lemma31', '(Arms.secondBottom l) 0', '(Arms.secondBottom l) l.g'),
+    ('lemma31', '(Arms.firstTop b l) l.h', '(Arms.firstTop b l) l.g'),
     ('lemma32', 'replicate (2*k+1)', 'replicate (2*k+3)'),
     ('lemma32', '(Warp.over b)', '(!Warp.over b)'),
     ('lemma41', '3 ≤ k →', '2 ≤ k →'),

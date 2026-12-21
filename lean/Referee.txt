@@ -322,6 +322,8 @@ HardPetal.MedJM.Display.ranges
 HardPetal.MedJM.Display.crossing_rows
 HardPetal.MedJM.Display.overpasses
 ReturnGrid.rowEndpoints
+ReturnGrid.Arms.levels
+ReturnGrid.Arms.footing
 ReturnGrid.manuscriptStep
 
 # Literal paths. Maximum over all vertices, earliest drop and insertions

@@ -99,6 +99,12 @@ open HardPetal.Trail
 #check Article.lemma21
 #check Article.lemma22
 #check Article.lemma23
+#print ReturnGrid.Arms.firstTop
+#print ReturnGrid.Arms.firstBottom
+#print ReturnGrid.Arms.secondTop
+#print ReturnGrid.Arms.secondBottom
+#print ReturnGrid.Arms.Level
+#check ReturnGrid.Arms.footing
 #check Article.lemma31
 #check Article.lemma32
 #check Article.lemma41
