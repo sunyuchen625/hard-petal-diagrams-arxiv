@@ -111,3 +111,10 @@ PetalProbability.theorem51
 PetalProbability.Orbit.typical
 PetalProbability.Orbit.rare
 PetalProbability.Orbit.conditional_involution
+# Examples in Section 5 and S1, S4
+HardPetal.MedJM.gamma_deletion
+HardPetal.MedJM.incomparable
+HardPetal.Example.frames
+HardPetal.Example.triple
+HardPetal.Example.no_first_exit
+HardPetal.Example.delayed_exit
