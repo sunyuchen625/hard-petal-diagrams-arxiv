@@ -398,3 +398,19 @@ PetalProbability.Events.path51
 PetalProbability.Chance.matching
 PetalProbability.Chance.exceptional_prob
 PetalProbability.Chance.outside
+
+# Independence of the geometry of a polygonal drawing with triangulated caps
+HardPetal.Petal.Fill.Cap.contract
+HardPetal.Petal.Fill.family
+HardPetal.Petal.Fill.rotate
+HardPetal.Petal.Fill.repaint
+HardPetal.Petal.Fill.normalize
+HardPetal.Petal.Fill.Drawing.iso
+HardPetal.Petal.Fill.Loop.reduce
+HardPetal.Petal.Fill.square
+HardPetal.Petal.Fill.model
+HardPetal.Petal.Fill.Draws.to_model
+HardPetal.Petal.Fill.unique_knot
+HardPetal.Petal.Fill.invariant
+HardPetal.Petal.Fill.actual_minimum
+HardPetal.Petal.Fill.Draws.minimum
