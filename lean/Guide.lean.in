@@ -232,6 +232,18 @@ end
 #print Strand.KimBound
 #check Strand.hard
 
+-- Last paragraph of Section 4. The Lee and Lee word and the two costs.
+#print MedJM.Braided.seed
+#print MedJM.Braided.stabilize
+#print MedJM.Braided.factors
+#print MedJM.Braided.recipe
+#check MedJM.Braided.remark44
+#check MedJM.Braided.definition45
+#check MedJM.Braided.representative
+#check MedJM.Braided.examples
+#print MedJM.Braided.Pair
+#check MedJM.Braided.application
+
 -- 5.1. The uniform sample has one representative with initial height zero.
 open PetalProbability PetalProbability.Events
 open Filter Asymptotics

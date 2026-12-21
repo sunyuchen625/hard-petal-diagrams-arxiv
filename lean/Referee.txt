@@ -430,3 +430,13 @@ HardPetal.Petal.Fill.Loop.single
 HardPetal.Petal.Fill.actual_peak
 HardPetal.Petal.Fill.prescribed
 HardPetal.Petal.Fill.arbitrary
+
+# 4, last paragraph. Reversed Lee and Lee permutations, with the product order made explicit.
+HardPetal.MedJM.Braided.remark44
+HardPetal.MedJM.Braided.definition45
+HardPetal.MedJM.Braided.step
+HardPetal.MedJM.Braided.factors_length
+HardPetal.MedJM.Braided.factors_range
+HardPetal.MedJM.Braided.representative
+HardPetal.MedJM.Braided.examples
+HardPetal.MedJM.Braided.application
