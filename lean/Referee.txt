@@ -461,3 +461,15 @@ HardPetal.Exchange.pairs
 HardPetal.Exchange.iff_witness
 HardPetal.Exchange.arc_index
 HardPetal.Exchange.full
+
+# Geometric well-definedness directly from polygonal boundary arcs. No triangulation data.
+HardPetal.Petal.Fill.Roof.majorant
+HardPetal.Petal.Fill.Roof.threshold
+HardPetal.Petal.Fill.Roof.High.rays
+HardPetal.Petal.Fill.Roof.summit
+HardPetal.Petal.Fill.Roof.sweep
+HardPetal.Petal.Fill.Roof.lift
+HardPetal.Petal.Fill.Roof.replace
+HardPetal.Petal.Fill.Roof.family
+HardPetal.Petal.Fill.Roof.SimpleLoop.reduce
+HardPetal.Petal.Fill.Roof.of_loop

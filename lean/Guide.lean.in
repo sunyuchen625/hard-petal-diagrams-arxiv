@@ -11,6 +11,13 @@ open HardPetal
 open HardPetal.Petal HardPetal.Space
 open HardPetal.Trail
 
+-- Replacement proof directly on projected polygonal boundaries.
+#print Petal.Fill.Roof.Chain
+#print Petal.Fill.Roof.SimpleLoop
+#check Petal.Fill.Roof.SimpleLoop.reduce
+#check Petal.Fill.Roof.replace
+#check Petal.Fill.Roof.family
+
 -- Numbered results. The typeset statements have the same order.
 #check Article.theorem11
 #check Article.theorem12
