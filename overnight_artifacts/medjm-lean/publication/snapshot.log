@@ -1,0 +1,23 @@
+Compared a git archive of 82fd2db with the isolated reader inputs and the files built in the publication tree.
+859 source entries matched.
+Identical  paper/main.pdf
+Identical  paper/supplement.pdf
+Identical  paper/main.bbl
+Identical  paper/supplement.bbl
+Identical  paper/zh/main.pdf
+Identical  paper/zh/supplement.pdf
+Identical  submission/initial-cover-letter.pdf
+Identical  submission/title-page-and-declarations.pdf
+Identical  submission/packages/medjm-main.zip
+Identical  submission/packages/medjm-supplement.zip
+Identical  submission/accessible/supplement.tex
+Identical  submission/accessible/supplement.bbl
+Identical  submission/ESM_1.pdf
+Identical  paper/main.tex
+Identical  paper/supplement.tex
+Identical  paper/zh/main.tex
+Identical  paper/zh/supplement.tex
+Identical  submission/initial-cover-letter.tex
+Identical  submission/title-page-and-declarations.tex
+Identical  paper/references.bib
+Source ZIP matches byte for byte.

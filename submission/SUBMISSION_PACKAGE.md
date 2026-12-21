@@ -29,9 +29,13 @@ Every knot has petal diagrams that must grow before they can be shortened. Fix a
 
 ## 代码附件
 
-[单命令验证](../lean/MedJM/README.md)从当前分支的源码生成证明、核对中英文表格并输出逐定理的前提与公理。提交前请确保声明中的仓库可取得与本轮稿件相符的版本，或由作者提供对应源码快照。旧的 `petal-review.zip` 和暂停更新的 arXiv 压缩包都不对应这一版。
+本轮 [Lean 纯源码包](../overnight_artifacts/medjm-lean/medjm-lean.zip) 可独立解压使用，顶层 `README.md` 给出准备依赖和运行核验的命令。[13 条命题](../lean/MedJM/Article.lean)与[证明指南](../lean/MedJM/README.md)列明前提及外引边界。核对附件时以[本轮哈希](../overnight_artifacts/medjm-lean/packaging.log)为准。原有 `petal-review.zip` 保留作历史记录，arXiv 工作已暂停。
+
+两位作者批准发布后，请让文中给出的仓库能取得与压缩包一致的版本。如果先向编辑提供快照，请据实说明获取方式及公开状态。代码包与期刊的主文、补件可编辑源包分开提供。本轮未向期刊提交，也未推送到公开仓库。
 
 ## 系统声明
+
+无经费、无利益冲突已经确认。系统填写沿用下列原文。
 
 **Funding**
 

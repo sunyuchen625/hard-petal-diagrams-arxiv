@@ -1,0 +1,39 @@
+Mon Dec 21 13:04:44 UTC 2026
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:-UsePerfData -Duser.home=/root/autodl-tmp/knot-audit/home -Djava.io.tmpdir=/root/autodl-tmp/knot-audit/tmp -Xmx2g -Djava.awt.headless=true
+veraPDF 1.30.4
+Built: Mon Nov 09 13:40:00 UTC 2026
+Developed and released by the veraPDF Consortium.
+Funded by the PREFORMA project.
+Released under the GNU General Public License v3
+and the Mozilla Public License v2 or later.
+
+supplement.tex efa83593f7a14ee683195581df69038a6c3b21f735a6cca9be2f5efde8a4ad83
+supplement.bbl e60b6d702c99f40462f6712d163a834f1a0a18ec5c2e58ddc028f72d6c171a89
+Final LuaLaTeX log clean. Labels and bibliography [('sec:finite', 'S1'), ('eq:insertion-peak', '1'), ('tab:nonincreasing', 'S1'), ('tab:omega-plus-edges', 'S2'), ('tab:omega-minus-edges', 'S3'), ('tab:frequency', 'S4')] [('Adams2015Petal', '1'), ('FlajoletNoy2000', '2'), ('HassLagarias2001', '3'), ('Tauraso2006Dinner', '4'), ('Vernitski2026Hard', '5')]
+Empty-set and blank cells in tables [(1, 4, 3), (1, 5, 3), (1, 6, 3), (1, 6, 4), (1, 7, 3), (1, 7, 4)] [(2, 1, 3), (2, 5, 3), (2, 6, 3), (2, 7, 3), (2, 8, 3), (2, 14, 3), (2, 15, 3), (2, 16, 3), (2, 17, 3), (2, 18, 3), (2, 19, 3), (2, 20, 3), (3, 1, 3), (3, 4, 3), (3, 5, 3), (3, 6, 3), (3, 7, 3), (3, 8, 3), (3, 9, 3), (3, 10, 3), (3, 11, 3), (3, 12, 3), (3, 13, 3), (3, 14, 3)]
+Table rows, columns and empty range cells [(8, 5, 0), (21, 4, 12), (17, 4, 12), (6, 6, 0)] TH=67 TD=161
+S3 directed edges [['(𝑐𝑗,8𝑗)⟶(𝑐𝑗,8𝑗+8),', '(𝑐𝑗,8𝑗+8)⟶(𝑐𝑗+1,8𝑗+8),'], ['(𝑐𝑛+𝑗,8𝑗+4)⟶(𝑐𝑛+𝑗+1,8𝑗+4),', '(𝑐𝑛+𝑗+1,8𝑗+4)⟶(𝑐𝑛+𝑗+1,8𝑗+12).']]
+1212 formula structures with matching embedded XML, 12 mathematical arrays and equation layouts, six empty sets
+Rows of MathML arrays [[2], [3, 3, 3, 3], [5, 5, 5, 5, 5, 5], [4, 4, 4, 2], [6, 6], [6, 6, 6, 6, 6, 6], [4, 4, 4, 4, 4, 4], [2, 2], [4, 4, 4, 4, 4], [6, 6, 6, 6], [3, 3], [3, 3]]
+rebuilt MathML digest 0865c510b5ee79ab6112cae494b1dcbb1f7e9b127705736f519d6023f7eabf02
+Bookmarks checked at target coordinates paper/supplement.tex 24
+Bookmark target pages verified against text [1, 2, 2, 3, 4, 5, 5, 6, 6, 8, 9, 9, 9, 10, 12, 12, 13, 14, 14, 15, 17, 18, 19, 20]
+79 anchors Counter({'supp-table.struct.3794': 2, 'supp-table.struct.4392': 2, 'supp-cite.Vernitski2026Hard': 1, 'supp-cite.Adams2015Petal': 1, 'supp-equation.1': 1, 'supp-table.struct.2001': 1, 'supp-cite.HassLagarias2001': 1, 'supp-cite.FlajoletNoy2000': 1, 'supp-cite.Tauraso2006Dinner': 1, 'supp-table.struct.12111': 1, 'URL': 1})
+rebuilt 20 page pixel digest f27f44e52e327c643697b100f75082cf23fe796d8728bbf81347d3b9178abefc
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:-UsePerfData -Duser.home=/root/autodl-tmp/knot-audit/home -Djava.io.tmpdir=/root/autodl-tmp/knot-audit/tmp -Xmx2g -Djava.awt.headless=true
+veraPDF UA-2 machine checks {'passedRules': '1728', 'failedRules': '0', 'passedChecks': '281564', 'failedChecks': '0'}
+Empty-set and blank cells in tables [(1, 4, 3), (1, 5, 3), (1, 6, 3), (1, 6, 4), (1, 7, 3), (1, 7, 4)] [(2, 1, 3), (2, 5, 3), (2, 6, 3), (2, 7, 3), (2, 8, 3), (2, 14, 3), (2, 15, 3), (2, 16, 3), (2, 17, 3), (2, 18, 3), (2, 19, 3), (2, 20, 3), (3, 1, 3), (3, 4, 3), (3, 5, 3), (3, 6, 3), (3, 7, 3), (3, 8, 3), (3, 9, 3), (3, 10, 3), (3, 11, 3), (3, 12, 3), (3, 13, 3), (3, 14, 3)]
+Table rows, columns and empty range cells [(8, 5, 0), (21, 4, 12), (17, 4, 12), (6, 6, 0)] TH=67 TD=161
+S3 directed edges [['(𝑐𝑗,8𝑗)⟶(𝑐𝑗,8𝑗+8),', '(𝑐𝑗,8𝑗+8)⟶(𝑐𝑗+1,8𝑗+8),'], ['(𝑐𝑛+𝑗,8𝑗+4)⟶(𝑐𝑛+𝑗+1,8𝑗+4),', '(𝑐𝑛+𝑗+1,8𝑗+4)⟶(𝑐𝑛+𝑗+1,8𝑗+12).']]
+1212 formula structures with matching embedded XML, 12 mathematical arrays and equation layouts, six empty sets
+Rows of MathML arrays [[2], [3, 3, 3, 3], [5, 5, 5, 5, 5, 5], [4, 4, 4, 2], [6, 6], [6, 6, 6, 6, 6, 6], [4, 4, 4, 4, 4, 4], [2, 2], [4, 4, 4, 4, 4], [6, 6, 6, 6], [3, 3], [3, 3]]
+release MathML digest 0865c510b5ee79ab6112cae494b1dcbb1f7e9b127705736f519d6023f7eabf02
+Bookmarks checked at target coordinates paper/supplement.tex 24
+Bookmark target pages verified against text [1, 2, 2, 3, 4, 5, 5, 6, 6, 8, 9, 9, 9, 10, 12, 12, 13, 14, 14, 15, 17, 18, 19, 20]
+79 anchors Counter({'supp-table.struct.3794': 2, 'supp-table.struct.4392': 2, 'supp-cite.Vernitski2026Hard': 1, 'supp-cite.Adams2015Petal': 1, 'supp-equation.1': 1, 'supp-table.struct.2001': 1, 'supp-cite.HassLagarias2001': 1, 'supp-cite.FlajoletNoy2000': 1, 'supp-cite.Tauraso2006Dinner': 1, 'supp-table.struct.12111': 1, 'URL': 1})
+release 20 page pixel digest f27f44e52e327c643697b100f75082cf23fe796d8728bbf81347d3b9178abefc
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:-UsePerfData -Duser.home=/root/autodl-tmp/knot-audit/home -Djava.io.tmpdir=/root/autodl-tmp/knot-audit/tmp -Xmx2g -Djava.awt.headless=true
+veraPDF UA-2 machine checks {'passedRules': '1728', 'failedRules': '0', 'passedChecks': '281564', 'failedChecks': '0'}
+ESM_1.pdf a7c715e4563cf63a0b37b24e598393a29a0b5cd581ce80c5b4422bd51d106d74
+[OK] Tagged supplement, embedded math, scopes, destinations, reading copy and fresh build.
+Mon Dec 21 13:06:02 UTC 2026
