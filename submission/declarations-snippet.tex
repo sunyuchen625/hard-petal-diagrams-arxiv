@@ -11,18 +11,17 @@ draft and prepared the figures. Both authors revised the manuscript.
 \paragraph{Data and code availability.} The supplement gives explicit
 paths, tables and geometric details. The project repository is
 \url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv}.
-Lean~4 covers the peak bounds and constructions in the word model of Theorems~1.1--1.5,
-Lemmas~2.1--2.3, the larger-step peak bound,
-the layers and residues in Sections~S1--S2, and the small rigidity counts.
-For Theorem~1.4 this includes a path with a fixed height cut.
-Lean also covers the relative PL moves of Lemma~3.1,
-the chord replacement and rounding in Section~S3, and the signed visits,
-cyclic orders, triangle side pairings, face cycles and square-coordinate
-cone and collar formulas of Lemma~3.2.
-For Section~5 it gives the probability of \(E_x\) and the three
-finite bounds in Theorem~5.1. The global sphere extension
-and matching of lifts, external results, larger-step braid computation
-and asymptotic probability estimates use written proofs.
+The Lean~4 proofs cover the obstructions and constructions of
+Theorems~1.1--1.5, the paths and counts in
+Sections~S1, S2 and S4, and all four asymptotic formulas and three finite
+bounds in Theorem~5.1. They realize petal words as polygonal
+knots and prove invariance under the moves by PL ambient isotopy.
+For Lemma~3.2 the formal proof returns from the displaced
+diagram to the grid and moves its strands into braid position, avoiding
+the extension across complementary disks in Section~S3.
+The cited general results on the existence of petal presentations,
+completeness of the moves and petal numbers of torus knots are external
+to the formalization. The script \path{lean/check-medjm.py} checks the proofs.
 
 \paragraph{Use of artificial intelligence.} The authors used Codex
 (GPT~6.3 Astra) during preparation and revision to assist with proof

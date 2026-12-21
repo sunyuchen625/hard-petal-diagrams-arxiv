@@ -245,11 +245,11 @@ zero in every row.
  u\in S_4 & 14 & 1{,}503 & 45{,}375 & 388{,}492
 \end{array}
 \]
-Three checks in \texttt{FigureEightLayers.lean} rely on Lean's
-compiled evaluator (\texttt{native\_decide}). They verify closure,
-counts and seven-petal endpoints in these five layers.
-The script \path{scripts/verify_small_n.py} enumerates the layers
-independently from the moves.
+A C++ program supplies candidate lists for the five layers.
+The Lean kernel checks both inclusions in the recursion, the counts
+and the seven-petal endpoints in \texttt{FigureEightLayers.lean}.
+For an independent enumeration from the moves, see
+\path{scripts/verify_small_n.py}.
 
 Thus every path from \(f\) to a seven-petal word uses at least three
 insertions. Prepending \(f\to f_1\) to any such reduction from \(f_1\)

@@ -1,6 +1,7 @@
 """Build flat English source archives and test each from its own empty directory.
 Run from the project root after compiling main.tex and supplement.tex.
 Use --write to refresh candidate archives. By default check existing files.
+Use --medjm-only to build and check just the two journal archives.
 """
 from hashlib import sha256
 from io import BytesIO
@@ -130,8 +131,10 @@ def compiled(d,key,label):
     for ext in ('pdf','log','aux','fls'):
         copyfile(d/(key+'.'+ext),out/(label+'-'+key+'.'+ext))
 
-for label,group in [('medjm-main',inline('main')),('medjm-supplement',inline('supplement')),
-                    ('arxiv-sources',files)]:
+jobs = [('medjm-main',inline('main')),('medjm-supplement',inline('supplement'))]
+if '--medjm-only' not in sys.argv:
+    jobs.append(('arxiv-sources',files))
+for label,group in jobs:
     with TemporaryDirectory(prefix='knots-source-') as folder:
         td=Path(folder)
         with ZipFile(emit(label+'.zip',group)) as z:
@@ -141,4 +144,7 @@ for label,group in [('medjm-main',inline('main')),('medjm-supplement',inline('su
                 compiled(td,key,label)
                 if label=='arxiv-sources':
                     assert (td/(key+'.bbl')).read_bytes()==files[key+'.bbl']
-print('[OK] Three source archives. Two independent single-entry jobs and two top-level jobs in article order.')
+if '--medjm-only' in sys.argv:
+    print('[OK] Two MedJM source archives. Independent builds from the two single-entry ZIP files.')
+else:
+    print('[OK] Three source archives. Two independent single-entry jobs and two top-level jobs in article order.')

@@ -653,7 +653,7 @@ Vernitski 的化简恰达由此所得的十三瓣下界\cite[Result~C]{Vernitski
 Yuchen Sun 构思研究、建立证明并编写 Lean 和 Python 代码。Cheng Chen 撰写初稿并绘图。两位作者共同修订文稿。
 
 \paragraph{数据和代码}
-补充材料给出具体路径、表格和几何细节。项目仓库为 \url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv}。Lean~4 涵盖定理 \ref{thm:obstruction} 至 \ref{thm:four} 在词模型中的峰值界和构造、引理 \ref{lem:arc} 至 \ref{lem:chord}、较大步长的峰值下界、S1 节的有限分层、S2 节的剩余类计算和小规模刚性计数。对定理 \ref{thm:all-knots}，Lean 还验证了一条固定高度切口的路径。还涵盖引理 \ref{lem:return-disks} 的相对 PL 移动、S3 节的弦替换和圆整、引理 \ref{lem:closed-braid} 的有符号访问、循环次序、三角形的边配对、面轨道及方盘坐标中的锥延拓和领邻域公式。对第 \ref{sec:prob} 节，Lean 给出 \(E_x\) 的概率和定理 \ref{thm:petaluma} 的三个有限界。整体球面延拓与提升的匹配、外部结论、较大步长的辫子计算与概率渐近式均采用书面证明。
+补充材料给出具体路径、表格和几何细节。项目仓库为 \url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv}。Lean~4 形式化了定理 \ref{thm:obstruction} 至 \ref{thm:four} 的化简障碍和构造、S1、S2、S4 节的路径与计数，以及定理 \ref{thm:petaluma} 的四个渐近式和三个有限界。形式证明将花瓣词实现为折线纽结，用分段线性环境同痕证明各移动保持结型。对引理 \ref{lem:closed-braid}，形式证明从移位所得图回到网格，再将各股移成辫子，绕开了 S3 节在互补圆盘上的延拓。文中引用的花瓣表示存在性、移动的完备性和环面结花瓣数等一般结果未纳入形式化。验证程序见 \path{lean/check-medjm.py}。
 
 \paragraph{人工智能工具的使用}
 在撰写与修订过程中，作者借助 Codex（GPT~6.3 Astra）辅助构思并核验证明、开展计算与 Lean 形式化、核对图表坐标与交叉信息以及文字修订，并借助 Gemini~4 Neon 与 Carbon 辅助起草。两位作者审阅并核验了全部数学论证、代码与文稿，并对论文内容负全部责任。

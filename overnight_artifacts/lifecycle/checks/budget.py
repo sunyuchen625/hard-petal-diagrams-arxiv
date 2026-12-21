@@ -1,6 +1,7 @@
 """Measure the class change and single changes on fresh, isolated jobs.
 The test layouts are not submission files. Supply the official class, the
 three option PDFs and a results directory. Run at the repository root.
+Pass --release-only to measure only the current manuscript without option PDFs.
 """
 import hashlib
 from pathlib import Path
@@ -128,7 +129,7 @@ def build(name,mode,tex,bibliography):
     with tempfile.TemporaryDirectory() as d:
         td=Path(d)
         shutil.copyfile(cls,td/'birkjour.cls')
-        for letter in 'ABC':
+        for letter in ('' if '--release-only' in sys.argv else 'ABC'):
             shutil.copyfile(figures/(letter+'.pdf'),td/(letter+'.pdf'))
         (td/'main.tex').write_text(tex)
         (td/'references.bib').write_bytes(bibliography)
@@ -163,6 +164,9 @@ def build(name,mode,tex,bibliography):
 
 print('birkjour.cls',sha(cls.read_bytes()),'base',base)
 for mode in ('amsart','birkjour'):
+    if '--release-only' in sys.argv:
+        build('release',mode,article,bib)
+        continue
     build('baseline',mode,old('main.tex').decode(),old('references.bib'))
     names=['release','A','B','C','summary','runs','disclosure','ABC','without-strides','omit-refinement','full-exchange']
     for variant_name in names:

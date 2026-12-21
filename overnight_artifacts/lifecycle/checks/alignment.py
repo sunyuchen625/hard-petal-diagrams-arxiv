@@ -168,5 +168,6 @@ for label,text in re.findall(r'\\paragraph\{([^.]+)\.\}\s*(.+?)(?=\\paragraph|\Z
     q='**'+label+'**\n\n'
     value=tex_plain(text)
     value=re.sub(r'\\url\{([^}]+)\}',r'<\1>',value)
+    value=re.sub(r'\\path\{([^}]+)\}',r'\1',value)
     assert value==portal.split(q)[1].split('\n\n')[0], (label,value)
 print('[OK] Cross-language labels, numbering, keys, citation and reference counts, author fields, declarations, portal and arXiv abstract. ORCID check digits only.')

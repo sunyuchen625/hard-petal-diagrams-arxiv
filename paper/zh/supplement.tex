@@ -154,7 +154,7 @@
 \end{array}
 \]
 
-对 \(S_0,\ldots,S_4\) 的封闭性、计数及七瓣终点的核验在 \texttt{FigureEightLayers.lean} 中三次使用 \texttt{native\_decide}，依赖 Lean 的编译求值器。Python 程序 \texttt{verify\_small\_n.py} 直接从词移动出发枚举同样各层。
+C++ 程序给出五层的候选列表。Lean 内核在 \texttt{FigureEightLayers.lean} 中验证递推等式的两个包含关系、各层计数及七瓣终点。Python 程序 \texttt{verify\_small\_n.py} 直接从词移动出发枚举同样各层。
 
 因此，从 \(f\) 到七瓣词的任一路径至少插入三次。在从 \(f_1\) 出发的任一这种化简前接上 \(f\to f_1\)，便多一次插入，故从 \(f_1\) 出发至少插入两次。所列从 \(f\) 出发的化简及其两条后段都在十三瓣内到达同一词 \(q\)。故在全部七瓣终点上取最小插入次数，对 \(f,f_1,w\) 分别得到 \(3,2,1\)。
 

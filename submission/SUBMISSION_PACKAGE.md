@@ -23,13 +23,13 @@ Every knot has petal diagrams that must grow before they can be shortened. Fix a
 [投稿入口](https://submission.nature.com/new-submission/9/3)目前使用 Snapp。先核对系统显示的期刊和上传栏位。请在两位作者完成[签认](../overnight_artifacts/BLOCKERS_FOR_HUMAN.md)后重新生成文件。
 
 - 将 [MedJM 主稿源包](packages/medjm-main.zip) 作为可由 pdfLaTeX 编译的 ZIP 放入主稿栏，待系统自动生成 PDF。主稿是一个可编辑的 `main.tex`，内嵌 TikZ 和由 BibTeX 生成的参考文献。将系统返还的审稿 PDF 与[英文定稿样张](../paper/main.pdf)逐页比对。原始 [TeX](../paper/main.tex)、[文献库](../paper/references.bib)和 [BBL](../paper/main.bbl) 保留供编辑使用。
-- **Online Resource 1** 选带结构标签和 MathML 的 [ESM_1.pdf](ESM_1.pdf)，按[出版社无障碍要求](https://www.springernature.com/gp/policies/accessibility-figures-images)核准。常规 [supplement.pdf](../paper/supplement.pdf) 用于 arXiv 排样。按实际补充栏提供 [pdfLaTeX 可编辑源包](packages/medjm-supplement.zip)。若需重建带标签版，另有 [LuaLaTeX 源文件](accessible/supplement.tex)及 [BBL](accessible/supplement.bbl)，勿混入主稿 ZIP。若需说明，可填 *Explicit reductions, cyclic edge lists, geometric details and finite counts.* 原 [TeX](../paper/supplement.tex) 和 [BBL](../paper/supplement.bbl) 共用主稿文献库。
+- **Online Resource 1** 选带结构标签和 MathML 的 [ESM_1.pdf](ESM_1.pdf)，按[出版社无障碍要求](https://www.springernature.com/gp/policies/accessibility-figures-images)核准。常规 [supplement.pdf](../paper/supplement.pdf) 供与可编辑源包核对。按实际补充栏提供 [pdfLaTeX 可编辑源包](packages/medjm-supplement.zip)。若需重建带标签版，另有 [LuaLaTeX 源文件](accessible/supplement.tex)及 [BBL](accessible/supplement.bbl)，勿混入主稿 ZIP。若需说明，可填 *Explicit reductions, cyclic edge lists, geometric details and finite counts.* 原 [TeX](../paper/supplement.tex) 和 [BBL](../paper/supplement.bbl) 共用主稿文献库。
 - 单独上传图件时，使用 600 dpi 无压缩灰度 TIFF [图 1](Fig1.tif) 和 [图 2](Fig2.tif)。请逐图核准[替代文字](figure-alt-text.md)，尤其是交叉顺序及图 2(c) 的两个固定点。[投稿信草稿](initial-cover-letter.pdf)与[标题页及声明](title-page-and-declarations.pdf)供相应栏位使用。投稿信需另补经核准的全体作者同意和正式未发表确认，说明公开早稿并重编日期。
 - 期刊要求各轮提交可编辑源文件。经费、作者贡献和利益冲突须在系统内填写，后两项的出版文字取自系统。初投稿可用 AMS-LaTeX，录用后转 Birkhäuser 版式。常规篇幅为不超过 20 个印刷页。[投稿指南](https://link.springer.com/journal/9/submission-guidelines) · [办刊说明](https://link.springer.com/journal/9/aims-and-scope) · [Snapp](https://www.springernature.com/gp/snapp/submitting/how-to-submit) · [LaTeX 支持](https://www.springernature.com/gp/authors/campaigns/latex-author-support)
 
-## arXiv
+## 代码附件
 
-[英文源码包](packages/arxiv-sources.zip) 含两个 TeX 入口、两份同名 BBL 和文献库。选 pdfLaTeX，按 `main.tex`、`supplement.tex` 的顺序选中两个顶层源文件，检查拼接预览，并与[本地 40 页合稿](../overnight_artifacts/lifecycle/visual/en-combined.pdf)比对，抽查补件表 S1 和文献的链接。题录见 [arxiv-metadata.txt](arxiv-metadata.txt)。以实际稿件复核许可证、主分类和已发布记录。已有同稿记录时走换版。期刊审稿信、声明单页、中译本、校样和内部审计不放进 arXiv 包。[上传步骤](https://info.arxiv.org/help/submit/index.html) · [TeX 说明](https://info.arxiv.org/help/submit_tex.html) · [许可](https://info.arxiv.org/help/license/index.html)
+[单命令验证](../lean/MedJM/README.md)从当前分支的源码生成证明、核对中英文表格并输出逐定理的前提与公理。提交前请确保声明中的仓库可取得与本轮稿件相符的版本，或由作者提供对应源码快照。旧的 `petal-review.zip` 和暂停更新的 arXiv 压缩包都不对应这一版。
 
 ## 系统声明
 
@@ -49,7 +49,7 @@ Yuchen Sun conceived the study, developed the proofs, and wrote the Lean and Pyt
 
 **Data and code availability**
 
-The supplement gives explicit paths, tables and geometric details. The project repository is <https://github.com/sunyuchen625/hard-petal-diagrams-arxiv>. Lean 4 covers the peak bounds and constructions in the word model of Theorems 1.1–1.5, Lemmas 2.1–2.3, the larger-step peak bound, the layers and residues in Sections S1–S2, and the small rigidity counts. For Theorem 1.4 this includes a path with a fixed height cut. Lean also covers the relative PL moves of Lemma 3.1, the chord replacement and rounding in Section S3, and the signed visits, cyclic orders, triangle side pairings, face cycles and square-coordinate cone and collar formulas of Lemma 3.2. For Section 5 it gives the probability of $E_x$ and the three finite bounds in Theorem 5.1. The global sphere extension and matching of lifts, external results, larger-step braid computation and asymptotic probability estimates use written proofs.
+The supplement gives explicit paths, tables and geometric details. The project repository is <https://github.com/sunyuchen625/hard-petal-diagrams-arxiv>. The Lean 4 proofs cover the obstructions and constructions of Theorems 1.1–1.5, the paths and counts in Sections S1, S2 and S4, and all four asymptotic formulas and three finite bounds in Theorem 5.1. They realize petal words as polygonal knots and prove invariance under the moves by PL ambient isotopy. For Lemma 3.2 the formal proof returns from the displaced diagram to the grid and moves its strands into braid position, avoiding the extension across complementary disks in Section S3. The cited general results on the existence of petal presentations, completeness of the moves and petal numbers of torus knots are external to the formalization. The script lean/check-medjm.py checks the proofs.
 
 **Use of artificial intelligence**
 
