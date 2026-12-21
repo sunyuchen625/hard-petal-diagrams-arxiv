@@ -494,6 +494,16 @@ RibbonWeights
 RigidCounts
 RigidTransfer
 RoundedJoin
+RoundingCorrection
+RoundingCrossing
+RoundingFlow
+RoundingGlue
+RoundingGrid
+RoundingJoin
+RoundingKnot
+RoundingRows
+RoundingVisits
+RoundingWhole
 RunsExchange
 RunsFinish
 RunsIterate

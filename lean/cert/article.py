@@ -195,8 +195,67 @@ end HardPetal.MedJM.Columns
 '''
 
 
+
+def projection(s):
+    s = s.split(r'\begin{array}{c|c|c|c}',1)
+    ensure(len(s)==2, 'S3 column table missing')
+    s = r'\begin{array}{c|c|c|c}'+s[1]
+    def array(signature):
+        found = s.split(r'\begin{array}{'+signature+'}')
+        ensure(len(found)==2,('projection array',signature))
+        content = found[1].split(r'\end{array}',1)[0]
+        return [r.strip('.').split('&') for r in
+                re.sub(r'\s+','',content).replace(r'\hline','').split(r'\\')]
+
+    head,*triples = array('c|c|c|c')
+    ensure(head[0] in (r'\text{row}',r'\text{行}') and head[1:]==['s','n=2k','n=2k+1'],head)
+    ensure([r[:2] for r in triples]==[['2s+1','2m'],['2s+1','2m+1'],
+            ['2s+2','2m'],['2s+2','2m+1']], 'row order')
+    def cell(t):
+        ensure(re.fullmatch(r'\([0-9k+]+,[0-9k+]+,[0-9k+]+\)',t), t)
+        return re.sub(r'(?<=\d)(?=k)','*',t)
+    clauses = ['  ('+cell(p)+','+cell(n)+')' for _,_,p,n in triples]
+    coords = array('c|ccccc')
+    ensure(len(coords)==4 and coords[0]==['','1','2','3','4','5']
+           and [r[0] for r in coords[1:]]==['(x,y)','AD_1','BD_2'],'visits')
+    ensure(all(len(r)==6 for r in coords),'five visits')
+    def role(r):
+        ensure(r in ['U','O'],r)
+        return 'true' if r=='O' else 'false'
+    for t in coords[1][1:]:
+        ensure(re.fullmatch(r'\(\d+,\d+(?:/4)?\)',t), t)
+    xy = ','.join(coords[1][1:])
+    roles = ','.join('('+role(a)+','+role(b)+')' for a,b in zip(coords[2][1:],coords[3][1:]))
+    fragment = s.split(r'\begin{array}{c|ccccc}')[0].rsplit(r'\subsection',1)[1]
+    raw = re.findall(r'\\\((?:L_9=\()?([0-9]+(?:,[0-9]+){8})\)?\\\)',fragment)
+    ensure(len(raw)==2,'L9 and its columns')
+    return '''import RoundingCrossing
+
+/- S3, read from both editions. Coordinates are in the unscaled
+row variable. True denotes an overpass. -/
+namespace PetalProjection.Rounded
+
+abbrev Triple := ℤ × ℤ × ℤ
+
+def columns (k : ℤ) : List (Triple × Triple) := [
+'''+',\n'.join(clauses)+''']
+
+def word9 : List ℕ := ['''+raw[0]+''']
+def columns9 : List ℤ := ['''+raw[1]+''']
+noncomputable def places : List Plane := ['''+xy+''']
+def roles : List (Bool × Bool) := ['''+roles+''']
+
+end PetalProjection.Rounded
+'''
+
 def main():
     a,b = [p.read_text() for p in [PAPER/'supplement.tex',PAPER/'zh/supplement.tex']]
+    grid = projection(a)
+    ensure(grid==projection(b), 'projection displays differ between editions')
+    if sys.argv[1:]==['--projection']:
+        print(grid, end='')
+        return
+    ensure(grid==(LEAN/'MedJM/RoundingRows.lean').read_text(), 'S3 projection mismatch')
     x = paths(a)
     ensure(x==paths(b), 'paths differ between the supplements')
     for f in [a,b]:
@@ -215,7 +274,7 @@ def main():
     ensure(not sys.argv[1:], sys.argv[1:])
     ensure(tab==(LEAN/'MedJM/PrintedTables.lean').read_text(),'S1-S3 or Table 1 mismatch')
     ensure(code==(LEAN/'MedJM/PrintedData.lean').read_text(), 'S1 Lean record mismatch')
-    print('EN/ZH and Lean agree on the 12 cyclic paths, 4 fixed-cut paths and all five tables.')
+    print('EN/ZH and Lean agree on the 12 cyclic paths, 4 fixed-cut paths, all five numbered tables and both S3 arrays.')
 
 
 if __name__=='__main__':

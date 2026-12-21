@@ -5,7 +5,7 @@ from shutil import copyfile
 import subprocess
 import sys
 root=Path(__file__).resolve().parents[2]
-names=['lean/MedJM/PrintedData.lean','lean/MedJM/PrintedTables.lean','lean/MedJM/FrequencyStatement.lean','lean/HardPetalProofs/ShieldCertificates.lean','lean/HardPetalProofs/TriplePaths.lean','lean/cert/article.py']+['paper/'+d+f+'.tex' for f in ('main','supplement') for d in ('','zh/')]
+names=['lean/MedJM/RoundingRows.lean','lean/MedJM/PrintedData.lean','lean/MedJM/PrintedTables.lean','lean/MedJM/FrequencyStatement.lean','lean/HardPetalProofs/ShieldCertificates.lean','lean/HardPetalProofs/TriplePaths.lean','lean/cert/article.py']+['paper/'+d+f+'.tex' for f in ('main','supplement') for d in ('','zh/')]
 with TemporaryDirectory() as tmp:
     for n in names:
         t=Path(tmp)/n
@@ -27,6 +27,10 @@ with TemporaryDirectory() as tmp:
       ('S2 residue','supplement',r'$(2k+14)\bmod N$',r'$(2k+13)\bmod N$'),
       ('S3 closing edge','supplement',r'$(2k+1-2i,(2k+7+2i)\bmod N)$',r'$(2k+1-2i,(2k+5+2i)\bmod N)$'),
       ('Table 1 offset','main',r'\(2k-2,\ 2(k-5-i)\)',r'\(2k-2,\ 2(k-4-i)\)'),
+      ('S3 crossing column','supplement','(2k+2,3k+3,1)','(2k+2,3k+1,1)'),
+      ('S3 crossing row','supplement','(6,29/4)','(6,27/4)'),
+      ('S3 crossing role','supplement','BD_2&U&O&U&O&U','BD_2&U&O&U&O&O'),
+      ('S3 grid columns','supplement','0,5,1,6,2,7,3,8,4','0,5,1,6,2,7,4,8,3'),
       ('S4 event label','supplement',r'\(R_N\)&\(D_N\)',r'\(D_N\)&\(R_N\)'),
       ('S4 number','supplement','41,876,858','41,876,859')]
     for n,f,x,y in trials:

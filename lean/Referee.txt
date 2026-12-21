@@ -287,3 +287,23 @@ HardPetal.Space.arbitrary
 HardPetal.Space.all_sizes
 HardPetal.Space.unknot
 HardPetal.Space.offset
+# S3. Actual chord and rounded lifts, table of rows and the nine-petal example
+PetalProjection.regularizesTerminalKnot
+PetalProjection.regularPorts
+PetalProjection.Rounded.ambient
+PetalProjection.Rounded.rounded_knot
+PetalProjection.Rounded.double_locus
+PetalProjection.Rounded.fiber
+PetalProjection.Rounded.heights
+PetalProjection.Rounded.point
+PetalProjection.Rounded.count
+PetalProjection.Rounded.columns_eq
+PetalProjection.Rounded.odd_rows
+PetalProjection.Rounded.even_rows
+PetalProjection.Rounded.positions
+PetalProjection.Rounded.ordered
+PetalProjection.Rounded.first_visits
+PetalProjection.Rounded.nine
+PetalProjection.Rounded.complete9
+PetalProjection.visitOrder
+PetalProjection.manuscriptSigned
