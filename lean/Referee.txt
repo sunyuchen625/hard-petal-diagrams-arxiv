@@ -242,3 +242,22 @@ PetalProbability.switch_budget
 PetalumaBridge.cyclic_exchangeLoss
 PetalumaBridge.cyclic_gapFree_approx
 PetalumaBridge.cyclic_rigid_approx
+# Section 2. The actual three-braid for q, f, f1, start and v
+HardPetal.Drawing.motion
+HardPetal.Drawing.Controls.checks
+HardPetal.Drawing.Four.grid
+HardPetal.Drawing.Four.wrap
+HardPetal.Drawing.Four.slant
+HardPetal.Drawing.Four.repartition
+HardPetal.Drawing.Four.order
+HardPetal.Drawing.Four.flatten
+HardPetal.Drawing.Four.geometric
+HardPetal.Drawing.Four.crossing
+HardPetal.Drawing.Four.isolated
+HardPetal.Drawing.Four.sign
+HardPetal.Drawing.Four.exactly_four
+HardPetal.Drawing.Four.reading
+HardPetal.Drawing.Four.uncut
+HardPetal.Drawing.Four.closed
+HardPetal.Drawing.Four.figure
+HardPetal.Drawing.Four.minimal
