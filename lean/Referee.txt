@@ -1,6 +1,8 @@
 # Names to display with their actual statements and transitive axioms.
 # Core
 HardPetal.Omega.orbit_admits_deletion_iff
+HardPetal.Omega.lemma21_evenArc
+HardPetal.Omega.basepoint_not_on_fullEvenArc
 HardPetal.FigureEight.Layers.replay
 HardPetal.FigureEight.Layers.record_count
 HardPetal.FigureEight.f_requires_three
@@ -340,3 +342,12 @@ HardPetal.Trail.omega
 HardPetal.Trail.one_path
 HardPetal.Trail.prescribed
 HardPetal.Trail.arbitrary
+
+# Lemmas on the original cyclic orders and on arbitrary substitutions
+HardPetal.Trail.parity
+HardPetal.Chords.closure_iff_orbit
+HardPetal.Chords.isolated_criterion
+HardPetal.Trail.lemma23
+HardPetal.Block.at_height
+HardPetal.Fixed.rigid_replacement
+HardPetal.Trail.lemma42
