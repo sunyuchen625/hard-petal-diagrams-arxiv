@@ -160,3 +160,16 @@ HardPetal.Space.theorem15
 HardPetal.Space.both_costs
 HardPetal.Space.trivial
 HardPetal.Space.every
+# Larger steps: reading, handedness and spherical obstruction
+HardPetal.Strand.Trace.to_closed
+HardPetal.Strand.agrees
+HardPetal.Strand.geometric
+HardPetal.Strand.reflect
+HardPetal.Strand.crossing
+HardPetal.Strand.sign
+HardPetal.Strand.sides_disjoint
+HardPetal.Strand.same_time
+HardPetal.Strand.delta
+HardPetal.Strand.larger_steps
+HardPetal.Strand.barrier
+HardPetal.Strand.hard
