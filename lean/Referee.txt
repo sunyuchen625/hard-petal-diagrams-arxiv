@@ -364,3 +364,14 @@ HardPetal.Trail.Connection.reduces
 HardPetal.Trail.Connection.value
 HardPetal.Trail.Connection.linear
 HardPetal.Trail.Connection.larger
+
+# The first decrease on the very path to the prescribed target
+HardPetal.Trail.Path.join_peak
+HardPetal.Trail.Path.join_steps
+HardPetal.Trail.Path.join_inserts
+HardPetal.Trail.Path.split_first
+HardPetal.Trail.lift_block
+HardPetal.Trail.choose_pair
+HardPetal.Trail.peel_cover
+HardPetal.Trail.covered
+HardPetal.Trail.first_four

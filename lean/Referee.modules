@@ -667,12 +667,17 @@ TorusTile
 TorusTurns
 TorusVisit
 Trace
+TrailBlock
+TrailComposite
+TrailConcat
 TrailConnection
 TrailFirst
+TrailIterate
 TrailLemmas
 TrailMaximum
 TrailMinimum
 TrailPath
+TrailPeel
 TrailSharp
 TrailTargets
 TripleMove

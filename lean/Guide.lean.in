@@ -176,6 +176,9 @@ example (o : N%2 = 1) :
 -- 1.4 and 1.5. A path must end at the specified word itself.
 #check Trail.prescribed
 #check Trail.arbitrary
+#print Trail.FourAt
+#check Trail.first_four
+#check Trail.covered
 #check Space.prescribed
 #check Space.arbitrary
 #check Space.all_sizes
