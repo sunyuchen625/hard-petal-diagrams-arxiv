@@ -39,7 +39,7 @@ with TemporaryDirectory() as tmp:
         res=test()
         if res.returncode==0 or 'ValueError:' not in res.stdout:
             raise ValueError((n,res.stdout[-500:]))
-        print('rejected',n,res.stdout.splitlines()[-1])
+        print('rejected',n,res.stdout.splitlines()[-1].removeprefix('ValueError: '))
         for d in ('','zh/'):
             p='paper/'+d+f+'.tex'
             copyfile(root/p,Path(tmp)/p)
