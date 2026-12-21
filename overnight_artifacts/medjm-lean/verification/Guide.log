@@ -1,0 +1,1488 @@
+inductive HardPetal.Petal.Fill.Roof.Chain : (AmbientTriangle.V → AmbientTriangle.V → Prop) →
+  AmbientTriangle.V → AmbientTriangle.V → Set AmbientTriangle.V → Prop
+number of parameters: 1
+constructors:
+HardPetal.Petal.Fill.Roof.Chain.edge : ∀ {P : AmbientTriangle.V → AmbientTriangle.V → Prop} (A B : AmbientTriangle.V),
+  Fill.view A ≠ Fill.view B → P A B → Fill.Roof.Chain P A B (Warp.arc A B)
+HardPetal.Petal.Fill.Roof.Chain.append : ∀ {P : AmbientTriangle.V → AmbientTriangle.V → Prop}
+  {A B C : AmbientTriangle.V} {U D : Set AmbientTriangle.V},
+  Fill.Roof.Chain P A C U → Fill.Roof.Chain P C B D → Fill.Seam U D {C} → Fill.Roof.Chain P A B (U ∪ D)
+def HardPetal.Petal.Fill.Roof.SimpleLoop : Set AmbientTriangle.V → Prop :=
+fun K => ∃ A B U, Fill.Roof.Plain A B U ∧ Fill.Seam U (Warp.arc A B) {A, B} ∧ K = Warp.arc A B ∪ U
+HardPetal.Petal.Fill.Roof.SimpleLoop.reduce {K : Set AmbientTriangle.V} (h : Fill.Roof.SimpleLoop K) :
+  Warp.Iso K Petal.Fill.unit
+HardPetal.Petal.Fill.Roof.replace {A B : AmbientTriangle.V} {F U : Set AmbientTriangle.V} (c : Fill.Roof.Plain A B U)
+  (f : Warp.Poly F) (a : Fill.Seam U F {A, B}) (b : Fill.Seam (Warp.arc A B) F {A, B}) :
+  Warp.Iso (F ∪ U) (F ∪ Warp.arc A B)
+HardPetal.Petal.Fill.Roof.family {F : Set AmbientTriangle.V} {ι : Type} {l h : ι → AmbientTriangle.V}
+  {a : ι → Set AmbientTriangle.V} {s : Set ι} (fin : s.Finite) (c : ∀ i ∈ s, Fill.Roof.Plain (l i) (h i) (a i))
+  (sep :
+    ∀ i ∈ s,
+      ∀ j ∈ s,
+        i ≠ j →
+          Disjoint (Fill.view '' Fill.Roof.outline (l i) (h i) (a i))
+            (Fill.view '' Fill.Roof.outline (l j) (h j) (a j)))
+  (f : Warp.Poly F) (ext : ∀ i ∈ s, Fill.Seam (Fill.Roof.outline (l i) (h i) (a i)) F {l i, h i}) :
+  Warp.Iso (F ∪ ⋃ i ∈ s, a i) (F ∪ ⋃ i ∈ s, Warp.arc (l i) (h i))
+structure HardPetal.Petal.Fill.Cut.Germs (n : ℕ) : Type
+number of parameters: 1
+fields:
+  HardPetal.Petal.Fill.Cut.Germs.d : Board.Labels
+  HardPetal.Petal.Fill.Cut.Germs.pencil : Fill.Pencil n self.d
+  HardPetal.Petal.Fill.Cut.Germs.h : Board.Labels
+  HardPetal.Petal.Fill.Cut.Germs.row : Board.Row (2 * n + 1) self.h
+  HardPetal.Petal.Fill.Cut.Germs.reach : ℕ → ℝ → ℝ
+  HardPetal.Petal.Fill.Cut.Germs.pos : ∀ i < 2 * n + 1, ∀ (t : ℝ), Fill.Cut.Tip t → 0 < self.reach i t
+  HardPetal.Petal.Fill.Cut.Germs.rise : ℕ → ℝ → ℝ
+constructor:
+  HardPetal.Petal.Fill.Cut.Germs.mk {n : ℕ} (d : Board.Labels) (pencil : Fill.Pencil n d) (h : Board.Labels)
+    (row : Board.Row (2 * n + 1) h) (reach : ℕ → ℝ → ℝ)
+    (pos : ∀ i < 2 * n + 1, ∀ (t : ℝ), Fill.Cut.Tip t → 0 < reach i t) (rise : ℕ → ℝ → ℝ) : Fill.Cut.Germs n
+structure HardPetal.Petal.Fill.Cut.Boundary (n : ℕ) (K : Set AmbientTriangle.V) : Type
+number of parameters: 2
+fields:
+  HardPetal.Petal.Fill.Cut.Boundary.count : 1 ≤ n
+  HardPetal.Petal.Fill.Cut.Boundary.g : Fill.Cut.Germs n
+  HardPetal.Petal.Fill.Cut.Boundary.curve : ℕ → Set AmbientTriangle.V
+  HardPetal.Petal.Fill.Cut.Boundary.simple : ∀ i < 2 * n + 1,
+      Fill.Roof.Plain (self.g.out i 0) (self.g.out i 1) (self.curve i)
+  HardPetal.Petal.Fill.Cut.Boundary.apart : ∀ i < 2 * n + 1,
+      ∀ j < 2 * n + 1, i ≠ j → Disjoint (Fill.view '' self.curve i) (Fill.view '' self.curve j)
+  HardPetal.Petal.Fill.Cut.Boundary.meet : ∀ i < 2 * n + 1,
+      Fill.Seam (self.curve i) self.g.allArms {self.g.out i 0, self.g.out i 1}
+  HardPetal.Petal.Fill.Cut.Boundary.trace : K = self.g.allArms ∪ ⋃ i ∈ Board.slots (2 * n + 1), self.curve i
+constructor:
+  HardPetal.Petal.Fill.Cut.Boundary.mk {n : ℕ} {K : Set AmbientTriangle.V} (count : 1 ≤ n) (g : Fill.Cut.Germs n)
+    (curve : ℕ → Set AmbientTriangle.V) (simple : ∀ i < 2 * n + 1, Fill.Roof.Plain (g.out i 0) (g.out i 1) (curve i))
+    (apart : ∀ i < 2 * n + 1, ∀ j < 2 * n + 1, i ≠ j → Disjoint (Fill.view '' curve i) (Fill.view '' curve j))
+    (meet : ∀ i < 2 * n + 1, Fill.Seam (curve i) g.allArms {g.out i 0, g.out i 1})
+    (trace : K = g.allArms ∪ ⋃ i ∈ Board.slots (2 * n + 1), curve i) : Fill.Cut.Boundary n K
+HardPetal.Petal.Fill.Cut.Boundary.small {n : ℕ} {K : Set AmbientTriangle.V} (p : Fill.Cut.Boundary n K) : ∃ δ, p.Clear δ
+HardPetal.Petal.Fill.Cut.Boundary.unlabelled {n : ℕ} {K : Set AmbientTriangle.V} (p : Fill.Cut.Boundary n K) :
+  have w := p.read;
+  IsPetalWord w ∧
+    List.length w = 2 * n + 1 ∧
+      (∀ i < 2 * n + 1, ∀ j < 2 * n + 1, w[i]! ≤ w[j]! ↔ p.g.h i ≤ p.g.h j) ∧
+        ({a | a ∈ K ∧ proj n a = 0} = Set.range fun i => Petal.apex n (p.g.h ↑i)) ∧
+          (Function.Injective fun i => Petal.apex n (p.g.h ↑i)) ∧
+            (∀ a ∈ K, ∀ b ∈ K, proj n a = proj n b → proj n a ≠ 0 → a = b) ∧
+              (∀ i < 2 * n + 1, 0 < det (p.g.depart i) (p.g.arrive i)) ∧
+                (∀ i < 2 * n + 1,
+                    det (p.g.arrive i) (p.g.depart ((i + 1) % (2 * n + 1))) = 0 ∧
+                      (p.g.arrive i).2 * (p.g.depart ((i + 1) % (2 * n + 1))).2 < 0) ∧
+                  (∀ i < 2 * n + 1, ∀ j < 2 * n + 1, i ≠ j → det (p.g.depart i) (p.g.depart j) ≠ 0) ∧
+                    Warp.Poly K ∧ Warp.Knot K ∧ Warp.Iso K (curve w) ∧ Spherical K (curve w)
+HardPetal.Petal.Fill.Cut.centered {n : ℕ} {K : Set AmbientTriangle.V} (p : Fill.Picture n K)
+  (s : Board.Row (2 * n + 1) p.paint.h) (h : 1 ≤ n) : Fill.Cut.Boundary n ((Fill.Cut.undo p.frame).apply '' K)
+structure HardPetal.Petal.Fill.Star.Neighbors (n : ℕ) (L R : ℕ → Plane) : Prop
+number of parameters: 3
+fields:
+  HardPetal.Petal.Fill.Star.Neighbors.opposite : ∀ i < 2 * n + 1, ∃ c, 0 < c ∧ R i = -c • L ((i + 1) % (2 * n + 1))
+  HardPetal.Petal.Fill.Star.Neighbors.positive : ∀ i < 2 * n + 1, 0 < det (L i) (R i)
+  HardPetal.Petal.Fill.Star.Neighbors.sector : ∀ i < 2 * n + 1,
+      ∀ j < 2 * n + 1, j ≠ i → j ≠ (i + 1) % (2 * n + 1) → 0 < det (L i) (L j) * det (R i) (L j)
+constructor:
+  HardPetal.Petal.Fill.Star.Neighbors.mk {n : ℕ} {L R : ℕ → Plane}
+    (opposite : ∀ i < 2 * n + 1, ∃ c, 0 < c ∧ R i = -c • L ((i + 1) % (2 * n + 1)))
+    (positive : ∀ i < 2 * n + 1, 0 < det (L i) (R i))
+    (sector :
+      ∀ i < 2 * n + 1, ∀ j < 2 * n + 1, j ≠ i → j ≠ (i + 1) % (2 * n + 1) → 0 < det (L i) (L j) * det (R i) (L j)) :
+    Fill.Star.Neighbors n L R
+structure HardPetal.Petal.Fill.Star.Raw (n : ℕ) (K : Set AmbientTriangle.V) : Type
+number of parameters: 2
+fields:
+  HardPetal.Petal.Fill.Star.Raw.count : 1 ≤ n
+  HardPetal.Petal.Fill.Star.Raw.center : Plane
+  HardPetal.Petal.Fill.Star.Raw.height : Board.Labels
+  HardPetal.Petal.Fill.Star.Raw.distinct : Board.Row (2 * n + 1) self.height
+  HardPetal.Petal.Fill.Star.Raw.left : ℕ → AmbientTriangle.V
+  HardPetal.Petal.Fill.Star.Raw.right : ℕ → AmbientTriangle.V
+  HardPetal.Petal.Fill.Star.Raw.local_order : Fill.Star.Neighbors n (Fill.Star.direction self.center self.left)
+      (Fill.Star.direction self.center self.right)
+  HardPetal.Petal.Fill.Star.Raw.outer : ℕ → Set AmbientTriangle.V
+  HardPetal.Petal.Fill.Star.Raw.simple : ∀ i < 2 * n + 1, Fill.Roof.Plain (self.left i) (self.right i) (self.outer i)
+  HardPetal.Petal.Fill.Star.Raw.apart : ∀ i < 2 * n + 1,
+      ∀ j < 2 * n + 1, i ≠ j → Disjoint (Fill.view '' self.outer i) (Fill.view '' self.outer j)
+  HardPetal.Petal.Fill.Star.Raw.touch : ∀ i < 2 * n + 1,
+      Fill.Seam (self.outer i) (Fill.Star.strokes n self.center self.height self.left self.right)
+        {self.left i, self.right i}
+  HardPetal.Petal.Fill.Star.Raw.trace : K =
+      Fill.Star.strokes n self.center self.height self.left self.right ∪ ⋃ i ∈ Board.slots (2 * n + 1), self.outer i
+constructor:
+  HardPetal.Petal.Fill.Star.Raw.mk {n : ℕ} {K : Set AmbientTriangle.V} (count : 1 ≤ n) (center : Plane)
+    (height : Board.Labels) (distinct : Board.Row (2 * n + 1) height) (left right : ℕ → AmbientTriangle.V)
+    (local_order : Fill.Star.Neighbors n (Fill.Star.direction center left) (Fill.Star.direction center right))
+    (outer : ℕ → Set AmbientTriangle.V) (simple : ∀ i < 2 * n + 1, Fill.Roof.Plain (left i) (right i) (outer i))
+    (apart : ∀ i < 2 * n + 1, ∀ j < 2 * n + 1, i ≠ j → Disjoint (Fill.view '' outer i) (Fill.view '' outer j))
+    (touch : ∀ i < 2 * n + 1, Fill.Seam (outer i) (Fill.Star.strokes n center height left right) {left i, right i})
+    (trace : K = Fill.Star.strokes n center height left right ∪ ⋃ i ∈ Board.slots (2 * n + 1), outer i) :
+    Fill.Star.Raw n K
+@[reducible] def HardPetal.Petal.Fill.Star.Raw.word : {n : ℕ} →
+  {K : Set AmbientTriangle.V} → Fill.Star.Raw n K → Word :=
+fun {n} {K} p => Fill.scan (2 * n + 1) p.height
+def HardPetal.Petal.Fill.Star.Reads : Word → Set AmbientTriangle.V → Prop :=
+fun w K => w = [0] ∧ Fill.Roof.SimpleLoop K ∨ ∃ n p, p.word = w
+def HardPetal.Petal.Fill.Star.lengths : Set AmbientTriangle.V → Set ℕ :=
+fun K => {n | ∃ q D, Fill.Star.Reads q D ∧ Spherical K D ∧ List.length q = n}
+def HardPetal.Petal.Fill.Star.peaks : Word → Set AmbientTriangle.V → Set ℕ :=
+fun p K =>
+  {i | ∃ q D, Fill.Star.Reads q D ∧ Spherical K D ∧ IsLeast (Fill.Star.lengths K) (List.length q) ∧ ∃ t, t.peak = i}
+HardPetal.Petal.Fill.Star.Neighbors.order {n : ℕ} {L R : ℕ → Plane} {i j : ℕ} (g : Fill.Star.Neighbors n L R)
+  (a : i < j) (b : j < 2 * n + 1) : 0 < det (Fill.Star.signed L i) (Fill.Star.signed L j)
+HardPetal.Petal.Fill.Star.ordered {L R : ℕ → Plane} {n : ℕ} (a : 1 ≤ n) (w : Fill.Star.Increasing n L)
+  (h : ∀ i < 2 * n + 1, ∃ c, 0 < c ∧ R i = -c • L ((i + 1) % (2 * n + 1))) : Fill.Star.Neighbors n L R
+HardPetal.Petal.Fill.Star.axes {n : ℕ} {L : ℕ → Plane} (a : 1 ≤ n) (w : Fill.Star.Increasing n L) :
+  ∃ m, Fill.Star.Fits m n L
+HardPetal.Petal.Fill.Star.Axes.det (m : Fill.Star.Axes) (P Q : Plane) : det (m.act P) (m.act Q) = det P Q
+HardPetal.Petal.Fill.Star.Axes.iso {U : Set AmbientTriangle.V} (m : Fill.Star.Axes) (n : ℕ) (O : Plane)
+  (p : Warp.Poly U) : Warp.Iso U (m.chart n O '' U)
+HardPetal.Petal.Fill.Star.Raw.exists_chart {n : ℕ} {K : Set AmbientTriangle.V} (p : Fill.Star.Raw n K) :
+  ∃ m, Fill.Star.Fits m n p.L
+HardPetal.Petal.Fill.Star.Raw.unlabelled {n : ℕ} {K : Set AmbientTriangle.V} (p : Fill.Star.Raw n K) :
+  have w := p.word;
+  IsPetalWord w ∧
+    List.length w = 2 * n + 1 ∧
+      (∀ i < 2 * n + 1, w[i]! = Fill.rank (2 * n + 1) p.height i) ∧
+        (∀ i < 2 * n + 1, ∀ j < 2 * n + 1, w[i]! ≤ w[j]! ↔ p.height i ≤ p.height j) ∧
+          ({x | x ∈ K ∧ Fill.view x = p.center} = Set.range fun i => Fill.Star.over p.center (p.height ↑i)) ∧
+            (Function.Injective fun i => Fill.Star.over p.center (p.height ↑i)) ∧
+              (∀ a ∈ K, ∀ b ∈ K, Fill.view a = Fill.view b → Fill.view a ≠ p.center → a = b) ∧
+                Warp.Poly K ∧ Warp.Knot K ∧ Warp.Iso K (curve w) ∧ Spherical K (curve w)
+HardPetal.Petal.Fill.Star.include_draws {K : Set AmbientTriangle.V} {w : Word} (a : Fill.Draws w K) :
+  Fill.Star.Reads w K
+HardPetal.Petal.Fill.Star.canonical {w : Word} (g : IsPetalWord w) : Fill.Star.Reads w (curve w)
+HardPetal.Petal.Fill.Star.Reads.knot {K : Set AmbientTriangle.V} {w : Word} (a : Fill.Star.Reads w K) : Warp.Knot K
+HardPetal.Petal.Fill.Star.Reads.valid {K : Set AmbientTriangle.V} {w : Word} (a : Fill.Star.Reads w K) : IsPetalWord w
+HardPetal.Petal.Fill.Star.same_word {K D : Set AmbientTriangle.V} {w : Word} (a : Fill.Star.Reads w K)
+  (b : Fill.Star.Reads w D) : Warp.Iso K D ∧ Spherical K D
+HardPetal.Petal.Fill.Star.same_knot {K D : Set AmbientTriangle.V} {p q : Word} (a : Fill.Star.Reads p K)
+  (b : Fill.Star.Reads q D) : Spherical K D ↔ related p q
+HardPetal.Petal.Fill.Star.invariant {K D : Set AmbientTriangle.V} {p q : Word} (a : Fill.Star.Reads p K)
+  (b : Fill.Star.Reads q D) (t : Trail.Path p q) : Warp.Iso K D ∧ Spherical K D
+HardPetal.Petal.Fill.Star.length_set {K : Set AmbientTriangle.V} (k : IsCompact K) : Fill.Star.lengths K = sizes K
+HardPetal.Petal.Fill.Star.actual_minimum {K : Set AmbientTriangle.V} (k : Presented K) :
+  IsLeast {n | ∃ q D, Fill.Star.Reads q D ∧ Spherical K D ∧ List.length q = n} (petalNumber K k)
+HardPetal.Petal.Fill.Star.Reads.least {K : Set AmbientTriangle.V} {p : Word} (a : Fill.Star.Reads p K) :
+  Least p ↔ IsLeast (Fill.Star.lengths K) (List.length p)
+HardPetal.Petal.Fill.Star.Reads.peaks {K : Set AmbientTriangle.V} {p : Word} (a : Fill.Star.Reads p K) :
+  Fill.Star.peaks p K = {i | ∃ q, Least q ∧ ∃ t, t.peak = i}
+HardPetal.Petal.Fill.Star.actual_peak {K : Set AmbientTriangle.V} {p : Word} (a : Fill.Star.Reads p K)
+  (r : ReducibleToMinimum p) : IsLeast (Fill.Star.peaks p K) (List.length p + excess p r)
+HardPetal.Petal.Fill.Star.Reads.moves {K D : Set AmbientTriangle.V} {p q : Word} (a : Fill.Star.Reads p K)
+  (b : Fill.Star.Reads q D) (c : Connection) : Spherical K D ↔ Nonempty (Trail.Path p q)
+HardPetal.Petal.Fill.Star.Reads.positive {K : Set AmbientTriangle.V} {p : Word} (a : Fill.Star.Reads p K) :
+  (∃ i, IsLeast (Fill.Star.peaks p K) i ∧ List.length p < i) ↔ ∃ (r : ReducibleToMinimum p), 0 < excess p r
+HardPetal.Petal.Fill.Star.doubling {n : ℕ} {K : Set AmbientTriangle.V} (a : Fill.Star.Reads (linearWord n) K)
+  (g : 3 ≤ n) :
+  (∃ m ∈ Fill.Star.lengths K, m < 2 * n + 1) ∧
+    (∀ i ∈ Fill.Star.peaks (linearWord n) K, 2 * n + 3 ≤ i) ∧
+      (Connection → ∃ i, IsLeast (Fill.Star.peaks (linearWord n) K) i)
+HardPetal.Petal.Fill.Star.spectrum {U : Set AmbientTriangle.V} {N : ℕ} (u : Fill.Star.Reads [0] U) (o : N % 2 = 1) :
+  (∃ w K, Fill.Star.Reads w K ∧ List.length w = N ∧ Spherical U K ∧ ∃ i, IsLeast (Fill.Star.peaks w K) i ∧ N < i) ↔
+    9 ≤ N
+HardPetal.Petal.Fill.Star.prescribed {K : Set AmbientTriangle.V} {p : Word} {N : ℕ} (a : Fill.Star.Reads p K)
+  (m : IsLeast (Fill.Star.lengths K) (List.length p)) (l : List.length p + 8 ≤ N) (o : N % 2 = 1) :
+  ∃ w,
+    TwoAt p w N ∧
+      (∃ D, Fill.Star.Reads w D) ∧
+        (∀ (D : Set AmbientTriangle.V), Fill.Star.Reads w D → Spherical K D ∧ IsLeast (Fill.Star.peaks w D) (N + 2)) ∧
+          ∃ (r : ReducibleToMinimum w), excess w r = 2 ∧ leastPeak w r = N + 2
+HardPetal.Petal.Fill.Star.arbitrary {K : Set AmbientTriangle.V} {p : Word} {N : ℕ} (a : Fill.Star.Reads p K)
+  (l : 5 * List.length p + 4 ≤ N) (o : N % 2 = 1) :
+  ∃ w,
+    FourAt p w N ∧
+      (∃ D, Fill.Star.Reads w D) ∧
+        (∀ (D : Set AmbientTriangle.V), Fill.Star.Reads w D → Spherical K D) ∧
+          (IsLeast (Fill.Star.lengths K) (List.length p) →
+            (∀ (D : Set AmbientTriangle.V), Fill.Star.Reads w D → IsLeast (Fill.Star.peaks w D) (N + 4)) ∧
+              ∃ (r : ReducibleToMinimum w), excess w r = 4 ∧ leastPeak w r = N + 4)
+def HardPetal.Petal.Fill.Outside.exterior : Set Plane → Plane → Prop :=
+fun E P => ∃ S, P ∈ S ∧ IsPreconnected S ∧ Disjoint S E ∧ ∀ (r : ℝ), ∃ Q ∈ S, r < ‖Q‖
+def HardPetal.Petal.Fill.Outside.lobe : Plane →
+  AmbientTriangle.V → AmbientTriangle.V → Set AmbientTriangle.V → Set Plane :=
+fun O A B U => Fill.Outside.loop O (Fill.view A) (Fill.view B) (Fill.view '' U)
+def HardPetal.Petal.Fill.Outside.Unnested : ℕ →
+  Plane → (ℕ → AmbientTriangle.V) → (ℕ → AmbientTriangle.V) → (ℕ → Set AmbientTriangle.V) → Prop :=
+fun n O A B U =>
+  ∀ i < 2 * n + 1,
+    ∀ j < 2 * n + 1,
+      i ≠ j →
+        ∀ P ∈ Fill.Outside.lobe O (A j) (B j) (U j),
+          P ≠ O → Fill.Outside.exterior (Fill.Outside.lobe O (A i) (B i) (U i)) P
+structure HardPetal.Petal.Fill.Outside.Drawing (n : ℕ) (K : Set AmbientTriangle.V) : Type
+number of parameters: 2
+fields:
+  HardPetal.Petal.Fill.Outside.Drawing.count : 1 ≤ n
+  HardPetal.Petal.Fill.Outside.Drawing.center : Plane
+  HardPetal.Petal.Fill.Outside.Drawing.height : Board.Labels
+  HardPetal.Petal.Fill.Outside.Drawing.distinct : Board.Row (2 * n + 1) self.height
+  HardPetal.Petal.Fill.Outside.Drawing.left : ℕ → AmbientTriangle.V
+  HardPetal.Petal.Fill.Outside.Drawing.right : ℕ → AmbientTriangle.V
+  HardPetal.Petal.Fill.Outside.Drawing.straight : ∀ i < 2 * n + 1,
+      ∃ c,
+        0 < c ∧
+          Fill.Star.direction self.center self.right i =
+            -c • Fill.Star.direction self.center self.left ((i + 1) % (2 * n + 1))
+  HardPetal.Petal.Fill.Outside.Drawing.transverse : ∀ i < 2 * n + 1,
+      ∀ j < 2 * n + 1,
+        i ≠ j → det (Fill.Star.direction self.center self.left i) (Fill.Star.direction self.center self.left j) ≠ 0
+  HardPetal.Petal.Fill.Outside.Drawing.outer : ℕ → Set AmbientTriangle.V
+  HardPetal.Petal.Fill.Outside.Drawing.simple : ∀ i < 2 * n + 1,
+      Fill.Roof.Plain (self.left i) (self.right i) (self.outer i)
+  HardPetal.Petal.Fill.Outside.Drawing.apart : ∀ i < 2 * n + 1,
+      ∀ j < 2 * n + 1, i ≠ j → Disjoint (Fill.view '' self.outer i) (Fill.view '' self.outer j)
+  HardPetal.Petal.Fill.Outside.Drawing.touch : ∀ i < 2 * n + 1,
+      Fill.Seam (self.outer i) (Fill.Star.strokes n self.center self.height self.left self.right)
+        {self.left i, self.right i}
+  HardPetal.Petal.Fill.Outside.Drawing.trace : K =
+      Fill.Star.strokes n self.center self.height self.left self.right ∪ ⋃ i ∈ Board.slots (2 * n + 1), self.outer i
+  HardPetal.Petal.Fill.Outside.Drawing.clear : Fill.Outside.Unnested n self.center self.left self.right self.outer
+constructor:
+  HardPetal.Petal.Fill.Outside.Drawing.mk {n : ℕ} {K : Set AmbientTriangle.V} (count : 1 ≤ n) (center : Plane)
+    (height : Board.Labels) (distinct : Board.Row (2 * n + 1) height) (left right : ℕ → AmbientTriangle.V)
+    (straight :
+      ∀ i < 2 * n + 1,
+        ∃ c, 0 < c ∧ Fill.Star.direction center right i = -c • Fill.Star.direction center left ((i + 1) % (2 * n + 1)))
+    (transverse :
+      ∀ i < 2 * n + 1,
+        ∀ j < 2 * n + 1, i ≠ j → det (Fill.Star.direction center left i) (Fill.Star.direction center left j) ≠ 0)
+    (outer : ℕ → Set AmbientTriangle.V) (simple : ∀ i < 2 * n + 1, Fill.Roof.Plain (left i) (right i) (outer i))
+    (apart : ∀ i < 2 * n + 1, ∀ j < 2 * n + 1, i ≠ j → Disjoint (Fill.view '' outer i) (Fill.view '' outer j))
+    (touch : ∀ i < 2 * n + 1, Fill.Seam (outer i) (Fill.Star.strokes n center height left right) {left i, right i})
+    (trace : K = Fill.Star.strokes n center height left right ∪ ⋃ i ∈ Board.slots (2 * n + 1), outer i)
+    (clear : Fill.Outside.Unnested n center left right outer) : Fill.Outside.Drawing n K
+def HardPetal.Petal.Fill.Outside.Drawing.oriented : {n : ℕ} →
+  {K : Set AmbientTriangle.V} → Fill.Outside.Drawing n K → Fill.Outside.Drawing n K :=
+fun {n} {K} p => if 0 < det (p.L 0) (p.R 0) then p else p.reverse
+def HardPetal.Petal.Fill.Outside.Drawing.read : {n : ℕ} →
+  {K : Set AmbientTriangle.V} → Fill.Outside.Drawing n K → Word :=
+fun {n} {K} p => Fill.scan (2 * n + 1) p.oriented.height
+def HardPetal.Petal.Fill.Outside.Diagram : Word → Set AmbientTriangle.V → Prop :=
+fun w K => w = [0] ∧ Fill.Roof.SimpleLoop K ∨ ∃ n p, p.read = w
+inductive HardPetal.Petal.Fill.Outside.Realizes : {p q : Word} →
+  Trail.Path p q → Set AmbientTriangle.V → Set AmbientTriangle.V → Prop
+number of parameters: 0
+constructors:
+HardPetal.Petal.Fill.Outside.Realizes.stop : ∀ {p : Word} {K D : Set AmbientTriangle.V},
+  Fill.Outside.Diagram p K → Fill.Outside.Diagram p D → Warp.Iso K D → Fill.Outside.Realizes (Path.stop p) K D
+HardPetal.Petal.Fill.Outside.Realizes.step : ∀ {K S D : Set AmbientTriangle.V} {p q w : Word} (e : Op)
+  (g : Allows e p q) {t : Trail.Path q w},
+  Fill.Outside.Diagram p K →
+    Fill.Outside.Diagram q S → Warp.Iso K S → Fill.Outside.Realizes t S D → Fill.Outside.Realizes (Path.step e g t) K D
+def HardPetal.Petal.Fill.Outside.lengths : Set AmbientTriangle.V → Set ℕ :=
+fun K => {n | ∃ q D, Fill.Outside.Diagram q D ∧ Spherical K D ∧ List.length q = n}
+def HardPetal.Petal.Fill.Outside.peaks : Word → Set AmbientTriangle.V → Set ℕ :=
+fun p K =>
+  {i |
+    ∃ q D,
+      Fill.Outside.Diagram q D ∧ Spherical K D ∧ IsLeast (Fill.Outside.lengths K) (List.length q) ∧ ∃ t, t.peak = i}
+HardPetal.Petal.Fill.Outside.variation {P F H I : Plane} (f : F ≠ 0) (a : P ∉ segment ℝ H I) :
+  ∀ᶠ (Q : Plane) in nhds P,
+    Fill.Outside.edge F H I Q - Fill.Outside.edge F H I P = Fill.Outside.jump F P Q H - Fill.Outside.jump F P Q I
+HardPetal.Petal.Fill.Outside.Counts.zero {P O F : Plane} {E : Set Plane} {c : Plane → ℝ}
+  (p : Fill.Outside.Counts F O O E c) (a : Fill.Outside.exterior E P) : c P = 0
+HardPetal.Petal.Fill.Outside.sides {t : ℝ} {O F : Plane} {E : Set Plane} {H I : Plane} {c : Plane → ℝ} (f : F ≠ 0)
+  (t0 : 0 < t) (p : Fill.Outside.Counts F H I E c) (m : c (O + t • F) = c (O + -t • F))
+  (h : Fill.Outside.exterior (Fill.Outside.loop O H I E) (O + t • F))
+  (e : Fill.Outside.exterior (Fill.Outside.loop O H I E) (O + -t • F)) : Fill.Outside.bar F O H = Fill.Outside.bar F O I
+HardPetal.Petal.Fill.Outside.Drawing.sector {n i j : ℕ} {K : Set AmbientTriangle.V} (p : Fill.Outside.Drawing n K)
+  (h : i < 2 * n + 1) (g : j < 2 * n + 1) (v : j ≠ i) (z : j ≠ (i + 1) % (2 * n + 1)) :
+  0 < det (p.L i) (p.L j) * det (p.R i) (p.L j)
+HardPetal.Petal.Fill.Outside.Drawing.orientation {n i : ℕ} {K : Set AmbientTriangle.V} (p : Fill.Outside.Drawing n K)
+  (a : i < 2 * n + 1) : 0 < det (p.L i) (p.R i) ↔ 0 < det (p.L 0) (p.R 0)
+HardPetal.Petal.Fill.Outside.Drawing.reverse_turn {n : ℕ} {K : Set AmbientTriangle.V} (p : Fill.Outside.Drawing n K)
+  (a : det (p.L 0) (p.R 0) < 0) : 0 < det (p.reverse.L 0) (p.reverse.R 0)
+HardPetal.Petal.Fill.Outside.Drawing.unlabelled {n : ℕ} {K : Set AmbientTriangle.V} (p : Fill.Outside.Drawing n K) :
+  IsPetalWord p.read ∧
+    List.length p.read = 2 * n + 1 ∧
+      (∀ i < 2 * n + 1, p.read[i]! = Fill.rank (2 * n + 1) p.oriented.height i) ∧
+        (∀ i < 2 * n + 1, ∀ j < 2 * n + 1, p.read[i]! ≤ p.read[j]! ↔ p.oriented.height i ≤ p.oriented.height j) ∧
+          ({x | x ∈ K ∧ Fill.view x = p.center} = Set.range fun i => Fill.Star.over p.center (p.oriented.height ↑i)) ∧
+            (Function.Injective fun i => Fill.Star.over p.center (p.oriented.height ↑i)) ∧
+              (∀ a ∈ K, ∀ b ∈ K, Fill.view a = Fill.view b → Fill.view a ≠ p.center → a = b) ∧
+                Warp.Poly K ∧ Warp.Knot K ∧ Warp.Iso K (curve p.read) ∧ Spherical K (curve p.read)
+HardPetal.Petal.Fill.Outside.unnested {n : ℕ} (a : 1 ≤ n) (d : Board.Labels) :
+  Fill.Outside.Unnested n (0, ↑n) (Fill.L n (slope n) (Fill.plain d)) (Fill.R n (slope n) (Fill.plain d))
+    (Fill.beam n (slope n) (Fill.plain d))
+HardPetal.Petal.Fill.Outside.canonical {w : Word} (v : IsPetalWord w) : Fill.Outside.Diagram w (curve w)
+HardPetal.Petal.Fill.Outside.same_word {K D : Set AmbientTriangle.V} {p : Word} (a : Fill.Outside.Diagram p K)
+  (b : Fill.Outside.Diagram p D) : Warp.Iso K D ∧ Spherical K D
+HardPetal.Petal.Fill.Outside.invariant {K D : Set AmbientTriangle.V} {p q : Word} (a : Fill.Outside.Diagram p K)
+  (b : Fill.Outside.Diagram q D) (t : Trail.Path p q) : Warp.Iso K D ∧ Spherical K D
+HardPetal.Petal.Fill.Outside.realize {K D : Set AmbientTriangle.V} {p q : Word} (t : Trail.Path p q)
+  (a : Fill.Outside.Diagram p K) (b : Fill.Outside.Diagram q D) : Fill.Outside.Realizes t K D
+HardPetal.Petal.Fill.Outside.achieves {K D : Set AmbientTriangle.V} {p q : Word} {t : Trail.Path p q}
+  (z : Fill.Outside.Realizes t K D) :
+  ∃ w S, Fill.Outside.Diagram w S ∧ List.length w = t.peak ∧ Warp.Iso K S ∧ Warp.Iso S D
+HardPetal.Petal.Fill.Outside.length_set {K : Set AmbientTriangle.V} (k : IsCompact K) :
+  Fill.Outside.lengths K = Fill.Star.lengths K
+HardPetal.Petal.Fill.Outside.actual_minimum {K : Set AmbientTriangle.V} (k : Presented K) :
+  IsLeast {n | ∃ q D, Fill.Outside.Diagram q D ∧ Spherical K D ∧ List.length q = n} (petalNumber K k)
+HardPetal.Petal.Fill.Outside.peak_set {K : Set AmbientTriangle.V} {p : Word} (a : Fill.Outside.Diagram p K) :
+  Fill.Outside.peaks p K = Fill.Star.peaks p K
+HardPetal.Petal.Fill.Outside.minimum {K : Set AmbientTriangle.V} {p : Word} (a : Fill.Outside.Diagram p K)
+  (r : ReducibleToMinimum p) :
+  IsLeast
+    {i |
+      ∃ q D,
+        Fill.Outside.Diagram q D ∧
+          Spherical K D ∧
+            IsLeast (Fill.Outside.lengths K) (List.length q) ∧ ∃ t, Fill.Outside.Realizes t K D ∧ t.peak = i}
+    (List.length p + excess p r)
+HardPetal.Petal.Fill.Outside.doubling {n : ℕ} {K : Set AmbientTriangle.V} (a : Fill.Outside.Diagram (linearWord n) K)
+  (g : 3 ≤ n) :
+  (∃ m ∈ Fill.Outside.lengths K, m < 2 * n + 1) ∧
+    (∀ i ∈ Fill.Outside.peaks (linearWord n) K, 2 * n + 3 ≤ i) ∧
+      (Connection → ∃ i, IsLeast (Fill.Outside.peaks (linearWord n) K) i)
+HardPetal.Petal.Fill.Outside.spectrum {U : Set AmbientTriangle.V} {N : ℕ} (u : Fill.Outside.Diagram [0] U)
+  (o : N % 2 = 1) :
+  (∃ w K,
+      Fill.Outside.Diagram w K ∧ List.length w = N ∧ Spherical U K ∧ ∃ i, IsLeast (Fill.Outside.peaks w K) i ∧ N < i) ↔
+    9 ≤ N
+HardPetal.Petal.Fill.Outside.prescribed {K : Set AmbientTriangle.V} {p : Word} {N : ℕ} (a : Fill.Outside.Diagram p K)
+  (m : IsLeast (Fill.Outside.lengths K) (List.length p)) (l : List.length p + 8 ≤ N) (o : N % 2 = 1) :
+  ∃ w,
+    TwoAt p w N ∧
+      (∃ D, Fill.Outside.Diagram w D) ∧
+        ∃ t,
+          t.ordinary ∧
+            t.peak = N + 2 ∧
+              t.inserts = 1 ∧
+                ∀ (D : Set AmbientTriangle.V),
+                  Fill.Outside.Diagram w D →
+                    Fill.Outside.Realizes t D K ∧ Spherical K D ∧ IsLeast (Fill.Outside.peaks w D) (N + 2)
+HardPetal.Petal.Fill.Outside.arbitrary {K : Set AmbientTriangle.V} {p : Word} {N : ℕ} (a : Fill.Outside.Diagram p K)
+  (l : 5 * List.length p + 4 ≤ N) (o : N % 2 = 1) :
+  ∃ w,
+    FourAt p w N ∧
+      (∃ D, Fill.Outside.Diagram w D) ∧
+        ∃ t,
+          t.ordinary ∧
+            t.peak = N + 4 ∧
+              ∀ (D : Set AmbientTriangle.V),
+                Fill.Outside.Diagram w D →
+                  Fill.Outside.Realizes t D K ∧
+                    Spherical K D ∧
+                      (IsLeast (Fill.Outside.lengths K) (List.length p) → IsLeast (Fill.Outside.peaks w D) (N + 4))
+HardPetal.Petal.Fill.Outside.connection {K D : Set AmbientTriangle.V} {p q : Word} (a : Fill.Outside.Diagram p K)
+  (b : Fill.Outside.Diagram q D) (c : Connection) : Spherical K D ↔ ∃ t, Fill.Outside.Realizes t K D
+HardPetal.Article.theorem11 {p q : Word} (v : IsPetalWord p) (h : Omega.Rigid p) (t : Trail.Path p q)
+  (d : List.length q < List.length p) :
+  List.length p + 2 ≤ t.peak ∧
+    (5 ≤ List.length p →
+      (¬∃ a b c z, Omega.InDihedralOrbit p a ∧ TPlusStep a b ∧ CyclicEq b c ∧ XMoveAtZero c z) →
+        List.length p + 4 ≤ t.peak)
+HardPetal.Article.theorem12 :
+  (∀ (n : ℕ), 2 ≤ n → IsPetalWord (linearWord n) ∧ Omega.Rigid (linearWord n)) ∧
+    Least (linearWord 2) ∧
+      (∀ (k : ℕ),
+          1 ≤ k →
+            Spherical (curve (linearWord (2 * k))) (Torus.target (2 * k + 1) true) ∧
+              Spherical (curve (linearWord (2 * k + 1))) (Torus.target (2 * k + 1) false)) ∧
+        (∀ (n : ℕ),
+            3 ≤ n →
+              petalNumber (curve (linearWord n)) ⋯ < 2 * n + 1 ∧
+                ¬reaches (linearWord n) (2 * n + 1) ∧
+                  ∀ (r : ReducibleToMinimum (linearWord n)), 2 ≤ excess (linearWord n) r) ∧
+          (Connection → ∀ (n : ℕ), 3 ≤ n → ∃ (r : ReducibleToMinimum (linearWord n)), 0 < excess (linearWord n) r) ∧
+            (∀ (k : ℕ), 2 ≤ k → ∃ t, t.steps = seven (4 * k + 1) ∧ t.steps.length = 7 ∧ Optimal t (4 * k + 5) 2) ∧
+              (∀ (k : ℕ), 1 ≤ k → ∃ t, t.steps = four (4 * k + 3) ∧ t.steps.length = 4 ∧ Optimal t (4 * k + 5) 1) ∧
+                Values (linearWord 3) 7 2 ∧
+                  Values (linearWord 4) 9 4 ∧
+                    Values (linearWord 5) 11 2 ∧ Values (linearWord 6) 13 4 ∧ Values (linearWord 7) 15 2
+HardPetal.Article.theorem13 {N : ℕ} (o : N % 2 = 1) :
+  ((∃ w,
+        IsPetalWord w ∧
+          List.length w = N ∧ Spherical (curve [0]) (curve w) ∧ ∃ (r : ReducibleToMinimum w), 0 < excess w r) ↔
+      9 ≤ N) ∧
+    (9 ≤ N →
+      have w := Omega.word N;
+      IsPetalWord w ∧
+        List.length w = N ∧
+          Omega.Rigid w ∧
+            Spherical (curve w) (curve [0]) ∧
+              (∃ t, t.peak = N + 2 ∧ t.inserts = 1) ∧
+                (∀ (q : Word) (s : Trail.Path w q), List.length q < N → N + 2 ≤ s.peak ∧ 1 ≤ s.inserts) ∧
+                  ∃ (r : ReducibleToMinimum w), leastPeak w r = N + 2 ∧ excess w r = 2)
+HardPetal.Article.theorem14 {p : Word} {N : ℕ} (g : IsPetalWord p)
+  (m : ∀ (q : Word), IsPetalWord q → Spherical (curve p) (curve q) → List.length p ≤ List.length q)
+  (l : List.length p + 8 ≤ N) (o : N % 2 = 1) :
+  ∃ w,
+    IsPetalWord w ∧
+      List.length w = N ∧
+        Spherical (curve w) (curve p) ∧
+          (∃ t, t.ordinary ∧ t.peak = N + 2 ∧ t.inserts = 1) ∧
+            (∀ (q : Word) (s : Trail.Path w q), List.length q < N → N + 2 ≤ s.peak ∧ 1 ≤ s.inserts) ∧
+              ∃ (r : ReducibleToMinimum w), leastPeak w r = N + 2 ∧ excess w r = 2
+HardPetal.Article.theorem15 {p : Word} {N : ℕ} (g : IsPetalWord p) (l : 5 * List.length p + 4 ≤ N) (o : N % 2 = 1) :
+  ∃ w,
+    IsPetalWord w ∧
+      List.length w = N ∧
+        Omega.Rigid w ∧
+          Spherical (curve w) (curve p) ∧
+            (∃ t, t.ordinary ∧ t.peak = N + 4) ∧
+              (∀ (q : Word) (s : Trail.Path w q), List.length q < N → N + 4 ≤ s.peak ∧ 2 ≤ s.inserts) ∧
+                (Least p → ∃ (r : ReducibleToMinimum w), leastPeak w r = N + 4 ∧ excess w r = 4)
+HardPetal.Article.lemma21 {p : Word} (g : IsPetalWord p) (l : 3 ≤ List.length p) :
+  ((∃ q z, Omega.InDihedralOrbit p q ∧ TMinusAtHead q z) ↔ Omega.HasModUnitGap p) ∧
+    (∀ (r b : ℕ) (q : Word),
+        r < List.length p →
+          b < List.length p →
+            XMoveAtZero (Omega.orbitWord p r b false) q →
+              ∃ u v m w,
+                Exchange.Witness p q r b u v m w ∧
+                  (Exchange.size (List.length p) u v % 2 = 0 ∧
+                      (List.length p - 4 - Exchange.size (List.length p) u v) % 2 = 1) ∧
+                    ∀ (j : ℕ),
+                      2 * j + 1 < Exchange.size (List.length p) u v →
+                        have t := (Exchange.start (List.length p) u v + 2 * j) % List.length p;
+                        have e := Exchange.rotated p r t;
+                        t ≠ b ∧
+                          (t + 1) % List.length p ≠ b ∧
+                            e ∈ pairsAtZero (Omega.orbitWord p r b false) ∧
+                              (Exchange.Inside m w e.1 ∧ Exchange.Inside m w e.2 ∨
+                                Exchange.Outside m w e.1 ∧ Exchange.Outside m w e.2)) ∧
+      ∀ (u v : ℕ),
+        Omega.DisjointEdges (List.length p) u v →
+          have a := v - u - 2;
+          have b := List.length p - 2 - (v - u);
+          a + b + 4 = List.length p ∧
+            (a % 2 = 0 ↔ u % 2 = v % 2) ∧
+              (b % 2 = 0 ↔ u % 2 ≠ v % 2) ∧
+                ∀ (r j m w : ℕ),
+                  r < List.length p →
+                    j < List.length p →
+                      Omega.Paired (List.length p) j u →
+                        Omega.Paired (List.length p) j v →
+                          m + 2 ≤ w →
+                            w + 1 < List.length p →
+                              Omega.Distinguished (List.length p) r m w (p[u]!, p[(u + 1) % List.length p]!)
+                                  (p[v]!, p[(v + 1) % List.length p]!) →
+                                (∀ e ∈ pairsAtZero (Omega.orbitWord p r j false), validOtherPair m w e.1 e.2 = true) →
+                                  ∀ (t : ℕ),
+                                    Omega.OnFullEvenArc (List.length p) u v t →
+                                      Omega.Paired (List.length p) j t ∧
+                                        have x := Omega.spin (List.length p) r p[t]!;
+                                        have y := Omega.spin (List.length p) r p[(t + 1) % List.length p]!;
+                                        x ≠ m ∧
+                                          x ≠ m + 1 ∧
+                                            x ≠ w ∧
+                                              x ≠ w + 1 ∧
+                                                y ≠ m ∧
+                                                  y ≠ m + 1 ∧
+                                                    y ≠ w ∧ y ≠ w + 1 ∧ (m + 2 ≤ x ∧ x ≤ w - 1 ↔ m + 2 ≤ y ∧ y ≤ w - 1)
+HardPetal.Article.lemma22 {p : Word} (g : IsPetalWord p) (l : 5 ≤ List.length p) :
+  Chords.returns p ↔ ¬Omega.HasModUnitGap p
+HardPetal.Article.lemma23 {p : Word} (g : IsPetalWord p) (l : 5 ≤ List.length p) :
+  ((∃ r u v z, Omega.InDihedralOrbit p r ∧ TPlusStep r u ∧ Omega.InDihedralOrbit u v ∧ XMoveAtZero v z) ↔
+      ∃ q, CyclicEq p q ∧ Chords.isolated q) ∧
+    ((∃ q, CyclicEq p q ∧ Chords.isolated q) → ∃ u v z, TPlusStep p u ∧ CyclicEq u v ∧ XMoveAtZero v z)
+def ReturnGrid.Arms.firstTop : ReturnGrid.Branch → ReturnGrid.Layout → List ReturnGrid.Edge :=
+fun b l =>
+  ReturnGrid.edges
+    [{ x := if b = ReturnGrid.Branch.plus then l.last else l.o, y := l.top, z := l.h },
+      { x := l.X, y := l.top, z := l.h }]
+def ReturnGrid.Arms.firstBottom : ReturnGrid.Layout → List ReturnGrid.Edge :=
+fun l =>
+  ReturnGrid.edges [{ x := l.X, y := 3, z := l.h }, { x := l.o, y := 3, z := l.h }, { x := l.o, y := 4, z := l.h }]
+def ReturnGrid.Arms.secondTop : ReturnGrid.Layout → List ReturnGrid.Edge :=
+fun l =>
+  ReturnGrid.edges
+    [{ x := l.p, y := l.u, z := l.g }, { x := l.p, y := l.u + 1, z := l.g }, { x := l.Y, y := l.u + 1, z := l.g }]
+def ReturnGrid.Arms.secondBottom : ReturnGrid.Layout → List ReturnGrid.Edge :=
+fun l => ReturnGrid.edges [{ x := l.Y, y := 0, z := 0 }, { x := l.p, y := 0, z := 0 }, { x := 0, y := 0, z := 0 }]
+def ReturnGrid.Arms.Level : Set ReturnGrid.Space → List ReturnGrid.Edge → ℤ → Prop :=
+fun D E z =>
+  (⇑ReturnGrid.manuscriptChart.map '' ReturnGrid.poly E).Nonempty ∧
+    ∀ P ∈ ⇑ReturnGrid.manuscriptChart.map '' ReturnGrid.poly E, P ∈ ⇑ReturnGrid.manuscriptChart.map '' D ∧ P.2.2 = ↑z
+ReturnGrid.Arms.footing (b : ReturnGrid.Branch) (l : ReturnGrid.Layout) :
+  have c := { a := { x := l.Y, y := 0, z := l.g }, b := { x := l.Y, y := 0, z := 0 } };
+  have f := { a := { x := l.Y, y := 0, z := 0 }, b := { x := l.p, y := 0, z := 0 } };
+  have h := { a := { x := l.p, y := 0, z := 0 }, b := { x := 0, y := 0, z := 0 } };
+  c.a = (ReturnGrid.outerSpine l false).b ∧
+    c.b = f.a ∧
+      f.b = h.a ∧
+        ReturnGrid.Arms.secondBottom l = [f, h] ∧
+          List.drop 6 (ReturnGrid.two b l (ReturnGrid.finalStage b).two) = [c, f, h]
+HardPetal.Article.lemma31 {k : ℤ} (hk : 1 ≤ k) (b : ReturnGrid.Branch) :
+  have l := ReturnGrid.layout k b;
+  have n := 2 * l.n + 1;
+  have M := ReturnGrid.manuscriptChart.map;
+  have E := ⇑M ∘ ReturnGrid.embed l.n.toNat;
+  Topology.IsClosedEmbedding E ∧
+    (∃ h, AmbientTriangle.PolyhedralMap ⇑h.H ∧ AmbientTriangle.PolyhedralMap ⇑h.H.symm) ∧
+      ((l.h, l.g) = if b = ReturnGrid.Branch.plus then (3, 2) else (2, 3)) ∧
+        (∀ (i : Bool), ReturnGrid.poly (ReturnGrid.outerParts l i) = ReturnGrid.line (ReturnGrid.outerSpine l i)) ∧
+          (∀ e ∈ ReturnGrid.outerParts l true, e ∈ ReturnGrid.one b l (ReturnGrid.finalStage b).one) ∧
+            (∀ e ∈ ReturnGrid.outerParts l false, e ∈ ReturnGrid.two b l (ReturnGrid.finalStage b).two) ∧
+              { a := { x := l.Y, y := 0, z := 0 }, b := { x := l.p, y := 0, z := 0 } } ∈
+                  ReturnGrid.two b l (ReturnGrid.finalStage b).two ∧
+                (ReturnGrid.Arms.Level (ReturnGrid.diagram b l (ReturnGrid.finalStage b)) (ReturnGrid.Arms.firstTop b l)
+                      l.h ∧
+                    ReturnGrid.Arms.Level (ReturnGrid.diagram b l (ReturnGrid.finalStage b))
+                        (ReturnGrid.Arms.firstBottom l) l.h ∧
+                      ReturnGrid.Arms.Level (ReturnGrid.diagram b l (ReturnGrid.finalStage b))
+                          (ReturnGrid.Arms.secondTop l) l.g ∧
+                        ReturnGrid.Arms.Level (ReturnGrid.diagram b l (ReturnGrid.finalStage b))
+                          (ReturnGrid.Arms.secondBottom l) 0) ∧
+                  (l.X = n + 1 ∧ l.Y = n + 2) ∧
+                    M (ReturnGrid.point (ReturnGrid.outerSpine l true).a) = (↑l.X, ↑n - 1, ↑l.h) ∧
+                      M (ReturnGrid.point (ReturnGrid.outerSpine l true).b) = (↑l.X, 3 / 4, ↑l.h) ∧
+                        M (ReturnGrid.point (ReturnGrid.outerSpine l false).a) = (↑l.Y, ↑n - 7 / 4, ↑l.g) ∧
+                          M (ReturnGrid.point (ReturnGrid.outerSpine l false).b) = (↑l.Y, 0, ↑l.g)
+HardPetal.Article.lemma32 {k : ℕ} (hk : 1 ≤ k) (b : ReturnGrid.Branch) :
+  have l := ReturnGrid.layout (↑k) b;
+  have M := ReturnGrid.manuscriptChart.map;
+  have D := ReturnGrid.diagram b l (ReturnGrid.finalStage b);
+  have B := Warp.closed (List.replicate (2 * k + 1) (Warp.over b));
+  Warp.Iso (⇑M '' D) (⇑M '' B) ∧ ∃ L, 0 < L ∧ ∀ R ≥ L, Warp.CompactSphere.SphereIso R D B
+HardPetal.Article.lemma41 (k u v : ℕ) :
+  (3 ≤ k →
+      (Omega.CandidateAt (4 * k + 1) (Omega.plusEdge k) u v ↔ ∃ t ℓ d a b, MedJM.Columns.BlockPlus k u v t ℓ d a b)) ∧
+    (5 ≤ k →
+      (Omega.CandidateAt (4 * k - 1) (Omega.minusEdge k) u v ↔ ∃ t ℓ d a b, MedJM.Columns.BlockMinus k u v t ℓ d a b))
+HardPetal.Article.lemma42 {p q : Word} {z : ℕ} (v : IsPetalWord p) (a : 1 < List.length p) (u : IsPetalWord q)
+  (g : Omega.Rigid q) (b : 5 ≤ List.length q) (l : z < List.length q) :
+  have w := Block.inflate z p q;
+  List.length w = List.length p + List.length q - 1 ∧
+    (Least p → IsPetalWord w ∧ ∀ (r : Word) (t : Trail.Path w r), List.length r < List.length w → 1 ≤ t.inserts) ∧
+      (Omega.Rigid p → IsPetalWord w ∧ Omega.Rigid w)
+HardPetal.Article.theorem51 :
+  ((fun m =>
+        (PetalProbability.Events.prob fun q =>
+            PetalProbability.Events.noRemoval q ∧ PetalProbability.Events.exchange q) -
+          Real.exp (-2) *
+            (1 / PetalProbability.Chance.N m + 3 / (2 * PetalProbability.Chance.N m ^ 2))) =O[Filter.atTop]
+      fun m => (PetalProbability.Chance.N m)⁻¹ ^ 3) ∧
+    ((fun m =>
+          (PetalProbability.Events.prob fun q =>
+              PetalProbability.Events.noRemoval q ∧ ¬PetalProbability.Events.exchange q) -
+            Real.exp (-2) *
+              (1 - 5 / PetalProbability.Chance.N m - 3 / (2 * PetalProbability.Chance.N m ^ 2))) =O[Filter.atTop]
+        fun m => (PetalProbability.Chance.N m)⁻¹ ^ 3) ∧
+      ((fun m =>
+            PetalProbability.Events.prob PetalProbability.Events.noDescent -
+              Real.exp (-2) *
+                (1 - 4 / PetalProbability.Chance.N m - 6 / PetalProbability.Chance.N m ^ 2)) =O[Filter.atTop]
+          fun m => (PetalProbability.Chance.N m)⁻¹ ^ 3) ∧
+        ((fun m => PetalProbability.Events.prob PetalProbability.Events.noIsolated - Real.exp (-3)) =O[Filter.atTop]
+            fun m => (PetalProbability.Chance.N m)⁻¹) ∧
+          ∀ (m : ℕ),
+            2 ≤ m →
+              (PetalProbability.Events.prob fun q =>
+                    PetalProbability.Events.noRemoval q ∧ PetalProbability.Events.exchange q) ≤
+                  3 / 8 *
+                    (PetalProbability.Chance.N m * (PetalProbability.Chance.N m + 2) /
+                      ((PetalProbability.Chance.N m - 2) * (PetalProbability.Chance.N m - 4) *
+                        (PetalProbability.Chance.N m - 6))) ∧
+                |PetalProbability.Events.prob PetalProbability.Events.noRemoval - Real.exp (-2)| ≤
+                    9 / (4 * PetalProbability.Chance.N m) ∧
+                  |(PetalProbability.Events.prob fun q =>
+                          PetalProbability.Events.noRemoval q ∧ ¬PetalProbability.Events.exchange q) -
+                        Real.exp (-2)| ≤
+                    3 / PetalProbability.Chance.N m
+def HardPetal.IsPetalWord : Word → Prop :=
+fun p => List.length p % 2 = 1 ∧ List.length p ≥ 1 ∧ ∀ x < List.length p, List.count x p = 1
+def HardPetal.CyclicEq : Word → Word → Prop :=
+fun p q => ∃ k, rotPos k p = q
+def HardPetal.rotHeight : Word → Word :=
+fun p => List.map (fun x => (x + 1) % List.length p) p
+def HardPetal.symWord : Word → Word :=
+fun p => List.map (fun x => List.length p - 1 - x) (List.reverse p)
+def HardPetal.tPlusAt : Word → ℕ → ℕ → Bool → Word :=
+fun p j m rev =>
+  have gp := List.map (gShift m) p;
+  have pair := if rev = true then [m + 1, m] else [m, m + 1];
+  List.take j gp ++ pair ++ List.drop j gp
+def HardPetal.TPlusStep : Word → Word → Prop :=
+fun p q => ∃ j m rev, j ≤ List.length p ∧ m ≤ List.length p ∧ q = tPlusAt p j m rev
+def HardPetal.TMinusAtHead : Word → Word → Prop :=
+fun p q =>
+  ∃ a b rest,
+    p = a :: b :: rest ∧ (a + 1 = b ∨ b + 1 = a) ∧ q = List.map (fun x => if x < min a b then x else x - 2) rest
+def HardPetal.pairsAtZero : Word → List (ℕ × ℕ) :=
+fun p =>
+  match p with
+  | [] => []
+  | head :: rest => pairsAdj rest
+def HardPetal.validOtherPair : ℕ → ℕ → ℕ → ℕ → Bool :=
+fun m w u v =>
+  samePair u v m (w + 1) || samePair u v (m + 1) w ||
+    decide ((decide (m + 2 ≤ u) && decide (u ≤ w - 1)) = true) ==
+      decide ((decide (m + 2 ≤ v) && decide (v ≤ w - 1)) = true)
+def HardPetal.swapMW : ℕ → ℕ → ℕ → ℕ :=
+fun m w x => if x = m then m + 1 else if x = m + 1 then m else if x = w then w + 1 else if x = w + 1 then w else x
+def HardPetal.XMoveAtZero : Word → Word → Prop :=
+fun p q =>
+  List.length p % 2 = 1 ∧
+    List.length p ≥ 5 ∧
+      ∃ m w,
+        m + 2 ≤ w ∧
+          w + 1 < List.length p ∧
+            (∃ uv ∈ pairsAtZero p, samePair uv.1 uv.2 m (w + 1) = true) ∧
+              (∃ uv ∈ pairsAtZero p, samePair uv.1 uv.2 (m + 1) w = true) ∧
+                (∀ uv ∈ pairsAtZero p, validOtherPair m w uv.1 uv.2 = true) ∧ q = List.map (swapMW m w) p
+inductive HardPetal.StepM : Word → Word → Prop
+number of parameters: 1
+constructors:
+HardPetal.StepM.cyclic : ∀ {p q : Word}, CyclicEq p q → StepM p q
+HardPetal.StepM.rot : ∀ {p : Word}, StepM p (rotHeight p)
+HardPetal.StepM.sym : ∀ {p : Word}, StepM p (symWord p)
+HardPetal.StepM.tPlus : ∀ {p q : Word}, TPlusStep p q → StepM p q
+HardPetal.StepM.tMinus : ∀ {p q : Word}, TMinusAtHead p q → StepM p q
+HardPetal.StepM.xMove : ∀ {p q : Word}, XMoveAtZero p q → StepM p q
+inductive HardPetal.Shield.Step0 : Word → Word → Prop
+number of parameters: 2
+constructors:
+HardPetal.Shield.Step0.cyclic : ∀ {p q : Word}, CyclicEq p q → Shield.Step0 p q
+HardPetal.Shield.Step0.insert : ∀ {p q : Word}, TPlusStep p q → Shield.Step0 p q
+HardPetal.Shield.Step0.delete : ∀ {p q : Word}, TMinusAtHead p q → Shield.Step0 p q
+HardPetal.Shield.Step0.exchange : ∀ {p q : Word}, XMoveAtZero p q → Shield.Step0 p q
+inductive HardPetal.ReachableBounded : ℕ → Word → Word → Prop
+number of parameters: 1
+constructors:
+HardPetal.ReachableBounded.refl : ∀ {B : ℕ} (p : Word), List.length p ≤ B → ReachableBounded B p p
+HardPetal.ReachableBounded.step : ∀ {B : ℕ} (p r q : Word),
+  List.length p ≤ B → StepM p r → ReachableBounded B r q → ReachableBounded B p q
+inductive HardPetal.Trail.Op : Type
+number of parameters: 0
+constructors:
+HardPetal.Trail.Op.cut : Op
+HardPetal.Trail.Op.turn : Op
+HardPetal.Trail.Op.reflect : Op
+HardPetal.Trail.Op.add : Op
+HardPetal.Trail.Op.exchange : Op
+HardPetal.Trail.Op.drop : Op
+def HardPetal.Trail.Allows : Op → Word → Word → Prop :=
+fun x =>
+  match (motive := Op → Word → Word → Prop) x with
+  | Op.cut => CyclicEq
+  | Op.turn => fun x y => y = rotHeight x
+  | Op.reflect => fun x y => y = symWord x
+  | Op.add => TPlusStep
+  | Op.exchange => XMoveAtZero
+  | Op.drop => PetalDescent.DeleteCyclic
+inductive HardPetal.Trail.Path : Word → Word → Type
+number of parameters: 0
+constructors:
+HardPetal.Trail.Path.stop : (p : Word) → Trail.Path p p
+HardPetal.Trail.Path.step : {p q r : Word} → (e : Op) → Allows e p q → Trail.Path q r → Trail.Path p r
+def HardPetal.Trail.Path.steps : {a b : Word} → Trail.Path a b → List (Op × ℕ) :=
+fun x x_1 x_2 => Path.brecOn x_2 Path.steps._f
+def HardPetal.Trail.Path.ordinary : {p q : Word} → Trail.Path p q → Prop :=
+fun {p q} t => ∀ x ∈ t.steps, x.1 = Op.add ∨ x.1 = Op.exchange ∨ x.1 = Op.drop
+def HardPetal.Trail.Path.peak : {a b : Word} → Trail.Path a b → ℕ :=
+fun x x_1 x_2 => Path.brecOn x_2 Path.peak._f
+def HardPetal.Trail.Path.inserts : {p q : Word} → Trail.Path p q → ℕ :=
+fun {p q} t => List.count Op.add (List.map Prod.fst t.steps)
+def HardPetal.Trail.Path.first : {p q : Word} → Trail.Path p q → Prop :=
+fun {p q} t => List.length q < List.length p ∧ ∀ x ∈ t.steps.dropLast, List.length p ≤ x.2
+HardPetal.Trail.bounded_iff {p q : Word} {B : ℕ} : ReachableBounded B p q ↔ ∃ t, t.peak ≤ B
+HardPetal.Trail.ordinary_iff {p q : Word} {B : ℕ} : Shield.Plain B p q ↔ ∃ t, t.ordinary ∧ t.peak ≤ B
+HardPetal.Trail.counted_iff {p q : Word} {B k : ℕ} : ReachableWithInsertions B k p q ↔ ∃ t, t.peak ≤ B ∧ t.inserts = k
+HardPetal.Trail.Path.maximum {p q : Word} (t : Trail.Path p q) : t.peak = max (List.length p) (Trail.height t.steps)
+HardPetal.Trail.Path.attained {p q : Word} (t : Trail.Path p q) : t.peak = List.length p ∨ ∃ x ∈ t.steps, x.2 = t.peak
+HardPetal.Trail.stop_early {p q : Word} (t : Trail.Path p q) (a : List.length q < List.length p) :
+  ∃ r z, z.first ∧ z.peak ≤ t.peak ∧ z.inserts ≤ t.inserts
+def HardPetal.Petal.curve : Word → Set AmbientTriangle.V :=
+fun p => if List.length p = 1 then Board.plate 0 1 0 else display (List.length p / 2) (Board.heights p)
+structure HardPetal.Petal.Projection (n : ℕ) (y : Board.Labels) (p : Word) : Prop
+number of parameters: 3
+fields:
+  HardPetal.Petal.Projection.length : List.length p = 2 * n + 1
+  HardPetal.Petal.Projection.trace : curve p = ⋃ i ∈ Board.slots (2 * n + 1), Set.range (visit n y i)
+  HardPetal.Petal.Projection.arcs : ∀ i < 2 * n + 1, Topology.IsClosedEmbedding (visit n y i)
+  HardPetal.Petal.Projection.turns : ∀ i < 2 * n + 1, visit n y i leave = visit n y ((i + 1) % (2 * n + 1)) enter
+  HardPetal.Petal.Projection.straight : ∀ i < 2 * n + 1,
+      opposite ((fan n).b i) ((fan n).a (i + 1)) ↑n ∧
+        inArm n y i ∪ outArm n y ((i + 1) % (2 * n + 1)) =
+          Warp.arc (rod n (slope n (i + 1)) (y (i + 1)) ((fan n).b i))
+            (rod n (slope n (i + 1)) (y (i + 1)) ((fan n).a (i + 1)))
+  HardPetal.Petal.Projection.transverse : ∀ i < 2 * n + 1, ∀ j < 2 * n + 1, i ≠ j → slope n (i + 1) ≠ slope n (j + 1)
+  HardPetal.Petal.Projection.loops : ∀ i < 2 * n + 1,
+      proj n '' Set.range (visit n y i) = outline n i ∧ 0 < det (tip n i 0) (tip n i 1)
+  HardPetal.Petal.Projection.separate : ∀ i < 2 * n + 1, ∀ j < 2 * n + 1, i ≠ j → sector n i ∩ sector n j = {0}
+  HardPetal.Petal.Projection.single : ∀ u ∈ curve p, ∀ v ∈ curve p, proj n u = proj n v → proj n u ≠ 0 → u = v
+  HardPetal.Petal.Projection.passes : ∀ i < 2 * n + 1,
+      ∀ (t : ↑Period), proj n (visit n y i t) = 0 ↔ t = enter ∨ t = leave
+  HardPetal.Petal.Projection.center : {u | u ∈ curve p ∧ proj n u = 0} = Set.range fun i => Petal.apex n (y ↑i)
+  HardPetal.Petal.Projection.height : ∀ (i : ℕ) (l : i < List.length p), (visit n y i enter).2.1 = ↑p[i]
+  HardPetal.Petal.Projection.distinct : Function.Injective fun i => y ↑i
+  HardPetal.Petal.Projection.word : Petal.read n y = p
+constructor:
+  HardPetal.Petal.Projection.mk {n : ℕ} {y : Board.Labels} {p : Word} (length : List.length p = 2 * n + 1)
+    (trace : curve p = ⋃ i ∈ Board.slots (2 * n + 1), Set.range (visit n y i))
+    (arcs : ∀ i < 2 * n + 1, Topology.IsClosedEmbedding (visit n y i))
+    (turns : ∀ i < 2 * n + 1, visit n y i leave = visit n y ((i + 1) % (2 * n + 1)) enter)
+    (straight :
+      ∀ i < 2 * n + 1,
+        opposite ((fan n).b i) ((fan n).a (i + 1)) ↑n ∧
+          inArm n y i ∪ outArm n y ((i + 1) % (2 * n + 1)) =
+            Warp.arc (rod n (slope n (i + 1)) (y (i + 1)) ((fan n).b i))
+              (rod n (slope n (i + 1)) (y (i + 1)) ((fan n).a (i + 1))))
+    (transverse : ∀ i < 2 * n + 1, ∀ j < 2 * n + 1, i ≠ j → slope n (i + 1) ≠ slope n (j + 1))
+    (loops : ∀ i < 2 * n + 1, proj n '' Set.range (visit n y i) = outline n i ∧ 0 < det (tip n i 0) (tip n i 1))
+    (separate : ∀ i < 2 * n + 1, ∀ j < 2 * n + 1, i ≠ j → sector n i ∩ sector n j = {0})
+    (single : ∀ u ∈ curve p, ∀ v ∈ curve p, proj n u = proj n v → proj n u ≠ 0 → u = v)
+    (passes : ∀ i < 2 * n + 1, ∀ (t : ↑Period), proj n (visit n y i t) = 0 ↔ t = enter ∨ t = leave)
+    (center : {u | u ∈ curve p ∧ proj n u = 0} = Set.range fun i => Petal.apex n (y ↑i))
+    (height : ∀ (i : ℕ) (l : i < List.length p), (visit n y i enter).2.1 = ↑p[i])
+    (distinct : Function.Injective fun i => y ↑i) (word : Petal.read n y = p) : Projection n y p
+def HardPetal.Warp.Knot : Set AmbientTriangle.V → Prop :=
+fun A => Nonempty (AddCircle 1 ≃ₜ ↑A)
+inductive HardPetal.Warp.Poly : Set AmbientTriangle.V → Prop
+number of parameters: 0
+constructors:
+HardPetal.Warp.Poly.empty : Warp.Poly ∅
+HardPetal.Warp.Poly.line : ∀ (u v : AmbientTriangle.V), Warp.Poly (Warp.arc u v)
+HardPetal.Warp.Poly.join : ∀ {U V : Set AmbientTriangle.V}, Warp.Poly U → Warp.Poly V → Warp.Poly (U ∪ V)
+HardPetal.Petal.realization {p : Word} (v : IsPetalWord p) :
+  Warp.Knot (curve p) ∧
+    Warp.Poly (curve p) ∧
+      Warp.Iso (Board.diagram p) (curve p) ∧
+        (∃ L, 0 < L ∧ ∀ R ≥ L, Warp.CompactSphere.SphereIso R (Board.diagram p) (curve p)) ∧
+          (p = [0] ∧ curve p = Board.plate 0 1 0 ∨ Projection (List.length p / 2) (Board.heights p) p)
+@[reducible] def HardPetal.Warp.CompactSphere.S3 : ℝ → Type :=
+fun R => ↑(Metric.sphere 0 R)
+def HardPetal.Warp.CompactSphere.Within : ℝ → Set AmbientTriangle.V → Prop :=
+fun R A => ∀ x ∈ A, Warp.Cutoff.size x < R
+def HardPetal.Warp.CompactSphere.cap : (R : ℝ) → Set AmbientTriangle.V → Set (Warp.CompactSphere.S3 R) :=
+fun R A => {x | (↑x).1 = R ∧ (↑x).2 ∈ A}
+inductive HardPetal.Joint.Aff : Joint.Scalar → Prop
+number of parameters: 0
+constructors:
+HardPetal.Joint.Aff.t : Joint.Aff fun t x x_1 => t
+HardPetal.Joint.Aff.z : Joint.Aff fun x z x_1 => z
+HardPetal.Joint.Aff.form : ∀ (a : AmbientTriangle.LinearForm), Joint.Aff fun x x_1 u => a.val u
+HardPetal.Joint.Aff.sum : ∀ {f g : Joint.Scalar}, Joint.Aff f → Joint.Aff g → Joint.Aff fun t z u => f t z u + g t z u
+HardPetal.Joint.Aff.mul : ∀ (a : ℝ) {f : Joint.Scalar}, Joint.Aff f → Joint.Aff fun t z u => a * f t z u
+inductive HardPetal.Joint.Cell : Joint.Region → Prop
+number of parameters: 0
+constructors:
+HardPetal.Joint.Cell.all : Joint.Cell fun x x_1 x_2 => True
+HardPetal.Joint.Cell.half : ∀ {a : Joint.Scalar}, Joint.Aff a → Joint.Cell fun t z u => 0 ≤ a t z u
+HardPetal.Joint.Cell.inter : ∀ {d e : Joint.Region},
+  Joint.Cell d → Joint.Cell e → Joint.Cell fun t z u => d t z u ∧ e t z u
+def HardPetal.Joint.Map : Joint.Vector → Prop :=
+fun g =>
+  (Joint.Aff fun t z u => (g t z u).1) ∧
+    (Joint.Aff fun t z u => (g t z u).2.1) ∧
+      (Joint.Aff fun t z u => (g t z u).2.2.1) ∧ Joint.Aff fun t z u => (g t z u).2.2.2
+structure HardPetal.Joint.Piece : Type
+number of parameters: 0
+fields:
+  HardPetal.Joint.Piece.dom : Joint.Region
+  HardPetal.Joint.Piece.formula : Joint.Vector
+  HardPetal.Joint.Piece.region : Joint.Cell self.dom
+  HardPetal.Joint.Piece.linear : Joint.Map self.formula
+constructor:
+  HardPetal.Joint.Piece.mk (dom : Joint.Region) (formula : Joint.Vector) (region : Joint.Cell dom)
+    (linear : Joint.Map formula) : Joint.Piece
+def HardPetal.Joint.Pieces : Joint.Rel → Prop :=
+fun r => ∃ l, ∀ (t z : ℝ) (u v : AmbientTriangle.W), r t z u v ↔ ∃ p ∈ l, p.holds t z u v
+def HardPetal.Space.PL : {R L : ℝ} → (Warp.CompactSphere.Track R → Warp.CompactSphere.Track L) → Prop :=
+fun {R L} e =>
+  ∃ r,
+    Joint.Pieces r ∧ ∀ (t : ℝ) (x : Warp.CompactSphere.S3 R) (y : AmbientTriangle.W), r t 0 (↑x) y ↔ ↑(e (t, x)).2 = y
+structure HardPetal.Space.Level {R L : ℝ} (e : Warp.CompactSphere.Track R ≃ₜ Warp.CompactSphere.Track L) : Prop
+number of parameters: 3
+fields:
+  HardPetal.Space.Level.forward : PL ⇑e
+  HardPetal.Space.Level.backward : PL ⇑e.symm
+  HardPetal.Space.Level.time : ∀ (p : Warp.CompactSphere.Track R), (e p).1 = p.1
+constructor:
+  HardPetal.Space.Level.mk {R L : ℝ} {e : Warp.CompactSphere.Track R ≃ₜ Warp.CompactSphere.Track L} (forward : PL ⇑e)
+    (backward : PL ⇑e.symm) (time : ∀ (p : Warp.CompactSphere.Track R), (e p).1 = p.1) : Level e
+def HardPetal.Space.move : ℝ → Set AmbientTriangle.V → Set AmbientTriangle.V → Prop :=
+fun R A B =>
+  ∃ e,
+    Level e ∧
+      (∀ (x : Warp.CompactSphere.S3 R), e (0, x) = (0, x)) ∧
+        (fun x => (e (1, x)).2) '' Warp.CompactSphere.cap R A = Warp.CompactSphere.cap R B
+def HardPetal.Space.Spherical : Set AmbientTriangle.V → Set AmbientTriangle.V → Prop :=
+fun A B => ∃ R, 0 < R ∧ Warp.CompactSphere.Within R A ∧ Warp.CompactSphere.Within R B ∧ move R A B
+HardPetal.Space.Spherical.eventual {A B : Set AmbientTriangle.V} (x : Spherical A B) (a : IsCompact A)
+  (b : IsCompact B) : ∃ R, 0 < R ∧ ∀ L ≥ R, Warp.CompactSphere.Within L A ∧ Warp.CompactSphere.Within L B ∧ move L A B
+HardPetal.Petal.step {p q : Word} (h : IsPetalWord p) (a : StepM p q) : Warp.Iso (curve p) (curve q)
+HardPetal.Trail.change {p q : Word} (t : Trail.Path p q) (v : IsPetalWord p) :
+  IsPetalWord q ∧ Spherical (curve p) (curve q)
+def HardPetal.Space.related : Word → Word → Prop :=
+fun u v => Spherical (curve u) (curve v)
+def HardPetal.Space.Lower : Word → ℕ → Prop :=
+fun w n => ∀ (q : Word), IsPetalWord q → related w q → n ≤ List.length q
+def HardPetal.Space.Least : Word → Prop :=
+fun p => IsPetalWord p ∧ Lower p (List.length p)
+def HardPetal.Space.Presented : Set AmbientTriangle.V → Prop :=
+fun A => IsCompact A ∧ ∃ w, IsPetalWord w ∧ Spherical A (curve w)
+def HardPetal.Space.sizes : Set AmbientTriangle.V → Set ℕ :=
+fun A => {n | ∃ w, IsPetalWord w ∧ Spherical A (curve w) ∧ List.length w = n}
+def HardPetal.Space.petalNumber : (A : Set AmbientTriangle.V) → Presented A → ℕ :=
+fun A h => Nat.find ⋯
+def HardPetal.Space.reaches : Word → ℕ → Prop :=
+fun w B => ∃ q, Least q ∧ ReachableBounded B w q
+def HardPetal.Space.ReducibleToMinimum : Word → Prop :=
+fun w => ∃ b, reaches w b
+def HardPetal.Space.leastPeak : (w : Word) → ReducibleToMinimum w → ℕ :=
+fun w r => Nat.find r
+def HardPetal.Space.excess : (w : Word) → ReducibleToMinimum w → ℕ :=
+fun w r => leastPeak w r - List.length w
+HardPetal.Space.minimum {A : Set AmbientTriangle.V} (h : Presented A) :
+  IsLeast (sizes A) (petalNumber A h) ∧ ∃ w, Least w ∧ Spherical A (curve w) ∧ List.length w = petalNumber A h
+inductive HardPetal.Petal.Fill.Cap : AmbientTriangle.V →
+  AmbientTriangle.V → Set AmbientTriangle.V → Set AmbientTriangle.V → Prop
+number of parameters: 0
+constructors:
+HardPetal.Petal.Fill.Cap.edge : ∀ {A B : AmbientTriangle.V},
+  Fill.view A ≠ Fill.view B → Fill.Cap A B (Warp.arc A B) (Warp.arc A B)
+HardPetal.Petal.Fill.Cap.node : ∀ {A B C : AmbientTriangle.V} {U W D E : Set AmbientTriangle.V},
+  Fill.area A B C ≠ 0 →
+    Fill.Cap A C U D →
+      Fill.Cap C B W E →
+        Fill.Seam D E {C} →
+          Fill.Seam D (PetalProjection.convexTri A B C) (Warp.arc A C) →
+            Fill.Seam E (PetalProjection.convexTri A B C) (Warp.arc C B) →
+              Fill.Cap A B (U ∪ W) (D ∪ E ∪ PetalProjection.convexTri A B C)
+structure HardPetal.Petal.Fill.Picture (n : ℕ) (K : Set AmbientTriangle.V) : Type
+number of parameters: 2
+fields:
+  HardPetal.Petal.Fill.Picture.frame : Fill.Frame
+  HardPetal.Petal.Fill.Picture.d : Board.Labels
+  HardPetal.Petal.Fill.Picture.pencil : Fill.Pencil n self.d
+  HardPetal.Petal.Fill.Picture.paint : Fill.Paint
+  HardPetal.Petal.Fill.Picture.chain : ℕ → Set AmbientTriangle.V
+  HardPetal.Petal.Fill.Picture.disk : ℕ → Set AmbientTriangle.V
+  HardPetal.Petal.Fill.Picture.fills : ∀ i < 2 * n + 1,
+      Fill.Cap (self.frame.apply (Fill.L n self.d self.paint i)) (self.frame.apply (Fill.R n self.d self.paint i))
+        (self.chain i) (self.disk i)
+  HardPetal.Petal.Fill.Picture.apart : ∀ i < 2 * n + 1,
+      ∀ j < 2 * n + 1, i ≠ j → Disjoint (Fill.view '' self.disk i) (Fill.view '' self.disk j)
+  HardPetal.Petal.Fill.Picture.touch : ∀ i < 2 * n + 1,
+      Fill.Seam (self.disk i) (self.frame.apply '' Fill.spokeSet n self.d self.paint)
+        {self.frame.apply (Fill.L n self.d self.paint i), self.frame.apply (Fill.R n self.d self.paint i)}
+  HardPetal.Petal.Fill.Picture.trace : K =
+      self.frame.apply '' Fill.spokeSet n self.d self.paint ∪ ⋃ i ∈ Board.slots (2 * n + 1), self.chain i
+constructor:
+  HardPetal.Petal.Fill.Picture.mk {n : ℕ} {K : Set AmbientTriangle.V} (frame : Fill.Frame) (d : Board.Labels)
+    (pencil : Fill.Pencil n d) (paint : Fill.Paint) (chain disk : ℕ → Set AmbientTriangle.V)
+    (fills :
+      ∀ i < 2 * n + 1,
+        Fill.Cap (frame.apply (Fill.L n d paint i)) (frame.apply (Fill.R n d paint i)) (chain i) (disk i))
+    (apart : ∀ i < 2 * n + 1, ∀ j < 2 * n + 1, i ≠ j → Disjoint (Fill.view '' disk i) (Fill.view '' disk j))
+    (touch :
+      ∀ i < 2 * n + 1,
+        Fill.Seam (disk i) (frame.apply '' Fill.spokeSet n d paint)
+          {frame.apply (Fill.L n d paint i), frame.apply (Fill.R n d paint i)})
+    (trace : K = frame.apply '' Fill.spokeSet n d paint ∪ ⋃ i ∈ Board.slots (2 * n + 1), chain i) : Fill.Picture n K
+structure HardPetal.Petal.Fill.Drawing (n : ℕ) (y : Board.Labels) (K : Set AmbientTriangle.V) : Type
+number of parameters: 3
+parents:
+  HardPetal.Petal.Fill.Drawing.toPicture : Fill.Picture n K
+fields:
+  HardPetal.Petal.Fill.Picture.frame : Fill.Frame
+  HardPetal.Petal.Fill.Picture.d : Board.Labels
+  HardPetal.Petal.Fill.Picture.pencil : Fill.Pencil n self.d
+  HardPetal.Petal.Fill.Picture.paint : Fill.Paint
+  HardPetal.Petal.Fill.Picture.chain : ℕ → Set AmbientTriangle.V
+  HardPetal.Petal.Fill.Picture.disk : ℕ → Set AmbientTriangle.V
+  HardPetal.Petal.Fill.Picture.fills : ∀ i < 2 * n + 1,
+      Fill.Cap (self.frame.apply (Fill.L n self.d self.paint i)) (self.frame.apply (Fill.R n self.d self.paint i))
+        (self.chain i) (self.disk i)
+  HardPetal.Petal.Fill.Picture.apart : ∀ i < 2 * n + 1,
+      ∀ j < 2 * n + 1, i ≠ j → Disjoint (Fill.view '' self.disk i) (Fill.view '' self.disk j)
+  HardPetal.Petal.Fill.Picture.touch : ∀ i < 2 * n + 1,
+      Fill.Seam (self.disk i) (self.frame.apply '' Fill.spokeSet n self.d self.paint)
+        {self.frame.apply (Fill.L n self.d self.paint i), self.frame.apply (Fill.R n self.d self.paint i)}
+  HardPetal.Petal.Fill.Picture.trace : K =
+      self.frame.apply '' Fill.spokeSet n self.d self.paint ∪ ⋃ i ∈ Board.slots (2 * n + 1), self.chain i
+  HardPetal.Petal.Fill.Drawing.order : Fill.Sorted n y self.paint.h
+constructor:
+  HardPetal.Petal.Fill.Drawing.mk {n : ℕ} {y : Board.Labels} {K : Set AmbientTriangle.V} (toPicture : Fill.Picture n K)
+    (order : Fill.Sorted n y toPicture.paint.h) : Fill.Drawing n y K
+field notation resolution order:
+  HardPetal.Petal.Fill.Drawing, HardPetal.Petal.Fill.Picture
+def HardPetal.Petal.Fill.Loop : Set AmbientTriangle.V → Prop :=
+fun K => ∃ A B U D, Fill.Cap A B U D ∧ U ≠ Warp.arc A B ∧ K = Warp.arc A B ∪ U
+def HardPetal.Petal.Fill.Draws : Word → Set AmbientTriangle.V → Prop :=
+fun w K =>
+  IsPetalWord w ∧
+    if List.length w = 1 then Fill.Loop K else Nonempty (Fill.Drawing (List.length w / 2) (Board.heights w) K)
+HardPetal.Petal.Fill.model {w : Word} (g : IsPetalWord w) : Fill.Draws w (curve w)
+HardPetal.Petal.Fill.unique_knot {w : Word} {K T : Set AmbientTriangle.V} (a : Fill.Draws w K) (b : Fill.Draws w T) :
+  Warp.Iso K T ∧ Spherical K T
+HardPetal.Petal.Fill.invariant {p q : Word} {K T : Set AmbientTriangle.V} (a : Fill.Draws p K) (b : Fill.Draws q T)
+  (t : Trail.Path p q) : Warp.Iso K T ∧ Spherical K T
+HardPetal.Petal.Fill.actual_minimum {K : Set AmbientTriangle.V} (k : Presented K) :
+  IsLeast {n | ∃ w T, Fill.Draws w T ∧ Spherical K T ∧ List.length w = n} (petalNumber K k)
+HardPetal.Petal.Fill.Draws.minimum {p : Word} {K : Set AmbientTriangle.V} (a : Fill.Draws p K) :
+  Least p ↔ ∀ (q : Word) (T : Set AmbientTriangle.V), Fill.Draws q T → Spherical K T → List.length p ≤ List.length q
+HardPetal.Petal.Fill.unlabelled {n : ℕ} {K : Set AmbientTriangle.V} (p : Fill.Picture n K) (h : 1 ≤ n)
+  (g : Board.Row (2 * n + 1) p.paint.h) :
+  have w := p.read;
+  IsPetalWord w ∧
+    List.length w = 2 * n + 1 ∧
+      (∀ i < 2 * n + 1, w[i]! = Fill.rank (2 * n + 1) (fun j => (p.pass j).2.1) i) ∧
+        ({x | x ∈ K ∧ Fill.view x = p.center} = Set.range fun i => p.pass ↑i) ∧
+          (Function.Injective fun i => p.pass ↑i) ∧
+            (∀ a ∈ K, ∀ b ∈ K, Fill.view a = Fill.view b → Fill.view a ≠ p.center → a = b) ∧
+              Warp.Poly K ∧ Warp.Knot K ∧ Warp.Iso K (curve w) ∧ Spherical K (curve w)
+HardPetal.Petal.Fill.read_back {n : ℕ} {K : Set AmbientTriangle.V} {w : Word} (l : List.length w = 2 * n + 1)
+  (g : IsPetalWord w) (a : Fill.Drawing n (Board.heights w) K) : a.read = w
+HardPetal.Petal.Fill.actual_peak {K : Set AmbientTriangle.V} {p : Word} (a : Fill.Draws p K)
+  (r : ReducibleToMinimum p) :
+  IsLeast {i | ∃ q T, Fill.Draws q T ∧ Spherical K T ∧ List.length q = petalNumber K ⋯ ∧ ∃ t, t.peak = i}
+    (List.length p + excess p r)
+HardPetal.Petal.Fill.prescribed {K : Set AmbientTriangle.V} {p : Word} {N : ℕ} (a : Fill.Draws p K)
+  (s : IsLeast (Fill.lengths K) (List.length p)) (l : List.length p + 8 ≤ N) (o : N % 2 = 1) :
+  ∃ w,
+    TwoAt p w N ∧
+      (∀ (T : Set AmbientTriangle.V), Fill.Draws w T → Spherical K T) ∧
+        ∃ (r : ReducibleToMinimum w), excess w r = 2 ∧ leastPeak w r = N + 2
+HardPetal.Petal.Fill.arbitrary {K : Set AmbientTriangle.V} {p : Word} {N : ℕ} (a : Fill.Draws p K)
+  (l : 5 * List.length p + 4 ≤ N) (o : N % 2 = 1) :
+  ∃ w,
+    FourAt p w N ∧
+      (∀ (T : Set AmbientTriangle.V), Fill.Draws w T → Spherical K T) ∧
+        (IsLeast (Fill.lengths K) (List.length p) →
+          ∃ (r : ReducibleToMinimum w), excess w r = 4 ∧ leastPeak w r = N + 4)
+HardPetal.Trail.minimum {p : Word} (h : ReducibleToMinimum p) :
+  IsLeast {i | ∃ q, Least q ∧ ∃ t, t.peak = i} (leastPeak p h)
+HardPetal.Space.at_peak {w : Word} (r : ReducibleToMinimum w) (b : ℕ) : reaches w b ↔ List.length w + excess w r ≤ b
+HardPetal.Space.even_excess {w : Word} (v : IsPetalWord w) (r : ReducibleToMinimum w) :
+  leastPeak w r % 2 = 1 ∧ excess w r % 2 = 0
+HardPetal.Space.reflected {w : Word} (v : IsPetalWord w) (r : ReducibleToMinimum w) :
+  ∃ (s : ReducibleToMinimum (compWord w)), leastPeak (compWord w) s = leastPeak w r ∧ excess (compWord w) s = excess w r
+HardPetal.Space.of_connectivity {w : Word} (h : IsPetalWord w)
+  (move : ∀ (u : Word), IsPetalWord u → related w u → MedJM.Same w u) : ReducibleToMinimum w
+def HardPetal.Trail.Connection : Prop :=
+∀ (p q : Word),
+  IsPetalWord p → IsPetalWord q → Spherical (curve p) (curve q) → ∃ H, Shield.Plain H p q ∨ Shield.Plain H (symWord p) q
+HardPetal.Trail.Connection.moves {p q : Word} (c : Connection) (h : IsPetalWord p) (j : IsPetalWord q) :
+  Spherical (curve p) (curve q) ↔ Nonempty (Trail.Path p q)
+HardPetal.Trail.Connection.value {p : Word} (c : Connection) (h : IsPetalWord p) :
+  have r := ⋯;
+  excess p r % 2 = 0 ∧ IsLeast {i | ∃ q, Least q ∧ ∃ t, t.peak = i} (List.length p + excess p r)
+HardPetal.Trail.Connection.linear (c : Connection) (n : ℕ) (h : 3 ≤ n) :
+  ∃ (r : ReducibleToMinimum (linearWord n)), 2 ≤ excess (linearWord n) r
+def HardPetal.Omega.InDihedralOrbit : Word → Word → Prop :=
+fun p q => ∃ r s rev, r < List.length p ∧ Omega.orbitWord p r s rev = q
+def HardPetal.Omega.Rigid : Word → Prop :=
+fun p => ∀ (q : Word), Omega.InDihedralOrbit p q → ∀ (z : Word), ¬TMinusAtHead q z ∧ ¬XMoveAtZero q z
+def HardPetal.MedJM.AfterOne : Word → Prop :=
+fun p => ∃ r u v z, Omega.InDihedralOrbit p r ∧ TPlusStep r u ∧ CyclicEq u v ∧ XMoveAtZero v z
+HardPetal.Trail.obstruction {p q : Word} (v : IsPetalWord p) (c : Omega.Rigid p) (t : Trail.Path p q)
+  (d : List.length q < List.length p) :
+  List.length p + 2 ≤ t.peak ∧ (5 ≤ List.length p → ¬MedJM.AfterOne p → List.length p + 4 ≤ t.peak)
+HardPetal.MedJM.after_one {p : Word} (hp : IsPetalWord p) (h : 5 ≤ List.length p) :
+  MedJM.AfterOne p ↔ 1 ∈ Chords.tests p
+def HardPetal.Omega.HasModUnitGap : Word → Prop :=
+fun p =>
+  ∃ j < List.length p,
+    Omega.Suc (List.length p) p[j]! p[(j + 1) % List.length p]! ∨
+      Omega.Suc (List.length p) p[(j + 1) % List.length p]! p[j]!
+def HardPetal.Omega.OnFullEvenArc : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun N u v t =>
+  t < N ∧
+    (u % 2 = v % 2 ∧ u + 2 ≤ t ∧ t + 2 ≤ v ∧ t % 2 = u % 2 ∨
+      u % 2 ≠ v % 2 ∧
+        have s := if v + 2 < N then v + 2 else v + 2 - N;
+        have d := if s ≤ t then t - s else t + N - s;
+        d + 1 < N - 2 - (v - u) ∧ d % 2 = 0)
+HardPetal.Omega.orbit_admits_deletion_iff {p : Word} (hp : IsPetalWord p) (hN : 3 ≤ List.length p) :
+  (∃ q z, Omega.InDihedralOrbit p q ∧ TMinusAtHead q z) ↔ Omega.HasModUnitGap p
+HardPetal.Trail.parity {N u v : ℕ} (o : N % 2 = 1) (d : Omega.DisjointEdges N u v) :
+  have a := v - u - 2;
+  have b := N - 2 - (v - u);
+  a + b + 4 = N ∧ (a % 2 = 0 ↔ u % 2 = v % 2) ∧ (b % 2 = 0 ↔ u % 2 ≠ v % 2)
+HardPetal.Omega.lemma21_evenArc {p : Word} (hp : IsPetalWord p) {r b u v m w : ℕ} (_hr : r < List.length p)
+  (hb : b < List.length p) (hd : Omega.DisjointEdges (List.length p) u v) (pu : Omega.Paired (List.length p) b u)
+  (pv : Omega.Paired (List.length p) b v) (_hmw : m + 2 ≤ w) (_hw : w + 1 < List.length p)
+  (hdist :
+    Omega.Distinguished (List.length p) r m w (p[u]!, p[(u + 1) % List.length p]!) (p[v]!, p[(v + 1) % List.length p]!))
+  (hall : ∀ uv ∈ pairsAtZero (Omega.orbitWord p r b false), validOtherPair m w uv.1 uv.2 = true) {t : ℕ}
+  (harc : Omega.OnFullEvenArc (List.length p) u v t) :
+  Omega.Paired (List.length p) b t ∧
+    have x := Omega.spin (List.length p) r p[t]!;
+    have y := Omega.spin (List.length p) r p[(t + 1) % List.length p]!;
+    x ≠ m ∧
+      x ≠ m + 1 ∧
+        x ≠ w ∧ x ≠ w + 1 ∧ y ≠ m ∧ y ≠ m + 1 ∧ y ≠ w ∧ y ≠ w + 1 ∧ (m + 2 ≤ x ∧ x ≤ w - 1 ↔ m + 2 ≤ y ∧ y ≤ w - 1)
+structure HardPetal.Exchange.Witness (p q : Word) (r b u v m w : ℕ) : Prop
+number of parameters: 8
+fields:
+  HardPetal.Exchange.Witness.disjoint : Omega.DisjointEdges (List.length p) u v
+  HardPetal.Exchange.Witness.start : Omega.Paired (List.length p) b u
+  HardPetal.Exchange.Witness.stop : Omega.Paired (List.length p) b v
+  HardPetal.Exchange.Witness.gap : m + 2 ≤ w
+  HardPetal.Exchange.Witness.last : w + 1 < List.length p
+  HardPetal.Exchange.Witness.height : Omega.Distinguished (List.length p) r m w (Exchange.edge p u) (Exchange.edge p v)
+  HardPetal.Exchange.Witness.other : ∀ e ∈ pairsAtZero (Omega.orbitWord p r b false), validOtherPair m w e.1 e.2 = true
+  HardPetal.Exchange.Witness.result : q = List.map (swapMW m w) (Omega.orbitWord p r b false)
+constructor:
+  HardPetal.Exchange.Witness.mk {p q : Word} {r b u v m w : ℕ} (disjoint : Omega.DisjointEdges (List.length p) u v)
+    (start : Omega.Paired (List.length p) b u) (stop : Omega.Paired (List.length p) b v) (gap : m + 2 ≤ w)
+    (last : w + 1 < List.length p)
+    (height : Omega.Distinguished (List.length p) r m w (Exchange.edge p u) (Exchange.edge p v))
+    (other : ∀ e ∈ pairsAtZero (Omega.orbitWord p r b false), validOtherPair m w e.1 e.2 = true)
+    (result : q = List.map (swapMW m w) (Omega.orbitWord p r b false)) : Exchange.Witness p q r b u v m w
+def HardPetal.Exchange.start : ℕ → ℕ → ℕ → ℕ :=
+fun N u v => if u % 2 = v % 2 then u + 2 else (v + 2) % N
+def HardPetal.Exchange.size : ℕ → ℕ → ℕ → ℕ :=
+fun N u v => if u % 2 = v % 2 then v - u - 2 else N - 2 - (v - u)
+def HardPetal.Exchange.Inside : ℕ → ℕ → ℕ → Prop :=
+fun m w x => m + 2 ≤ x ∧ x < w
+def HardPetal.Exchange.Outside : ℕ → ℕ → ℕ → Prop :=
+fun m w x => x < m ∨ w + 1 < x
+HardPetal.Exchange.iff_witness {p q : Word} {b r : ℕ} (g : IsPetalWord p) (l : b < List.length p) :
+  XMoveAtZero (Omega.orbitWord p r b false) q ↔ ∃ u v m w, Exchange.Witness p q r b u v m w
+HardPetal.Exchange.arc_index {N u v t : ℕ} (d : Omega.DisjointEdges N u v) :
+  Omega.OnFullEvenArc N u v t ↔ ∃ j, 2 * j + 1 < Exchange.size N u v ∧ t = (Exchange.start N u v + 2 * j) % N
+HardPetal.Exchange.full {p q : Word} {b r : ℕ} (g : IsPetalWord p) (s : r < List.length p) (l : b < List.length p)
+  (x : XMoveAtZero (Omega.orbitWord p r b false) q) :
+  ∃ u v m w,
+    Exchange.Witness p q r b u v m w ∧
+      (Exchange.size (List.length p) u v % 2 = 0 ∧ (List.length p - 4 - Exchange.size (List.length p) u v) % 2 = 1) ∧
+        ∀ (j : ℕ),
+          2 * j + 1 < Exchange.size (List.length p) u v →
+            have t := (Exchange.start (List.length p) u v + 2 * j) % List.length p;
+            have e := Exchange.rotated p r t;
+            t ≠ b ∧
+              (t + 1) % List.length p ≠ b ∧
+                e ∈ pairsAtZero (Omega.orbitWord p r b false) ∧
+                  (Exchange.Inside m w e.1 ∧ Exchange.Inside m w e.2 ∨
+                    Exchange.Outside m w e.1 ∧ Exchange.Outside m w e.2)
+def HardPetal.Chords.returns : Word → Prop :=
+fun p =>
+  ∀ (r q w v : Word),
+    Omega.InDihedralOrbit p r → TPlusStep r q → Omega.InDihedralOrbit q w → TMinusAtHead w v → Omega.InDihedralOrbit p v
+HardPetal.Chords.return_iff {p : Word} (hp : IsPetalWord p) (hn : 5 ≤ List.length p) :
+  Chords.returns p ↔ ¬Omega.HasModUnitGap p
+def HardPetal.Chords.isolated : Word → Prop :=
+fun q => ∃ a b, (a, b) ∈ pairsAtZero q ∧ ∀ e ∈ pairsAtZero q, Chords.side a b e.1 = Chords.side a b e.2
+HardPetal.Trail.lemma23 {p : Word} (g : IsPetalWord p) (l : 5 ≤ List.length p) :
+  ((∃ r u v z, Omega.InDihedralOrbit p r ∧ TPlusStep r u ∧ Omega.InDihedralOrbit u v ∧ XMoveAtZero v z) ↔
+      ∃ q, CyclicEq p q ∧ Chords.isolated q) ∧
+    ((∃ q, CyclicEq p q ∧ Chords.isolated q) → ∃ u v z, TPlusStep p u ∧ CyclicEq u v ∧ XMoveAtZero v z)
+def HardPetal.linearWord : ℕ → Word :=
+fun n => List.map (fun j => 2 * j % (2 * n + 1)) (List.range (2 * n + 1))
+def HardPetal.Space.Blocked : Word → Prop :=
+fun w => ¬Least w ∧ ¬∃ q, Least q ∧ ReachableBounded (List.length w) w q
+def HardPetal.Space.Peak : Word → ℕ → ℕ → Prop :=
+fun w n e =>
+  IsPetalWord w ∧
+    Lower w n ∧
+      (∃ q, Least q ∧ related w q ∧ List.length q = n) ∧
+        ∀ (B : ℕ), (∃ q, Least q ∧ ReachableBounded B w q) ↔ List.length w + e ≤ B
+def HardPetal.Space.Values : Word → ℕ → ℕ → Prop :=
+fun w N e => ∃ (r : ReducibleToMinimum w), leastPeak w r = N + e ∧ excess w r = e
+def HardPetal.Torus.target : ℕ → Bool → Set AmbientTriangle.V :=
+fun q b => Set.range (Torus.surface q ∘ Torus.curve q b)
+ReturnGrid.manuscriptLemma31 {k : ℤ} (hk : 1 ≤ k) (b : ReturnGrid.Branch) :
+  have l := ReturnGrid.layout k b;
+  have E := ⇑ReturnGrid.manuscriptChart.map ∘ ReturnGrid.embed l.n.toNat;
+  Topology.IsClosedEmbedding E ∧ ∃ h, AmbientTriangle.PolyhedralMap ⇑h.H ∧ AmbientTriangle.PolyhedralMap ⇑h.H.symm
+HardPetal.Warp.manuscript32 {k : ℕ} (hk : 1 ≤ k) (b : ReturnGrid.Branch) :
+  have l := ReturnGrid.layout (↑k) b;
+  have M := ReturnGrid.manuscriptChart.map;
+  have T := ⇑M '' Warp.standard k b;
+  Warp.Iso (⇑M '' ReturnGrid.diagram b l (ReturnGrid.finalStage b)) T ∧
+    Warp.Iso (⇑M '' PetalProjection.chordDiagram b l) T
+HardPetal.Warp.CompactSphere.lemma32 {k : ℕ} (hk : 1 ≤ k) (b : ReturnGrid.Branch) :
+  have l := ReturnGrid.layout (↑k) b;
+  have D := ReturnGrid.diagram b l (ReturnGrid.finalStage b);
+  have C := PetalProjection.chordDiagram b l;
+  have T := Warp.standard k b;
+  ∃ L,
+    0 < L ∧
+      ∀ R ≥ L,
+        Warp.CompactSphere.SphereIso R D T ∧
+          Warp.CompactSphere.SphereIso R C T ∧
+            Nonempty (AddCircle 1 ≃ₜ ↑(Warp.CompactSphere.cap R D)) ∧
+              Nonempty (AddCircle 1 ≃ₜ ↑(Warp.CompactSphere.cap R C)) ∧
+                Nonempty (AddCircle 1 ≃ₜ ↑(Warp.CompactSphere.cap R T))
+HardPetal.Torus.identification (k : ℕ) (b : Bool) :
+  have q := 2 * k + 1;
+  Topology.IsClosedEmbedding (Torus.solid q) ∧
+    Topology.IsClosedEmbedding (Torus.surface q) ∧
+      Set.range (Torus.surface q) = Torus.solid q '' {z | Torus.boundary ↑z.2} ∧
+        Topology.IsClosedEmbedding (Torus.curve q b) ∧
+          Torus.target q b = Warp.closed (List.replicate q b) ∧
+            Torus.liftAngle q b 0 = 0 ∧
+              Torus.liftAngle q b (2 * Torus.period q) = 8 * ↑(Torus.count q b) ∧
+                ∃ H,
+                  (∀ (x : Torus.Cylinder q), (H x).1 = x.1) ∧
+                    (∀ (x : Torus.Parameters q), H (0, x) = (0, x)) ∧
+                      ∀ (r : ℝ),
+                        0 ≤ r →
+                          r ≤ 1 →
+                            H (1, Torus.linear q (Torus.count q b) r) = (1, Torus.curve q b ↑(2 * Torus.period q * r))
+HardPetal.Space.theorem12 :
+  (∀ (n : ℕ), 2 ≤ n → Omega.Rigid (linearWord n)) ∧
+    Least (linearWord 2) ∧
+      (∀ (n : ℕ), 3 ≤ n → Blocked (linearWord n)) ∧
+        (∀ (k : ℕ),
+            1 ≤ k →
+              Spherical (curve (linearWord (2 * k))) (Torus.target (2 * k + 1) true) ∧
+                Spherical (curve (linearWord (2 * k + 1))) (Torus.target (2 * k + 1) false)) ∧
+          (∀ (k : ℕ), 2 ≤ k → MedJM.Descent (linearWord (2 * k)) (4 * k + 1) (4 * k + 5) 7) ∧
+            (∀ (k : ℕ), 1 ≤ k → MedJM.Descent (linearWord (2 * k + 1)) (4 * k + 3) (4 * k + 5) 4) ∧
+              Peak (linearWord 3) 5 2 ∧
+                Peak (linearWord 4) 7 4 ∧ Peak (linearWord 5) 7 2 ∧ Peak (linearWord 6) 9 4 ∧ Peak (linearWord 7) 9 2
+HardPetal.Space.doubling_values :
+  Values (linearWord 3) 7 2 ∧
+    Values (linearWord 4) 9 4 ∧ Values (linearWord 5) 11 2 ∧ Values (linearWord 6) 13 4 ∧ Values (linearWord 7) 15 2
+def HardPetal.Trail.Optimal : {p q : Word} → Trail.Path p q → ℕ → ℕ → Prop :=
+fun {p q} t H i =>
+  t.ordinary ∧
+    t.first ∧
+      t.peak = H ∧
+        t.inserts = i ∧ ∀ (r : Word) (z : Trail.Path p r), List.length r < List.length p → H ≤ z.peak ∧ i ≤ z.inserts
+def HardPetal.Trail.seven : ℕ → List (Op × ℕ) :=
+fun n =>
+  [(Op.add, n + 2), (Op.add, n + 4), (Op.exchange, n + 4), (Op.exchange, n + 4), (Op.drop, n + 2), (Op.drop, n),
+    (Op.drop, n - 2)]
+def HardPetal.Trail.four : ℕ → List (Op × ℕ) :=
+fun n => [(Op.add, n + 2), (Op.exchange, n + 2), (Op.drop, n), (Op.drop, n - 2)]
+HardPetal.Trail.plus {k : ℕ} (h : 2 ≤ k) : ∃ t, t.steps = seven (4 * k + 1) ∧ Optimal t (4 * k + 5) 2
+HardPetal.Trail.minus {k : ℕ} (h : 1 ≤ k) : ∃ t, t.steps = four (4 * k + 3) ∧ Optimal t (4 * k + 5) 1
+HardPetal.Space.four_endpoint {k : ℕ} (h : 1 ≤ k) : Least (PetalDescent.W (k - 1)) ↔ k = 1
+HardPetal.Space.chiral {k : ℕ} (h : 2 ≤ k) :
+  have x := linearWord (2 * k);
+  have y := linearWord (2 * k + 1);
+  Spherical (curve x) (Torus.target (2 * k + 1) true) ∧
+    Spherical (curve (compWord y)) (Torus.target (2 * k + 1) true) ∧
+      Spherical (curve y) (Torus.target (2 * k + 1) false) ∧
+        Spherical (curve (compWord x)) (Torus.target (2 * k + 1) false) ∧
+          FirstCost x 4 ∧ FirstCost (compWord y) 2 ∧ FirstCost y 2 ∧ FirstCost (compWord x) 4
+HardPetal.Space.small {w : Word} (k : IsPetalWord w) (l : List.length w ≤ 7) (z : related w [0]) :
+  ReachableNonincreasing w [0]
+HardPetal.Space.unknot {N : ℕ} (o : N % 2 = 1) :
+  (∃ w,
+      IsPetalWord w ∧
+        List.length w = N ∧ Spherical (curve [0]) (curve w) ∧ ∃ (r : ReducibleToMinimum w), 0 < excess w r) ↔
+    9 ≤ N
+HardPetal.Trail.omega {N : ℕ} (o : N % 2 = 1) (a : 9 ≤ N) :
+  have w := Omega.word N;
+  IsPetalWord w ∧
+    List.length w = N ∧
+      Omega.Rigid w ∧
+        Spherical (curve w) (curve [0]) ∧
+          (∃ t, t.peak = N + 2 ∧ t.inserts = 1) ∧
+            (∀ (q : Word) (s : Trail.Path w q), List.length q < N → N + 2 ≤ s.peak ∧ 1 ≤ s.inserts) ∧
+              ∃ (r : ReducibleToMinimum w), leastPeak w r = N + 2 ∧ excess w r = 2
+HardPetal.MedJM.Columns.plus_candidates_iff {k u v : ℕ} (h : 3 ≤ k) :
+  Omega.CandidateAt (4 * k + 1) (Omega.plusEdge k) u v ↔ ∃ t ℓ d a b, MedJM.Columns.BlockPlus k u v t ℓ d a b
+HardPetal.MedJM.Columns.minus_candidates_iff {k u v : ℕ} (h : 5 ≤ k) :
+  Omega.CandidateAt (4 * k - 1) (Omega.minusEdge k) u v ↔ ∃ t ℓ d a b, MedJM.Columns.BlockMinus k u v t ℓ d a b
+def HardPetal.Block.image : ℕ → Word → ℕ → Word :=
+fun z p x => if x < z then [x] else if x = z then Omega.raised z p else [x + List.length p - 1]
+def HardPetal.Block.inflate : ℕ → Word → Word → Word :=
+fun z p q => List.flatMap (Block.image z p) q
+HardPetal.Trail.lemma42 {p q : Word} {z : ℕ} (pval : IsPetalWord p) (a : 1 < List.length p) (qval : IsPetalWord q)
+  (g : Omega.Rigid q) (b : 5 ≤ List.length q) (l : z < List.length q) :
+  have w := Block.inflate z p q;
+  List.length w = List.length p + List.length q - 1 ∧
+    (Least p → IsPetalWord w ∧ ∀ (v : Word) (t : Trail.Path w v), List.length v < List.length w → 1 ≤ t.inserts) ∧
+      (Omega.Rigid p → IsPetalWord w ∧ Omega.Rigid w)
+HardPetal.Trail.prescribed {p : Word} {N : ℕ} (g : IsPetalWord p)
+  (m : ∀ (q : Word), IsPetalWord q → Spherical (curve p) (curve q) → List.length p ≤ List.length q)
+  (l : List.length p + 8 ≤ N) (o : N % 2 = 1) :
+  ∃ w,
+    IsPetalWord w ∧
+      List.length w = N ∧
+        Spherical (curve w) (curve p) ∧
+          (∃ t, t.ordinary ∧ t.peak = N + 2 ∧ t.inserts = 1) ∧
+            (∀ (q : Word) (s : Trail.Path w q), List.length q < N → N + 2 ≤ s.peak ∧ 1 ≤ s.inserts) ∧
+              ∃ (r : ReducibleToMinimum w), leastPeak w r = N + 2 ∧ excess w r = 2
+HardPetal.Trail.arbitrary {p : Word} {N : ℕ} (g : IsPetalWord p) (l : 5 * List.length p + 4 ≤ N) (o : N % 2 = 1) :
+  ∃ w,
+    IsPetalWord w ∧
+      List.length w = N ∧
+        Omega.Rigid w ∧
+          Spherical (curve w) (curve p) ∧
+            (∃ t, t.ordinary ∧ t.peak = N + 4) ∧
+              (∀ (q : Word) (s : Trail.Path w q), List.length q < N → N + 4 ≤ s.peak ∧ 2 ≤ s.inserts) ∧
+                (Least p → ∃ (r : ReducibleToMinimum w), leastPeak w r = N + 4 ∧ excess w r = 4)
+structure HardPetal.Trail.FourAt (p w : Word) (N : ℕ) : Prop
+number of parameters: 3
+fields:
+  HardPetal.Trail.FourAt.valid : IsPetalWord w
+  HardPetal.Trail.FourAt.size : List.length w = N
+  HardPetal.Trail.FourAt.rigid : Omega.Rigid w
+  HardPetal.Trail.FourAt.clear : 1 ∉ Chords.tests w
+  HardPetal.Trail.FourAt.knot : Spherical (curve w) (curve p)
+  HardPetal.Trail.FourAt.lower : ∀ (q : Word) (t : Trail.Path w q), List.length q < N → N + 4 ≤ t.peak ∧ 2 ≤ t.inserts
+  HardPetal.Trail.FourAt.attains : ∃ q s z,
+      s.first ∧ (s.join z).ordinary ∧ s.peak = N + 4 ∧ s.inserts = 2 ∧ (s.join z).peak = N + 4
+  HardPetal.Trail.FourAt.value : Least p → Values w N 4
+constructor:
+  HardPetal.Trail.FourAt.mk {p w : Word} {N : ℕ} (valid : IsPetalWord w) (size : List.length w = N)
+    (rigid : Omega.Rigid w) (clear : 1 ∉ Chords.tests w) (knot : Spherical (curve w) (curve p))
+    (lower : ∀ (q : Word) (t : Trail.Path w q), List.length q < N → N + 4 ≤ t.peak ∧ 2 ≤ t.inserts)
+    (attains : ∃ q s z, s.first ∧ (s.join z).ordinary ∧ s.peak = N + 4 ∧ s.inserts = 2 ∧ (s.join z).peak = N + 4)
+    (value : Least p → Values w N 4) : FourAt p w N
+HardPetal.Trail.first_four {p : Word} {N : ℕ} (g : IsPetalWord p) (hn : 5 * List.length p + 4 ≤ N) (o : N % 2 = 1) :
+  ∃ w, FourAt p w N
+HardPetal.Trail.covered {p v : Word} {N : ℕ} (g : IsPetalWord p) (b : Shield.below p v) (c : Shield.covers p v)
+  (pos : 0 < List.length v) (hn : List.length p + 8 * List.length v ≤ N) (o : N % 2 = 1) : ∃ w, FourAt p w N
+HardPetal.Space.prescribed {A : Set AmbientTriangle.V} {u : Word} {N : ℕ} (a : Presented A) (g : IsPetalWord u)
+  (s : Spherical A (curve u)) (h : List.length u = petalNumber A a) (l : petalNumber A a + 8 ≤ N) (o : N % 2 = 1) :
+  ∃ w, Diagram A w u N 2 ∧ MedJM.OneRun (N + 2) w u ∧ Values w N 2
+HardPetal.Space.arbitrary {A : Set AmbientTriangle.V} {u : Word} {N : ℕ} (a : IsCompact A) (g : IsPetalWord u)
+  (s : Spherical A (curve u)) (l : 5 * List.length u + 4 ≤ N) (o : N % 2 = 1) :
+  ∃ w,
+    Diagram A w u N 4 ∧
+      Omega.Rigid w ∧
+        (∀ (B k : ℕ) (q : Word), List.length q < N → ReachableWithInsertions B k w q → 2 ≤ k) ∧ (Least u → Values w N 4)
+HardPetal.Space.all_sizes {A : Set AmbientTriangle.V} {N : ℕ} (a : Presented A) (h : 5 * petalNumber A a + 4 ≤ N)
+  (o : N % 2 = 1) :
+  ∃ u w v,
+    Least u ∧
+      Spherical A (curve u) ∧
+        List.length u = petalNumber A a ∧
+          w ≠ v ∧
+            Diagram A w u N 2 ∧
+              MedJM.OneRun (N + 2) w u ∧ Values w N 2 ∧ Diagram A v u N 4 ∧ Omega.Rigid v ∧ Values v N 4
+HardPetal.Space.offset {j : ℕ} (h : j < 8) (l : j % 2 = 0) :
+  ¬∀ (A : Set AmbientTriangle.V) (a : Presented A),
+      ∃ w,
+        IsPetalWord w ∧
+          List.length w = petalNumber A a + j ∧ Spherical A (curve w) ∧ ∃ (r : ReducibleToMinimum w), 0 < excess w r
+structure HardPetal.Grid.Shape (N s m : ℕ) (positive : Bool) : Prop
+number of parameters: 4
+fields:
+  HardPetal.Grid.Shape.strands : 2 ≤ s
+  HardPetal.Grid.Shape.mult : 1 ≤ m
+  HardPetal.Grid.Shape.eqn : if positive = true then N = 2 * (s * m) + 1 else N + 1 = 2 * (s * m)
+constructor:
+  HardPetal.Grid.Shape.mk {N s m : ℕ} {positive : Bool} (strands : 2 ≤ s) (mult : 1 ≤ m)
+    (eqn : if positive = true then N = 2 * (s * m) + 1 else N + 1 = 2 * (s * m)) : Grid.Shape N s m positive
+HardPetal.Strand.larger_steps {N D : ℕ} {b : Bool} {m : ℕ} (l : Grid.Shape N D m b) :
+  IsPetalWord (Chords.stride N D) ∧
+    Spherical (curve (Chords.stride N D)) (Strand.torus D (Grid.turns D m b) b) ∧
+      Grid.read (Chords.stride N D) = Grid.power (Grid.delta D b) (Grid.turns D m b)
+HardPetal.Strand.barrier {N D : ℕ} {b : Bool} {m : ℕ} (l : Grid.Shape N D m b) (a : 3 ≤ D) (c : 2 ≤ m) :
+  Omega.Rigid (Chords.stride N D) ∧
+    ¬MedJM.AfterOne (Chords.stride N D) ∧
+      ∀ (q : Word) (B : ℕ), List.length q < N → ReachableBounded B (Chords.stride N D) q → N + 4 ≤ B
+HardPetal.Space.mirror_number {A : Set AmbientTriangle.V} (h : Presented A) :
+  petalNumber (Space.flip '' A) ⋯ = petalNumber A h
+HardPetal.Strand.same_number {N D : ℕ} {b : Bool} {m : ℕ} (l : Grid.Shape N D m b) :
+  petalNumber (curve (Chords.stride N D)) ⋯ = petalNumber (Strand.positive D (Grid.turns D m b)) ⋯
+HardPetal.Strand.parameters {N D : ℕ} {b : Bool} {m : ℕ} (l : Grid.Shape N D m b) (k : 2 ≤ m) :
+  have t := Grid.turns D m b;
+  2 ≤ D ∧ D < t ∧ D.Coprime t ∧ 2 * t + 1 - 2 * (t / D) = N - 2 * (m - 1)
+HardPetal.Strand.application {N D : ℕ} {b : Bool} {m : ℕ} (l : Grid.Shape N D m b) (a : 3 ≤ D) (k : 2 ≤ m)
+  (bound :
+    petalNumber (Strand.positive D (Grid.turns D m b)) ⋯ ≤ 2 * Grid.turns D m b + 1 - 2 * (Grid.turns D m b / D)) :
+  have w := Chords.stride N D;
+  (∃ p, Least p ∧ Spherical (curve w) (curve p) ∧ List.length p ≤ N - 2 * (m - 1) ∧ List.length p < N) ∧
+    Blocked w ∧
+      (∀ (q : Word) (z : Trail.Path w q), Least q → N + 4 ≤ z.peak ∧ 2 ≤ z.inserts) ∧
+        ∀ (r : ReducibleToMinimum w), 4 ≤ excess w r
+HardPetal.Trail.Connection.larger {N : ℕ} (c : Connection) {D m : ℕ} {b : Bool} (l : Grid.Shape N D m b) (a : 3 ≤ D)
+  (k : 2 ≤ m)
+  (bound :
+    petalNumber (Strand.positive D (Grid.turns D m b)) ⋯ ≤ 2 * Grid.turns D m b + 1 - 2 * (Grid.turns D m b / D)) :
+  ∃ (r : ReducibleToMinimum (Chords.stride N D)), 4 ≤ excess (Chords.stride N D) r
+def HardPetal.Strand.KimBound : ℕ → Prop :=
+fun D =>
+  ∀ (t : ℕ),
+    D < t →
+      D.Coprime t →
+        ∀ (sign : Bool),
+          ∃ p, IsPetalWord p ∧ Spherical (Strand.torus D t sign) (curve p) ∧ List.length p ≤ 2 * t + 1 - 2 * (t / D)
+HardPetal.Strand.hard {N D : ℕ} {b : Bool} {m : ℕ} (l : Grid.Shape N D m b) (h : 3 ≤ D) (k : 2 ≤ m)
+  (kim : Strand.KimBound D) :
+  Blocked (Chords.stride N D) ∧ ∀ (q : Word), Least q → ∀ (B : ℕ), ReachableBounded B (Chords.stride N D) q → N + 4 ≤ B
+def HardPetal.MedJM.Braided.seed : ℕ → Word :=
+fun s => List.map (MedJM.Braided.entry s) (List.range (2 * s + 1))
+def HardPetal.MedJM.Braided.stabilize : ℕ → Word → Word :=
+fun k p =>
+  List.map (MedJM.Braided.shift k) (List.take (2 * k - 1) p) ++ [List.length p + 1, k] ++
+    List.map (MedJM.Braided.shift k) (List.drop (2 * k - 1) p)
+def HardPetal.MedJM.Braided.factors : ℕ → ℕ → List ℕ :=
+fun s t =>
+  have r := t % s;
+  have block := List.map (fun i => i + 2) (List.range (s - 1));
+  (List.replicate (t / s - 1) block).flatten ++ List.map (fun i => (s * (i + 1) + r - 1) / r) (List.range (r - 1))
+def HardPetal.MedJM.Braided.recipe : ℕ → ℕ → Word :=
+fun s t => List.foldr MedJM.Braided.stabilize (MedJM.Braided.seed s) (MedJM.Braided.factors s t)
+HardPetal.MedJM.Braided.remark44 {s : ℕ} (a : 2 ≤ s) :
+  (∀ i ≤ s, (MedJM.Braided.original (MedJM.Braided.seed s))[2 * i]! = s + 1 - i) ∧
+    ∀ i < s, (MedJM.Braided.original (MedJM.Braided.seed s))[2 * i + 1]! = 2 * s + 1 - i
+HardPetal.MedJM.Braided.definition45 {p : Word} {d k : ℕ} (h : MedJM.Alternating p d) (a : 2 ≤ k) (b : k ≤ d) :
+  ∃ l r,
+    MedJM.Braided.original p = l ++ [k] ++ r ∧
+      MedJM.Braided.original (MedJM.Braided.stabilize k p) =
+        List.map (MedJM.Braided.relabel k) l ++ [k + 1, 2 * d + 3, k] ++ List.map (MedJM.Braided.relabel k) r
+HardPetal.MedJM.Braided.representative {s t : ℕ} (a : 2 ≤ s) (b : s < t) (c : s.Coprime t) :
+  MedJM.Alternating (MedJM.Braided.recipe s t) (t - t / s)
+HardPetal.MedJM.Braided.examples :
+  MedJM.Braided.original (MedJM.Braided.recipe 5 7) = [7, 12, 6, 11, 5, 10, 4, 13, 3, 9, 2, 8, 1] ∧
+    MedJM.Braided.original (MedJM.Braided.recipe 5 8) = [8, 13, 7, 12, 6, 14, 5, 11, 4, 10, 3, 15, 2, 9, 1] ∧
+      MedJM.Braided.original (MedJM.Braided.recipe 5 9) = [9, 14, 8, 13, 7, 15, 6, 12, 5, 16, 4, 11, 3, 17, 2, 10, 1]
+def HardPetal.MedJM.Braided.Pair : Word → ℕ → Prop :=
+fun p N =>
+  1 ∉ Chords.tests p ∧
+    ∃ x y, x ≠ y ∧ Omega.Rigid x ∧ Omega.Rigid y ∧ TwoAt p x N ∧ FourAt p y N ∧ (Least p → Values x N 2 ∧ Values y N 4)
+HardPetal.MedJM.Braided.application {s t N : ℕ} (a : 2 ≤ s) (b : s < t) (c : s.Coprime t)
+  (l : 2 * t - 2 * (t / s) + 1 + 8 ≤ N) (o : N % 2 = 1) :
+  have p := MedJM.Braided.recipe s t;
+  IsPetalWord p ∧
+    List.length p = 2 * t - 2 * (t / s) + 1 ∧
+      MedJM.Braided.Pair p N ∧ MedJM.Braided.Pair (compWord p) N ∧ (Least p → Least (compWord p))
+@[reducible] def PetalProbability.Height : ℕ → Type :=
+fun m => Fin (2 * m + 5)
+@[reducible] def PetalProbability.Cycle : ℕ → Type :=
+fun m => Equiv.Perm (Height m)
+@[reducible] def PetalumaBridge.CyclicCycle : ℕ → Type :=
+fun m => { p // p 0 = 0 }
+def PetalProbability.Events.prob : {m : ℕ} → (Sample m → Prop) → ℝ :=
+fun {m} P => ↑(Finset.filter P Finset.univ).card / ↑(Fintype.card (Sample m))
+def PetalProbability.Events.word : {m : ℕ} → Sample m → Word :=
+fun {m} p => PetalumaBridge.toWord ↑p
+def PetalProbability.Events.A : {m : ℕ} → Sample m → Prop :=
+fun {m} p => gapFree ↑p
+def PetalProbability.Events.B : {m : ℕ} → Sample m → Prop :=
+fun {m} p => hasExchange ↑p
+def PetalProbability.Events.R : {m : ℕ} → Sample m → Prop :=
+fun {m} p => Omega.Rigid (word p)
+def PetalProbability.Events.D : {m : ℕ} → Sample m → Prop :=
+fun {m} p => Block.Safe (word p)
+def PetalProbability.Events.C : {m : ℕ} → Sample m → Prop :=
+fun {m} p => 1 ∉ Chords.tests (word p)
+def HardPetal.Block.Safe : Word → Prop :=
+fun p => ∀ (q : Word), ReachableBounded (List.length p) p q → List.length p ≤ List.length q
+def PetalProbability.Chance.N : ℕ → ℝ :=
+fun m => 2 * ↑m + 5
+PetalProbability.Events.chain (m : ℕ) : locked m ≤ rigid m ∧ rigid m ≤ stable m ∧ stable m ≤ avoid m
+PetalProbability.Events.h_iff {m : ℕ} {p : Sample m} (h : H p) : D p ↔ A p
+PetalProbability.theorem51 :
+  ((fun m => Events.loss m - Real.exp (-2) * (1 / Chance.N m + 3 / (2 * Chance.N m ^ 2))) =O[atTop] fun m =>
+      (Chance.N m)⁻¹ ^ 3) ∧
+    ((fun m => rigid m - Real.exp (-2) * (1 - 5 / Chance.N m - 3 / (2 * Chance.N m ^ 2))) =O[atTop] fun m =>
+        (Chance.N m)⁻¹ ^ 3) ∧
+      ((fun m => stable m - Real.exp (-2) * (1 - 4 / Chance.N m - 6 / Chance.N m ^ 2)) =O[atTop] fun m =>
+          (Chance.N m)⁻¹ ^ 3) ∧
+        ((fun m => locked m - Real.exp (-3)) =O[atTop] fun m => (Chance.N m)⁻¹) ∧
+          ∀ (m : ℕ),
+            2 ≤ m →
+              Events.loss m ≤
+                  3 / 8 * (Chance.N m * (Chance.N m + 2) / ((Chance.N m - 2) * (Chance.N m - 4) * (Chance.N m - 6))) ∧
+                |avoid m - Real.exp (-2)| ≤ 9 / (4 * Chance.N m) ∧ |rigid m - Real.exp (-2)| ≤ 3 / Chance.N m
+PetalProbability.Chance.abstract_limits :
+  Tendsto locked atTop (nhds (Real.exp (-3))) ∧
+    Tendsto stable atTop (nhds (Real.exp (-2))) ∧ Tendsto Chance.conditional atTop (nhds (2 / Real.exp 1))
+def HardPetal.Trail.VertexCover : Word → Finset ℕ → Prop :=
+fun p s =>
+  s.Nonempty ∧
+    (∀ x ∈ s, x ∈ p) ∧
+      ∀ (a b : ℕ) (t : List ℕ), CyclicEq p (a :: b :: t) → Chords.oddRuns (Chords.side a b) t = 1 → a ∈ s ∨ b ∈ s
+HardPetal.Trail.cover_least {p : Word} (g : IsPetalWord p) :
+  IsLeast {n | ∃ s, VertexCover p s ∧ s.card = n} (coverNumber p g)
+HardPetal.Trail.first_by_cover {p : Word} {N : ℕ} (g : IsPetalWord p) (l : List.length p + 8 * coverNumber p g ≤ N)
+  (o : N % 2 = 1) : ∃ w, FourAt p w N
+structure HardPetal.Trail.TwoAt (p w : Word) (N : ℕ) : Prop
+number of parameters: 3
+fields:
+  HardPetal.Trail.TwoAt.valid : IsPetalWord w
+  HardPetal.Trail.TwoAt.size : List.length w = N
+  HardPetal.Trail.TwoAt.rigid : Omega.Rigid p → Omega.Rigid w
+  HardPetal.Trail.TwoAt.knot : Spherical (curve w) (curve p)
+  HardPetal.Trail.TwoAt.lower : ∀ (q : Word) (t : Trail.Path w q), List.length q < N → N + 2 ≤ t.peak ∧ 1 ≤ t.inserts
+  HardPetal.Trail.TwoAt.attains : ∃ q s z,
+      s.first ∧ (s.join z).ordinary ∧ s.peak = N + 2 ∧ s.inserts = 1 ∧ (s.join z).peak = N + 2 ∧ (s.join z).inserts = 1
+  HardPetal.Trail.TwoAt.value : Least p → Values w N 2
+constructor:
+  HardPetal.Trail.TwoAt.mk {p w : Word} {N : ℕ} (valid : IsPetalWord w) (size : List.length w = N)
+    (rigid : Omega.Rigid p → Omega.Rigid w) (knot : Spherical (curve w) (curve p))
+    (lower : ∀ (q : Word) (t : Trail.Path w q), List.length q < N → N + 2 ≤ t.peak ∧ 1 ≤ t.inserts)
+    (attains :
+      ∃ q s z,
+        s.first ∧
+          (s.join z).ordinary ∧ s.peak = N + 2 ∧ s.inserts = 1 ∧ (s.join z).peak = N + 2 ∧ (s.join z).inserts = 1)
+    (value : Least p → Values w N 2) : TwoAt p w N
+HardPetal.Trail.both_rigid {p : Word} {N : ℕ} (g : IsPetalWord p) (s : Block.Safe p) (h : coverNumber p g = 1)
+  (l : List.length p + 8 ≤ N) (o : N % 2 = 1) : ∃ x y, x ≠ y ∧ Omega.Rigid x ∧ TwoAt p x N ∧ FourAt p y N
+def PetalProbability.Events.noDescent : {m : ℕ} → Sample m → Prop :=
+fun {m} p => ∀ (q : Word) (t : Trail.Path (word p) q), t.peak ≤ 2 * m + 5 → 2 * m + 5 ≤ List.length q
+def PetalProbability.Events.noIsolated : {m : ℕ} → Sample m → Prop :=
+fun {m} p =>
+  ∀ (q : Word),
+    CyclicEq (word p) q →
+      ∀ (a b : ℕ), (a, b) ∈ pairsAtZero q → ∃ e ∈ pairsAtZero q, Chords.side a b e.1 ≠ Chords.side a b e.2
+PetalProbability.Events.path51 :
+  ((fun m =>
+        (prob fun q => noRemoval q ∧ Events.exchange q) -
+          Real.exp (-2) * (1 / Chance.N m + 3 / (2 * Chance.N m ^ 2))) =O[atTop]
+      fun m => (Chance.N m)⁻¹ ^ 3) ∧
+    ((fun m =>
+          (prob fun q => noRemoval q ∧ ¬Events.exchange q) -
+            Real.exp (-2) * (1 - 5 / Chance.N m - 3 / (2 * Chance.N m ^ 2))) =O[atTop]
+        fun m => (Chance.N m)⁻¹ ^ 3) ∧
+      ((fun m => prob noDescent - Real.exp (-2) * (1 - 4 / Chance.N m - 6 / Chance.N m ^ 2)) =O[atTop] fun m =>
+          (Chance.N m)⁻¹ ^ 3) ∧
+        ((fun m => prob noIsolated - Real.exp (-3)) =O[atTop] fun m => (Chance.N m)⁻¹) ∧
+          ∀ (m : ℕ),
+            2 ≤ m →
+              (prob fun q => noRemoval q ∧ Events.exchange q) ≤
+                  3 / 8 * (Chance.N m * (Chance.N m + 2) / ((Chance.N m - 2) * (Chance.N m - 4) * (Chance.N m - 6))) ∧
+                |prob noRemoval - Real.exp (-2)| ≤ 9 / (4 * Chance.N m) ∧
+                  |(prob fun q => noRemoval q ∧ ¬Events.exchange q) - Real.exp (-2)| ≤ 3 / Chance.N m
+PetalProbability.Chance.exceptional_prob {m : ℕ} (a : 10 ≤ m) : prob Chance.exceptionalSet ≤ 992 / Chance.N m
+PetalProbability.Chance.outside {m : ℕ} {p : Sample m} (d : ¬Chance.exceptionalSet p) :
+  have q := Equiv.symm ↑p;
+  Chance.BadMatching q ∧
+    h p = max 1 (Chance.X q + Chance.Y q) ∧
+      (C p ↔ Chance.X q = 0 ∧ Chance.Y q = 0) ∧ (noDescent p ∧ h p = 1 ↔ Chance.X q = 0 ∧ Chance.Y q ≤ 1)
+PetalProbability.Events.conditional_h :
+  (∀ (m : ℕ), 0 < prob noDescent) ∧
+    Chance.decays (fun m => (prob fun p => noDescent p ∧ h p = 1) / prob noDescent) (2 / Real.exp 1)
+PetalProbability.Events.h_paths {m : ℕ} {p : Sample m} (d : noDescent p) (k : h p = 1) {M : ℕ} (l : 2 * m + 5 + 8 ≤ M)
+  (o : M % 2 = 1) : ∃ x y, x ≠ y ∧ Omega.Rigid x ∧ TwoAt (word p) x M ∧ FourAt (word p) y M
+HardPetal.Drawing.Four.figure :
+  Spherical (curve FigureEight.target) Drawing.Four.closure ∧
+    Spherical (curve FigureEight.f) Drawing.Four.closure ∧
+      Spherical (curve FigureEight.f₁) Drawing.Four.closure ∧
+        Spherical (curve FigureEight.start) Drawing.Four.closure ∧ Spherical (curve FigureEight.v) Drawing.Four.closure
+HardPetal.Space.figure_number : ∃ (p : Presented Drawing.Four.closure), petalNumber Drawing.Four.closure p = 7
+HardPetal.FigureEight.Layers.replay :
+  (Std.HashSet.toList FigureEight.Layers.s₀).Perm Lanes.b0.words ∧
+    (Std.HashSet.toList FigureEight.Layers.s₁).Perm Lanes.b1.words ∧
+      (Std.HashSet.toList FigureEight.Layers.s₂).Perm Lanes.b2.words ∧
+        (Std.HashSet.toList FigureEight.Layers.s₃).Perm Lanes.b3.words ∧
+          (Std.HashSet.toList FigureEight.Layers.s₄).Perm Lanes.b4.words
+HardPetal.FigureEight.Layers.record_count :
+  Std.HashSet.size FigureEight.Layers.s₀ + Std.HashSet.size FigureEight.Layers.s₁ +
+          Std.HashSet.size FigureEight.Layers.s₂ +
+        Std.HashSet.size FigureEight.Layers.s₃ +
+      Std.HashSet.size FigureEight.Layers.s₄ =
+    934491
+HardPetal.MedJM.S1.optimal (z : MedJM.S1.Line) (h : z ∈ MedJM.S1.printed) :
+  MedJM.S1.Record z.H z.p z.steps z.q z.H z.k ∧
+    ReachableWithInsertions z.H z.k z.p z.q ∧
+      Least z.q ∧ (∀ (B : ℕ), ReachableBounded B z.p z.q ↔ z.H ≤ B) ∧ ∀ (B : ℕ), reaches z.p B ↔ z.H ≤ B
+HardPetal.MedJM.Columns.plus_data {k a b t u v ℓ d : ℕ} (h : 3 ≤ k) (x : MedJM.Columns.BlockPlus k u v t ℓ d a b) :
+  MedJM.Columns.data (4 * k + 1) (Omega.plusEdge k) u v t ℓ d a b
+HardPetal.MedJM.Columns.minus_data {k a b t u v ℓ d : ℕ} (h : 5 ≤ k) (x : MedJM.Columns.BlockMinus k u v t ℓ d a b) :
+  MedJM.Columns.data (4 * k - 1) (Omega.minusEdge k) u v t ℓ d a b
+PetalProjection.Rounded.ambient {k : ℤ} (hk : 1 ≤ k) (b : ReturnGrid.Branch) :
+  have l := ReturnGrid.layout k b;
+  ∃ f,
+    (∀ (q : PetalProjection.Plane), PetalProjection.outside b l q → f.fixed q) ∧
+      (∀ (i : PetalProjection.Tag),
+          PetalProjection.valid b l i →
+            ∀ s ∈ Set.Icc 0 1,
+              f.up.f (PetalProjection.Rounded.stop, PetalProjection.Rounded.piece b l i s) =
+                PetalProjection.patch b l i 1 s) ∧
+        ⇑(f.up.slice PetalProjection.Rounded.stop) '' PetalProjection.chordDiagram b l =
+          PetalProjection.regularized b l 1
+PetalProjection.Rounded.double_locus {k : ℤ} (hk : 1 ≤ k) (b : ReturnGrid.Branch) (x : PetalProjection.Plane) :
+  PetalProjection.doublePoint (PetalProjection.chordDiagram b (ReturnGrid.layout k b)) x ↔
+    PetalProjection.doublePoint (PetalProjection.regularized b (ReturnGrid.layout k b) 1) x
+PetalProbability.Frequency.s4 :
+  Frequency.Result 0 2 0 2 2 2 ∧
+    Frequency.Result 1 46 0 46 46 16 ∧
+      Frequency.Result 2 3106 576 2530 2710 964 ∧
+        Frequency.Result 3 315862 45232 270630 284336 89920 ∧
+          Frequency.Result 4 45132474 5748418 39384056 41876858 12942342

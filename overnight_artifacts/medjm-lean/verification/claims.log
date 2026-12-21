@@ -1,0 +1,28 @@
+EN 1.1 thm:obstruction paper/main.tex:125-130 HardPetal.Article.theorem11 HardPetal.Trail.obstruction HardPetal.MedJM.theorem11 HardPetal.Petal.Fill.Star.invariant HardPetal.Petal.Fill.Outside.realize
+EN 1.2 thm:linear-family paper/main.tex:142-154 HardPetal.Article.theorem12 HardPetal.Space.theorem12 HardPetal.Space.doubling_values HardPetal.Trail.plus HardPetal.Trail.minus HardPetal.Torus.identification HardPetal.Space.torus HardPetal.Petal.Fill.Star.doubling HardPetal.Petal.Fill.Outside.doubling
+EN 1.3 thm:unknot-spectrum paper/main.tex:168-173 HardPetal.Article.theorem13 HardPetal.Space.unknot HardPetal.Space.small HardPetal.Trail.omega HardPetal.Petal.Fill.Star.spectrum HardPetal.Petal.Fill.Outside.spectrum
+EN 1.4 thm:all-knots paper/main.tex:179-184 HardPetal.Article.theorem14 HardPetal.Trail.prescribed HardPetal.Space.prescribed HardPetal.Trail.first_two HardPetal.Petal.Fill.prescribed HardPetal.Petal.Fill.Star.prescribed HardPetal.Petal.Fill.Outside.prescribed
+EN 1.5 thm:four paper/main.tex:192-197 HardPetal.Article.theorem15 HardPetal.Trail.arbitrary HardPetal.Space.arbitrary HardPetal.Space.all_sizes HardPetal.Trail.first_four HardPetal.Trail.first_by_cover HardPetal.Petal.Fill.arbitrary HardPetal.Petal.Fill.Star.arbitrary HardPetal.Petal.Fill.Outside.arbitrary
+EN 2.1 lem:arc paper/main.tex:244-254 HardPetal.Article.lemma21 HardPetal.Omega.orbit_admits_deletion_iff HardPetal.Trail.parity HardPetal.Omega.lemma21_evenArc HardPetal.Exchange.iff_witness HardPetal.Exchange.arc_index HardPetal.Exchange.full
+EN 2.2 lem:insert-delete paper/main.tex:275-279 HardPetal.Article.lemma22 HardPetal.Chords.return_iff
+EN 2.3 lem:chord paper/main.tex:355-360 HardPetal.Article.lemma23 HardPetal.Trail.lemma23 HardPetal.Chords.isolated_criterion
+EN 3.1 lem:return-disks paper/main.tex:523-530 HardPetal.Article.lemma31 ReturnGrid.manuscriptLemma31 ReturnGrid.manuscriptStep ReturnGrid.Arms.levels ReturnGrid.Arms.footing
+EN 3.2 lem:closed-braid paper/main.tex:643-646 HardPetal.Article.lemma32 HardPetal.Warp.manuscript32 HardPetal.Warp.CompactSphere.lemma32 HardPetal.Torus.knot_type
+EN 4.1 lem:omega-candidates paper/main.tex:816-823 HardPetal.Article.lemma41 HardPetal.MedJM.Columns.plus_candidates_iff HardPetal.MedJM.Columns.minus_candidates_iff
+EN 4.2 lem:block paper/main.tex:909-913 HardPetal.Article.lemma42 HardPetal.Trail.lemma42
+EN 5.1 thm:petaluma paper/main.tex:1047-1063 HardPetal.Article.theorem51 PetalProbability.theorem51 PetalProbability.Events.path51
+ZH 1.1 thm:obstruction paper/zh/main.tex:66-71 HardPetal.Article.theorem11 HardPetal.Trail.obstruction HardPetal.MedJM.theorem11 HardPetal.Petal.Fill.Star.invariant HardPetal.Petal.Fill.Outside.realize
+ZH 1.2 thm:linear-family paper/zh/main.tex:77-92 HardPetal.Article.theorem12 HardPetal.Space.theorem12 HardPetal.Space.doubling_values HardPetal.Trail.plus HardPetal.Trail.minus HardPetal.Torus.identification HardPetal.Space.torus HardPetal.Petal.Fill.Star.doubling HardPetal.Petal.Fill.Outside.doubling
+ZH 1.3 thm:unknot-spectrum paper/zh/main.tex:98-103 HardPetal.Article.theorem13 HardPetal.Space.unknot HardPetal.Space.small HardPetal.Trail.omega HardPetal.Petal.Fill.Star.spectrum HardPetal.Petal.Fill.Outside.spectrum
+ZH 1.4 thm:all-knots paper/zh/main.tex:107-110 HardPetal.Article.theorem14 HardPetal.Trail.prescribed HardPetal.Space.prescribed HardPetal.Trail.first_two HardPetal.Petal.Fill.prescribed HardPetal.Petal.Fill.Star.prescribed HardPetal.Petal.Fill.Outside.prescribed
+ZH 1.5 thm:four paper/zh/main.tex:114-117 HardPetal.Article.theorem15 HardPetal.Trail.arbitrary HardPetal.Space.arbitrary HardPetal.Space.all_sizes HardPetal.Trail.first_four HardPetal.Trail.first_by_cover HardPetal.Petal.Fill.arbitrary HardPetal.Petal.Fill.Star.arbitrary HardPetal.Petal.Fill.Outside.arbitrary
+ZH 2.1 lem:arc paper/zh/main.tex:134-139 HardPetal.Article.lemma21 HardPetal.Omega.orbit_admits_deletion_iff HardPetal.Trail.parity HardPetal.Omega.lemma21_evenArc HardPetal.Exchange.iff_witness HardPetal.Exchange.arc_index HardPetal.Exchange.full
+ZH 2.2 lem:insert-delete paper/zh/main.tex:145-150 HardPetal.Article.lemma22 HardPetal.Chords.return_iff
+ZH 2.3 lem:chord paper/zh/main.tex:201-204 HardPetal.Article.lemma23 HardPetal.Trail.lemma23 HardPetal.Chords.isolated_criterion
+ZH 3.1 lem:return-disks paper/zh/main.tex:298-303 HardPetal.Article.lemma31 ReturnGrid.manuscriptLemma31 ReturnGrid.manuscriptStep ReturnGrid.Arms.levels ReturnGrid.Arms.footing
+ZH 3.2 lem:closed-braid paper/zh/main.tex:383-388 HardPetal.Article.lemma32 HardPetal.Warp.manuscript32 HardPetal.Warp.CompactSphere.lemma32 HardPetal.Torus.knot_type
+ZH 4.1 lem:omega-candidates paper/zh/main.tex:471-476 HardPetal.Article.lemma41 HardPetal.MedJM.Columns.plus_candidates_iff HardPetal.MedJM.Columns.minus_candidates_iff
+ZH 4.2 lem:block paper/zh/main.tex:522-525 HardPetal.Article.lemma42 HardPetal.Trail.lemma42
+ZH 5.1 thm:petaluma paper/zh/main.tex:559-576 HardPetal.Article.theorem51 PetalProbability.theorem51 PetalProbability.Events.path51
+13 numbered statements in both languages match the reviewed text.
+26 single-statement alterations detected.

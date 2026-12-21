@@ -1,0 +1,101 @@
+def HardPetal.Trail.Connection : Prop :=
+∀ (p q : Word),
+  IsPetalWord p →
+    IsPetalWord q →
+      Space.Spherical (Petal.curve p) (Petal.curve q) → ∃ H, Shield.Plain H p q ∨ Shield.Plain H (symWord p) q
+HardPetal.Article.theorem12 :
+  (∀ (n : ℕ), 2 ≤ n → IsPetalWord (linearWord n) ∧ Omega.Rigid (linearWord n)) ∧
+    Space.Least (linearWord 2) ∧
+      (∀ (k : ℕ),
+          1 ≤ k →
+            Space.Spherical (Petal.curve (linearWord (2 * k))) (Torus.target (2 * k + 1) true) ∧
+              Space.Spherical (Petal.curve (linearWord (2 * k + 1))) (Torus.target (2 * k + 1) false)) ∧
+        (∀ (n : ℕ),
+            3 ≤ n →
+              Space.petalNumber (Petal.curve (linearWord n)) ⋯ < 2 * n + 1 ∧
+                ¬Space.reaches (linearWord n) (2 * n + 1) ∧
+                  ∀ (r : Space.ReducibleToMinimum (linearWord n)), 2 ≤ Space.excess (linearWord n) r) ∧
+          (Trail.Connection →
+              ∀ (n : ℕ), 3 ≤ n → ∃ (r : Space.ReducibleToMinimum (linearWord n)), 0 < Space.excess (linearWord n) r) ∧
+            (∀ (k : ℕ),
+                2 ≤ k → ∃ t, t.steps = Trail.seven (4 * k + 1) ∧ t.steps.length = 7 ∧ Trail.Optimal t (4 * k + 5) 2) ∧
+              (∀ (k : ℕ),
+                  1 ≤ k → ∃ t, t.steps = Trail.four (4 * k + 3) ∧ t.steps.length = 4 ∧ Trail.Optimal t (4 * k + 5) 1) ∧
+                Space.Values (linearWord 3) 7 2 ∧
+                  Space.Values (linearWord 4) 9 4 ∧
+                    Space.Values (linearWord 5) 11 2 ∧
+                      Space.Values (linearWord 6) 13 4 ∧ Space.Values (linearWord 7) 15 2
+'HardPetal.Article.theorem12' depends on axioms: [propext, Classical.choice, Quot.sound]
+HardPetal.Petal.Fill.Outside.Drawing.unlabelled {n : ℕ} {K : Set AmbientTriangle.V}
+  (p : Petal.Fill.Outside.Drawing n K) :
+  IsPetalWord p.read ∧
+    List.length p.read = 2 * n + 1 ∧
+      (∀ i < 2 * n + 1, p.read[i]! = Petal.Fill.rank (2 * n + 1) p.oriented.height i) ∧
+        (∀ i < 2 * n + 1, ∀ j < 2 * n + 1, p.read[i]! ≤ p.read[j]! ↔ p.oriented.height i ≤ p.oriented.height j) ∧
+          ({x | x ∈ K ∧ Petal.Fill.view x = p.center} =
+              Set.range fun i => Petal.Fill.Star.over p.center (p.oriented.height ↑i)) ∧
+            (Function.Injective fun i => Petal.Fill.Star.over p.center (p.oriented.height ↑i)) ∧
+              (∀ a ∈ K, ∀ b ∈ K, Petal.Fill.view a = Petal.Fill.view b → Petal.Fill.view a ≠ p.center → a = b) ∧
+                Warp.Poly K ∧ Warp.Knot K ∧ Warp.Iso K (Petal.curve p.read) ∧ Space.Spherical K (Petal.curve p.read)
+HardPetal.Petal.Fill.Outside.prescribed {K : Set AmbientTriangle.V} {p : Word} {N : ℕ}
+  (a : Petal.Fill.Outside.Diagram p K) (m : IsLeast (Petal.Fill.Outside.lengths K) (List.length p))
+  (l : List.length p + 8 ≤ N) (o : N % 2 = 1) :
+  ∃ w,
+    Trail.TwoAt p w N ∧
+      (∃ D, Petal.Fill.Outside.Diagram w D) ∧
+        ∃ t,
+          t.ordinary ∧
+            t.peak = N + 2 ∧
+              t.inserts = 1 ∧
+                ∀ (D : Set AmbientTriangle.V),
+                  Petal.Fill.Outside.Diagram w D →
+                    Petal.Fill.Outside.Realizes t D K ∧
+                      Space.Spherical K D ∧ IsLeast (Petal.Fill.Outside.peaks w D) (N + 2)
+HardPetal.Article.lemma32 {k : ℕ} (hk : 1 ≤ k) (b : ReturnGrid.Branch) :
+  have l := ReturnGrid.layout (↑k) b;
+  have M := ReturnGrid.manuscriptChart.map;
+  have D := ReturnGrid.diagram b l (ReturnGrid.finalStage b);
+  have B := Warp.closed (List.replicate (2 * k + 1) (Warp.over b));
+  Warp.Iso (⇑M '' D) (⇑M '' B) ∧ ∃ L, 0 < L ∧ ∀ R ≥ L, Warp.CompactSphere.SphereIso R D B
+HardPetal.FigureEight.Layers.replay :
+  (Std.HashSet.toList FigureEight.Layers.s₀).Perm Lanes.b0.words ∧
+    (Std.HashSet.toList FigureEight.Layers.s₁).Perm Lanes.b1.words ∧
+      (Std.HashSet.toList FigureEight.Layers.s₂).Perm Lanes.b2.words ∧
+        (Std.HashSet.toList FigureEight.Layers.s₃).Perm Lanes.b3.words ∧
+          (Std.HashSet.toList FigureEight.Layers.s₄).Perm Lanes.b4.words
+'HardPetal.FigureEight.Layers.record_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+HardPetal.Article.theorem51 :
+  ((fun m =>
+        (PetalProbability.Events.prob fun q =>
+            PetalProbability.Events.noRemoval q ∧ PetalProbability.Events.exchange q) -
+          Real.exp (-2) *
+            (1 / PetalProbability.Chance.N m + 3 / (2 * PetalProbability.Chance.N m ^ 2))) =O[Filter.atTop]
+      fun m => (PetalProbability.Chance.N m)⁻¹ ^ 3) ∧
+    ((fun m =>
+          (PetalProbability.Events.prob fun q =>
+              PetalProbability.Events.noRemoval q ∧ ¬PetalProbability.Events.exchange q) -
+            Real.exp (-2) *
+              (1 - 5 / PetalProbability.Chance.N m - 3 / (2 * PetalProbability.Chance.N m ^ 2))) =O[Filter.atTop]
+        fun m => (PetalProbability.Chance.N m)⁻¹ ^ 3) ∧
+      ((fun m =>
+            PetalProbability.Events.prob PetalProbability.Events.noDescent -
+              Real.exp (-2) *
+                (1 - 4 / PetalProbability.Chance.N m - 6 / PetalProbability.Chance.N m ^ 2)) =O[Filter.atTop]
+          fun m => (PetalProbability.Chance.N m)⁻¹ ^ 3) ∧
+        ((fun m => PetalProbability.Events.prob PetalProbability.Events.noIsolated - Real.exp (-3)) =O[Filter.atTop]
+            fun m => (PetalProbability.Chance.N m)⁻¹) ∧
+          ∀ (m : ℕ),
+            2 ≤ m →
+              (PetalProbability.Events.prob fun q =>
+                    PetalProbability.Events.noRemoval q ∧ PetalProbability.Events.exchange q) ≤
+                  3 / 8 *
+                    (PetalProbability.Chance.N m * (PetalProbability.Chance.N m + 2) /
+                      ((PetalProbability.Chance.N m - 2) * (PetalProbability.Chance.N m - 4) *
+                        (PetalProbability.Chance.N m - 6))) ∧
+                |PetalProbability.Events.prob PetalProbability.Events.noRemoval - Real.exp (-2)| ≤
+                    9 / (4 * PetalProbability.Chance.N m) ∧
+                  |(PetalProbability.Events.prob fun q =>
+                          PetalProbability.Events.noRemoval q ∧ ¬PetalProbability.Events.exchange q) -
+                        Real.exp (-2)| ≤
+                    3 / PetalProbability.Chance.N m
+elapsed 9.188 max rss MiB 3306 exit 0

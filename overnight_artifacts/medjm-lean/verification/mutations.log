@@ -1,0 +1,23 @@
+rejected S1 base height S1 Lean record mismatch
+rejected S1 deletion G_{15}=(5,8,4,9,6,12,14,2,13,3,1,11,0,7,10)
+rejected S1 cut G_{13}=(6,9,2,11,5,7,3,10,12,1,8,0,4)
+rejected S1 orientation S1 Lean record mismatch
+rejected S1 fixed block G_{15}=(5,8,4,9,6,12,14,2,13,3,1,11,0,7,10)
+rejected S1 exchange arc S1-S3 or Table 1 mismatch
+rejected S2 empty range unrecognized bound 0\lei\lek-3
+rejected S2 residue S1-S3 or Table 1 mismatch
+rejected S3 closing edge S1-S3 or Table 1 mismatch
+rejected Table 1 offset S1-S3 or Table 1 mismatch
+rejected S3 crossing column S3 projection mismatch
+rejected S3 crossing row S3 projection mismatch
+rejected S3 crossing role S3 projection mismatch
+rejected S3 grid columns S3 projection mismatch
+rejected S1 layer size unnumbered array mismatch
+rejected S2 end sum unnumbered array mismatch
+rejected S2 forced pair unnumbered array mismatch
+rejected S3 upper row unnumbered array mismatch
+rejected S3 vertex unnumbered array mismatch
+rejected S3 fixed point unnumbered array mismatch
+rejected S4 event label S4 columns
+rejected S4 number ['13 ', '45132474', '5748418', '39384056', '41876859', '12942342']
+Passed in isolated copies 22

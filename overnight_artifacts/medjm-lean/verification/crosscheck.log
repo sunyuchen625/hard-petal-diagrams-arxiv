@@ -1,0 +1,47 @@
+Imported modules in the checked registry 823
+Re-read retained inputs 859
+Declaration entries 30343 distinct names 30323
+Theorem entries 24703 distinct names 24683
+Total by kind ('CONSTRUCTOR', 487) ('DEFINITION', 4739) ('INDUCTIVE', 207) ('RECURSOR', 207) ('THEOREM', 24703)
+Project axioms 0, dependencies outside three standard axioms 0
+Named theorems whose #print axioms agrees with the declaration dump 492
+HardPetal.Article.theorem11 Classical.choice, Quot.sound, propext
+HardPetal.Article.theorem12 Classical.choice, Quot.sound, propext
+HardPetal.Article.theorem13 Classical.choice, Quot.sound, propext
+HardPetal.Article.theorem14 Classical.choice, Quot.sound, propext
+HardPetal.Article.theorem15 Classical.choice, Quot.sound, propext
+HardPetal.Article.lemma21 Classical.choice, Quot.sound, propext
+HardPetal.Article.lemma22 Classical.choice, Quot.sound, propext
+HardPetal.Article.lemma23 Classical.choice, Quot.sound, propext
+HardPetal.Article.lemma31 Classical.choice, Quot.sound, propext
+HardPetal.Article.lemma32 Classical.choice, Quot.sound, propext
+HardPetal.Article.lemma41 Classical.choice, Quot.sound, propext
+HardPetal.Article.lemma42 Classical.choice, Quot.sound, propext
+HardPetal.Article.theorem51 Classical.choice, Quot.sound, propext
+Dependents of the explicit Connection input by project name, including types
+    HardPetal.Article.theorem12
+    HardPetal.Petal.Fill.Outside.connection
+    HardPetal.Petal.Fill.Outside.doubling
+    HardPetal.Petal.Fill.Star.Reads.moves
+    HardPetal.Petal.Fill.Star.doubling
+    HardPetal.Trail.Connection.larger
+    HardPetal.Trail.Connection.linear
+    HardPetal.Trail.Connection.moves
+    HardPetal.Trail.Connection.reduces
+    HardPetal.Trail.Connection.value
+Article entries with a route to that input 1
+No reference to Connection in project closure HardPetal.Space.doubling_values
+No reference to Connection in project closure HardPetal.Space.doubling_positive
+No reference to Connection in project closure HardPetal.Trail.plus
+No reference to Connection in project closure HardPetal.Trail.minus
+No reference to Connection in project closure HardPetal.Warp.CompactSphere.lemma32
+No reference to Connection in project closure HardPetal.Petal.Fill.Outside.Drawing.unlabelled
+No reference to Connection in project closure HardPetal.Petal.Fill.Outside.prescribed
+No reference to Connection in project closure HardPetal.Petal.Fill.Outside.arbitrary
+No reference to Connection in project closure HardPetal.Petal.Fill.Outside.spectrum
+No reference to Connection in project closure HardPetal.Space.three_required
+Replay filter [(('unsafe=false', 'partial=true'), 64), (('unsafe=true', 'partial=false'), 23)]
+Eligible project names 30236 including all 24683 theorem names
+Eligible project references to excluded auxiliary names 0, including types and values
+Preserved historical records 4140 in 4170
+Registry and statement cross-check passed.
