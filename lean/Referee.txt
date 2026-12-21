@@ -136,3 +136,27 @@ HardPetal.Petal.theorem14
 HardPetal.Petal.theorem15
 HardPetal.Petal.every
 HardPetal.Petal.trivial
+# Knot complements and ambient PL isotopies of the polyhedral three-sphere
+HardPetal.Flat.ambient
+HardPetal.Angular.equations
+HardPetal.AffineTest.detects
+HardPetal.AffineTest.small_reduction
+HardPetal.Petal.theorem13
+HardPetal.Petal.doubling_peaks
+HardPetal.Petal.figure_costs
+HardPetal.Space.punctured
+HardPetal.Space.match_caps
+HardPetal.Space.Spherical.eventual
+HardPetal.Space.theorem12
+HardPetal.Space.torus
+HardPetal.Space.mirror_excess
+HardPetal.Space.figure_eight
+HardPetal.Space.three_required
+HardPetal.Space.small
+HardPetal.Space.theorem13
+HardPetal.Space.omega
+HardPetal.Space.theorem14
+HardPetal.Space.theorem15
+HardPetal.Space.both_costs
+HardPetal.Space.trivial
+HardPetal.Space.every
