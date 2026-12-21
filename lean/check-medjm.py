@@ -55,6 +55,8 @@ def input_list(files, history):
     extra = [HERE/n for n in ['lakefile.lean', 'lake-manifest.json', 'lean-toolchain',
                               'cert/build.cpp', 'cert/route.hpp', 'cert/nine.py', 'Referee.txt',
                               'Referee.lean.in', 'Referee.modules', 'check-medjm.py']]
+    if 'FrequencyStatement' in files:
+        extra.append(HERE/'cert/frequency.cpp')
     if history:
         extra += [HERE/'HardPetalProofs'/n for n in ['units.txt','verify.sh']]
         extra += [SUPPORT.parent/n for n in [
@@ -90,6 +92,10 @@ def build_units(units, jobs, scratch, env, logs):
     """Single-threaded Lean processes, ordered by the import graph."""
     pending = {m: set(re.findall(r'^import\s+(\S+)', p.read_text(), re.M)) & units.keys()
                for m, p in units.items()}
+    # These proofs reduce columns of up to 2,033,978 bits at once.
+    # Run at most one large table reduction per build, even with --jobs.
+    large = {'Frequency'+suffix for suffix in
+             ('Small', 'Caps', 'Order', 'PageA', 'PageB', 'PageC', 'PageD')}
     done, running = set(), {}
 
     def task(m):
@@ -105,6 +111,8 @@ def build_units(units, jobs, scratch, env, logs):
             for m in sorted(pending):
                 if len(running) == jobs:
                     break
+                if m in large and not large.isdisjoint(running.values()):
+                    continue
                 if pending[m] <= done:
                     running[pool.submit(task, m)] = m
                     del pending[m]
@@ -264,6 +272,17 @@ def main():
         print(f'Standalone library built in {t:.1f}s.', flush=True)
         env['LEAN_PATH'] = os.pathsep.join([str(work), str(lib), *math])
         run(['lean','-j1','HardPetal/Main.lean'], word, env, out/'main.log')
+        if not args.core:
+            # Only data are generated. The proof of coverage is independent
+            # of the generator and of its reported row counts.
+            hints = work/'tables'
+            hints.mkdir()
+            gen = work/'survey'
+            run([env.get('CXX','c++'), '-std=c++17', '-O3', 'cert/frequency.cpp',
+                 '-o', str(gen)], word, env, out/'survey-build.log')
+            run([str(gen), str(hints)], word, env, out/'survey.log')
+            require(len(list(hints.glob('freq*.bin'))) == 30, 'incomplete event tables')
+            env['PETAL_HINTS'] = str(hints)
         build_units({m:stage/p.relative_to(ROOT) for m,p in units.items()}, args.jobs,
                     work, env, logs)
         if args.history:

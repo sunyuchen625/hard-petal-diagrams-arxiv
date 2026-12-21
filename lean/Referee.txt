@@ -173,3 +173,19 @@ HardPetal.Strand.delta
 HardPetal.Strand.larger_steps
 HardPetal.Strand.barrier
 HardPetal.Strand.hard
+# Exact event counts on rooted cycles (Supplement, Table S4)
+PetalProbability.Frequency.upper
+PetalProbability.Frequency.caps
+PetalProbability.Frequency.Batch.nodup
+PetalProbability.Frequency.Batch.sound
+PetalProbability.Frequency.lookup
+PetalProbability.Frequency.Invariant.stays
+PetalProbability.Frequency.closed
+PetalProbability.Frequency.escape
+PetalProbability.Frequency.countedA
+PetalProbability.Frequency.countedB
+PetalProbability.Frequency.countedC
+PetalProbability.Frequency.countedD
+PetalProbability.Frequency.totals
+PetalProbability.Frequency.s4
+PetalProbability.Frequency.S4.rejects
