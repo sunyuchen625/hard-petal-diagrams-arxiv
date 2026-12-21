@@ -6,27 +6,29 @@ Start with [the thirteen statements](Article.lean) and the [instructions for a c
 python3 -I lean/check-medjm.py "$MATHLIB4_DIR" --article --history --fresh --jobs 5 --keep --out "$PWD/checked-report"
 ```
 
-For a source distribution with exactly the required inputs, see [medjm-lean.zip](../../overnight_artifacts/medjm-lean/medjm-lean.zip). It includes the instructions and the four TeX inputs. The [recorded run](../../overnight_artifacts/medjm-lean/REPORT.md) lists the checks and the remaining mathematical inputs. The command above builds the full development. A plain Lake build from `lean/` only builds the standalone library.
+For a source distribution with exactly the required inputs, see [medjm-lean.zip](../../overnight_artifacts/medjm-lean/medjm-lean.zip). It includes the instructions and the four TeX inputs. The [recorded run](../../overnight_artifacts/medjm-lean/REPORT.md) lists the checks and the remaining mathematical inputs. On the recorded CPU run, with Mathlib ready, the full command took 65 minutes and 27 seconds including 37 minutes and 44 seconds for fresh replay. The short query below took about nine seconds using the retained objects. A plain Lake build from `lean/` only builds the standalone library.
 
 ## Numbered statements
+
+The output links below go straight to Lean's printed type and axiom list for each result. For a short first reading, see the [sample query](../../overnight_artifacts/medjm-lean/verification/Query.lean) and its [output](../../overnight_artifacts/medjm-lean/verification/query.log). Theorem 1.2 illustrates why both matter. Its type displays a conditional assertion about paths to shortest representatives. The hypothesis of that implication will never appear as an axiom.
 
 Links on the left open the English statement. The second column gives line numbers in [the Chinese text](../../paper/zh/main.tex). Each name in the third column is under `HardPetal.Article`. Other `HardPetal` prefixes are generally omitted below. [Claims.tsv](../Claims.tsv) records both texts and the full names of related results. After a run, consult `links.tsv` to distinguish references in a proof term from other proofs of related claims.
 
 | English article | Chinese lines | Lean entry | What to inspect |
 |---|---|---|---|
-| [1.1](../../paper/main.tex#L125-L130) | 66–71 | [theorem11](Article.lean#L30) | Universal over paths to **any** shorter word. The second bound needs the extra exchange exclusion and length at least five. |
-| [1.2](../../paper/main.tex#L142-L154) | 77–92 | [theorem12](Article.lean#L40) | Rigidity, both chiralities, nonminimality for $N≥7$, the two optimal first descents with seven or four moves, and the five exact excesses. The separate existence conjunct uses `Connection`. |
-| [1.3](../../paper/main.tex#L168-L173) | 98–103 | [theorem13](Article.lean#L69) | The odd threshold in both directions, rigidity of the witnesses and a single path realizing both optima. The geometric version is [spectrum](OutsideMinimum.lean). |
-| [1.4](../../paper/main.tex#L179-L184) | 107–110 | [theorem14](Article.lean#L79) | The premise quantifies over every representative of the same spherical knot. The path ends at the prescribed list with one insertion and peak $N+2$. |
-| [1.5](../../paper/main.tex#L192-L197) | 114–117 | [theorem15](Article.lean#L88) | An arbitrary valid target suffices at every odd $N≥5n+4$. The path has peak $N+4$. The exact excess conclusion uses minimality. |
-| [2.1](../../paper/main.tex#L244-L254) | 134–139 | [lemma21](Article.lean#L98) | Modular unit gaps, the two parities, all entries of the even arc, their pairing and their height intervals. [ExchangeFull](ExchangeFull.lean) starts at a legal exchange. |
-| [2.2](../../paper/main.tex#L275-L279) | 145–150 | [lemma22](Article.lean#L130) | [Both directions](../HardPetalProofs/GapReturn.lean) with dihedral closure before and after insertion. |
-| [2.3](../../paper/main.tex#L355-L360) | 201–204 | [lemma23](Article.lean#L134) | The isolated chord criterion includes the converse with an insertion into the actual starting word. |
-| [3.1](../../paper/main.tex#L523-L530) | 298–303 | [lemma31](Article.lean#L146) | Relative PL motion and its inverse, the column and row endpoints, and [heights along all four arms](ReturnArms.lean), including the bottom connector. |
-| [3.2](../../paper/main.tex#L643-L646) | 383–388 | [lemma32](Article.lean#L174) | The displaced set and the signed closed two-braid are related by PL ambient motions. The proof in Lean takes the route described below. |
-| [4.1](../../paper/main.tex#L816-L823) | 471–476 | [lemma41](Article.lean#L187) | Equivalence to the rows in the two blocks, including the exceptional ranges. [The table data](PrintedPairs.lean) also identify the witnesses. |
-| [4.2](../../paper/main.tex#L909-L913) | 522–525 | [lemma42](Article.lean#L194) | Minimality of the inserted word forces an insertion on any descent. Rigidity passes to the inflated word under the stated rigidity hypothesis. |
-| [5.1](../../paper/main.tex#L1047-L1063) | 559–576 | [theorem51](Article.lean#L207) | Four asymptotic formulas and three finite inequalities on the same cyclic probability space. [CoverPaths](CoverPaths.lean) uses the move events and actual paths. |
+| [1.1](../../paper/main.tex#L125-L130) | 66–71 | [theorem11](Article.lean#L30) · [output](../../overnight_artifacts/medjm-lean/verification/Statements.log#L2329-L2337) | Universal over paths to **any** shorter word. The second bound needs the extra exchange exclusion and length at least five. |
+| [1.2](../../paper/main.tex#L142-L154) | 77–92 | [theorem12](Article.lean#L40) · [output](../../overnight_artifacts/medjm-lean/verification/Statements.log#L2338-L2373) | Rigidity, both chiralities, nonminimality for $N≥7$, the two optimal first descents with seven or four moves, and the five exact excesses. The separate existence conjunct uses `Connection`. |
+| [1.3](../../paper/main.tex#L168-L173) | 98–103 | [theorem13](Article.lean#L69) · [output](../../overnight_artifacts/medjm-lean/verification/Statements.log#L2374-L2392) | The odd threshold in both directions, rigidity of the witnesses and a single path realizing both optima. The geometric version is [spectrum](OutsideMinimum.lean). |
+| [1.4](../../paper/main.tex#L179-L184) | 107–110 | [theorem14](Article.lean#L79) · [output](../../overnight_artifacts/medjm-lean/verification/Statements.log#L2393-L2408) | The premise quantifies over every representative of the same spherical knot. The path ends at the prescribed list with one insertion and peak $N+2$. |
+| [1.5](../../paper/main.tex#L192-L197) | 114–117 | [theorem15](Article.lean#L88) · [output](../../overnight_artifacts/medjm-lean/verification/Statements.log#L2409-L2422) | An arbitrary valid target suffices at every odd $N≥5n+4$. The path has peak $N+4$. The exact excess conclusion uses minimality. |
+| [2.1](../../paper/main.tex#L244-L254) | 134–139 | [lemma21](Article.lean#L98) · [output](../../overnight_artifacts/medjm-lean/verification/Statements.log#L2423-L2472) | Modular unit gaps, the two parities, all entries of the even arc, their pairing and their height intervals. [ExchangeFull](ExchangeFull.lean) starts at a legal exchange. |
+| [2.2](../../paper/main.tex#L275-L279) | 145–150 | [lemma22](Article.lean#L130) · [output](../../overnight_artifacts/medjm-lean/verification/Statements.log#L2473-L2475) | [Both directions](../HardPetalProofs/GapReturn.lean) with dihedral closure before and after insertion. |
+| [2.3](../../paper/main.tex#L355-L360) | 201–204 | [lemma23](Article.lean#L134) · [output](../../overnight_artifacts/medjm-lean/verification/Statements.log#L2476-L2483) | The isolated chord criterion includes the converse with an insertion into the actual starting word. |
+| [3.1](../../paper/main.tex#L523-L530) | 298–303 | [lemma31](Article.lean#L146) · [output](../../overnight_artifacts/medjm-lean/verification/Statements.log#L2484-L2510) | Relative PL motion and its inverse, the column and row endpoints, and [heights along all four arms](ReturnArms.lean), including the bottom connector. |
+| [3.2](../../paper/main.tex#L643-L646) | 383–388 | [lemma32](Article.lean#L174) · [output](../../overnight_artifacts/medjm-lean/verification/Statements.log#L2511-L2517) | The displaced set and the signed closed two-braid are related by PL ambient motions. The proof in Lean takes the route described below. |
+| [4.1](../../paper/main.tex#L816-L823) | 471–476 | [lemma41](Article.lean#L187) · [output](../../overnight_artifacts/medjm-lean/verification/Statements.log#L2518-L2525) | Equivalence to the rows in the two blocks, including the exceptional ranges. [The table data](PrintedPairs.lean) also identify the witnesses. |
+| [4.2](../../paper/main.tex#L909-L913) | 522–525 | [lemma42](Article.lean#L194) · [output](../../overnight_artifacts/medjm-lean/verification/Statements.log#L2526-L2534) | Minimality of the inserted word forces an insertion on any descent. Rigidity passes to the inflated word under the stated rigidity hypothesis. |
+| [5.1](../../paper/main.tex#L1047-L1063) | 559–576 | [theorem51](Article.lean#L207) · [output](../../overnight_artifacts/medjm-lean/verification/Statements.log#L2535-L2569) | Four asymptotic formulas and three finite inequalities on the same cyclic probability space. [CoverPaths](CoverPaths.lean) uses the move events and actual paths. |
 
 ## How to read the geometry and the minima
 
@@ -56,7 +58,7 @@ Links on the left open the English statement. The second column gives line numbe
 | [§5, lines 1065–1201](../../paper/main.tex#L1065-L1201) | [DinnerRuns](DinnerRuns.lean) starts the inclusion-exclusion argument. [OrbitTypical](OrbitTypical.lean) gives the conditional undoing estimate. [Theorem51](Theorem51.lean) combines the expansion for exchanges, the exit correction, the joint rare-event estimate and the finite bounds. |
 | [§5, lines 1203–1219](../../paper/main.tex#L1203-L1219) | [CoverSize](CoverSize.lean) and [CoverPaths](CoverPaths.lean) give the conditional $2/e$ limit with its error and both constructions for individual targets. [Incomparable](Incomparable.lean) checks the two examples. The questions about frequency and general excess remain open in the paper. |
 | [S1, lines 50–188](../../paper/supplement.tex#L50-L188) | [PrintedMinimum](PrintedMinimum.lean) checks all twelve transcripts, their endpoints and optimal peaks. [RunsFinish](RunsFinish.lean) proves the stated iteration and length formula, including the cases reaching a minimum for $k≤3$. |
-| [S1, lines 189–368](../../paper/supplement.tex#L189-L368) | [Table S1](../HardPetal/FigureEightCounts.lean), [five layers](../HardPetal/FigureEightLayers.lean), [the lower bound for any minimum](SpaceCosts.lean) and [the four fixed-cut paths](../HardPetalProofs/TriplePaths.lean). |
+| [S1, lines 189–368](../../paper/supplement.tex#L189-L368) | [Table S1](../HardPetal/FigureEight.lean#L450-L476), [five layers](../HardPetal/FigureEightLayers.lean) and [their reachable sets](../HardPetal/FigureEightCounts.lean), [the lower bound for any minimum](SpaceCosts.lean) and [the four fixed-cut paths](../HardPetalProofs/TriplePaths.lean). |
 | [S2, lines 369–563](../../paper/supplement.tex#L369-L563) | [PrintedPlus](PrintedPlus.lean), [PrintedMinus](PrintedMinus.lean), [PrintedTables](PrintedTables.lean) and [PrintedPairs](PrintedPairs.lean) give the printed indices, endpoints, residues, witness edges and exceptional cases. |
 | [S3, lines 564–788](../../paper/supplement.tex#L564-L788) | [The rectangle checks](../HardPetalProofs/Geometry/Checked.lean), [chord replacement](../HardPetalProofs/PolygonalChord.lean), [RoundingKnot](RoundingKnot.lean) and [RoundingVisits](RoundingVisits.lean) include the actual rounded lift, crossing data and nine-petal example. The rounding motion is continuous. The PL claim uses the polygonal representatives. |
 | [S3, lines 789–862](../../paper/supplement.tex#L789-L862) | The matching by signed visits, bands and complementary regions is the route in the text. The conditional [bridge](Lemma32.lean) exposes the required data. [WarpS3](WarpS3.lean) proves the asserted ambient equivalence by a separate construction, without those hypotheses. |
@@ -73,6 +75,23 @@ The three former uses of compiled evaluation in [FigureEightLayers](../HardPetal
 * [Controls](../HardPetal/Lanes/Controls.lean) exercises errors in sorting, rank and coverage. The analogous [S4 generator](../cert/frequency.cpp) supplies data for an independent kernel check of the small cyclic counts.
 
 The dependency report scans each declaration of every project module, including private lemmas and auxiliary declarations. It rejects project axioms and transitive axioms outside `propext`, `Quot.sound` and `Classical.choice`. Fresh replay uses the import-only root. The inspection programs, the comparison scripts and the C++ producers supply no mathematical axioms. The source hash comparison and the mutation tests have a narrower purpose. They help detect changes in the reviewed text or in the expected type of a proof.
+
+### What entered kernel replay
+
+Lean 4.36.0 excludes partial and unsafe declarations from replay. [This inspection](../../overnight_artifacts/medjm-lean/verification/ReplayScope.lean) checks the flags on each project entry and compares it with the imported constant. The [87 excluded definitions](../../overnight_artifacts/medjm-lean/verification/ReplayScope.log) all have names ending in `._unsafe_rec` or `.ctorIdx._impl`. All theorem names and the ordinary definitions corresponding to those auxiliaries are eligible. The [reference check](../../overnight_artifacts/medjm-lean/verification/crosscheck.log) also tests that no eligible project type or body refers to an excluded name.
+
+To inspect your own retained build, run the following from the repository root. These two reading tools are in the repository alongside the recorded results. The source ZIP suffices for the proof check itself.
+
+```sh
+(
+  set -eu
+  r="$PWD/checked-report"
+  v="$PWD/overnight_artifacts/medjm-lean/verification"
+  . "$r/environment.sh"
+  lean -j1 "$v/ReplayScope.lean" > "$r/ReplayScope.log"
+  python3 -I "$v/crosscheck.py" "$r"
+)
+```
 
 ## External inputs
 

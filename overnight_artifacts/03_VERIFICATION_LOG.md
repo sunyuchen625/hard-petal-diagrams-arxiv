@@ -1,5 +1,7 @@
 # 验证记录　从输入锁定到读者复查
 
+**MedJM 本轮记录**　先读[形式化报告](medjm-lean/REPORT.md)、[核验命令](../LEAN_CHECKS.md)及[排版结果](medjm-lean/publication/snapshot.log)。下文从 `39faee4` 开始的记录保留原有输入和结论，包含旧版三处原生求值。旧版门禁及审稿包的计时只对应当时版本。
+
 **证据边界**　时间均为 UTC。基线为 `39faee44fa77212e5dad9484d391022c863cf753`。本轮数学与排版源为 `6cc38bd6568156194ef67b044a4f28d5a6fe7868`，含检查逻辑和审稿包的门禁输入锁在 `a25f7e0e2ce88afcdef48befe6d1dca074fd5cc1`。其后单独提交证据、研究附记和报告。原始报告清单和后续更新分开记录。论文和图表的重建不依赖稿外附记。所有 Lean、Python、C++、TeX 和 PDF 运算均在 AutoDL 的 `/root/autodl-tmp/knot-audit` 内运行，CPU 侧，无 GPU 作业。本地负责编辑、版本管理、传输和目检。见[环境与版本实测](lifecycle/logs/runtime)。历史的 [02 日志](02_VERIFICATION_LOG.md)仅对应上一轮。独立审阅索引见[复核簿](lifecycle/REVIEW_LEDGER.md)。
 
 **前两轮与增补**　第一次运行在 `630b70d` 的 Gate 2 退出 1，子进程 Lean 返回 134。修复资源问题后第二次运行于 2026-12-20 09:03:21 开始，236 项输入清单 SHA-256 为 `8c0f05e47efefe84871d8d092b3af251beaf48601721f413e569346e8c93f2b1`。这轮对应 `b9c42c5` 的 140 模块，11:16:59 [完成](lifecycle/logs/gatev2)，[退出 0](lifecycle/logs/gatev2.exit)，用时 133 分 38.371 秒。对另 29 个模块的[独立运行](lifecycle/logs/extratest1)在 11:18:02 [退出 0](lifecycle/logs/extratest1.exit)，耗时 42 分 43.541 秒，含合并内核重放与十项对照。两轮不能合称完整新门禁。扩充后的[预检](lifecycle/logs/wpv3)记录 283 项[门禁输入](lifecycle/logs/preV3/inputs.sha256)，清单 SHA-256 为 `bbd54e95f7a188ae1628a627499f411575984fca230c1e10a3a46e2533d647be`。预检只确认输入、文献元数据及打包。下列分项成绩对应注明的独立运行。

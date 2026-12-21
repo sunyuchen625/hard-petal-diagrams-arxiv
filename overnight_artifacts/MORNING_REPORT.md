@@ -1,24 +1,25 @@
-# 晨报　同一个结，两种精确峰值
+# MedJM 候审稿　形式化进度与作者复核
 
-[打印一页 A4](MORNING_REPORT.pdf) · [英文主稿](../paper/main.pdf#page=3) · [必需补件](../paper/supplement.pdf) · [中文合卷](lifecycle/visual/zh-combined.pdf) · [主稿红线](diff/diff_main.pdf) · [补件红线](diff/diff_supplement.pdf)
+[英文主文](../paper/main.pdf) · [Online Resource 1](../submission/ESM_1.pdf) · [中文正文](../paper/zh/main.pdf) · [中文补件](../paper/zh/supplement.pdf) · [Lean 源码包](medjm-lean/medjm-lean.zip) · [核验报告](medjm-lean/REPORT.md)
 
-**建议首投 MedJM，先完成作者核实。** 固定一个结，任选一个 $n$ 瓣最小词作终点。对**每个奇数 $N\ge 5n+4$**，都有两幅 $N$ 瓣起始图，最低峰值分别为 $N+2$ 和 $N+4$。允许二面体对称时，峰值下界仍约束任何通往较短词的路径。只用插入、交换和删除即可在此峰值内到达指定终点。定理 1.4 从 $N\ge n+8$ 即成立，全程只插入一次，8 是最小统一偶偏移。定理 1.5 的目标可为任意 $n$ 瓣词，$5n+4$ 只证充分。见 [Vernitski 问题 7.4](https://arxiv.org/pdf/2610.01596#page=12)。
+**本轮形式化验收通过，可以进入 MedJM 的作者定稿环节。** 六条定理和七条引理按原顺序集中在 [Article.lean](../lean/MedJM/Article.lean)。可逐条查看[实际类型和公理](medjm-lean/verification/Statements.log#L2329-L2569)。保持论文所有核心结果和数学范围。分支 `codex/medjm-lean-20261220`，未合并、未推送、未投稿。arXiv 暂停。
 
-|状态|关键结果与边界|
+| 项目 | 本轮结论 |
 |---|---|
-|绿　数学|倍增族两支首降峰精确。主稿列五例精确超额，连同[档案复算](lifecycle/logs/archive2)覆盖 7–29 的十二个奇数。$L_{13}$ 有七步路径到 11 瓣，S1 另给同峰 17 的十九步路径到最小的 9 瓣。全族超额尚未闭合。$\Pr(A_N\cap B_N)$ 首项为 $e^{-2}/N$，刚性偏差界从 $84/N$ 收紧为 $3/N$。[逐项重证](01_LIFECYCLE_AUDIT.md) · [优先权与取舍](02_INNOVATION_AND_OPEN_PROBLEMS.md)|
-|绿　复算|`60f547d` [完整门禁](lifecycle/logs/gatev3)耗时 185 分 47 秒，[退出 0](lifecycle/logs/gatev3.exit)。Lean 由 92 到 126、137、140，另加 29，共 169 个项目模块。16 套 Python，38 次基础突变。三路逐条比对 934,491 条带层号的词。[原始记录和重放入口](03_VERIFICATION_LOG.md)|
-|绿　版面|英文各 20 页，中文各 15 页，信和标题页各一页。官方类主文 20 页，三张候选图各自加入均到 21 页。[图表与文风](04_VISUAL_AND_PROSE_PLAN.md)|
-|黄　证明|原生求值由 6 处降到 3 处，影响 21 个定理名。空间延拓、提升匹配、外引、大步长的辫词和渐近估计仍须读书证。刚性还须非最小才能推出难图。|
-|红　递交|未推送，未投稿。贡献与 AI 声明保持原文，须按本轮实际工作重审。[签认单 A2](BLOCKERS_FOR_HUMAN.md) · [编辑模拟和八问](05_MEDJM_ACCEPTANCE_STRATEGY.md)|
+| 计算信任 | 剩余三处 `native_decide` 全部消除。Lean 核对了五层哈希集合与证书的成员逐层相同，合计 934,491 条带层号记录。新构建中的项目公理为零。[公理输出](medjm-lean/verification/main.log) |
+| 几何 | 用平面补集无界连通区域定义无嵌套，从实际折线图恢复花瓣词，证明同词画法与逐步移动的 PL 环境同痕。瓣数在同一球面结型的全部画法中取最小。引理 3.2 有独立构造证明。[读图](../lean/MedJM/OutsideRead.lean) · [路径](../lean/MedJM/OutsideRoute.lean) · [闭辫](../lean/MedJM/WarpS3.lean) |
+| 边界 | 定理 1.2 对一般倍增词，通往全局最小图的路径存在性用到外引的 [Connection](../lean/MedJM/TrailConnection.lean)。两族首降和五个精确超额值各有[独立证明](medjm-lean/verification/crosscheck.log)。任意结有花瓣表示、一般环面结瓣数等仍用文献。切勿宣称整篇逐行无前提形式化。 |
+| 重放 | [完整命令](../LEAN_CHECKS.md)从纯源码包构建 823 个模块。[退出码](medjm-lean/verification/exit-code.txt)为 0。[重放结果](medjm-lean/verification/success.txt)与[证明调用路径](medjm-lean/verification/routes.log)可对读。定理 5.1 的四个渐近式、三个有限界和表 S4 全部 25 个事件计数在 Lean 内。 |
+| 版面 | 主文与补件各 20 页，中文版各 15 页。投稿信与标题页各一页。官方类的[主文实测](medjm-lean/publication/budget.tsv)为 20 页。 |
 
-**先后顺序**　① 必须核实推导形成时谁监督、作判断和修订。事后重跑或签字不足以证明这一事实。逐项审定贡献、披露、权属、未并投与授权，再发布获准的固定版本。② 强烈建议试读 §4.4 的幸存股、S1 的计数和 S4 的二阶项，确认期刊接受分拆且能把两份同时送审。存疑先询编辑，再核门户回编和人工听读。③ 可选另审四份稿外附记，分别为[有限界](lifecycle/research/dinner/finite-note.pdf)、[交换判据](lifecycle/research/exchanges/isolation.pdf)、[覆盖分布](lifecycle/research/cover/distribution.pdf)和[禁插入时的首删距离](lifecycle/research/descent/distance.pdf)。
+**投稿前只处理实际待办。** 无经费、无利益冲突已经确认。请两位作者读完本轮修改，核准实际贡献与 AI 使用陈述、终稿及投稿授权，按事实确认原创、发表与在审状态。按[投稿材料清单](../submission/SUBMISSION_PACKAGE.md)核对递交文件。文末仓库地址要能提供本轮证明，或向编辑明确提供当前源码快照。请听读带标签补件并核对图像说明。
 
-**已淘汰**　交换必能删除、两插后仍无交换、首降自动到最小、从有限例归纳全族超额、用内核重放宣称消除原生信任。见[反证簿](REJECTED_PROPOSALS.md)与[独立复核簿](lifecycle/REVIEW_LEDGER.md)。
+## 15 分钟抽检
 
-## 15 分钟人工防骗抽检清单
+1. **0–3 分钟**　看 `git diff d8f8c30 HEAD -- paper/main.tex paper/supplement.tex submission/initial-cover-letter.tex`。对照[中英定位表](medjm-lean/verification/claims.log)，确认数学陈述未改。
+2. **3–6 分钟**　看 [1.2 的真实前提](../lean/MedJM/Article.lean#L40-L67)与[外引接口](../lean/MedJM/TrailConnection.lean#L11-L18)，查[文献中的定理 1](https://doi.org/10.1016/j.topol.2019.106896)。对照 [1.4、1.5](../lean/MedJM/Article.lean#L79-L94) 何处使用最小性。
+3. **6–9 分钟**　看 [层证书](../lean/HardPetal/FigureEightLayers.lean#L305-L348)与[小型查询输出](medjm-lean/verification/query.log)，对照[前轮淘汰方案 R29、R30](REJECTED_PROPOSALS.md#L47-L48)。核对 `Layers.record_count` 和定理 1.2 的公理列表。
+4. **9–12 分钟**　看[几何输入](../lean/MedJM/OutsideDiagram.lean)、[双向读图](../lean/MedJM/OutsideRead.lean)、[图 2 原样](lifecycle/visual/plates1/en-fig2.png)、[臂高](../lean/MedJM/ReturnArms.lean)和[实际证明调用](medjm-lean/verification/links.tsv)。
+5. **12–15 分钟**　看[有意改错](medjm-lean/verification/numbered.log)与[表格改错](medjm-lean/verification/mutations.log)，再看[主文和补件文件指纹](medjm-lean/publication/files.sha256)。已备好 Mathlib 时本轮全程约 65 分钟。保留编译对象后，[查询](medjm-lean/verification/Query.lean)约 9 秒。
 
-- **0–3 分**　在仓库运行 `git diff 39faee4 HEAD -- paper/main.tex submission/initial-cover-letter.tex`，核 `thm:all-knots`、`thm:four` 的量词。分支 `codex/medjm-lifecycle-20261220`。
-- **3–6 分**　看[反证簿 R86](REJECTED_PROPOSALS.md#L109)和 [Vernitski 第 11 页](https://arxiv.org/pdf/2610.01596#page=11)。离开 $025381746$ 的对称轨道须先插入。核[中间词](lifecycle/logs/descent/vbeta2) $024681735$ 的第 8 号位置（从 0 计）高度为 5。按[补件记法](../paper/supplement.tex#L55)，做 $X_{5,3,6}$ 后可删 2、3。
-- **6–10 分**　对照[原生依赖表](lifecycle/logs/gate3/decls/native.tsv)和[公理日志](lifecycle/logs/gate3/decls/axioms.log)，查 `third_checked`。从[逐词对照](lifecycle/logs/gate3/layers.log#L34)读出[补件第 4 页](../paper/supplement.pdf#page=4)的[五层数组](lifecycle/visual/arrays/en-supplement-1.png)七瓣列 $0,0,0,7,14$，缺键按零计。
-- **10–15 分**　看[图 2](lifecycle/visual/plates1/en-fig2.png)的过欠关系与[表 S1](lifecycle/visual/plates1/en-tabS1.png)的七个轨道。将 [A2](BLOCKERS_FOR_HUMAN.md#L21)、[主稿第 19 页](../paper/main.pdf#page=19)与[研究政策](https://www.springernature.com/gp/policies/editorial-policies/using-ai-in-research)对照。另核[期刊范围](https://link.springer.com/journal/9/aims-and-scope)和[投稿指南](https://link.springer.com/journal/9/submission-guidelines)。
+[上一轮晨报](MORNING_REPORT_PRE_LEAN.md)与[当时的打印版](MORNING_REPORT.pdf)保留旧版历史。旧版三处原生求值、169 个模块和部分几何未覆盖的说明已由本轮记录更新。
