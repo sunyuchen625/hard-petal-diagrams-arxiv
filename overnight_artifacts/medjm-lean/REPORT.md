@@ -6,7 +6,7 @@
 
 [从源码开始](../../LEAN_CHECKS.md)　[英文证明指南](../../lean/MedJM/README.md)　[中英逐条定位](verification/claims.log)　[定理类型与公理](verification/Statements.log)　[定义展开](verification/Guide.log)　[少量查询](verification/query.log)
 
-本轮核验对象以 `82fd2db` 的证明与稿件输入为准，见[文件对照](publication/snapshot.log)。[独立源码包](medjm-lean.zip)含 859 项实际输入、校验清单和一份英文说明。没有携带项目编译对象。完整运行从这个包解压开始。运行在指定的 AutoDL 纯 CPU 克隆机上，关闭 GPU 可见性，所有构建位于 `/root/autodl-tmp/knot-audit/`。工具链为 Lean 4.36.0，Mathlib 为 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。另核对 [八个依赖版本](verification/versions.tsv)。
+本轮核验对象以 `82fd2db` 的证明与稿件输入为准，见[文件对照](publication/snapshot.log)。投稿前更新了论文机构（Haide College, Ocean University of China, Qingdao 266100, China）、MSC 2020 分类（`57K10`）、`paper/main.tex` 第 1209 行交叉引用（`Section~\ref{sec:unknot}`）及投稿信表述；全部 `.lean` 源文件与 13 条编号陈述的 SHA-256 未改动。已重新打包 [独立源码包](medjm-lean.zip)（含 859 项实际输入、校验清单和一份英文说明）并更新 `packaging.log` 与 `publication/files.sha256`。没有携带项目编译对象。完整运行从这个包解压开始。运行在指定的 AutoDL 纯 CPU 克隆机上，关闭 GPU 可见性，所有构建位于 `/root/autodl-tmp/knot-audit/`。工具链为 Lean 4.36.0，Mathlib 为 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。另核对 [八个依赖版本](verification/versions.tsv)。
 
 ```sh
 python3 -I lean/check-medjm.py "$MATHLIB4_DIR" --article --history --fresh --jobs 5 --keep --out "$PWD/checked-report"
@@ -119,4 +119,4 @@ python3 -I lean/check-medjm.py "$MATHLIB4_DIR" --article --history --fresh --job
 
 [版面核读](publication/layout.log)覆盖六份 PDF 的嵌入字体、提取、链接和版面。英文主文与补件各 20 页，中文各 15 页，投稿信和标题页各 1 页。[模板实测](publication/budget.tsv)中主文用 `amsart` 或 `birkjour` 都是 20 页。这个数值只代表所测排版。[带标签补件](../../submission/ESM_1.pdf)的 [veraPDF UA-2 机器检查](publication/accessibility.log)通过 281,564 项，失败 0 项。表格、公式与图像说明仍需人读。此次[文件摘要](publication/files.sha256)涵盖 20 项，包括中英文件、两个期刊 ZIP、投稿信与标题页。
 
-**给作者。** 投稿前核准[文末声明](../../paper/main.tex#L1246-L1251)和实际贡献，检查两位作者是否已完成声明中所说的复核，确认投稿授权以及原创、未发表和在审状态。无经费和无利益冲突沿用已确认信息。仓库链接须能指向同一份代码，或者明确随稿提供对应源码。详情见[作者待办](../BLOCKERS_FOR_HUMAN.md)与[文件清单](../../submission/SUBMISSION_PACKAGE.md)。没有上传任何稿件，arXiv 暂停。
+**给作者。** 投稿前核准[文末声明](../../paper/main.tex#L1246-L1251)和实际贡献，确认投稿授权以及原创、未发表和在审状态。无经费和无利益冲突沿用已确认信息。仓库链接须能指向同一份代码，或者明确随稿提供对应源码。详情见[文件清单](../../submission/SUBMISSION_PACKAGE.md)。

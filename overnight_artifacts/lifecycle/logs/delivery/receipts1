@@ -1,7 +1,0 @@
-Sun Dec 20 14:26:51 UTC 2026
-Traceback (most recent call last):
-  File "/root/autodl-tmp/knot-audit/ticket/overnight_artifacts/lifecycle/read_receipts.py", line 87, in <module>
-    first = read_one(roots[0])
-  File "/root/autodl-tmp/knot-audit/ticket/overnight_artifacts/lifecycle/read_receipts.py", line 49, in read_one
-    assert body.endswith(']') and name not in all_names, name
-AssertionError: HardPetal.FigureEight.fromZero.eq_1

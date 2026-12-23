@@ -1,6 +1,0 @@
-✔ [0/3] Ran job computation
-✔ [1/3] Ran HardPetal:extraDep
-ℹ [2/3] Built HardPetal.Basic (2.2s)
-trace: .> LEAN_PATH=/root/autodl-tmp/knot-audit/tmp/workerprobe/lean/.lake/build/lib/lean /root/autodl-tmp/knot-audit/lean/bin/lean -j1 /root/autodl-tmp/knot-audit/tmp/workerprobe/lean/HardPetal/Basic.lean -o /root/autodl-tmp/knot-audit/tmp/workerprobe/lean/.lake/build/lib/lean/HardPetal/Basic.olean -i /root/autodl-tmp/knot-audit/tmp/workerprobe/lean/.lake/build/lib/lean/HardPetal/Basic.ilean -c /root/autodl-tmp/knot-audit/tmp/workerprobe/lean/.lake/build/ir/HardPetal/Basic.c --setup /root/autodl-tmp/knot-audit/tmp/workerprobe/lean/.lake/build/ir/HardPetal/Basic.setup.json --json
-✔ [3/3] Ran HardPetal.Basic:irArts
-Build completed successfully (3 jobs).

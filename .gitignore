@@ -16,14 +16,3 @@ submission/*.fdb_latexmk
 submission/*.fls
 submission/*.log
 submission/*.out
-overnight_artifacts/diff/*.aux
-overnight_artifacts/diff/*.bbl
-overnight_artifacts/diff/*.blg
-overnight_artifacts/diff/*.fdb_latexmk
-overnight_artifacts/diff/*.fls
-overnight_artifacts/diff/*.log
-overnight_artifacts/diff/*.out
-overnight_artifacts/codex_overnight.log
-overnight_artifacts/codex_overnight.jsonl
-overnight_artifacts/codex_overnight.pid
-overnight_artifacts/codex_last_message.md

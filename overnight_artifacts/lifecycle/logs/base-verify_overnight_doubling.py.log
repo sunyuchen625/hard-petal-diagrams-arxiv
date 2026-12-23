@@ -1,6 +1,0 @@
-[OK] L_(4k+3), L_(4k+1), k=1..40: every prefix move, cap 4k+5, 160 Fox minors.
-[OK] Both endpoints have 2k+3 petals for k=1..3. For k=4..40 these are prefixes only.
-
-real	0m1.820s
-user	0m1.816s
-sys	0m0.004s

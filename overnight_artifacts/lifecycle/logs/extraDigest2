@@ -1,9 +1,0 @@
-Sun Dec 20 10:26:59 UTC 2026
-modules 29
-Additional modules 29 theorems incl. auxiliaries 546 declarations 316 3825be7eb57ae7f5aeb2798816234d938e44c858cb470eaa23554cf4bc88fecf
-All transitive axiom dependencies {'Classical.choice': 204, 'Quot.sound': 473, 'propext': 523}
-
-real	0m6.306s
-user	0m5.091s
-sys	0m1.213s
-Sun Dec 20 10:27:05 UTC 2026

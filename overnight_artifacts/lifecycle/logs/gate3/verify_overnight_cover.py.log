@@ -1,8 +1,0 @@
-N cyclic positive_h1 A_and_h1 D extra_bad_edges nontrivial_cover_savings
-5 24 2 2 2 0 22
-7 720 128 30 46 476 592
-9 40320 4456 1936 2710 27402 30770
-11 3628800 439258 193430 284336 2300650 2519730
-13 479001600 61369760 27994834 41876858 278561530 299970842
-Alternating low and high labels, smallest high last 46233
-[OK] Two cover enumerations, marks, sieve, cyclic weights and the torus-knot word pattern.

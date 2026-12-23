@@ -1,5 +1,0 @@
-r=1..40. Two cuts of the auxiliary three-braid and Fox minors verified.
-4 two-run matching comparisons 72
-6 two-run matching comparisons 4320
-8 two-run matching comparisons 362880
-[OK] Local invariant and transfer to a different exterior. No global peak claim.

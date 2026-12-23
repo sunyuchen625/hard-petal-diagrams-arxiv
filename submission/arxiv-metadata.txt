@@ -1,6 +1,0 @@
-Title: Obstructions to simplifying petal diagrams of knots
-Authors: Yuchen Sun and Cheng Chen
-Primary category: math.GT
-MSC-class: 57K10 (Primary), 05A16, 68R05 (Secondary)
-Comments: 20 pages, 2 figures, 1 table, plus a 20-page supplement with 4 tables
-Abstract: Every knot has petal diagrams that must grow before they can be shortened. Fix a minimal petal word of length $p(K)$ for a knot $K$. At every odd size $N\ge p(K)+8$ we construct a diagram of $K$ for which the least peak on a path to the given word is $N+2$. One insertion suffices. At every odd $N\ge 5p(K)+4$ we also realize the least peak $N+4$. In each case even the first decrease costs the full increase. Thus both costs occur for the unknot at every odd size from nine on. The constructions replace strands by blocks consecutive in two cyclic orders. The stronger obstruction holds when every chord meets another in each induced matching on the height circle. For the doubling permutation $j\mapsto 2j\bmod N$, $N\ge7$, the least peak for a first decrease is $N+4$ or $N+2$ according as $N$ is $1$ or $3$ modulo four. In the Petaluma model the chord obstruction has limiting probability $e^{-3}$, while the probability that no shorter word is reachable within the original size tends to $e^{-2}$.

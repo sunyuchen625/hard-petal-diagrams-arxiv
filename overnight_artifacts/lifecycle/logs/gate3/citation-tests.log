@@ -1,7 +1,0 @@
-REJECT paper/main.tex, paper/zh/main.tex Theorem~11.11] -> Theorem~11.12] citation locators
-REJECT paper/zh/main.tex Theorem~4.15] -> Theorem~4.14] citation locators
-REJECT paper/supplement.tex, paper/zh/supplement.tex Proposition~1] -> Proposition~2] citation locators
-REJECT paper/references.bib abs/2605.25322v7 -> abs/2605.25322v6 Ozawa version
-REJECT paper/references.bib 2605.25322v7}} -> 2605.25322v6}} Ozawa version
-REJECT paper/references.bib arXiv:2310.09569 -> arXiv:2310.09596 Nie link
-[OK] 6 citation rejection tests with restored controls.

@@ -1,9 +1,0 @@
-Sun Dec 20 14:38:18 UTC 2026
-4dd3591d2f2d910542619c0621771bd2efee59edd53f02930b9180977ec7188c  overnight_artifacts/lifecycle/research/descent/vernitski.py
-a14ff6bb13b00ff10682a192792c76f40c614451d750dea0015bba9d36891b31  overnight_artifacts/lifecycle/logs/descent/distance2/words.tsv
-Initial beta, no unit and no exchange under any cut: (0, 2, 5, 3, 8, 1, 7, 4, 6)
-After insertion, exchange and deletion: (0, 2, 4, 6, 8, 1, 7, 3, 5)
-S1 notation: I^+_{2,6}, X_{6,4,7} (b=2), D_3, X_{5,3,6} (b=8), D_2
-After the second exchange, base position 8, height 5: (0, 2, 3, 7, 8, 1, 6, 4, 5) units [(2, 3), (7, 8), (4, 5)]
-[OK] Line 16 of the exact-distance list contains the intermediate word.
-Sun Dec 20 14:38:18 UTC 2026

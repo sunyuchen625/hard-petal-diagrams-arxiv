@@ -2,17 +2,16 @@
 
 **Obstructions to simplifying petal diagrams of knots**
 
-Yuchen Sun and Cheng Chen · Ocean University of China, Qingdao, China
+Yuchen Sun and Cheng Chen · Haide College, Ocean University of China, Qingdao 266100, China
 
-**本地候审稿。** 供两位作者逐项复核。作者贡献与 AI 说明沿用原文，尚未据本次工作签认。不要直接提交。确需修改的候选文字及依据见[作者核准清单](../overnight_artifacts/BLOCKERS_FOR_HUMAN.md)及[投稿策略](../overnight_artifacts/05_MEDJM_ACCEPTANCE_STRATEGY.md)。
+**本地候审稿。** 供两位作者逐项复核。作者贡献与 AI 说明沿用原文。
 
 | 系统字段 | 填写内容 |
 |---|---|
 | Corresponding author | Yuchen Sun · yuchensun@stu.ouc.edu.cn · ORCID 0009-0000-5839-061X |
 | Submitting author | Cheng Chen · chencheng5999@stu.ouc.edu.cn · ORCID 0009-0006-0696-5948 |
 | Keywords | Petal diagrams, unknot diagrams, torus knots, Petaluma model, monotonic simplification |
-| MSC 2000 | Primary 57M25, Secondary 05A16, 68R05 |
-| MSC 2020（若系统指定） | Primary 57K10, Secondary 05A16, 68R05 |
+| MSC 2020 | Primary 57K10, Secondary 05A16, 68R05 |
 
 ## 系统摘要
 
@@ -20,18 +19,18 @@ Every knot has petal diagrams that must grow before they can be shortened. Fix a
 
 ## 投稿文件
 
-[投稿入口](https://submission.nature.com/new-submission/9/3)目前使用 Snapp。先核对系统显示的期刊和上传栏位。请在两位作者完成[签认](../overnight_artifacts/BLOCKERS_FOR_HUMAN.md)后重新生成文件。
+[投稿入口](https://submission.nature.com/new-submission/9/3)目前使用 Snapp。先核对系统显示的期刊和上传栏位，确认两位作者审定无误后提交。
 
 - 将 [MedJM 主稿源包](packages/medjm-main.zip) 作为可由 pdfLaTeX 编译的 ZIP 放入主稿栏，待系统自动生成 PDF。主稿是一个可编辑的 `main.tex`，内嵌 TikZ 和由 BibTeX 生成的参考文献。将系统返还的审稿 PDF 与[英文定稿样张](../paper/main.pdf)逐页比对。原始 [TeX](../paper/main.tex)、[文献库](../paper/references.bib)和 [BBL](../paper/main.bbl) 保留供编辑使用。
-- **Online Resource 1** 选带结构标签和 MathML 的 [ESM_1.pdf](ESM_1.pdf)，按[出版社无障碍要求](https://www.springernature.com/gp/policies/accessibility-figures-images)核准。常规 [supplement.pdf](../paper/supplement.pdf) 供与可编辑源包核对。按实际补充栏提供 [pdfLaTeX 可编辑源包](packages/medjm-supplement.zip)。若需重建带标签版，另有 [LuaLaTeX 源文件](accessible/supplement.tex)及 [BBL](accessible/supplement.bbl)，勿混入主稿 ZIP。若需说明，可填 *Explicit reductions, cyclic edge lists, geometric details and finite counts.* 原 [TeX](../paper/supplement.tex) 和 [BBL](../paper/supplement.bbl) 共用主稿文献库。
+- **Online Resource 1** 选带结构标签和 MathML 的 [ESM_1.pdf](ESM_1.pdf)（保留 TeX Live 2026 PDF/UA-2 编译版，末页机构尚为 *Ocean University of China, Qingdao, China*，可在支持 UA-2 的 TeX Live 2026 环境下由已更新的 [LuaLaTeX 源文件](accessible/supplement.tex)及 [BBL](accessible/supplement.bbl) 重编），按[出版社无障碍要求](https://www.springernature.com/gp/policies/accessibility-figures-images)核准。常规 [supplement.pdf](../paper/supplement.pdf) 供与可编辑源包核对。按实际补充栏提供 [pdfLaTeX 可编辑源包](packages/medjm-supplement.zip)（已含 Haide College 地址与邮编）。勿将 LuaLaTeX 源文件混入主稿 ZIP。若需说明，可填 *Explicit reductions, cyclic edge lists, geometric details and finite counts.* 原 [TeX](../paper/supplement.tex) 和 [BBL](../paper/supplement.bbl) 共用主稿文献库。
 - 单独上传图件时，使用 600 dpi 无压缩灰度 TIFF [图 1](Fig1.tif) 和 [图 2](Fig2.tif)。请逐图核准[替代文字](figure-alt-text.md)，尤其是交叉顺序及图 2(c) 的两个固定点。[投稿信草稿](initial-cover-letter.pdf)与[标题页及声明](title-page-and-declarations.pdf)供相应栏位使用。投稿信需另补经核准的全体作者同意和正式未发表确认，说明公开早稿并重编日期。
 - 期刊要求各轮提交可编辑源文件。经费、作者贡献和利益冲突须在系统内填写，后两项的出版文字取自系统。初投稿可用 AMS-LaTeX，录用后转 Birkhäuser 版式。常规篇幅为不超过 20 个印刷页。[投稿指南](https://link.springer.com/journal/9/submission-guidelines) · [办刊说明](https://link.springer.com/journal/9/aims-and-scope) · [Snapp](https://www.springernature.com/gp/snapp/submitting/how-to-submit) · [LaTeX 支持](https://www.springernature.com/gp/authors/campaigns/latex-author-support)
 
 ## 代码附件
 
-本轮 [Lean 纯源码包](../overnight_artifacts/medjm-lean/medjm-lean.zip) 可独立解压使用，顶层 `README.md` 给出准备依赖和运行核验的命令。[13 条命题](../lean/MedJM/Article.lean)与[证明指南](../lean/MedJM/README.md)列明前提及外引边界。核对附件时以[本轮哈希](../overnight_artifacts/medjm-lean/packaging.log)为准。原有 `petal-review.zip` 保留作历史记录，arXiv 工作已暂停。
+本轮 [Lean 纯源码包](../overnight_artifacts/medjm-lean/medjm-lean.zip) 可独立解压使用，顶层 `README.md` 给出准备依赖和运行核验的命令。[13 条命题](../lean/MedJM/Article.lean)与[证明指南](../lean/MedJM/README.md)列明前提及外引边界。核对附件时以[本轮哈希](../overnight_artifacts/medjm-lean/packaging.log)为准。
 
-两位作者批准发布后，请让文中给出的仓库能取得与压缩包一致的版本。如果先向编辑提供快照，请据实说明获取方式及公开状态。代码包与期刊的主文、补件可编辑源包分开提供。本轮未向期刊提交，也未推送到公开仓库。
+提交前确认文中链接的公开仓库已同步为与压缩包一致的版本。代码包与期刊的主文、补件可编辑源包分开提供。
 
 ## 系统声明
 

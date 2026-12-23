@@ -1,8 +1,0 @@
-cyclic X finder vs direct rotation check: 1000 words OK
-W 2 IXDD orbit counts [1, 1]
-W 3 IXDD orbit counts [1, 3, 1]
-W 4 IXDD orbit counts [1, 5, 4, 0]
-W 5 IXDD orbit counts [1, 7, 10, 4, 0]
-W 6 IXDD orbit counts [1, 9, 19, 20, 3, 0]
-W 7 IXDD orbit counts [1, 11, 30, 56, 26, 1, 0]
-k=4 obstruction at length 13: (0, 4, 8, 6, 9, 11, 1, 5, 3, 7, 10, 12, 2) IXDD []

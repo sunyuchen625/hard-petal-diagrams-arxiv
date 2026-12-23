@@ -13,6 +13,6 @@
 
 [Trace](Trace.lean) obtains the counts $1,2,(N+2-n)/2$ for insertions, exchanges and deletions directly from the ordered script. [Contracted](Contracted.lean) contracts precisely the first three steps to a [Triple](../../../../lean/HardPetalProofs/TripleMove.lean), giving a path with one such move under cap $N$. [RigidTransfer](RigidTransfer.lean) proves the rigidity clause of Lemma 4.2 for every host of length at least five and every insertion site, with $n>1$. The one-letter case in the construction reduces to the host.
 
-The [finite tests](../../checks/extra_examples.py) illustrate two limits. A safe inner word can have exchanges. Also the first deletion and the second exchange can occur in either order in the nine-petal example. Equal counts alone cannot recover the ordered script or justify contracting its first three steps. The certificate in Lean records the moves and endpoints. The [original simulation](../../../../scripts/verify_overnight_inflation.py) also tracks individual strands in the host.
+The [original simulation](../../../../scripts/verify_overnight_inflation.py) also tracks individual strands in the host.
 
 Use [the additional proof runner](../../checks/extra_proofs.py) through the full gate or the accompanying mathematical source archive. The [contract examples](../../checks/extra_contracts.lean.in) call these results without extra hypotheses.

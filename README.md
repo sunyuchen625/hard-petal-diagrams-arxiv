@@ -41,8 +41,6 @@ The geometry includes PL ambient motions of actual curves. The proof of Lemma 3.
 
 ## Publication files
 
-[MedJM file guide](submission/SUBMISSION_PACKAGE.md) · [Author review, in Chinese](overnight_artifacts/MORNING_REPORT.md)
+[MedJM file guide](submission/SUBMISSION_PACKAGE.md) · [Lean verification report](overnight_artifacts/medjm-lean/REPORT.md)
 
 The [tagged supplement](submission/ESM_1.pdf) includes MathML. Automated checks cover structure, destinations and machine-testable requirements. Reading order, pronunciation and [figure descriptions](submission/figure-alt-text.md) also require human review.
-
-The [previous audit](overnight_artifacts/03_VERIFICATION_LOG.md) records the earlier full production run. Its review archive and source hashes belong to that historical snapshot. Use the source package and command above for the present mathematics.

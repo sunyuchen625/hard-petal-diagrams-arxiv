@@ -26,4 +26,4 @@ For a linear permutation $p$, let $d$ be the position of the height immediately 
 
 ## Reproduction and scope
 
-The [additional proof runner](../../checks/extra_proofs.py) checks these 18 modules and the fixed-cut proofs using the original project dependencies, including `Mathlib.Analysis.SpecificLimits.Normed`. See the [verification log](../../../03_VERIFICATION_LOG.md) for the complete command. The [finite diagnostics](../../checks/extra_examples.py) enumerate all linear permutations at sizes 5, 7 and 9 and check moments by a separate matching recursion. The asymptotic expansions and the covering probability remain written arguments.
+The [additional proof runner](../../checks/extra_proofs.py) checks these 18 modules and the fixed-cut proofs using the original project dependencies, including `Mathlib.Analysis.SpecificLimits.Normed`. The asymptotic expansions and the covering probability remain written arguments.
