@@ -1,8 +1,12 @@
-R2 replay inputs vs current: 857 identical, only the English and Chinese main TeX changed
-All 823 Lean modules, comparison programs, certificates and both supplements byte-identical
-Bundle contents and manifest verified 00697b3cdb98ac35bc512376bb9401d281231c7e0b4ca80eddb4b6b947379be4
-paper/main.tex unchanged outside Section 5 proof passage, 11 displays agree modulo slot notation
-paper/zh/main.tex unchanged outside Section 5 proof passage, 11 displays agree modulo slot notation
+R2 replay inputs vs current: 855 identical, only the four TeX sources changed
+All 823 Lean modules, comparison programs and certificates byte-identical
+Bundle contents and manifest verified fcf78b822d48c43c7768dd4cda3162f800ac49eb0b85766cb0655f0fc6691d8b
+paper/main.tex unchanged from published R3 outside declarations or S1 methods
+paper/main.tex R2 comparison outside declarations: changes confined to Section 5 proof, 11 displays agree modulo slot notation
+paper/zh/main.tex unchanged from published R3 outside declarations or S1 methods
+paper/zh/main.tex R2 comparison outside declarations: changes confined to Section 5 proof, 11 displays agree modulo slot notation
+paper/supplement.tex unchanged from published R3 outside declarations or S1 methods
+paper/zh/supplement.tex unchanged from published R3 outside declarations or S1 methods
 Reading archived kernel evidence and running the current article checks from the unpacked ZIP
 claims.py 26 single-statement alterations detected.
 article.py EN/ZH and Lean agree on the 12 cyclic paths, 4 fixed-cut paths, all five numbered tables and all eight arrays in S1-S3. Section 5 proof quantities checked separately.

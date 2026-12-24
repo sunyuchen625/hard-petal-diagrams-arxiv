@@ -492,7 +492,7 @@ ALL CHECKS PASSED
     ],
     "excess_M": 4
   },
-  "seconds": 27.744205083930865,
+  "seconds": 28.434838332934305,
   "python": "3.14.6",
   "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
 }

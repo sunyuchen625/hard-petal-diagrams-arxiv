@@ -22,12 +22,24 @@ ARCHIVE = REPORT / "verification"
 REPLAY = REPORT / "publication/replay"
 R2_INPUTS = "33d4248ab76a306b2653fad1186c31b22740a765ae904ee4f03bf598a74639b0"
 R2_DISPLAYS = "e4c3321c1e4fa870b040385fa1de47cf24182cf30340b9bb3ecc3634b9b980da"
-# Hash the concatenation of the portions outside the edited proof passage.
+# Digests of the published R3 files at fa85b6b6e37568dc4b4515466a310c73dfc08b58
+# excluding the author declarations and the S1 methods paragraph only.
+R3_TEXT = {
+    "paper/main.tex": (r"\paragraph{Author contributions.}", r"\bibliographystyle{amsplain}",
+                        "70e1aa51d53b264cdb1eab64476e6017ae60c84df9cb44a2745bbdfa57a392d3"),
+    "paper/zh/main.tex": (r"\paragraph{作者贡献}", r"\bibliographystyle{amsplain}",
+                           "69bf8db6f0be4468550f863c665abf69f7b6ef53af455f91cc7c95572490a30d"),
+    "paper/supplement.tex": (r"\emph{Computational methods and AI assistance.}", r"\section{Edge sums for the unknot construction}",
+                              "35e85d98d6c01df124dc904106fc240486b83438d33251934f2f025addcc7cad"),
+    "paper/zh/supplement.tex": (r"\emph{计算方法与人工智能辅助。}", r"\section{平凡结构造中的边高度和}",
+                                 "48b428597072bbba1fcc262b717efc22e3abd173e34b2e33afa26fc93bd6166c"),
+}
+# R2 text outside both the proof passage and the author declarations.
 PASSAGES = {
     "paper/main.tex": ("The circular dinner-table expansion", r"\emph{Finite bounds.}",
-                       "968c57fe7d33816292dee8447f567358e40508f6711e1a2ed2297aaf8ef64aae"),
+                       "4e63b5c71402ce597daed3f7bd107b01dbda1487aa5068392dee243a925f9452"),
     "paper/zh/main.tex": ("圆桌问题的展开式", r"\emph{有限界。}",
-                          "b002c43964d941007eb43b785841125c20b1d81ce3260ec1c94aa73717e4ea3c"),
+                          "c84270875b0d76ce81ae3e8f43990196ca328d2724f8a6a38cd4a061975d1791"),
 }
 
 
@@ -39,6 +51,13 @@ def check_text(file, limits):
     first, last, expected = limits
     text = (ROOT / file).read_text()
     assert text.count(first) == text.count(last) == 1
+    text = text[:text.index(first)] + text[text.index(last):]
+    assert digest(text.encode()) == expected, file
+    print(file, "unchanged from published R3 outside declarations or S1 methods")
+    if file not in PASSAGES:
+        return
+    first, last, expected = PASSAGES[file]
+    assert text.count(first) == text.count(last) == 1
     assert digest((text[:text.index(first)] + text[text.index(last):]).encode()) == expected
     section = text.split(r"\label{thm:petaluma}", 1)[1].split(r"\end{proof}", 1)[0]
     displays = re.findall(r"\\\[(.*?)\\\]", section, re.S)
@@ -49,7 +68,7 @@ def check_text(file, limits):
     displays[-2] = displays[-2].replace(r"\ell", "m")
     normalized = "\n".join(re.sub(r"\s+", "", line) for line in displays)
     assert digest(normalized.encode()) == R2_DISPLAYS, file
-    print(file, "unchanged outside Section 5 proof passage, 11 displays agree modulo slot notation")
+    print(file, "R2 comparison outside declarations: changes confined to Section 5 proof, 11 displays agree modulo slot notation")
 
 
 def manifest(data):
@@ -71,10 +90,10 @@ def check_sources(work):
     inputs = checker["hashes"](paths).encode()
     current = manifest(inputs)
     assert len(current) == 859 and current.keys() == old.keys()
-    assert {name for name in current if current[name] != old[name]} == PASSAGES.keys()
+    assert {name for name in current if current[name] != old[name]} == R3_TEXT.keys()
     assert len(core | extension) == 823
-    print("R2 replay inputs vs current: 857 identical, only the English and Chinese main TeX changed")
-    print("All 823 Lean modules, comparison programs, certificates and both supplements byte-identical")
+    print("R2 replay inputs vs current: 855 identical, only the four TeX sources changed")
+    print("All 823 Lean modules, comparison programs and certificates byte-identical")
     zip_path = REPORT / "medjm-lean.zip"
     assert digest(zip_path.read_bytes()) == (REPORT / "packaging.log").read_text().splitlines()[-1].split()[0]
     with ZipFile(zip_path) as bundle:
@@ -91,7 +110,7 @@ def check_sources(work):
             target.write_bytes(blob)
     (work / "sources.sha256").write_bytes(inputs)
     print("Bundle contents and manifest verified", digest(zip_path.read_bytes()))
-    for file, limits in PASSAGES.items():
+    for file, limits in R3_TEXT.items():
         check_text(file, limits)
 
 

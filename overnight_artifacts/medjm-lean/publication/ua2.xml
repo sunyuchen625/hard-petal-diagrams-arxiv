@@ -7,19 +7,19 @@
   </buildInformation>
   <jobs>
     <job>
-      <item size="842742">
+      <item size="842722">
         <name>submission/ESM_1.pdf</name>
       </item>
       <validationReport jobEndStatus="normal" profileName="PDF/UA-2 + Tagged PDF validation profile" statement="PDF file is compliant with Validation Profile requirements." isCompliant="true">
-        <details passedRules="1728" failedRules="0" passedChecks="246586" failedChecks="0"></details>
+        <details passedRules="1728" failedRules="0" passedChecks="246620" failedChecks="0"></details>
       </validationReport>
-      <duration start="1798049538214" finish="1798049539942">00:00:01.728</duration>
+      <duration start="1798079877963" finish="1798079879529">00:00:01.566</duration>
     </job>
   </jobs>
   <batchSummary totalJobs="1" failedToParse="0" encrypted="0" outOfMemory="0" veraExceptions="0">
     <validationReports compliant="1" nonCompliant="0" failedJobs="0">1</validationReports>
     <featureReports failedJobs="0">0</featureReports>
     <repairReports failedJobs="0">0</repairReports>
-    <duration start="1798049538169" finish="1798049539960">00:00:01.791</duration>
+    <duration start="1798079877908" finish="1798079879546">00:00:01.638</duration>
   </batchSummary>
 </report>

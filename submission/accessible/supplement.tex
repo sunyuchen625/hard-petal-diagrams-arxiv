@@ -320,14 +320,14 @@ insertions. Combine steps two through four only in the first block
 undone. Every later block starts at size at most \(N-8\).
 
 \emph{Computational methods and AI assistance.}
-In December 2026 Codex assisted with the substitutions in Section~4,
-the estimates in Section~5 and the proof and enumeration code.
-It was asked to align Lemma~3.2 with its Lean proof, bring the
-main arguments for Theorems~1.5 and~5.1 into the article and
-check the revised manuscripts against the formalization.
-Python replays the printed moves. Two C++ enumerations check Table~S4.
-The Lean~4.36.0 kernel checks the proof terms independently of these
-computations.
+In December 2026 Codex (GPT~6.3 Astra) generated Lean, Python
+and C++ code. Python replays moves. Two C++ enumerations
+check Table~S4. Lean~4.36.0 checks proofs independently. We
+asked Codex to help with the substitutions in Section~4 and
+estimates in Section~5, align Lemma~3.2 with Lean, move the
+main proofs of Theorems~1.5 and~5.1 into the article and
+check the text against Lean. We jointly refined the
+AI-assisted figure and table drafts.
 
 \section{Edge sums for the unknot construction}
 Number positions from zero in the word \(\Omega_N\) as displayed in

@@ -1,6 +1,6 @@
 # MedJM 稿件与 Lean 核验报告
 
-**版本说明。** [Article.lean](../../lean/MedJM/Article.lean) 给出主文六条定理、七条引理。下文的完整内核重放、运行时间、行号日志和旧版排版记录来自原验证。上轮大修从 [859 项输入](publication/replay/sources.sha256)重新构建并完成[全量内核重放](publication/replay/success.txt)。小修稿 R3 仅在两份主文中重排概率证明，全部 Lean 输入未变。R3 的文本比对与 R2 的重放记录见[修订记录](publication/revision.md)。
+**版本说明。** [Article.lean](../../lean/MedJM/Article.lean) 给出主文六条定理、七条引理。下文的完整内核重放、运行时间、行号日志和旧版排版记录来自原验证。上轮大修从 [859 项输入](publication/replay/sources.sha256)重新构建并完成[全量内核重放](publication/replay/success.txt)。小修稿 R3 重排了中英文主文的概率证明。作者确认后，另更新了中英文声明和 S1 方法段。全部 Lean 模块和证书未变。R3 的文本比对与 R2 的重放记录见[修订记录](publication/revision.md)。
 
 ## 如何读这份证据
 
