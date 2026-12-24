@@ -1,4 +1,4 @@
-"""Theorem 1.5. Read the S1 certificates in the two editions and in Lean.
+"""Theorem 1.5. Read the Section 4 certificates in the two editions and in Lean.
 Keep both cuts. Independently replay the moves on the entire ambient word,
 including the old traversal seam, and compare actual isolated matchings
 with the run test. The general statement is proved in ShieldTheorem.lean.
@@ -26,7 +26,7 @@ rng = Random(155004)
 
 def read_tex(path):
     data = Path(path).read_text()
-    blocks = data.split(r'\medskip\noindent')[1:]
+    blocks = data.split(r'\smallskip\noindent')[1:]
     assert len(blocks) == 4, len(blocks)
     result = {}
     for k, (n, body) in enumerate(zip(sizes,blocks)):
@@ -42,9 +42,9 @@ def read_tex(path):
     notes = blocks[-1].split('\n\n',1)[1].split(r'\section{')[0]
     lists = re.findall(r'\\\((\(\d+,\d+.*?\))\\\)',notes)
     assert lists == [','.join(str(x).replace(' ','') for x in seq) for seq in (ends,positions)]
-    anchors = (('comparison with that entry','basepoint positions') if 'zh' not in str(path)
-               else ('所去项的大小关系','各次交换的基点'))
-    assert notes.index(anchors[0]) < notes.index(lists[0]) < notes.index(anchors[1]) < notes.index(lists[1])
+    anchors = (('if it exceeds the omitted one',r'basepoint \emph{positions}') if 'zh' not in str(path)
+               else ('大于所去项','各次交换的基点'))
+    assert notes.replace('\n',' ').index(anchors[0]) < notes.index(lists[0]) < notes.index(anchors[1]) < notes.index(lists[1])
     return result
 
 
@@ -123,8 +123,8 @@ def check_blocks(records,legacy=False):
 
 
 def records():
-    en=read_tex('paper/supplement.tex')
-    zh=read_tex('paper/zh/supplement.tex')
+    en=read_tex('paper/main.tex')
+    zh=read_tex('paper/zh/main.tex')
     assert en == zh, 'different printed block data'
     assert en == read_lean(), 'mismatch between print and kernel witnesses'
     check_blocks(en)

@@ -1,0 +1,90 @@
+Body references only. Each chain follows actual declared names.
+
+ 1.1 thm:obstruction HardPetal.Article.theorem11
+HardPetal.Article.theorem11 -> HardPetal.Trail.obstruction
+
+ 1.2 thm:linear-family HardPetal.Article.theorem12
+HardPetal.Article.theorem12 -> HardPetal.Space.theorem12 -> HardPetal.Space.torus -> HardPetal.Petal.torus -> HardPetal.Board.theorem12_knot -> HardPetal.Board.signed -> HardPetal.Torus.knot_type
+HardPetal.Article.theorem12 -> HardPetal.Space.theorem12 -> HardPetal.Space.torus -> HardPetal.Petal.torus -> HardPetal.Board.theorem12_knot -> HardPetal.Board.signed -> HardPetal.Torus.knot_type -> HardPetal.Warp.CompactSphere.lemma32
+HardPetal.Article.theorem12 -> HardPetal.Space.doubling_values
+HardPetal.Article.theorem12 -> HardPetal.Trail.plus
+HardPetal.Article.theorem12 -> HardPetal.Trail.minus
+
+ 1.3 thm:unknot-spectrum HardPetal.Article.theorem13
+HardPetal.Article.theorem13 -> HardPetal.Space.unknot -> HardPetal.Space.theorem13 -> HardPetal.Space.small
+HardPetal.Article.theorem13 -> HardPetal.Space.unknot -> HardPetal.Space.theorem13 -> HardPetal.Space.small -> HardPetal.AffineTest.fails -> HardPetal.AffineTest.rejected -> HardPetal.AffineTest.detects -> HardPetal.Angular.equations
+HardPetal.Article.theorem13 -> HardPetal.Trail.omega
+
+ 1.4 thm:all-knots HardPetal.Article.theorem14
+HardPetal.Article.theorem14 -> HardPetal.Trail.prescribed
+HardPetal.Article.theorem14 -> HardPetal.Trail.prescribed -> HardPetal.Space.theorem14 -> HardPetal.Petal.theorem14 -> HardPetal.Petal.actual -> HardPetal.Petal.realization
+HardPetal.Article.theorem14 -> HardPetal.Trail.prescribed -> HardPetal.Space.theorem14 -> HardPetal.Space.sound -> HardPetal.Petal.sound -> HardPetal.Petal.step -> HardPetal.Board.step
+
+ 1.5 thm:four HardPetal.Article.theorem15
+HardPetal.Article.theorem15 -> HardPetal.Trail.arbitrary
+HardPetal.Article.theorem15 -> HardPetal.Trail.arbitrary -> HardPetal.Space.theorem15 -> HardPetal.Petal.theorem15 -> HardPetal.Board.theorem15_grid -> HardPetal.MedJM.theorem15 -> HardPetal.Shield.theorem15
+
+ 2.1 lem:arc HardPetal.Article.lemma21
+HardPetal.Article.lemma21 -> HardPetal.Exchange.full
+HardPetal.Article.lemma21 -> HardPetal.Omega.lemma21_evenArc
+
+ 2.2 lem:insert-delete HardPetal.Article.lemma22
+HardPetal.Article.lemma22 -> HardPetal.Chords.return_iff
+
+ 2.3 lem:chord HardPetal.Article.lemma23
+HardPetal.Article.lemma23 -> HardPetal.Trail.lemma23 -> HardPetal.Chords.isolated_criterion
+
+ 3.1 lem:return-disks HardPetal.Article.lemma31
+HardPetal.Article.lemma31 -> ReturnGrid.manuscriptLemma31
+HardPetal.Article.lemma31 -> ReturnGrid.Arms.levels
+
+ 3.2 lem:closed-braid HardPetal.Article.lemma32
+HardPetal.Article.lemma32 -> HardPetal.Warp.manuscript32
+HardPetal.Article.lemma32 -> HardPetal.Warp.CompactSphere.lemma32
+
+ 4.1 lem:omega-candidates HardPetal.Article.lemma41
+HardPetal.Article.lemma41 -> HardPetal.MedJM.Columns.plus_candidates_iff
+HardPetal.Article.lemma41 -> HardPetal.MedJM.Columns.minus_candidates_iff
+
+ 4.2 lem:block HardPetal.Article.lemma42
+HardPetal.Article.lemma42 -> HardPetal.Trail.lemma42 -> HardPetal.Block.at_height -> HardPetal.Block.lemma42
+
+ 5.1 thm:petaluma HardPetal.Article.theorem51
+HardPetal.Article.theorem51 -> PetalProbability.Events.path51
+HardPetal.Article.theorem51 -> PetalProbability.Events.path51 -> PetalProbability.theorem51 -> PetalProbability.Lengths.theorem51_R -> PetalProbability.Lengths.rigid_bound -> PetalProbability.Dinner.avoid_error -> PetalProbability.Dinner.all_terms -> PetalProbability.Dinner.mass_formula -> PetalProbability.Dinner.exact_probability
+HardPetal.Article.theorem51 -> PetalProbability.Events.path51 -> PetalProbability.theorem51 -> PetalProbability.Orbit.theorem51_D -> PetalProbability.Orbit.result -> PetalProbability.Orbit.exit_expansion
+HardPetal.Article.theorem51 -> PetalProbability.Events.path51 -> PetalProbability.theorem51 -> PetalProbability.Chance.theorem51_C
+
+ HardPetal.Petal.Fill.Outside.Drawing.unlabelled
+HardPetal.Petal.Fill.Outside.Drawing.unlabelled -> HardPetal.Petal.Fill.Outside.Drawing.forward -> HardPetal.Petal.Fill.Outside.Drawing.forward._proof_1 -> HardPetal.Petal.Fill.Outside.Drawing.sector -> HardPetal.Petal.Fill.Outside.sides -> HardPetal.Petal.Fill.Outside.around -> HardPetal.Petal.Fill.Outside.Counts.zero
+HardPetal.Petal.Fill.Outside.Drawing.unlabelled -> HardPetal.Petal.Fill.Outside.Drawing.forward -> HardPetal.Petal.Fill.Outside.Drawing.forward._proof_1 -> HardPetal.Petal.Fill.Outside.Drawing.sector
+HardPetal.Petal.Fill.Outside.Drawing.unlabelled -> HardPetal.Petal.Fill.Star.Raw.unlabelled
+
+ HardPetal.Petal.Fill.Outside.spectrum
+HardPetal.Petal.Fill.Outside.spectrum -> HardPetal.Space.unknot
+HardPetal.Petal.Fill.Outside.spectrum -> HardPetal.Petal.Fill.Outside.Diagram.reads -> HardPetal.Petal.Fill.Outside.Drawing.reads -> HardPetal.Petal.Fill.Outside.Drawing.forward -> HardPetal.Petal.Fill.Outside.Drawing.forward._proof_1 -> HardPetal.Petal.Fill.Outside.Drawing.sector -> HardPetal.Petal.Fill.Outside.total -> HardPetal.Petal.Fill.Outside.initial -> HardPetal.Petal.Fill.Outside.variation
+
+ HardPetal.Petal.Fill.Outside.prescribed
+HardPetal.Petal.Fill.Outside.prescribed -> HardPetal.Petal.Fill.Star.prescribed -> HardPetal.Trail.first_two
+HardPetal.Petal.Fill.Outside.prescribed -> HardPetal.Petal.Fill.Outside.realize
+
+ HardPetal.Petal.Fill.Outside.arbitrary
+HardPetal.Petal.Fill.Outside.arbitrary -> HardPetal.Petal.Fill.Star.arbitrary -> HardPetal.Trail.first_four
+HardPetal.Petal.Fill.Outside.arbitrary -> HardPetal.Petal.Fill.Outside.realize
+
+ HardPetal.Space.three_required
+HardPetal.Space.three_required -> HardPetal.Petal.figure_costs -> HardPetal.MedJM.figure_cost -> HardPetal.FigureEight.f_requires_three
+HardPetal.Space.three_required -> HardPetal.Petal.figure_costs -> HardPetal.MedJM.figure_cost -> HardPetal.FigureEight.f_requires_three -> HardPetal.FigureEight.Layers.census_members -> _private.HardPetal.FigureEightLayers.0.HardPetal.FigureEight.Layers.certificate_and_census -> _private.HardPetal.FigureEightLayers.0.HardPetal.FigureEight.Layers.verified -> _private.HardPetal.FigureEightLayers.0.HardPetal.FigureEight.Layers.id₀
+HardPetal.Space.three_required -> HardPetal.Petal.figure_costs -> HardPetal.MedJM.figure_cost -> HardPetal.FigureEight.f_requires_three -> HardPetal.FigureEight.Layers.census_members -> _private.HardPetal.FigureEightLayers.0.HardPetal.FigureEight.Layers.certificate_and_census -> _private.HardPetal.FigureEightLayers.0.HardPetal.FigureEight.Layers.verified -> _private.HardPetal.FigureEightLayers.0.HardPetal.FigureEight.Layers.id₁
+HardPetal.Space.three_required -> HardPetal.Petal.figure_costs -> HardPetal.MedJM.figure_cost -> HardPetal.FigureEight.f_requires_three -> HardPetal.FigureEight.Layers.census_members -> _private.HardPetal.FigureEightLayers.0.HardPetal.FigureEight.Layers.certificate_and_census -> _private.HardPetal.FigureEightLayers.0.HardPetal.FigureEight.Layers.verified -> _private.HardPetal.FigureEightLayers.0.HardPetal.FigureEight.Layers.id₂
+
+ HardPetal.FigureEight.Layers.record_count
+HardPetal.FigureEight.Layers.record_count -> HardPetal.FigureEight.Layers.replay
+HardPetal.FigureEight.Layers.record_count -> HardPetal.FigureEight.Layers.replay -> _private.HardPetal.FigureEightLayers.0.HardPetal.FigureEight.Layers.id₃
+HardPetal.FigureEight.Layers.record_count -> HardPetal.FigureEight.Layers.replay -> _private.HardPetal.FigureEightLayers.0.HardPetal.FigureEight.Layers.id₄
+
+ PetalProbability.Frequency.s4
+PetalProbability.Frequency.s4 -> PetalProbability.Frequency.caps
+PetalProbability.Frequency.s4 -> PetalProbability.Frequency.totals
+
+Checked 47 body-reference paths from 20 roots.

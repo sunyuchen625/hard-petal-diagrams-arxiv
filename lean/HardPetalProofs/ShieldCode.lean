@@ -1,6 +1,6 @@
 import ShieldExchange
 
-/-! Interpreter for the four fixed-cut certificates printed in S1.
+/-! Interpreter for the four fixed-cut certificates in §4.
 X takes a base height, D the lower of the two deleted heights.
 The equality check on the whole word excludes deletion at the seam. -/
 namespace HardPetal.Shield

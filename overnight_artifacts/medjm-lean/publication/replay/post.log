@@ -1,0 +1,12 @@
+Thu Dec 24 00:42:31 CST 2026
+Thu Dec 24 00:42:36 CST 2026
+-rw-r--r-- 1 root root   60 Dec 23 23:26 nine.log
+-rw-r--r-- 1 root root 1.8K Dec 24 00:42 numbered.log
+-rw-r--r-- 1 root root    0 Dec 24 00:06 root.log
+-rw-r--r-- 1 root root 7.5K Dec 24 00:42 routes.log
+-rw-r--r-- 1 root root    0 Dec 23 23:40 survey-build.log
+-rw-r--r-- 1 root root 1015 Dec 23 23:40 survey.log
+Eligible project names 30236 including all 24683 theorem names
+Eligible project references to excluded auxiliary names 0, including types and values
+Preserved historical records 4140 in 4170
+Registry and statement cross-check passed.

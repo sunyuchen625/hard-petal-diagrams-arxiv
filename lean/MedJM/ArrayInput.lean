@@ -1,6 +1,6 @@
 import ArrayTypes
 
-/- Unnumbered arrays of Sections 3 and S1–S3 in both editions.
+/- Unnumbered arrays of Sections S1–S3 in both editions.
 Table row heights in the rectangles are stored in quarter rows. -/
 namespace HardPetal.MedJM.Display
 open ReturnGrid

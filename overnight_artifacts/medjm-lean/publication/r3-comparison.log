@@ -1,0 +1,34 @@
+R2 replay inputs vs current: 857 identical, only the English and Chinese main TeX changed
+All 823 Lean modules, comparison programs, certificates and both supplements byte-identical
+Bundle contents and manifest verified 00697b3cdb98ac35bc512376bb9401d281231c7e0b4ca80eddb4b6b947379be4
+paper/main.tex unchanged outside Section 5 proof passage, 11 displays agree modulo slot notation
+paper/zh/main.tex unchanged outside Section 5 proof passage, 11 displays agree modulo slot notation
+Reading archived kernel evidence and running the current article checks from the unpacked ZIP
+claims.py 26 single-statement alterations detected.
+article.py EN/ZH and Lean agree on the 12 cyclic paths, 4 fixed-cut paths, all five numbered tables and all eight arrays in S1-S3. Section 5 proof quantities checked separately.
+article_controls.py Passed in isolated copies 31
+routes.py Checked 47 body-reference paths from 20 roots.
+crosscheck.py Registry and statement cross-check passed.
+5.1 body reference PetalProbability.Lengths.theorem51_AB
+5.1 body reference PetalProbability.Lengths.theorem51_R
+5.1 body reference PetalProbability.Orbit.theorem51_D
+5.1 body reference PetalProbability.Chance.theorem51_C
+5.1 body reference PetalProbability.theorem51_finite
+5.1 body reference PetalProbability.Lengths.tail_sum
+5.1 body reference PetalProbability.Orbit.pair_cost
+5.1 body reference PetalProbability.Orbit.second_weight
+5.1 body reference PetalProbability.Orbit.exit_expansion
+5.1 body reference PetalProbability.Chance.small_side_bound
+5.1 body reference PetalProbability.Lengths.large_cost
+5.1 body reference PetalProbability.Orbit.exceptional
+5.1 body reference PetalProbability.Series.total_single
+5.1 body reference PetalProbability.Series.distant_clear
+5.1 body reference PetalProbability.Series.total_double
+5.1 body reference PetalProbability.Series.correction
+5.1 body reference PetalProbability.Flow.direct
+5.1 body reference PetalProbability.Flow.duplicates
+5.1 body reference PetalProbability.Orbit.sm_mark
+5.1 body reference PetalProbability.Chance.tv
+Separately proved PetalProbability.Orbit.conditional_involution
+Separately proved PetalProbability.Chance.cover_limit
+All R3 text checks and R2 proof-evidence comparisons passed. No new kernel run.

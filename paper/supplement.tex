@@ -48,8 +48,9 @@
 \maketitle
 
 \section{Finite reductions}\label{sec:finite}
-Except in the final subsection on fixed cuts, start at height zero
-before each move.
+For the cyclic reductions below, start at height zero before each
+move. The four reductions in the proof of Theorem~1.5 instead keep
+both cuts fixed.
 Write \(I^\pm_{j,m}\) for an insertion after the first \(j\) entries,
 with the lower height \(m\) placed first for \(+\) and second for \(-\).
 In \(X_{h,m,w}\) the basepoint is the unique position \(b\) with \(p_b=h\).
@@ -306,52 +307,9 @@ the word reads \((1,3,5,2,4,6,0)\). The inserted block is now
 The survivors \(3,5,2,4,6\) renumber to \((1,3,0,2,4)\), a cyclic
 shift of \(L_5\).
 
-\subsection*{Four blocks with fixed cuts}
-For Theorem~1.5 use local heights starting at zero and keep the two
-cuts of each displayed list. In particular, count the \(j\) entries
-before an insertion from the current left end of the block, even if
-the first height is nonzero. Each line reduces the block to \((0)\).
-The first block is \(\gamma\) read from height six with two subtracted
-modulo nine.
-
-\medskip\noindent
-\(G_{9}=(4,8,3,7,0,2,5,1,6)\).\par
-\noindent \(I^{+}_{6,4}\), \(I^{+}_{10,5}\), \(X_{3,1,4}\), \(D_{0}\),
-\(X_{6,4,7}\), \(D_{3}\), \(D_{6}\), \(D_{0}\), \(D_{0}\), \(D_{1}\).
-
-\medskip\noindent
-\(G_{11}=(3,9,4,8,10,7,0,2,5,1,6)\).\par
-\noindent \(I^{+}_{8,4}\), \(I^{+}_{12,5}\), \(X_{3,1,4}\), \(D_{0}\),
-\(X_{6,3,8}\), \(D_{4}\), \(D_{5}\), \(D_{2}\), \(X_{3,0,5}\),
-\(D_{4}\), \(D_{1}\), \(D_{1}\).
-
-\medskip\noindent
-\(G_{13}=(6,9,2,11,5,7,3,10,12,1,8,0,4)\).\par
-\noindent \(I^{+}_{7,5}\), \(I^{+}_{3,6}\), \(X_{12,7,14}\),
-\(D_{15}\), \(X_{4,1,6}\), \(D_{7}\), \(D_{5}\), \(D_{2}\),
-\(D_{5}\), \(D_{4}\), \(D_{3}\), \(D_{0}\).
-
-\medskip\noindent
-\(G_{15}=(5,8,4,9,6,12,14,2,13,3,1,11,0,7,10)\).\par
-\noindent \(I^{-}_{11,15}\), \(I^{+}_{7,16}\), \(X_{0,1,17}\),
-\(D_{2}\), \(X_{13,11,14}\), \(D_{10}\), \(D_{13}\), \(D_{11}\),
-\(D_{9}\), \(D_{0}\), \(D_{2}\), \(D_{1}\), \(D_{0}\).
-
-For each block the minimum odd-run count over its cyclic edges is
-three. Deleting just the first or just the last entry and marking the
-rest by comparison with that entry gives, respectively,
-\((6,4),(4,4),(8,6),(6,4)\) odd runs in the four cases.
-The successive basepoint positions, counted from zero in the current
-block, are \((2,0),(0,2,6),(14,14),(16,12)\).
-Thus in each exchange the two lists flanking the basepoint have
-even lengths. Any even exterior list pairs internally and its heights
-are outside the exchange interval. No deletion crosses a block boundary.
-Consequently each reduction still works after replacing any height
-\(z\) by \(z+G_d\) and raising larger heights by \(d-1\). Add \(z\)
-to the local heights throughout. The two initial insertions give a
-peak four above the starting length.
-
-If \(w\) is the resulting \(N\)-petal word, then even for a nonminimal
+\subsection*{Peak costs for the two substitutions}
+Use the paths printed in Section~4 of the article.
+If \(w\) is the \(N\)-petal word of Theorem~1.5, then even for a nonminimal
 target \(p\),
 \(H(w)=\max\{N+4,H(p)\}\).
 Indeed, \(H(w)\ge N+4\) by the first decrease. Prepending the path
@@ -365,6 +323,16 @@ with the lower bound from Section~4. Each of the four paths starts
 with two insertions, one exchange and a deletion, followed by no more
 insertions. Combine steps two through four only in the first block
 undone. Every later block starts at size at most \(N-8\).
+
+\emph{Computational methods and AI assistance.}
+In December 2026 Codex assisted with the substitutions in Section~4,
+the estimates in Section~5 and the proof and enumeration code.
+It was asked to align Lemma~3.2 with its Lean proof, bring the
+main arguments for Theorems~1.5 and~5.1 into the article and
+check the revised manuscripts against the formalization.
+Python replays the printed moves. Two C++ enumerations check Table~S4.
+The Lean~4.36.0 kernel checks the proof terms independently of these
+computations.
 
 \section{Edge sums for the unknot construction}
 Number positions from zero in the word \(\Omega_N\) as displayed in
@@ -754,10 +722,14 @@ $(L-m,V-m,R-m)$.
 2s+2&2m+1&(2k+1,k+1,1)&(2k+2,3k+3,1).
 \end{array}
 \]
-Thus both branches contribute $k$ crossings at odd rows $4m+3$
-($0\le m<k$). On even rows the positive branch contributes
-$k-1$ at $4m+4$ ($0\le m<k-1$), and the negative branch contributes
-$k$ at $4m+2$ ($0\le m<k$).
+The interior crossings, in increasing order of row along both arcs, are
+\[
+\begin{array}{c|cc}
+ & N=4k+1 & N=4k+3\\ \hline
+ A\text{ over }B &4m+3,\ 0\le m<k &4m+3,\ 0\le m<k\\
+ B\text{ over }A &4m+4,\ 0\le m<k-1 &4m+2,\ 0\le m<k .
+\end{array}
+\]
 In the positive branch the upper arm passes over the last vertical
 of \(A\) at \(3k\), and under the descending return at \(X_1\).
 In the negative branch its sole crossing is over the return at
@@ -784,81 +756,88 @@ Reading along \(AD_1\) labels the crossings in the following order.
 \]
 The last two lie on the shifted arm of \(D_2\), over \(A\) and under
 \(D_1\) in turn. The marks \(x_1,x_2,x_3\) in Figure~2(a) correspond
-to \(3,4,5\). All signs are positive, giving the closure of \(\sigma_1^5\).
+to \(3,4,5\). All five signs are positive.
 
-\subsection*{From signed visits to the ambient isotopy}
-Use the polygonal chord representative, cutting the two passages
-at the midpoints of the chords replacing the joins at \((0,0)\)
-and \((o_1,1)\) in unscaled grid coordinates. The two passages in
-Lemma~3.2 have the same signed visits as the two strands of the
-standard polygonal braid closure.
-Each label gives a vertex, and successive visits, including the last
-and first, give directed edges. Match edges by the visits at their
-ends. At a positive crossing the counterclockwise order is over-out,
-under-out, over-in, under-in, and at a negative crossing it is reversed.
-Thus the correspondence preserves the cyclic orders of the half-edges.
-In small polygonal vertex disks match the four attaching intervals
-by the same transverse coordinate \(u\in[-1,1]\), increasing to the
-left of the directed edge and zero on its core. Thus \(u\) runs in
-opposite boundary directions at the two ends of each band. Complete this correspondence around each boundary, cone from
-the center to match the radial strands, and use the product map
-along each edge band. This also treats loops and parallel edges.
+\subsection*{From the original grid to the closed braid}
+The crossing lists above describe the displaced projection. To prove
+Lemma~3.2 we undo the local chord moves and the displacements, in
+reverse order. We give the ambient moves from this common grid.
 
-The resulting regular neighborhoods in \(S^2\) have connected
-interiors, since the graph is connected. By PL Jordan--Schoenflies
-each boundary circle bounds a disk on the side away from the
-interior. The open disk misses the neighborhood, which is the
-closure of its interior. Every complementary component abuts a
-boundary circle and hence is one of these disks.
-Coning the boundary maps in disk coordinates gives an
-orientation-preserving PL homeomorphism \(h\) of \(S^2\).
+\emph{Moving along parallel lines.}
+Write a point as \((u,v)\in\mathbb R^2\times\mathbb R\), taking any
+one coordinate as \(v\). On finitely many closed segments prescribe
+\((u,v)\mapsto(u,w)\) affinely on each segment. Suppose that on each
+line of fixed \(u\) equal inputs have equal outputs and strict order
+is preserved. These prescriptions extend to a compactly supported
+PL ambient isotopy, as follows.
 
-Choose PL disks \(D,E\) with \(D\cup h(D)\)
-in the interior of \(E\), taking \(D\) sufficiently small.
-Extend \(h|_D\) to a PL homeomorphism \(g\) fixed off \(E\)
-by matching the two intervening annuli relative to
-\(\partial E\). Cut each along a PL arc joining corresponding
-boundary points and use the same interval map on both copies
-of the cut, and extend the resulting boundary map across the disk.
-It therefore descends under gluing.
-The maps \(g\) and \(g^{-1}h\) are supported in \(E\) and
-\(S^2\setminus\operatorname{int}D\), respectively. Each is PL
-isotopic to the identity by the Alexander trick. In square coordinates
-\(Q=[-1,1]^2\), cone the disk map \(f\) on the top of \(Q\times[0,1]\)
-and the identity on the sides and bottom from the same interior
-point \((0,0,1/2)\) in source and target. At time \(t\) this gives
-\(p\mapsto r f(p/r)\) on \(rQ\) for \(r=2t-1>0\), and the identity
-elsewhere. Coning the boundary triangulations makes this a PL
-homeomorphism with inverse obtained from \(f^{-1}\). Time is affine
-on each cone segment and unchanged at its ends. Composing the two
-isotopies in the order \(g\circ(g^{-1}h)\) now gives an isotopy
-\(H_t\) from the identity to \(h\). Take a planar disk containing both projections as a
-flat patch of the PL sphere, using the ordinary vertical product
-over this disk. On the thickened sphere containing both lifts in
-its interior, apply \(H_t\) at each height. In the two outward collars
-use the maps
+For each ordered pair of segments \(e,f\) there is an affine function
+\(g_{ef}(u,v)\) of positive \(v\)-slope, at least \(w\) on \(e\)
+and at most \(w\) on \(f\). Indeed, impose the four weak endpoint
+inequalities and strict positivity of the slope. If infeasible,
+eliminating the coefficients gives a contradictory nonnegative
+combination of these inequalities. To see this, pair every lower
+bound with every upper bound, retaining strictness if either is
+strict. This eliminates one variable exactly, and each new inequality
+is a positive combination of the two used. Cancellation of the
+constant coefficient forces equal total weights on \(e,f\), necessarily
+positive. Normalize each total to one. The two weighted points have
+the same \(u\), and cancellation of the slope gives
+\(v_e\le v_f\), strictly if the slope inequality was used. A
+contradiction would require \(w_e>w_f\), or \(w_e\ge w_f\) in
+that strict case. Both are excluded by the order hypothesis.
+
+Thus \(g=\max_e\min_f g_{ef}\) agrees with the prescription.
+Take \(R\) bounding the absolute values of all input and output
+coordinates. At time \(0\le t\le1\) clip \(g\) to \([v-b,v+b]\), where
 \[
- (p,s)\longmapsto (H_{\min(t,1-s)}(p),s),\qquad 0\le s\le1,
+ b=\max\{0,\min(2Rt,3R-\|u\|_\infty,(5R-|v|)/2)\}.
 \]
-and extend by the identity beyond them. At \(s=0,1\) the maps restrict to \(H_t\) and
-the identity. They start at the identity and end at \(H_{1-s}\)
-on the collar. The two formulas agree on \(t+s=1\) and are jointly
-PL on the two pieces. Their inverses use the same parameter in the
-inverse isotopy. Thus the ambient isotopy is PL on \(S^3\).
+Both bounds have slopes at least \(1/2\) in \(v\). The clipped function
+is strictly increasing on each line, starts at the identity and is
+unchanged from \(g\) on the prescribed set at time one. It fixes the
+exterior of a box. The space-time map and its inverse are PL, by
+inverting the finitely many affine pieces. This also gives an ambient
+motion in \(S^3\) by extending by the identity.
 
-The two lifts now have matching projections and crossing data.
-Subdivide both over the projection of every vertex of either lift,
-including those with collinear projected edges, and at every crossing. To change a vertex
-height, insert the new vertex and remove the old one by the two
-triangles spanned by the vertical displacement and the incident
-edges. Skip unchanged vertices.
-Each triangle projects to just one incident segment. Its interior
-projects to no vertex of the common subdivision and meets no
-nonincident edge, since all crossings are subdivision vertices. At a
-crossing first raise the upper vertex above both lifts within
-the thickening, then adjust
-the lower vertex and finally the upper one. The vertical displacement
-thus misses the other strand. These elementary moves identify the lifts.
+\emph{Opening the returns.}
+Use \(Y=4y\). For \(0\le i<N\) let \(a_i=c_j\) when
+\(p_{j+1}=i\), and extend periodically. Row \(i\) runs from
+\(a_i\) to \(a_{i+2}\). The vertical in column \(a_i\) ends at
+row \(i\). Only \(i=0,1\) give descents. In each of these two
+columns replace the descending segment at \(z=1\) by the rest of
+the boundary of the rectangle
+\([-4,4N]\times[1,2]\) in \((Y,z)\), keeping its endpoints.
+This disk meets the remaining curve only there. Other verticals
+have different columns and the horizontals lie at \(z=0\).
+Equivalently, lift the middle of the segment, spread it to the two
+cuts and straighten the ends. The two disks are disjoint.
+
+\emph{Straightening the two lanes.}
+Just before row \(i\) the two columns are \(a_i,a_{i+1}\), just
+afterwards \(a_{i+2},a_{i+1}\). In the strip \(|Y-4i|\le1\)
+slant the row and its two connectors by giving their four successive
+vertices the \(Y\)-offsets \(-1,-1/2,1/2,1\) from \(4i\), retaining
+their \(z\)-values \(1,0,0,1\). Shorten the incident rails accordingly.
+This preserves order along \(Y\) since the strips are disjoint,
+the two ends are in distinct columns and the rails retain positive
+length. The other strand stays at \(z=1\).
+
+In each gap move the smaller and larger columns to \(0,2\),
+respectively. Use the same assignment on the two closing arcs,
+since the pair repeats at the cuts. In each strip interpolate the new
+\(x\)-coordinates along each segment between the assigned endpoints,
+keeping each connector at its assigned column. This preserves order
+along \(x\). Inside a strip the moving strand has \(z<1\) and the
+other has \(z=1\), while on its boundary the two ranks are distinct.
+At \(z>1\) only the two ordered closing arcs occur. If ranks do not
+change, raise the dip to \(z=1\) in its own lane. Otherwise the
+strands exchange lanes once, with the moving strand over in
+\((Y,x,-z)\). This coordinate change preserves orientation.
+An increasing PL change of \(Y\) spaces the crossing strips equally,
+carrying the closing arcs with them. All these moves use the
+parallel-line construction above. The result is the signed closure
+counted in Lemma~3.2.
 
 \section{Finite probabilities and exact counts}
 For one fixed basepoint, removing its height leaves a uniform
@@ -908,12 +887,13 @@ This includes \(r=4,6\) and gives the claimed factor throughout the
 sum, since \(a=3\) was covered by \(a=1\).
 
 \subsection*{Exchanges that lead to a deletion}
-We prove the second-order terms of Theorem~5.1.
+We give the local counts used in the second-order terms of
+Theorem~5.1.
 Take \(N\) sufficiently large and write \(N=2n+1\). Work on
 labelled cyclic words, allowing all height cuts when testing for
 an exchange or a deletion. A symmetry can be moved past an exchange
 by conjugating it, so it suffices to follow exchanges up to the first
-common edge of the two circles. We use the notation \(a,E_x,L,f(t)\)
+common edge of the two circles. We use the notation \(a,E_x,T_x\)
 of the exchange count in the article. A specified set of \(j\) distinct
 traversal edges costs \(O(N^{-j})\) for fixed \(j\), by contraction.
 
@@ -930,8 +910,7 @@ probabilities in the article.
 
 Given \(E_0\) and any one of the four additional edges, the probability
 of \(A_N\) is \(e^{-2}+O(N^{-1})\). Indeed, after removing the five or
-six specified heights the remaining order is uniform. Apply the
-deletion comparison of Section~5, now bounding each incident unit
+six specified heights the remaining order is uniform. Use the circular estimate on the remaining heights as below, bounding each incident unit
 edge by the four-edge bound divided by a probability of order \(N^{-3}\).
 Two additional edges at one start cost \(O(N^{-4})\). Two starts
 at circular distance at most six also cost \(O(N^{-4})\), using just
@@ -944,24 +923,6 @@ with an immediate exit by a short exchange is
  \bigl(e^{-2}+O(N^{-1})\bigr)+O(N^{-3}).
 \]
 
-\emph{Exceptional configurations.}
-Let \(T_x\) denote \(E_x\) with the additional pair \(\{x-1,x+5\}\)
-in the same matching. This is exactly the configuration for
-\(a=3\) with start \(x-1\) on \(A_N\). Let \(H\subseteq A_N\)
-consist of words satisfying at least one of the following conditions:
-there is an exchange with \(a\ge4\), two \(E\)'s have starts at
-distance at most six, \(L\ge3\), or some \(T_x\) occurs together
-with \(E_y\) for \(y\ne x\). Then
-\[
- \Prob(H)=O(N^{-3}),\qquad \mathbb E[(L)_3]=O(N^{-3}).
-\]
-For \(a=4,5\) the two distinguished pairs and two interior pairs
-prescribe four edges, with boundedly many choices per start.
-For \(a\ge6\) use the bound in Section~5 with the tail starting
-at \(t=3\), at most \(f(3)+m f(4)=O(N^{-3})\) for large \(m\).
-Two nearby starts cost four edges, three distinct starts six, and
-\(T_x,E_y\) five since the extra pair has circular length six.
-
 \emph{Counting words with an exchange.}
 We compare a uniform word with one conditioned on \(E_0\).
 Expose the positions of \(0,\ldots,4\) and delete them, leaving a
@@ -972,7 +933,7 @@ joins, the probability of avoidance off the joins is
 probability \(2/M\), and two specified joins both are with probability
 \(O(N^{-2})\), even if adjacent. Given the endpoints of one unit join,
 the other edges avoid unit gaps with probability \(e^{-2}+O(N^{-1})\)
-by the deletion comparison in Section~5, deleting these endpoints too.
+by deleting these endpoints too.
 Indeed, once the exposed heights and positions are fixed, the remaining
 bijection is uniform. Closing the gaps in both orders changes only a
 bounded number of tests on free entries, each with hit probability
@@ -999,51 +960,10 @@ positions gives
 Deleting the ten heights gives the conditional factor
 \(e^{-2}+O(N^{-1})\) for \(A_N\), since each incident unit edge costs
 \(O(N^{-5})\) jointly with both marks. There are \(N^2/2+O(N)\)
-unordered distant pairs. The estimates for \(H\) and \((L)_3\) now give
-\[
- \Prob(A_N\cap B_N)=\frac{N\Prob(A_N)}{(N-2)(N-4)}
-                  -\frac{e^{-2}}{2N^2}+O(N^{-3}).
-\]
-Here \(T_x\) already contributes to \(E_x\).
+unordered distant pairs. This gives the double-count correction in Section~5.
 
-\emph{Following exchanges.}
-Starting words in \(H\) already have probability \(O(N^{-3})\).
-From \(A_N\setminus H\) follow a path until it first meets \(H\)
-or leaves \(A_N\).
-Before that time, apart from immobile words, there are just three
-possibilities. If \(E_x\) is the sole mark and \(T_x\) fails,
-only the short involution is available. Two distant
-\(E\)'s give commuting involutions on disjoint supports. A single
-\(T_x\) allows the two adjacent transpositions of its three nested
-pairs, acting in the same order on both sides of their center.
-The marked configuration persists, including on the last step.
-Indeed, a short exchange preserves its own two pairs as a set.
-It cannot create or destroy \(T_x\) at the same center, or any
-distant \(E_y\), since it fixes the relevant outer pair or all five
-positions, respectively. Both exchanges of a triple preserve the
-triple. The three groups thus give at most \(2,4,6\) words for fixed
-marks.
-
-An endpoint in \(H\) has at most \(O(L+L^2)\) choices of the
-persisting marks. Applying the same groups backwards bounds the
-total probability of initial words leading there by
-\[
- O\bigl(\mathbb E[(L+L^2)\mathbf1_H]\bigr)
- =O\bigl(\Prob(H)+\mathbb E[(L)_3]\bigr)=O(N^{-3}).
-\]
-If the first exit is instead from \(A_N\), a word carrying two distant
-marks or a triple still has all four or three prescribed edges.
-It also has a unit edge meeting a moved height, with boundedly many
-choices for fixed marks. The same backward count gives
-\(O(N^2 N^{-5}+N N^{-4})\). With just one short exchange available
-any exit is immediate. This proves the asserted difference
-\(\Prob(A_N\setminus D_N)\). The circular expansion has zero
-coefficient at order \(N^{-2}\)~\cite[Proposition~1]{Tauraso2006Dinner}.
-Apart from a set of probability \(O(N^{-2})\) (multiple marks, triples,
-paths to \(H\) or exits), a word in \(A_N\cap B_N\) therefore admits
-only a single involution throughout its exchange orbit.
-
-For instance, \((3,0,6,9,12,4,2,7,10,5,1,8,11)\) has just the two
+\emph{A two-step exit.}
+The word \((3,0,6,9,12,4,2,7,10,5,1,8,11)\) has just the two
 exchanges \((0\ 1)(5\ 6)\) and \((1\ 2)(4\ 5)\). Indeed, \(T_1\) occurs, \(\{1,5\}\)
 is the only edge of circular length four, and \(a=4\) would require
 two length-two interior edges, whereas only \(\{2,4\}\) has that
@@ -1091,97 +1011,6 @@ Using \(e^{-2}-e^{-\lambda}\le2/(7(N-1))\) yields
 \[
  N|\Prob(A_N)-e^{-2}|\le3b+\frac{2N}{7(N-1)}\le\frac{61}{28}<\frac94 .
 \]
-
-\subsection*{A second estimate by inclusion and exclusion}
-We record a proof using only signed adjacencies. This gives the
-bounds verified on cyclic words in \texttt{PetalumaBridge.lean},
-without the matching refinement or the coupling above.
-For the notation of that section put
-\(F_N=N(N+2)/((N-2)(N-4)(N-6))\). The first count there gives
-\(\Prob(A_N\cap B_N)\le F_N\).
-If \(9\le N<64\) then both \(\Prob(A_N)\)
-and \(e^{-2}\) lie in \([0,1]\), so
-\(|\Prob(A_N)-e^{-2}|\le 1<75/N\). Assume now that \(N\ge64\), put
-\(r=\lceil\log_2 N\rceil\ge6\), and set \(K=2r\); then \(3K\le N\)
-and \(N\le 2^r\). For each \(i\in\Z/N\Z\) and \(\sigma\in\{+1,-1\}\),
-let \(E_{i,\sigma}\) be the event that a uniform linear permutation
-\(p\) satisfies \(p(i+1)\equiv p(i)+\sigma\pmod N\), and set
-\[
- S_k=\sum_{|T|=k}\Prob\!\Bigl(\bigcap_{e\in T}E_e\Bigr).
-\]
-Let \(1\le k<N\) and let \(T\) be a \(k\)-set of events \(E_{i,\sigma}\)
-at distinct positions \(i\). (Opposite signs at one position are incompatible.)
-Choose \((i,\sigma)\) at the end of a run, so the next position is
-unconstrained. Fixing \(p(i)\in\Z/N\Z\) (\(N\) choices)
-for this edge, deleting \(i+1\) from the position
-circle and \(p(i)+\sigma\) from the height circle, and recording the
-induced permutation of size \(N-1\) with the image of \(i\) pinned
-gives an injection into one pinned fibre of the height-rotation-invariant
-solution set of the remaining \(k-1\) constraints on \(\Z/(N-1)\Z\),
-and a bijection onto that fibre whenever the \(k\) positions are pairwise
-nonadjacent modulo \(N\). Indeed, no remaining constraint uses the
-deleted position. The deleted height cannot lie between the consecutive
-images of a remaining constraint. Conversely, when the positions are
-independent, reinsertion cannot break such an adjacency, as that
-would require the pinned height at one of its ends. Since height rotation makes all \(N-1\) pinned
-fibres equinumerous, induction on \(k\) yields
-\[
- \Bigl|\bigcap_{e\in T}E_e\Bigr|\le N(N-1-k)!,
-\]
-with equality whenever the \(k\) positions form an independent set on
-the \(N\)-cycle.
-
-Summing over the \(2^k\binom{N}{k}\) choices of \(k\) distinct
-positions and signs yields
-\[
- S_k\le\frac{2^k\binom{N}{k}\,N(N-1-k)!}{N!}
- =\frac{2^k}{k!}\cdot\frac{N}{N-k}.
-\]
-Conversely, for \(3k\le N\), choosing \(k\) pairwise nonadjacent
-positions greedily forbids at most three vertices per step, giving at
-least \(\frac{1}{k!}\prod_{j=0}^{k-1}(N-3j)\) independent
-\(k\)-sets. Since \(N!\le N^k\cdot N(N-1-k)!\),
-\[
- S_k\ge\frac{2^k}{k!}\prod_{j=0}^{k-1}\Bigl(1-\frac{3j}{N}\Bigr)
- \ge\frac{2^k}{k!}\Bigl(1-\frac{3k^2}{2N}\Bigr).
-\]
-For \(1\le k\le K\) we have \(3k\le N\), so
-\(\frac{N}{N-k}-1=\frac{k}{N-k}\le\frac{3k}{2N}\le\frac{3k^2}{2N}\),
-and hence
-\[
- \Bigl|S_k-\frac{2^k}{k!}\Bigr|\le\frac{3}{2N}\cdot\frac{k^2 2^k}{k!}.
-\]
-Because \(8^r\le(2r)!\) for all \(r\ge6\), we have
-\(2^K/K!\le 2^{2r}/8^r=2^{-r}\le 1/N\) and thus
-\(S_K\le\frac{3}{2}\cdot\frac{2^K}{K!}\le\frac{3}{2N}\). Since \(K\)
-is even, the Bonferroni inequalities give
-\[
- \sum_{k=0}^{K-1}(-1)^k S_k\le\Prob(A_N)\le\sum_{k=0}^{K}(-1)^k S_k,
-\]
-so \(\bigl|\Prob(A_N)-\sum_{k=0}^K(-1)^k S_k\bigr|\le S_K\le\frac{3}{2N}\).
-Moreover, \(\sum_{k=0}^K k^2 2^k/k!<6e^2<48\) by splitting
-\(k^2=k(k-1)+k\) and bounding the exponential tail from index
-four by a geometric series of ratio \(2/5\). The alternating
-Taylor remainder for \(e^{-2}\) satisfies
-\(\bigl|e^{-2}-\sum_{k=0}^K(-2)^k/k!\bigr|\le 2^K/K!\le 1/N\) for
-this choice of \(K\). The triangle inequality therefore yields
-\[
- \bigl|\Prob(A_N)-e^{-2}\bigr|
- \le\frac{3}{2N}+\frac{3}{2N}\cdot 48+\frac{1}{N}
- =\frac{149}{2N}<\frac{75}{N}.
-\]
-
-Finally, for odd \(N\ge9\) the identity
-\[
-\begin{aligned}
- 9(N-2)(N-4)(N-6)-N^2(N+2)
- &=8(N-9)^3+106(N-9)^2\\
- &\qquad+360(N-9)+54>0
-\end{aligned}
-\]
-gives \(\Prob(A_N\cap B_N)\le 9/N\). Since
-\(\Prob(R_N)=\Prob(A_N)-\Prob(A_N\cap B_N)\), the triangle inequality
-gives \(|\Prob(R_N)-e^{-2}|\le 75/N+9/N=84/N\).
 
 \subsection*{Exact counts for small words}
 For Table~\ref{tab:frequency} fix the initial height at zero.

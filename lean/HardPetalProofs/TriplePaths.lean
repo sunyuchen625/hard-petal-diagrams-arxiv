@@ -1,6 +1,6 @@
 import TripleMove
 
-/-! Shorter fixed-cut paths printed in S1. Compare ShieldCertificates
+/-! Fixed-cut paths printed in the proof of Theorem 1.5. Compare ShieldCertificates
 for independent paths without a condition on the initial move types. -/
 namespace HardPetal.Shield
 open HardPetal.Chords HardPetal.Block HardPetal.Omega

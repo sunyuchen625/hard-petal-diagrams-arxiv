@@ -51,7 +51,7 @@
 \email{chencheng5999@stu.ouc.edu.cn}
 \thanks{Haide College, Ocean University of China, Qingdao 266100, China. Yuchen Sun is the corresponding author. Email \href{mailto:yuchensun@stu.ouc.edu.cn}{\texttt{yuchensun@stu.ouc.edu.cn}}. ORCID identifiers \href{https://orcid.org/0009-0000-5839-061X}{0009-0000-5839-061X} (Y. Sun), \href{https://orcid.org/0009-0006-0696-5948}{0009-0006-0696-5948} (C. Chen).}
 \date{}
-\subjclass[2020]{Primary 57K10; Secondary 05A16, 68R05}
+\subjclass[2000]{Primary 57M25; Secondary 05A16, 68R05}
 \keywords{Petal diagrams, unknot diagrams, torus knots, Petaluma model, monotonic simplification}
 \hypersetup{pdftitle={Obstructions to simplifying petal diagrams of knots},pdfauthor={Yuchen Sun and Cheng Chen}}
 \begin{document}
@@ -372,9 +372,11 @@ This argument is independent of cuts and simultaneous reflection.
 
 Conversely, let \(a<b\) be the ends of an isolated chord. Insert
 heights \(a+1,a+2\), raising each old height above \(a\) by two.
-If \(b=a+1\), insert just after the basepoint. For \(b>a+1\),
-if \(b-1\) was the basepoint, insert just after it and use \(a+2\)
-as basepoint. Otherwise split the pair containing the old \(b-1\),
+If \(b=a+1\), insert them in that order just after the basepoint,
+keeping it. If \(b>a+1\) and the old \(b-1\) was the basepoint,
+do the same but use \(a+2\) as basepoint. The old one, now
+\(b+1\), pairs with \(a+1\). In the remaining case split the
+pair containing the old \(b-1\),
 placing \(a+1\) next to it and \(a+2\) next to its partner, which
 by isolation lay strictly between \(a\) and \(b-1\).
 We obtain \(\{a,b+2\}\) and \(\{a+1,b+1\}\), with all other pairs
@@ -540,18 +542,10 @@ of triangle moves~\cite[Section~2]{HassLagarias2001} gives the required
 isotopy. Section~S3 checks these intersections, including the joins.
 \end{proof}
 
-We now round the joins inside disjoint neighborhoods of the projected
-connector endpoints. In scaled coordinates \((x,4y)\) all vertices are
-lattice points, so the coordinate squares of radius \(1/8\) around them
-meet only their incident edges and avoid all interior crossings. Because
-the incoming and outgoing directions at each join are either equal or
-perpendicular, the two segments inside each square can be connected by
-an embedded arc with the prescribed endpoint tangents. Replacing each
-clipped spatial arc by its straight chord yields a polygonal
-representative of the same diagram via at most two elementary triangle
-moves, even when the incoming and outgoing heights differ
-(Supplement, Section~S3). Figure~\ref{fig:returns} depicts the resulting
-projections.
+The displacement displays the crossing order on the two arcs
+(Figure~\ref{fig:returns}). Section~S3 checks it by clipping the joins
+and replacing them by chords. We identify the knot by reading the
+braid on the original grid.
 
 \begin{figure}[htbp]
 \centering
@@ -621,41 +615,32 @@ to its right edge, fixing the marked endpoints and the tail to \(X_1\).}
 \label{fig:returns}
 \end{figure}
 
-After clipping the joins as in Section~S3, the two paths \(AD_1\)
-and \(BD_2\) meet in the same order along both. The interior crossings
-occur in increasing row order. Testing whether the column of the
-vertical lies strictly between the ends of the horizontal gives
-\[
-\begin{array}{c|cc}
- & N=4k+1 & N=4k+3\\ \hline
- A\text{ over }B &4m+3,\ 0\le m<k &4m+3,\ 0\le m<k\\
- B\text{ over }A &4m+4,\ 0\le m<k-1 &4m+2,\ 0\le m<k .
-\end{array}
-\]
-Next the upper arm of \(D_2\) passes over the last vertical of \(A\)
-at \(3k\) only in the first case, since \(3k>o_2\) there and \(k<o_2\)
-in the second. Finally it crosses \(D_1\) at \(X_1\), passing under
-in the first case and over in the second. Section~S3 verifies that
-these are all the crossings and that the ordered tangents (over, under)
-in the \((x,y)\)-plane have determinant of constant sign \(\varepsilon\),
-respectively \(+1\) and \(-1\).
-
+Write \(\varepsilon=1\) for \(N=4k+1\) and \(-1\) for \(N=4k+3\).
+We identify diagrams up to PL ambient isotopy of their knots.
 \begin{lemma}\label{lem:closed-braid}
 The displaced diagram is the closure of \(\sigma_1^{\,\varepsilon(2k+1)}\)
 in the convention of \cite[Fig.~3(a)]{LeeLee2024PetalGrid}.
 \end{lemma}
 \begin{proof}
-Both passages \(AD_1,BD_2\) visit the crossings in order, with
-alternating roles opposite on corresponding visits. This also holds
-in the two-strand braid since each crossing switches lanes and their
-odd number joins the passages. Read left to right, the descending
-strand passes over for \(\sigma_1\) and under for \(\sigma_1^{-1}\),
-giving the required signs. Match the first overpass or underpass. At \(k=1\) the first passages are \(O_1U_2O_3\)
-for \(L_5\) and \(U_1O_2U_3\) for \(L_7\).
+Undo the chord replacements, if made, and reverse
+Lemma~\ref{lem:return-disks}. Read the grid in the orientation-preserving
+coordinates \((y,x,-z)\), with \(y\) increasing to the right. Extend the two
+descending edges past both ends of the grid and join their ends
+behind it (Section~S3). Each remaining vertical now runs forward
+by two rows. Thus at each row one strand changes column, passing
+over the other if they cross.
 
-The signed visits identify the oriented vertex disks and edge bands.
-Section~S3 extends the identification across the complementary disks,
-constructs the ambient isotopy and matches the lifts.
+Put \(d=(N+1)/2\). At row \(p_{j+1}\) the moving strand goes from
+\(a=c_j\) to \(a+d\bmod N\). The other is at \(a+q\bmod N\),
+where \(q=d/2\bmod N\) denotes modular division. Indeed its
+vertical starts one row after \(p_j\). For \(N=4k+1\),
+\(q=N-k>d\), so a crossing occurs exactly on a downward move,
+when \(a\ge N-d\). For \(N=4k+3\), \(q=k+1<d\), so it occurs
+exactly on an upward move, when \(a<N-d\). As \(a\) runs through
+all columns the counts are respectively \(d\) and \(N-d\), both
+\(2k+1\). A downward overpass gives \(\sigma_1\), an upward one
+\(\sigma_1^{-1}\). Section~S3 gives the PL motion into these two
+lanes and checks the closure.
 \end{proof}
 
 Thus \(L_5\) represents the trefoil with the chirality shown
@@ -669,55 +654,10 @@ to a minimum for \(7\le N\le15\), proving the excess values in
 Theorem~\ref{thm:linear-family}. For \(k\ge2\) the words and their mirrors realize both first-decrease
 costs, two and four extra petals, for each chirality.
 
-\subsection{Larger steps}
-There is a second way to read the braid, which also works with more
-strands. For integers \(s\ge2\), \(m\ge1\), let \(N=2sm\pm1\)
-and \(p_j=sj\bmod N\). We claim that the two signs give
-\(T(s,sm+1)\) and the mirror of \(T(s,sm-1)\), respectively.
-
-Apply the half-turn \((x,y,z)\mapsto(y,x,-z)\) to the grid, so
-verticals still pass over horizontals. Take coordinate \(i\) to
-\(2\pi(i+1/2)/N\). By Dynnikov's braid construction
-\cite[Proposition~2]{Dynnikov2006Arc}, we may run each leftward
-horizontal to the right across the cut and close the braid there.
-Every horizontal now has cyclic length \(s\). Precisely the starts
-\(N-s,\ldots,N-1\) cross the cut, in the same rows on both sides. At column \(p_{j+1}\) the vertical runs from \(a=c_j\) to
-\(a+d\bmod N\), \(d=(N+1)/2\). The other \(s-1\) horizontals start
-at \(p_j+\ell\bmod N\), \(1\le\ell<s\), in rows
-\[
- a+\ell q\bmod N,\qquad q=d s^{-1}=(2s)^{-1}=\mp m\pmod N.
-\]
-A row crosses an upward vertical for offsets in \((0,d)\), a
-downward one for offsets in \((d,N)\). For \(2sm+1\) their offsets \(N-\ell m\) exceed \(d\), so precisely
-the \(d=sm+1\) downward verticals cross them, each passing over all
-the others. For \(2sm-1\) the offsets \(\ell m\) are below \(d\),
-so precisely the \(N-d=sm-1\) upward verticals do so. Slant the
-verticals to the right in disjoint narrow strips. Numbering lanes
-from the bottom, a downward pass gives
-\(\delta=\sigma_{s-1}\cdots\sigma_1\), an upward one \(\delta^{-1}\)
-\cite[Definitions~3.2 and~3.8]{LeeLee2024PetalGrid}. Conjugation by
-a half-twist reverses generator indices, taking \(\delta^{-1}\) to the
-mirror of \(\delta\). This proves the claim.
-At \(m=1\) the nontrivial examples recover, up to mirror,
-the words of~\cite[Corollary~3.1]{Adams2015Bounds}. For \(t=sm+1\),
-the construction in~\cite[Theorem~4.15]{Adams2015Petal} also uses \(2t-1\) petals.
-
-For \(s\ge3,\ m\ge2\), each traversal edge cuts off \(s-1\ge2\)
-consecutive heights, no two of which can be paired. Even allowing
-one basepoint, no such chord is isolated. This excludes both deletions
-and exchanges, and Lemma~\ref{lem:chord} applies. Moreover, for \(t=sm\pm1\)
-the petal number is at most
-\(2t+1-2\lfloor t/s\rfloor=N-2(m-1)\)
-by Kim, No and Yoo~\cite[Theorem~3]{KimNoYoo2022}
-(see also~\cite[Corollary~4.11]{LeeLee2024PetalGrid}). Thus both words
-are hard, of excess at least four.
-
 \section{From the unknot to an arbitrary knot}\label{sec:unknot}
-We next construct a family of rigid unknot words \(\Omega_N\) in which
-inserting \((6,7)\) enables two exchanges; once the low heights are
-deleted, the remaining extreme heights pair off consecutively and reduce
-to \((0)\). Rigidity is established by classifying all candidate
-exchange pairs in the initial word.
+We build a rigid unknot word \(\Omega_N\) in which inserting
+\((6,7)\) enables two exchanges. One strand survives the reduction
+untouched. It will carry the prescribed word in Theorem~\ref{thm:all-knots}.
 
 \subsection{The words}
 At \(N=9,11,15\) take
@@ -981,6 +921,7 @@ identifies the knot. The lower bound follows from Lemma~\ref{lem:block}
 if \(|p|>1\) and from rigidity otherwise.
 \end{proof}
 
+\subsection{Replacing a cover of the bad edges}
 \begin{proof}[Proof of Theorem~\ref{thm:four}]
 For \(n=1\) choose the sole vertex. Otherwise call a traversal edge
 bad if its test in Section~\ref{sec:moves} has just one odd run.
@@ -988,8 +929,45 @@ Choose \(h>0\) vertices meeting all bad edges. We prove the bound
 \(N\ge n+8h\). Taking traversal positions \(0,2,\ldots,n-1\)
 gives \(h=(n+1)/2\).
 
-Use the four blocks \(G_9,G_{11},G_{13},G_{15}\) of Section~S1, with
-both cuts as printed. Replacing a vertex by any block destroys all
+We need four blocks, one for each odd residue modulo eight.
+Here are their reductions to \((0)\). Keep both cuts fixed.
+The move \(I^\pm_{j,m}\) inserts after the first \(j\) entries
+of the current list, putting \(m\) before \(m+1\) for \(+\)
+and after it for \(-\). In \(X_{h,m,w}\) the basepoint has
+\emph{height} \(h\). The move \(D_m\) deletes \(m,m+1\) in either order.
+
+\smallskip\noindent
+\(G_{9}=(4,8,3,7,0,2,5,1,6)\).\par\nobreak
+\noindent \(I^{+}_{6,4}\), \(I^{+}_{10,5}\), \(X_{3,1,4}\), \(D_{0}\),
+\(X_{6,4,7}\), \(D_{3}\), \(D_{6}\), \(D_{0}\), \(D_{0}\), \(D_{1}\).
+
+\smallskip\noindent
+\(G_{11}=(3,9,4,8,10,7,0,2,5,1,6)\).\par\nobreak
+\noindent \(I^{+}_{8,4}\), \(I^{+}_{12,5}\), \(X_{3,1,4}\), \(D_{0}\),
+\(X_{6,3,8}\), \(D_{4}\), \(D_{5}\), \(D_{2}\), \(X_{3,0,5}\),
+\(D_{4}\), \(D_{1}\), \(D_{1}\).
+
+\smallskip\noindent
+\(G_{13}=(6,9,2,11,5,7,3,10,12,1,8,0,4)\).\par\nobreak
+\noindent \(I^{+}_{7,5}\), \(I^{+}_{3,6}\), \(X_{12,7,14}\),
+\(D_{15}\), \(X_{4,1,6}\), \(D_{7}\), \(D_{5}\), \(D_{2}\),
+\(D_{5}\), \(D_{4}\), \(D_{3}\), \(D_{0}\).
+
+\smallskip\noindent
+\(G_{15}=(5,8,4,9,6,12,14,2,13,3,1,11,0,7,10)\).\par\nobreak
+\noindent \(I^{-}_{11,15}\), \(I^{+}_{7,16}\), \(X_{0,1,17}\),
+\(D_{2}\), \(X_{13,11,14}\), \(D_{10}\), \(D_{13}\), \(D_{11}\),
+\(D_{9}\), \(D_{0}\), \(D_{2}\), \(D_{1}\), \(D_{0}\).
+
+\smallskip
+The minimum odd-run count over the cyclic edges of each block is three.
+Omit the first or last entry and mark each remaining entry by 1 if
+it exceeds the omitted one and by 0 otherwise. For \(G_9\) this gives
+\(10100101\) and \(01010000\). In the displayed order of the blocks
+the two odd-run counts are
+\((6,4),(4,4),(8,6),(6,4)\), respectively.
+
+Replacing a vertex by any block destroys all
 bad edges incident to it and creates none. Indeed, for an edge
 outside the block one mark becomes an odd number of identical marks.
 For an internal edge the test within the block has at least three
@@ -1006,12 +984,18 @@ Write \(N-n-8h=8t+r\), \(r\in\{0,2,4,6\}\). Use the block of length
 then replace a vertex by \(G_9\) a further \(t\) times.
 No bad edges remain. Lemma~\ref{lem:chord} and
 Theorem~\ref{thm:obstruction} give rigidity and the lower bound.
-Undo the substitutions in reverse order. Each exchange in these four paths
-has its basepoint at an even block index, so the exterior pairs
-internally. Each block thus reduces to its original strand with four
-extra petals. Hence the
-result represents \(K\) and the peak is \(N+4\). A first decrease
-uses exactly two insertions on this path.
+
+Undo the substitutions in reverse order. In each reduction the
+successive basepoint \emph{positions} in the current block,
+counting from zero, are
+\((2,0),(0,2,6),(14,14),(16,12)\), respectively.
+They are even, so both flanks pair internally. The even exterior
+also pairs internally and its heights avoid the exchange interval.
+All deletions are internal in the printed cuts. Thus a block inserted
+at height \(z\) reduces back to \(z\) by adding \(z\) to the local
+heights in these moves. Each reduction starts with two insertions
+and needs no more. The first block therefore sets the peak \(N+4\),
+and the path ends at \(p\), proving the knot type as well.
 \end{proof}
 
 If each new move from size \(m\) expands to an \(\Msys\)-path within
@@ -1020,20 +1004,6 @@ The words of Theorem~\ref{thm:four} thus remain hard
 (cf.~\cite[Corollary~6.2, Question~7.2]{Vernitski2026Hard}).
 Adjoining \(\Tp\Xmv\Tm\) as a single move lowers the least peak
 to \(p\) by exactly two in Theorems~\ref{thm:all-knots} and~\ref{thm:four} (Section~S1).
-
-For coprime \(2\le s<t\) put \(u=2t-2\lfloor t/s\rfloor+1=2d+1\).
-Read Lee and Lee's representative of \(T(s,t)\) backwards, starting
-at one. It is \(1,b_1,2,b_2,\ldots,d,b_d,d+1\), with \(b_1=d+2\)
-the least high entry. This holds initially for \(T(s,s+1)\).
-Each stabilization at \(k\ge2\) leaves at least one old high entry
-after the new maximum in the original order
-\cite[Remark~4.4, Lemma~4.7 and Corollary~4.11]{LeeLee2024PetalGrid}.
-With a low basepoint all pairs join low to high, so \(b_1\) pairs
-with the least remaining low entry. Its chord crosses all others.
-With a high basepoint \(\{1,d+1\}\) does so. No edge is bad, so \(h=1\) works.
-For the knot and its mirror both words are rigid at odd \(N\ge u+8\),
-of excess two and four if \(u\) is minimal, e.g. for \(s=2\) or
-\(t<2s\)~\cite{Adams2015Petal,LeeLee2024PetalGrid,Nie2023}.
 
 \section{The cost of a first decrease in the Petaluma model}\label{sec:prob}
 Fix odd \(N\ge5\) and sample a uniform cyclic word
@@ -1063,133 +1033,207 @@ For every odd \(N\ge9\), writing \(F_N=N(N+2)/((N-2)(N-4)(N-6))\),
 \end{theorem}
 
 The circular dinner-table expansion~\cite[Proposition~1]{Tauraso2006Dinner}
-gives \(\Prob(A_N)=e^{-2}(1-4/N)+O(N^{-3})\). Short exchanges
-affect rigidity at order \(N^{-1}\). With conditional probability
-\(1-O(N^{-1})\) on \(A_N\cap B_N\), the only further exchange up to
-symmetry undoes the first. An immediate deletion needs an extra
-adjacency, explaining the term of order \(N^{-2}\) for \(D_N\).
+gives \(\Prob(A_N)=e^{-2}(1-4/N)+O(N^{-3})\). To obtain \(R_N\)
+we must exclude words admitting an exchange. For \(D_N\) we exclude
+only those from which exchanges can lead to a deletion. The first
+correction has order \(N^{-1}\), the second \(N^{-2}\).
 
 \begin{proof}
-\emph{Counting exchanges.}
-Use uniform linear representatives, \(N\) per word. An exchange cuts off
-open intervals of total length \(N-4\). For the shorter one \(J\),
-put \(a=|J|\le m=(N-5)/2\). The two pairs and \(J\) are
+\emph{Short exchanges.}
+The two open intervals between the transpositions contain \(N-4\)
+heights in all. Write \(J\) for the shorter one, so
+\(a=|J|\le m=(N-5)/2\). Interchanging pairs if necessary, we have
 \[
  \{x,x+a+3\},\quad \{x+1,x+a+2\},\qquad
  J=\{x+2,\ldots,x+a+1\}\pmod N .
 \]
-Start at the first transposition or, if the complementary interval
-is shorter, at the second with the pairs swapped. Rotations translate
-\(x\). For reflections see Section~\ref{sec:moves}.
+Rotations translate \(x\). For reflections see Section~\ref{sec:moves}.
+Apart from the basepoint, \(J\) consists of whole pairs.
+On \(A_N\), \(a=0,2\) are impossible. The inner pair for \(a=0\)
+and the pair \(\{x+2,x+3\}\) for \(a=2\) have unit gap.
 
-Apart from the basepoint, \(J\) must consist of whole pairs.
-On \(A_N\), \(a=0\) is impossible since the inner pair has unit gap.
-For \(a=1\) the basepoint has height \(x+2\). Write \(E_x\) for the
-event that \(P_b\) at this height contains \(\{x,x+4\}\) and
-\(\{x+1,x+3\}\). This suffices for an exchange after rotation.
-For \(a=2\) the pair \(\{x+2,x+3\}\) contradicts \(A_N\).
-For \(a=3\) only the middle height \(x+3\) can be the basepoint,
-since either end leaves a unit pair. Now \(\{x+1,x+5\}\) and
-\(\{x+2,x+4\}\) give \(E_{x+1}\).
+For \(a=1\) the basepoint has height \(x+2\). In any word,
+mark \(x\) if the matching based at \(x+2\) contains
+\(\{x,x+4\}\) and \(\{x+1,x+3\}\). Let \(E_x\) denote this event
+and \(L\) the number of marks.
+Each mark permits an exchange after rotation. On \(A_N\),
+\(a=3\) gives no new case. Only \(x+3\) can be the basepoint,
+since either end leaves a unit pair. Thus \(\{x+1,x+5\}\)
+and \(\{x+2,x+4\}\) give \(E_{x+1}\).
 
-For fixed \(a,x\), count basepoints and ordered slots realizing
-the two pairs. With four orientations and \(n=(N-1)/2\), the mean is
+\emph{Counting slots.}
+Each word has \(N\) linear representatives, each basepoint
+\(n=(N-1)/2\) pair slots. For fixed \(a,x\), the mean number of
+choices of basepoint and two ordered slots realizing the pairs
+in any of the four orientations is
 \[
  \frac{4Nn(n-1)}{N(N-1)(N-2)(N-3)}=\frac1{N-2}.
 \]
-On \(E_x\) both slots and the basepoint are unique. Fixing its
+For \(E_x\) the basepoint and slots are unique. Specifying the fifth
 height \(x+2\) gives \(\Prob(E_x)=1/((N-2)(N-4))\).
 
-For \(a=2t,2t+1\) with \(t\ge2\) the basepoint lies outside,
-respectively inside, \(J\). Its height has \(N-4-2t\), respectively
-\(2t+1\), choices after fixing the four heights, at most \(N-3\) in all
-for \(a\le m\). The \(2t\) remaining heights of \(J\) occupy a uniform
-subset of the remaining \(2m\) positions, filling whole pairs with
-probability \(f(t)=\binom mt/\binom{2m}{2t}\). Thus
+For \(a\ge4\), let \(2t\) be the number of heights in \(J\) other
+than the basepoint. If \(a=2t\), the basepoint lies outside \(J\) and
+has \(N-4-2t\) possible heights. If \(a=2t+1\), it lies inside
+and has \(2t+1\) choices. Together these give at most \(N-3\) choices.
+The \(2t\) heights occupy a uniform subset of the remaining \(2m\)
+positions. They fill whole slots with probability
+\(f(t)=\binom mt/\binom{2m}{2t}\). Summing over \(x\) gives
 \[
  \Prob(A_N\cap B_N)\le
  \frac{N}{(N-2)(N-4)}
  \left(1+(N-3)\sum_{t=2}^{\lfloor m/2\rfloor} f(t)\right).
 \]
-The sum is at most \(8/((2m-1)(2m+2))\) for \(m\ge2\) by the
-ratio of consecutive terms (Section~S4). This gives \(F_N\),
-with contribution \(O(N^{-2})\) from \(a\ge4\).
-Given these slots the even interval excludes the basepoint and
-has a uniform matching. Avoiding matched neighbors gives the
-factor at most \(3/8\) by the fourth Bonferroni bound (Section~S4).
+For \(m\ge2\) the sum is at most \(8/((2m-1)(2m+2))\) by the ratio
+of consecutive terms. This gives \(F_N\). In the even interval
+the basepoint is absent and the matching is uniform given the slots.
+Avoiding matched neighbors gives the factor \(3/8\) by the fourth
+Bonferroni bound (Section~S4).
 
-\emph{Exchanges and first decreases.}
-Any \(k\) prescribed distinct undirected adjacencies, \(1\le k<N-1\),
-occur with probability at most \(2^k/(N-1)_k\), where
-\((b)_k=\prod_{i=0}^{k-1}(b-i)\). Indeed they must form paths, which
-we contract, choosing either direction for each. Equality holds for
-disjoint edges. Mark \(x\) if \(E_x\) occurs. Two marks prescribe four
-distinct edges for large \(N\), so \(L=\sum_x\mathbf1_{E_x}\) satisfies
-\(\mathbb E[L(L-1)]=O(N^{-2})\).
+\emph{Exceptional configurations.}
+To control overlaps, contract prescribed edges.
+Any \(j<N-1\) distinct undirected edges occur with probability
+at most \(2^j/(N-1)_j\), where \((b)_j=b(b-1)\cdots(b-j+1)\).
+Indeed, they must form paths, each with two orientations.
+Disjoint edges give equality.
 
-Given \(E_x\), the two pairs occupy uniform distinct slots after
-\(x+2\) with uniform orientations. Removing the five heights leaves
-a uniform cycle. The gap test in the original labels changes with
-probability \(O(N^{-1})\). There are at most five uniform new joins,
-and for incident unit edges we divide the three-edge bound by \(\Prob(E_x)\).
-Section~S4 improves this comparison to
-\(\Prob(A_N\mid E_x)=\Prob(A_N)+O(N^{-2})\). Summing over \(x\)
-and subtracting \(e^{-2}/(2N^2)+O(N^{-3})\) for double marks
-(Section~S4) gives the first two expansions.
+Let \(T_x\) denote \(E_x\) with the extra pair \(\{x-1,x+5\}\)
+in the same matching, the case \(a=3\) starting at \(x-1\).
+Call marks within cyclic distance six nearby. Let \(H\) consist of
+words in \(A_N\) with an exchange having \(a\ge4\), two nearby marks,
+at least three marks, or a \(T_x\) and another mark. Then
+\[
+ \Prob(H)+\mathbb E[(L)_3]=O(N^{-3}).
+\]
+For \(a=4,5\) each start prescribes four edges in boundedly many ways.
+For \(a\ge6\) the slot sum starts at \(t=3\) and is at most
+\(f(3)+m f(4)=O(N^{-3})\) for large \(m\).
+Two nearby marks prescribe four edges, three distinct marks six,
+and \(T_x,E_y\) with \(y\ne x\) five. The bound for three marks
+does not require conditioning on \(A_N\).
 
-Put \(x=0\) by translation. On \(A_N\cap E_0\) the exchange
-\((0\ 1)(3\ 4)\) creates a common edge precisely when one of
+\emph{From marks to words.}
+First count each word in \(A_N\) once per mark. By rotation it
+suffices to find the avoidance probability given \(E_0\).
+Deleting heights \(0,\ldots,4\) leaves a uniform cycle both with
+and without this condition. Let \(q\) be its probability of avoiding
+the original unit edges.
+
+To recover \(A_N\), ignore the new joins and restore the six
+unit-edge tests incident to the deleted heights. Each ignored join
+adds two to first order, in units of \(e^{-2}/N\).
+
+Without conditioning, the mean number of joins is \(5+O(N^{-1})\).
+The six tests subtract weights \(2,2,2,2,2,2\).
+Given \(E_0\), the two forced pairs form blocks. The mean falls to
+\(3+O(N^{-1})\) and the weights become \(1,1,2,2,1,1\).
+Since \(10-12=6-8\), the corrections to \(q\) agree to first order.
+Section~S4 bounds the errors, giving
+\(\Prob(A_N\mid E_0)=\Prob(A_N)+O(N^{-2})\).
+
+Now subtract the double counts. Each of the \(N^2/2+O(N)\)
+unordered distant pairs of marks occurs with probability
+\(N^{-4}+O(N^{-5})\), with conditional avoidance probability
+\(e^{-2}+O(N^{-1})\) (Section~S4). The bounds on \(H\) and
+\((L)_3\) control the remaining error. Hence
+\[
+ \Prob(A_N\cap B_N)
+ =\frac{N\Prob(A_N)}{(N-2)(N-4)}-\frac{e^{-2}}{2N^2}+O(N^{-3}).
+\]
+The denominator expansion, the dinner-table correction and the
+double counts give \(6-4-1/2=3/2\) in units of \(e^{-2}\).
+Subtracting from \(\Prob(A_N)\) gives the expansion for \(R_N\).
+
+\emph{Immediate exits.}
+A path exits \(A_N\) when an exchange creates a unit edge.
+Allow all height cuts, moving symmetries past exchanges by conjugation.
+On \(A_N\cap E_0\) the swap \((0\ 1)(3\ 4)\) gives an exit exactly
+when one of
 \[
  \{0,2\},\quad\{4,2\},\quad\{1,-1\},\quad\{3,5\}
 \]
-is a traversal edge, with heights taken modulo \(N\). Given \(E_0\)
-alone, their probabilities are \(2,2,1,1\) divided by \(N-1\).
-Section~S4 shows that paths needing more than one exchange contribute
-only \(O(N^{-3})\), and gives
-\[
- \Prob(A_N\setminus D_N)=6e^{-2}/N^2+O(N^{-3}).
-\]
-Together with the circular expansion this proves the formula for \(D_N\).
+is a traversal edge modulo \(N\). Given \(E_0\) alone, their
+probabilities are \(2,2,1,1\) divided by \(N-1\).
+For each edge, \(\Prob(A_N\mid E_0,\text{edge})=e^{-2}+O(N^{-1})\).
+Summing over starts and correcting for overlaps gives
+\(6e^{-2}/N^2+O(N^{-3})\) for an immediate exit by a short exchange
+(Section~S4).
 
-\emph{Isolated chords and the construction.}
-Let \(X\) count adjacencies \(U_i\) of \(i,i+1\), and \(Y\) count
-pairs \(V_i=\{i,i+2\}\) in the matching based at height \(i+1\).
-These are exactly the bad edges with \(a=0,1\) heights on their
-shorter open side. For \(a=2,3\) isolation requires a further
-adjacency inside, costing \(O(N^{-2})\) per start by contraction.
-For \(a\ge4\) use the slot count with one specified pair. For each
-start and length the \(Nn\) choices of basepoint and slot cancel
-the factor \(2/(N(N-1))\). Now \(m=(N-3)/2\) and lengths \(2j,2j+1\)
-together allow at most \(N-1\) basepoint heights, giving
+\emph{Longer paths.}
+Section~S4 gives an example requiring two exchanges.
+Start in \(A_N\setminus H\) and stop on entering \(H\) or leaving
+\(A_N\). Until then the possible exchanges are a single short
+involution, two commuting involutions at distant marks, or the
+adjacent swaps of the three nested pairs of a \(T_x\).
+For fixed marks these give at most \(2,4,6\) words, respectively.
+
+The original marks persist through the last move. A short exchange
+preserves its pair set and fixes the possible outer pair. It also
+fixes every height of a distant mark, including its basepoint,
+so cannot create such a mark. Either swap of a triple preserves
+the triple.
+
+\emph{Counting backwards.}
+We need to bound the set of starting words that can reach \(H\).
+At an endpoint in \(H\) there are \(O(L+L^2)\) choices for the
+original marks. Reversing the permutations and separating \(L\le2\)
+from \(L\ge3\) bounds the probability of these starts by
 \[
- \frac{N(N-1)}{N-2}\sum_{j=2}^{\lfloor m/2\rfloor}
- \binom mj\Big/\binom{2m}{2j}=O(N^{-1}).
+ O\bigl(\mathbb E[(L+L^2)\mathbf1_H]\bigr)
+ =O\bigl(\Prob(H)+\mathbb E[(L)_3]\bigr)=O(N^{-3}).
+\]
+At an exit, two distant marks or a triple prescribe four or three
+edges, plus a unit edge incident to a moved height. Contraction gives
+\(O(N^2N^{-5}+NN^{-4})\). A lone involution can only exit immediately.
+Hence \(\Prob(A_N\setminus D_N)=6e^{-2}/N^2+O(N^{-3})\),
+giving the expansion for \(D_N\).
+
+Multiple marks, triples, visits to \(H\) and exits have total probability
+\(O(N^{-2})\). Thus, given \(A_N\cap B_N\), with probability \(1-O(N^{-1})\)
+the only further exchange up to symmetry undoes the first.
+
+\emph{Isolated chords.}
+For \(C_N\) count bad edges by the number \(s\) of heights on the
+shorter open side. For \(s=0\) count adjacencies \(U_i\) of \(i,i+1\).
+For \(s=1\) count pairs \(V_i=\{i,i+2\}\) in the matching based at
+\(i+1\). Denote these counts by \(X,Y\), respectively.
+
+For \(s=2,3\) isolation requires a further adjacency inside,
+costing \(O(N^{-2})\) per start by contraction. For \(s\ge4\)
+repeat the slot count with one prescribed pair. For each start
+and length the \(Nn\) choices of basepoint and slot cancel
+\(2/(N(N-1))\). With \(\ell=(N-3)/2\) free slots, lengths
+\(2j,2j+1\) together allow at most \(N-1\) basepoint heights, giving
+\[
+ \frac{N(N-1)}{N-2}\sum_{j=2}^{\lfloor \ell/2\rfloor}
+ \binom \ell j\Big/\binom{2\ell}{2j}=O(N^{-1}).
 \]
 Short edges sharing an endpoint cost \(O(N^{-1})\) in all by
 contraction. Thus the bad edges form a matching of size \(X+Y\)
 except with probability \(O(N^{-1})\).
 
-For \(k=r+j\le\log N+1\), choose \(r\) ordered distinct \(U\)'s
-and \(j\) ordered distinct \(V\)'s. All choices obey the contraction
-bound, with equality for the adjacencies of the \(N^k(1+O(k^2/N))\)
-choices with disjoint supports, including midpoints. Fix the
-doubleton positions. Each midpoint must precede the first entry
-of its pair by an odd cyclic distance,
+\emph{The joint Poisson estimate.}
+For \(k=r+j\le\log N+1\) choose ordered lists of \(r\) distinct
+\(U\)'s and \(j\) distinct \(V\)'s. Include midpoints in the supports.
+The \(N^k(1+O(k^2/N))\) disjoint choices attain the contraction
+bound for the adjacencies. Fix the pair positions. Each midpoint
+must precede its pair's first entry by an odd cyclic distance,
 with \(N/2+O(k)\) choices among \(N+O(k)\) free positions.
-The remaining \(O(k^2N^{k-1})\) choices of events give only an error, so
+Apply the contraction bound to the other \(O(k^2N^{k-1})\) choices.
+Thus
 \[
  \mathbb E\left[\binom Xr\binom Yj\right]
  =\frac{2^r}{r!j!}+O\left(\frac{k^2 2^k}{N r!j!}\right).
 \]
-This gives independent Poisson laws of means \(2,1\) up to
-\(O(N^{-1})\) in total variation. Indeed, expand
-\(\mathbb E[(1+t(z-1))^X(1+t(w-1))^Y]\) in \(t\) from zero to one
-through degree \(\lfloor\log N\rfloor\). In the sum of absolute
-coefficients in \(z,w\), both linear factors have norm one on this
-interval. Thus the \(k\)-th derivative divided by \(k!\) has norm at
-most \(2^k\mathbb E\binom{X+Y}k\), and likewise for the Poisson pair.
-The two Taylor remainders are \(o(N^{-1})\), while coefficient errors
-sum to \(O(N^{-1})\) since \(\sum k^2 8^k/k!<\infty\).
+Compare with independent Poisson variables of means \(2,1\).
+Expand the generating function
+\(\mathbb E[(1+t(z-1))^X(1+t(w-1))^Y]\)
+from \(t=0\) to \(t=1\) through degree \(\lfloor\log N\rfloor\).
+Both linear factors have norm one in the sum of absolute
+coefficients in \(z,w\). Thus the \(k\)-th derivative divided by \(k!\)
+has norm at most \(2^k\mathbb E\binom{X+Y}k\), likewise for the Poisson pair.
+Both remainders are \(o(N^{-1})\). Summing the coefficient errors gives
+\(O(N^{-1})\) in total variation since \(\sum k^2 8^k/k!<\infty\).
 The event \(X=Y=0\) differs from \(C_N\) only on the exceptional set.
 
 \emph{Finite bounds.}
@@ -1228,28 +1272,23 @@ The maximum unknot excess is at least four for odd \(N\ge9\)
 the proofs, and wrote the Lean and Python code. Cheng Chen wrote the first
 draft and prepared the figures. Both authors revised the manuscript.
 
-\paragraph{Data and code availability.} The supplement gives explicit
-paths, tables and geometric details. The project repository is
-\url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv}.
-The Lean~4 proofs cover the obstructions and constructions of
-Theorems~\ref{thm:obstruction}--\ref{thm:four}, the paths and counts in
-Sections~S1, S2 and S4, and all four asymptotic formulas and three finite
-bounds in Theorem~\ref{thm:petaluma}. They realize petal words as polygonal
-knots and prove invariance under the moves by PL ambient isotopy.
-For Lemma~\ref{lem:closed-braid} the formal proof returns from the displaced
-diagram to the grid and moves its strands into braid position, avoiding
-the extension across complementary disks in Section~S3.
-The cited general results on the existence of petal presentations,
-completeness of the moves and petal numbers of torus knots are external
-to the formalization. The script \path{lean/check-medjm.py} checks the proofs.
+\paragraph{Data and code availability.} Section~4.5 gives the fixed-cut paths.
+Online Resource~1 gives cyclic paths and counts. Use the accompanying
+source archive to check this version of the text. The repository
+\url{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv}
+provides the \href{https://github.com/sunyuchen625/hard-petal-diagrams-arxiv/tree/f9daf346e78314a6c0c3680465db23784cae6606/lean}{Lean~4 proofs} and checker \path{lean/check-medjm.py}.
+These cover the constructions and obstructions in
+Theorems~\ref{thm:obstruction}--\ref{thm:four}, the PL moves, the grid
+proof of Lemma~\ref{lem:closed-braid} and all estimates in
+Theorem~\ref{thm:petaluma}. General existence of petal presentations,
+move completeness and the cited torus-knot petal numbers remain external.
 
-\paragraph{Use of artificial intelligence.} The authors used Codex
-(GPT~6.3 Astra) during preparation and revision to assist with proof
-development and checking, computations, Lean formalization, figure
-coordinate and crossing checks, and editing, and Gemini~4 Neon and Carbon
-to assist with drafting. Both authors reviewed and verified all
-mathematical arguments, code, and text, and take full responsibility for
-the paper.
+\paragraph{Use of artificial intelligence.} Section~S1 describes how Codex
+(GPT~6.3 Astra and GPT-6) assisted with proofs, computations and
+Lean formalization. Codex also assisted with editing and diagram
+checks. Gemini~4 Neon and Carbon assisted with drafting. Both authors
+reviewed and verified all mathematical arguments, code and text and
+take full responsibility for the paper.
 
 \bibliographystyle{amsplain}
 \bibliography{references}

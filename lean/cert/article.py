@@ -1,10 +1,11 @@
-"""Match the printed records in both supplements to the Lean data.
+"""Match the printed records in both editions to the Lean data.
 
 No TeX engine or external Python package is needed. These checks compare
 the typeset inputs. The proofs of the moves and bounds reside in Lean.
 """
 from pathlib import Path
 import re
+from itertools import groupby
 import sys
 
 LEAN = Path(__file__).resolve().parent.parent
@@ -55,7 +56,8 @@ def paths(content):
 
 def fixed(content):
     sizes = [9,11,13,15]
-    blocks = content.split(r'\medskip\noindent')[1:]
+    proof, = re.findall(r'\\begin\{proof\}\[[^\]]*\\ref\{thm:four\}[^\]]*\](.*?)\\end\{proof\}', content, re.S)
+    blocks = proof.split(r'\smallskip\noindent')[1:]
     ensure(len(blocks)==len(sizes), 'fixed-cut paths')
     source = (LEAN/'HardPetalProofs/ShieldCertificates.lean').read_text()
     moves = (LEAN/'HardPetalProofs/TriplePaths.lean').read_text()
@@ -65,6 +67,60 @@ def fixed(content):
         seq = re.search(rf'def short{n} : List Op :=\s*\[(.*?)\]',moves,re.S)[1]
         ensure(header==f'G_{{{n}}}=({initial})', header)
         ensure([v.strip() for v in seq.split(',')]==list(map(op,steps)), header)
+
+    # Recompute the endpoint tests and locate each exchange in the *current*
+    # fixed list. Equality to the Lean paths above is checked before replay.
+    def odd(bits):
+        return sum(len(list(run)) % 2 for _, run in groupby(bits))
+    pairs, positions = [], []
+    for n, block in zip(sizes, blocks):
+        header, *steps = words(block.split('\n\n',1)[0])
+        w = list(map(int, header.split('=(')[1][:-1].split(',')))
+        bits = [''.join('1' if v > a else '0' for v in rest)
+                for a,*rest in [w, w[::-1]]]
+        if n == 9:
+            # The second string is printed in traversal order.
+            for bit in (bits[0],bits[1][::-1]):
+                ensure(proof.count(r'\('+bit+r'\)')==1, 'G9 endpoint marks')
+        pairs.append(tuple(map(odd,bits)))
+        where = []
+        for step in steps:
+            kind,*args = op(step).split()
+            if kind == '.I':
+                j, h = map(int,args[:2])
+                inserted = [h,h+1] if args[2]=='false' else [h+1,h]
+                w = [x+2 if x>=h else x for x in w]
+                w[j:j] = inserted
+            elif kind == '.X':
+                a,l,r = map(int,args)
+                where.append(w.index(a))
+                change = {l:l+1,l+1:l,r:r+1,r+1:r}
+                w = [change.get(x,x) for x in w]
+            else:
+                ensure(kind=='.D', 'fixed cuts do not admit rotation')
+                h = int(args[0])
+                ensure(abs(w.index(h)-w.index(h+1))==1,'deletion crosses seam')
+                w = [x-2 if x>h+1 else x for x in w if x not in (h,h+1)]
+        ensure(w==[0] and all(i%2==0 for i in where), 'block endpoint or parity')
+        positions.append(tuple(where))
+    for rows in (pairs, positions):
+        items = ','.join(str(t).replace(' ','') for t in rows)
+        ensure(proof.count(r'\('+items+r'\)')==1, ('block tests or basepoints',items))
+
+
+def exchange_terms(content):
+    """Regression guards for the argument in §5, distinct from the Lean proof."""
+    proof = content.split(r'\label{thm:petaluma}',1)[1].split(r'\end{proof}',1)[0]
+    compact = re.sub(r'\s+', '', proof)
+    for key in (
+        r'\Prob(H)+\mathbbE[(L)_3]=O(N^{-3})',
+        r'\(2,2,2,2,2,2\)', r'\(1,1,2,2,1,1\)', r'\(10-12=6-8\)',
+        r'\Prob(A_N\midE_0)=\Prob(A_N)+O(N^{-2})',
+        r'\Prob(A_N\capB_N)=\frac{N\Prob(A_N)}{(N-2)(N-4)}-\frac{e^{-2}}{2N^2}+O(N^{-3})',
+        r'\(6-4-1/2=3/2\)', r'\{0,2\},\quad\{4,2\},\quad\{1,-1\},\quad\{3,5\}',
+        r'\(2,2,1,1\)', r'\(2,4,6\)', r'\mathbbE[(L+L^2)\mathbf1_H]',
+        r'\Prob(A_N\setminusD_N)=6e^{-2}/N^2+O(N^{-3})'):
+        ensure(compact.count(key)==1, ('Section 5 proof term',key))
 
 
 def frequency(s):
@@ -282,7 +338,7 @@ def arrays(s,m):
     ensure(h==['N','(u,v)','(a,b)',r'(s,\ell)','t','E_t'] and len(a)==5,'exception array')
     exceptional = ',\n  '.join('⟨'+','.join([nat(n),pair(uv),pair(ab),pair(sl),nat(t),pair(cd)])+'⟩'
                                for n,uv,ab,sl,t,cd in a)
-    h,*a = read(m,'c|cc')
+    h,*a = read(s,'c|cc')
     ensure(h==['','N=4k+1','N=4k+3'] and len(a)==2,'row test')
     def crossings(row,x,y):
         name,plus,minus = row
@@ -338,7 +394,7 @@ def arrays(s,m):
     edges = ',\n  '.join(ascending(c) for r in t for c in r)
     return '''import ArrayTypes
 
-/- Unnumbered arrays of Sections 3 and S1–S3 in both editions.
+/- Unnumbered arrays of Sections S1–S3 in both editions.
 Table row heights in the rectangles are stored in quarter rows. -/
 namespace HardPetal.MedJM.Display
 open ReturnGrid
@@ -374,9 +430,11 @@ def main():
     x = paths(a)
     ensure(x==paths(b), 'paths differ between the supplements')
     for f in [a,b]:
-        fixed(f)
         frequency(f)
     m,n = [p.read_text() for p in [PAPER/'main.tex',PAPER/'zh/main.tex']]
+    for f in [m,n]:
+        fixed(f)
+        exchange_terms(f)
     display = arrays(a,m)
     ensure(display==arrays(b,n),'unnumbered arrays differ between editions')
     if sys.argv[1:]==['--arrays']:
@@ -395,7 +453,7 @@ def main():
     ensure(not sys.argv[1:], sys.argv[1:])
     ensure(tab==(LEAN/'MedJM/PrintedTables.lean').read_text(),'S1-S3 or Table 1 mismatch')
     ensure(code==(LEAN/'MedJM/PrintedData.lean').read_text(), 'S1 Lean record mismatch')
-    print('EN/ZH and Lean agree on the 12 cyclic paths, 4 fixed-cut paths, all five numbered tables and all eight arrays in Sections 3 and S1-S3.')
+    print('EN/ZH and Lean agree on the 12 cyclic paths, 4 fixed-cut paths, all five numbered tables and all eight arrays in S1-S3. Section 5 proof quantities checked separately.')
 
 
 if __name__=='__main__':

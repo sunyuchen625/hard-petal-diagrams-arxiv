@@ -1,0 +1,12 @@
+Type mismatch as expected 12 1.1 peak
+Type mismatch as expected 16 1.2 mirror
+Type mismatch as expected 20 1.3 threshold
+Type mismatch as expected 28 1.4 insertions
+Type mismatch as expected 36 1.4 minimality
+Type mismatch as expected 43 1.5 offset
+Type mismatch as expected 50 1.5 lower bound
+Type mismatch as expected 66 5.1 loss
+Type mismatch as expected 79 5.1 stability
+Type mismatch as expected 92 5.1 locked
+Type mismatch as expected 105 5.1 finite
+Rejected 11 changed claims at the intended proof terms.

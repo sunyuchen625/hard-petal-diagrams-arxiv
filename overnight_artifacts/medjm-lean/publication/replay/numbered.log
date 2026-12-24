@@ -1,0 +1,28 @@
+All 13 original types accepted under the test transparency setting.
+13  theorem11  type mismatch  p.length + 4 ≤ t.peak → p.length + 6 ≤ t.peak
+31  theorem12  type mismatch  t.steps.length = 7 → t.steps.length = 6
+49  theorem12  type mismatch  (2*k+1) false → (2*k+1) true
+67  theorem12  type mismatch  Values (linearWord 7) 15 2 → Values (linearWord 7) 15 4
+76  theorem13  type mismatch  ↔ 9 ≤ N → ↔ 7 ≤ N
+84  theorem14  type mismatch  t.inserts = 1 → t.inserts = 2
+91  theorem15  type mismatch  5*p.length+4 ≤ N → 5*p.length+2 ≤ N
+119  lemma21  type mismatch  v-u-2 → v-u-1
+147  lemma21  type mismatch  u v+2*j)%p.length → u v+2*j+1)%p.length
+175  lemma21  type mismatch  Paired p.length j t → Paired p.length j (t+1)
+178  lemma22  type mismatch  ¬HasModUnitGap p → HasModUnitGap p
+184  lemma23  type mismatch  TPlusStep p u → TPlusStep u p
+207  lemma31  type mismatch  3/4 → 1/4
+230  lemma31  type mismatch  7/4 → 5/4
+253  lemma31  type mismatch  (3,2) → (2,3)
+276  lemma31  type mismatch  (Arms.secondBottom l) 0 → (Arms.secondBottom l) l.g
+299  lemma31  type mismatch  (Arms.firstTop b l) l.h → (Arms.firstTop b l) l.g
+307  lemma32  type mismatch  replicate (2*k+1) → replicate (2*k+3)
+315  lemma32  type mismatch  (Warp.over b) → (!Warp.over b)
+321  lemma41  type mismatch  3 ≤ k → → 2 ≤ k →
+327  lemma41  type mismatch  5 ≤ k → → 4 ≤ k →
+334  lemma42  type mismatch  1 ≤ t.inserts → 2 ≤ t.inserts
+353  theorem51  type mismatch  3/8* → 1/8*
+368  theorem51  type mismatch  9/(4*N m) → 7/(4*N m)
+383  theorem51  type mismatch  ≤ 3/N m → ≤ 2/N m
+398  theorem51  type mismatch  6/(N m)^2 → 4/(N m)^2
+Rejected 26 changed fields across all 13 numbered statements.

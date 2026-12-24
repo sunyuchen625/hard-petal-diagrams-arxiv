@@ -1,0 +1,20 @@
+5a rows=2 links=0 depth=0 weight=2 skip
+5b rows=0 links=0 depth=0 weight=0 skip
+5c rows=0 links=0 depth=0 weight=0 skip
+5d rows=0 links=0 depth=0 weight=0 skip
+7a rows=16 links=0 depth=0 weight=16 skip
+7b rows=30 links=0 depth=0 weight=30 skip
+7c rows=0 links=0 depth=0 weight=0 skip
+7d rows=0 links=0 depth=0 weight=0 skip
+9a rows=964 links=0 depth=0 weight=964 skip
+9b rows=1566 links=0 depth=0 weight=1566 skip
+9c rows=180 links=1 depth=0 weight=180 skip
+9d rows=396 links=1 depth=0 weight=396 skip
+11a rows=8180 links=0 depth=0 weight=89920 skip 5209 7731 8164 8165 8178 8179
+11b rows=16430 links=0 depth=0 weight=180710 skip 626 16429
+11c rows=1246 links=2 depth=0 weight=13706 skip
+11d rows=2866 links=1 depth=1 weight=31526 skip
+13a rows=995574 links=0 depth=0 weight=12942342 skip 7282 578863 925976 986504 995169 995170 995547 995565 995572 995573
+13b rows=2033978 links=0 depth=0 weight=26441714 skip
+13c rows=191754 links=3 depth=0 weight=2492802 skip
+13d rows=250432 links=1 depth=3 weight=3255616 skip

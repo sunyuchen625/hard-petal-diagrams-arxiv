@@ -1,0 +1,1 @@
+56 modules, 7596 declaration entries (7590 names), 6673 theorem entries (6667 names), 953.2s, fresh replay True, historical comparison False, article False

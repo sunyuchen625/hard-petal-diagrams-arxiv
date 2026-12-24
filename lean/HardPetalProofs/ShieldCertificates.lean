@@ -1,6 +1,6 @@
 import ShieldCode
 
-/-! Kernel evaluation of the S1 fixed-cut paths, including every
+/-! Kernel evaluation of the original fixed-cut paths for §4, including every
 endpoint inequality and the closing edge of every block. -/
 namespace HardPetal.Shield
 

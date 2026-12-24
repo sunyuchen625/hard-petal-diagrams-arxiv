@@ -7,12 +7,6 @@
 \providecommand{\href}[2]{#2}
 \begin{thebibliography}{10}
 
-\bibitem{Adams2015Bounds}
-Colin Adams, Orsola Capovilla-Searle, Jesse Freeman, Daniel Irvine, Samantha
-  Petti, Daniel Vitek, Ashley Weber, and Sicong Zhang, \emph{Bounds on
-  {\"u}bercrossing and petal numbers for knots}, Journal of Knot Theory and Its
-  Ramifications \textbf{24} (2015), no.~2, 1550012, arXiv:1311.0526.
-
 \bibitem{Adams2015Petal}
 Colin Adams, Thomas Crawford, Benjamin DeMeo, Michael Landry, Alex~Tong Lin,
   MurphyKate Montee, Seojung Park, Saraswathi Venkatesh, and Farrah Yhee,
@@ -61,19 +55,10 @@ Chun-Sheng Hsueh and Marc Kegel, \emph{Monotone simplification of grid
 Micha{\l} Jab{\l}onowski, \emph{Rigid and shaky hard link diagrams},
   International Journal of Topology \textbf{2} (2025), no.~4, 16.
 
-\bibitem{KimNoYoo2022}
-Hyoungjun Kim, Sungjong No, and Hyungkee Yoo, \emph{Petal number of torus knots
-  using superbridge indices}, Journal of Knot Theory and Its Ramifications
-  \textbf{31} (2022), no.~13, 2250096.
-
 \bibitem{LeeLee2024PetalGrid}
 Eon-Kyung Lee and Sang-Jin Lee, \emph{Petal grid diagrams of torus knots},
   Journal of Knot Theory and Its Ramifications \textbf{33} (2024), no.~1,
   2350099.
-
-\bibitem{Nie2023}
-Zipei Nie, \emph{Petal diagram from simple braids},
-  \href{https://arxiv.org/abs/2310.09569}{arXiv:2310.09569}, 2023.
 
 \bibitem{Ozawa2026}
 Makoto Ozawa, \emph{Merge trees of length-filtered lattice knot spaces},
